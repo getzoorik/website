@@ -24,7 +24,7 @@
  *    1em apart, sliding up by `--v` in the same 1.5s, 90ms a digit, on the same ease. The text a
  *    crawler, a copy or a reader without scripting gets is the range: "40–50%". The row of digits
  *    is set inline rather than as the mock's flex row, whose items a copy splits onto six lines.
- *  · THE ICON SLOT. It holds the Zoorik mark, its rings turning (nav.css `.zl-mark`), where the
+ *  · THE ICON SLOT. It holds the Zoorik mark, its ring turning (nav.css `.zl-mark`), where the
  *    mock draws a still sheet; the mock's two `.ofx-free-i` rules give way to the slot's own, below
  *    them.
  *  · CUT: `.ofx-head`, option A's head, in its rule and the two selector lists that name it. B sets
@@ -91,8 +91,8 @@
 .ofx-free-l{display:flex;align-items:center;gap:10px;margin:0;font-size:1rem;font-weight:600}
 .ofx-free-i{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.1)}
 .ofx-free-i svg{width:16px;height:16px}
-/* repo: the slot holds the Zoorik mark, alone and at the slot's full 28px, white and one colour on the navy; its rings
-   turn by nav.css's `.zl-mark` rules. The mock's wash square with a 16px icon in it suits a line drawing, not the
+/* repo: the slot holds the Zoorik mark, alone and at the slot's full 28px, white and one colour on the navy; its ring
+   turns by nav.css's `.zl-mark` rule. The mock's wash square with a 16px icon in it suits a line drawing, not the
    mark. */
 .ofx-free-i{background:none;border-radius:0}
 .ofx-free-i .zl-mark{width:28px;height:28px;color:#FFFFFF;overflow:visible}

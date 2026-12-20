@@ -156,31 +156,24 @@ describe("the turning mark's rules", () => {
   });
 });
 
-describe("the Zoorik logo's motion (brand 2.0)", () => {
+describe("the Zoorik logo's motion (the shield logo)", () => {
   const sheet = css("nav.css");
 
-  it("turns the rings opposite ways, 72deg in 9.8s each, round a still core and a still word", () => {
-    expect(sheet).toMatch(/@keyframes zlO\{to\{transform:rotate\(72deg\)\}\}/);
-    expect(sheet).toMatch(/@keyframes zlI\{to\{transform:rotate\(-72deg\)\}\}/);
+  it("turns the ring of shields 45deg in 9.8s, one shield's step, round a still core and a still word", () => {
+    expect(sheet).toMatch(/@keyframes zsR\{to\{transform:rotate\(45deg\)\}\}/);
     const motion = sheet.match(
       /@media \(prefers-reduced-motion:no-preference\)\{([\s\S]*?)\n\}/,
     )![1]!;
-    /* About the canvas centre in the mark's own box: the lone squares make any other origin drift. */
+    /* About the canvas centre in the mark's own box; the shorthand names its keyframes, because the build's
+       minifier turns a nameless one into `none`. */
     expect(motion).toMatch(
-      /\.brand-logo \.zl-o,\.brand-logo \.zl-i,\.zl-mark \.zl-o,\.zl-mark \.zl-i\{transform-box:view-box;transform-origin:256px 256px\}/,
-    );
-    /* Each ring names its keyframes in the shorthand: the build's minifier turns a nameless one into `none`. */
-    expect(motion).toMatch(
-      /\.brand-logo \.zl-o,\.zl-mark \.zl-o\{animation:zlO 9\.8s linear infinite\}/,
-    );
-    expect(motion).toMatch(
-      /\.brand-logo \.zl-i,\.zl-mark \.zl-i\{animation:zlI 9\.8s linear infinite\}/,
+      /\.brand-logo \.zs-r,\.zl-mark \.zs-r\{transform-box:view-box;transform-origin:256px 256px;animation:zsR 9\.8s linear infinite\}/,
     );
     expect(motion).not.toMatch(/animation:\d/);
-    /* Only the rings move: no rule animates the turn group, the core or the word. */
-    expect(sheet).not.toMatch(/zlT|\.zl-t[^{]*\{[^}]*animation/);
-    /* The old motion and the old mark's rules are gone with them. */
-    expect(sheet).not.toMatch(/scale\(\.9|zmOuter|zmInner|\.brand-mark/);
+    /* Only the ring moves: no rule animates the still group, the core or the word. */
+    expect(sheet).not.toMatch(/\.zs-t[^{]*\{[^}]*animation/);
+    /* The 2.0 rings' motion and the old mark's rules are gone. */
+    expect(sheet).not.toMatch(/zlO|zlI|\.zl-[oit]\b|scale\(\.9|zmOuter|zmInner|\.brand-mark/);
   });
 
   it("sizes the bar from one variable: 88px, 80px on phones", () => {

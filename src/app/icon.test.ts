@@ -14,8 +14,8 @@ describe("the tab icon", () => {
 
   it("ships an SVG icon where the App Router looks for it", () => {
     expect(svg).toContain("<svg");
-    /* Square, or browsers letterbox it into the tab: the brand kit's favicon
-       (brand 2.0), authored on a 64 canvas. */
+    /* Square, or browsers letterbox it into the tab: the shield logo's
+       favicon, authored on a 64 canvas. */
     expect(svg).toContain('viewBox="0 0 64 64"');
     expect(svg).toContain("<title>Zoorik</title>");
   });
@@ -32,14 +32,14 @@ describe("the tab icon", () => {
     expect(svg).not.toContain("#3B5BF5");
   });
 
-  it("draws the small 2.0 mark: one ring of ten squares round the core", () => {
-    /* The small mark drops the inner ring, which at tab size would blur into
-       the core. Counting tells it from the full mark and from the old mark. */
-    const squares = [...svg.matchAll(/<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)"/g)].map(
-      (m) => m[1],
+  it("draws the shield mark: eight shields round the core", () => {
+    const shields = svg.match(
+      /<path d="M0,-39 L29,-26 L29,-2 Q29,27 0,39 Q-29,27 -29,-2 L-29,-26 Z"/g,
     );
-    expect(squares).toEqual(Array(10).fill("58.0"));
+    expect(shields).toHaveLength(8);
     expect(svg.match(/<circle /g)).toHaveLength(1);
+    /* The 2.0 squares are gone. */
+    expect(svg).not.toMatch(/<rect x=/);
   });
 
   it("ships an apple-touch-icon at the size iOS asks for", () => {
@@ -55,7 +55,7 @@ describe("the tab icon", () => {
 
 describe("favicon.ico", () => {
   /* Browsers and crawlers still ask for /favicon.ico by name; without the file it
-     is a 404 on every first visit. The brand kit's (brand 2.0): 16, 32 and 48
+     is a 404 on every first visit. The shield logo's tab icon: 16, 32 and 48
      PNG images in one ICO container. */
   const ico = readFileSync("src/app/favicon.ico");
 

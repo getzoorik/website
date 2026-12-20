@@ -1,19 +1,37 @@
 /**
- * The Zoorik mark and wordmark, brand 2.0, as the brand kit's parts write them.
- * Every number below is theirs; this file only gives them names.
+ * The Zoorik logo and the brand 2.0 mark. Every number below is the drawing's;
+ * this file only gives them names.
  *
- * ─── THE MARK ──────────────────────────────────────────────────────────────
- * Fifteen squares round a solid core of radius 104 on the 512 canvas: ten on
- * the outer ring at radius 210, of side 42, or 50 for the five whose spoke has
- * no inner square ("lone squares"), and five of side 34 on the inner ring at
- * radius 144.46. One colour throughout: the core is no longer the accent.
+ * ─── THE LOGO (the shield logo, chosen 20 Dec 2026) ────────────────────────
+ * Eight filled shields round a solid core: each shield 58 × 78 with a 5.5
+ * round stroke, at radius 132; the core 73. In the 512 canvas the mark is
+ * scaled by 1.37956 about the centre, so the shields' outer tips meet the box
+ * the 2.0 mark had (16.302 16.302 479.397 479.397). Beside it "zoorik" in Fira
+ * Sans Regular, as outlines: the mark 1.45× the word's first drawing, 40 units
+ * from the z, the letters 9% of an em closer than the font sets them. Drawn by
+ * the lockup (`BrandLogo`), the mark alone (`BrandMark`) and the tab icons.
  *
- * ─── THE WORD ──────────────────────────────────────────────────────────────
- * "zoorik" as outlines, so the logo needs no font: six glyph paths, each
- * placed by its own transform in the lockup's box.
+ * ─── THE 2.0 MARK ──────────────────────────────────────────────────────────
+ * Still drawn by the heroes' turning mark, /careers, the value labs, the
+ * install cards and /brand-assets. Fifteen squares round a solid core of
+ * radius 104 on the 512 canvas: ten on the outer ring at radius 210, of side
+ * 42, or 50 for the five whose spoke has no inner square ("lone squares"), and
+ * five of side 34 on the inner ring at radius 144.46. One colour throughout.
  */
 
-/** One square: x, y, side, turn, and the centre it turns about. */
+/** One shield, about its own centre, point up; the mark turns eight of them out to the ring. */
+export const SHIELD_PATH = "M0,-39 L29,-26 L29,-2 Q29,27 0,39 Q-29,27 -29,-2 L-29,-26 Z";
+
+/** The shield mark in the 512 canvas: eight shields at radius 132, scaled about the centre, and the core. */
+export const SHIELD_MARK = {
+  count: 8,
+  ring: 132,
+  stroke: "5.5",
+  scale: "1.37956",
+  core: { cx: "256", cy: "256", r: "100.708" },
+} as const;
+
+/** One square of the 2.0 mark: x, y, side, turn, and the centre it turns about. */
 export type MarkSquare = readonly [
   x: string,
   y: string,
@@ -46,46 +64,52 @@ export const MARK_INNER: readonly MarkSquare[] = [
   ["376.39", "194.36", "34.0", "-333.00", "393.39", "211.36"],
 ];
 
-/** The core, solid, at the canvas centre. */
+/** The 2.0 core, solid, at the canvas centre. */
 export const MARK_CORE = { cx: "256", cy: "256", r: "104" } as const;
 
 /**
- * The lockup's box: the mark sits in a 100-unit square at its left (its own
- * box the mark's ink, 16.302 16.302 479.397 479.397), and the word follows it. The
- * box's ratio, width over height, is 4.0088.
+ * The lockup's box: the mark in a square at its left (its own box the mark's
+ * ink, 16.302 16.302 479.397 479.397), and the word after it, in the units the
+ * logo was drawn in. The box's ratio, width over height, is 3.1956.
  */
 export const LOCKUP = {
-  viewBox: "-1.180 -56.424 431.363 107.604",
-  mark: { x: "0", y: "-50", width: "100", height: "100", viewBox: "16.302 16.302 479.397 479.397" },
+  viewBox: "19.062 -13.938 1610.162 503.875",
+  mark: {
+    x: "19.062",
+    y: "-13.938",
+    width: "503.875",
+    height: "503.875",
+    viewBox: "16.302 16.302 479.397 479.397",
+  },
 } as const;
 
 /** The mark alone, in the same box the lockup gives it (the free assessment's card). */
 export const MARK_VIEWBOX = "16.302 16.302 479.397 479.397";
 
-/** "zoorik", one path per glyph: its placement, then its outline. */
+/** "zoorik" in Fira Sans Regular, one path per glyph: its placement, then its outline. */
 export const WORDMARK: readonly (readonly [transform: string, d: string])[] = [
   [
-    "translate(133.600 28.026) scale(0.105960 -0.105960)",
-    "M421 529V437L165 100H426L413 0H18V92L275 429H40V529Z",
+    "translate(551.362 374) scale(0.463000 -0.463000)",
+    "M404 527V457L129 77H407L396 0H25V69L299 449H48V527Z",
   ],
   [
-    "translate(179.799 28.026) scale(0.105960 -0.105960)",
-    "M541 265Q541 182 511.0 118.5Q481 55 425.0 20.0Q369 -15 292 -15Q175 -15 109.0 59.5Q43 134 43 265Q43 348 73.0 411.0Q103 474 159.5 509.0Q216 544 293 544Q410 544 475.5 469.5Q541 395 541 265ZM178 265Q178 171 206.5 126.5Q235 82 292 82Q349 82 377.5 127.0Q406 172 406 265Q406 358 377.5 402.5Q349 447 293 447Q178 447 178 265Z",
+    "translate(708.770 374) scale(0.463000 -0.463000)",
+    "M527 264Q527 182 499.0 119.5Q471 57 418.0 22.5Q365 -12 292 -12Q181 -12 119.0 62.0Q57 136 57 263Q57 345 85.0 407.5Q113 470 166.0 504.5Q219 539 293 539Q404 539 465.5 465.0Q527 391 527 264ZM156 263Q156 62 292 62Q428 62 428 264Q428 465 293 465Q156 465 156 263Z",
   ],
   [
-    "translate(241.150 28.026) scale(0.105960 -0.105960)",
-    "M541 265Q541 182 511.0 118.5Q481 55 425.0 20.0Q369 -15 292 -15Q175 -15 109.0 59.5Q43 134 43 265Q43 348 73.0 411.0Q103 474 159.5 509.0Q216 544 293 544Q410 544 475.5 469.5Q541 395 541 265ZM178 265Q178 171 206.5 126.5Q235 82 292 82Q349 82 377.5 127.0Q406 172 406 265Q406 358 377.5 402.5Q349 447 293 447Q178 447 178 265Z",
+    "translate(937.491 374) scale(0.463000 -0.463000)",
+    "M527 264Q527 182 499.0 119.5Q471 57 418.0 22.5Q365 -12 292 -12Q181 -12 119.0 62.0Q57 136 57 263Q57 345 85.0 407.5Q113 470 166.0 504.5Q219 539 293 539Q404 539 465.5 465.0Q527 391 527 264ZM156 263Q156 62 292 62Q428 62 428 264Q428 465 293 465Q156 465 156 263Z",
   ],
   [
-    "translate(302.501 28.026) scale(0.105960 -0.105960)",
-    "M391 536 369 412Q345 418 322 418Q275 418 248.0 384.5Q221 351 205 282V0H77V529H188L200 425Q219 482 255.0 512.5Q291 543 338 543Q367 543 391 536Z",
+    "translate(1166.211 374) scale(0.463000 -0.463000)",
+    "M376 533 359 443Q335 449 313 449Q264 449 234.0 413.0Q204 377 187 301V0H95V527H174L183 420Q204 479 240.0 509.0Q276 539 324 539Q352 539 376 533Z",
   ],
   [
-    "translate(343.719 28.026) scale(0.105960 -0.105960)",
-    "M205 529V0H77V529ZM221 719Q221 686 198.5 664.0Q176 642 140 642Q105 642 82.5 664.0Q60 686 60 719Q60 752 82.5 774.5Q105 797 140 797Q176 797 198.5 774.5Q221 752 221 719Z",
+    "translate(1303.260 374) scale(0.463000 -0.463000)",
+    "M187 527V0H95V527ZM205 717Q205 690 187.0 672.5Q169 655 140 655Q112 655 94.0 672.5Q76 690 76 717Q76 744 94.0 762.0Q112 780 140 780Q169 780 187.0 762.0Q205 744 205 717Z",
   ],
   [
-    "translate(373.070 28.026) scale(0.105960 -0.105960)",
-    "M205 755V0H77V741ZM522 529 346 296 539 0H392L210 289L387 529Z",
+    "translate(1392.168 374) scale(0.463000 -0.463000)",
+    "M187 750V0H95V739ZM490 527 296 294 512 0H402L193 288L387 527Z",
   ],
 ];

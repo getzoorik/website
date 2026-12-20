@@ -202,8 +202,8 @@ describe("/careers's hero", () => {
     expect(mark).toHaveAttribute("aria-hidden", "true");
     expect(mark.querySelectorAll(":scope > rect")).toHaveLength(15);
     expect(mark.querySelector(":scope > circle")).toHaveAttribute("r", "104");
-    /* Not `BrandMark`, whose rings turn. */
-    expect(mark.querySelector(".zl-o, .zl-i")).toBeNull();
+    /* Not `BrandMark`, whose ring turns. */
+    expect(mark.querySelector(".zs-r")).toBeNull();
   });
 
   it("gives every gradient on the page its own id (the Azure mark is drawn three times)", () => {

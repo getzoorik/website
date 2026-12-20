@@ -60,9 +60,9 @@ describe("What we offer", () => {
     expect(text(free.querySelector(".ofx-free-l"))).toBe("Assessment");
     const slot = free.querySelector(".ofx-free-l > .ofx-free-i")!;
     expect(slot).toHaveAttribute("aria-hidden", "true");
-    /* Zoorik's own mark, with the rings the nav's sheet turns opposite ways. */
+    /* Zoorik's own mark, with the ring of shields the nav's sheet turns. */
     expect(slot.innerHTML).toBe(renderToStaticMarkup(<BrandMark />));
-    expect(slot.querySelector("svg.zl-mark > g.zl-t > g.zl-o + g.zl-i + circle")).not.toBeNull();
+    expect(slot.querySelector("svg.zl-mark > g.zs-t > g.zs-r + circle")).not.toBeNull();
     expect(text(free.querySelector(".ofx-free-n"))).toBe("Free");
     expect(free.querySelector(".ofx-free-n")).not.toHaveAttribute("role");
     expect(text(free.querySelector(".ofx-free-c"))).toBe(
