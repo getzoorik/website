@@ -32,10 +32,10 @@
 /* ---- the column: the lockup, the chooser, the legal row ---- */
 .login .col{display:flex;flex-direction:column;min-width:0;padding:clamp(28px,4vw,48px) clamp(24px,5vw,72px)}
 .login .lock{align-self:flex-start}
-/* The lockup: 47.3 × 189.8, 40.9 × 163.9 on phones. One component, two inks: the artwork paints in
+/* The lockup: 56.9 × 181.8, 49.2 × 157.2 on phones. One component, two inks: the artwork paints in
    `currentColor`, navy #050B3D in the column and bone #FAF7F3 in the panel. */
-.login .lock .brand-logo{height:47.3px;width:189.8px;color:inherit}
-@media(max-width:760px){.login .lock .brand-logo{height:40.9px;width:163.9px}}
+.login .lock .brand-logo{height:56.9px;width:181.8px;color:inherit}
+@media(max-width:760px){.login .lock .brand-logo{height:49.2px;width:157.2px}}
 .login .lock.navy{color:#050B3D}
 .login .lock.bone{display:none;color:#FAF7F3}
 .login main{width:100%;max-width:480px;margin:auto 0;padding:clamp(24px,4.5vh,56px) 0}

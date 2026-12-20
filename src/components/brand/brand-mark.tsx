@@ -1,67 +1,64 @@
 import {
   LOCKUP,
-  MARK_CORE,
-  MARK_INNER,
-  MARK_OUTER,
   MARK_VIEWBOX,
+  SHIELD_MARK,
+  SHIELD_PATH,
   WORDMARK,
-  type MarkSquare,
 } from "@/components/brand/mark-geometry";
 
 /**
- * The Zoorik logo, brand 2.0: the lockup beside the bar's links, in the footer
- * and on /login (`BrandLogo`), and the mark alone on the free assessment's card
- * in What we offer (`BrandMark`). Both are drawn from the brand kit's parts; the
- * numbers live in `mark-geometry.ts`.
+ * The Zoorik logo, the shield logo (20 Dec 2026): the lockup beside the bar's
+ * links, in the footer and on /login (`BrandLogo`), and the mark alone on the
+ * free assessment's card in What we offer (`BrandMark`). The numbers live in
+ * `mark-geometry.ts`.
  *
  * ─── ONE COLOUR, AND THE GROUND SETS IT ────────────────────────────────────
- * Every square, the core and the word paint in `currentColor`:
- * navy #050B3D on light grounds, bone #FAF7F3 over the dark hero
- * (`.nav:not(.solid) .brand-logo`), white on the navy card. The sheets set the
- * colour; the drawing never names one.
+ * The shields, the core and the word paint in `currentColor`: navy #050B3D on
+ * light grounds, bone #FAF7F3 over the dark hero (`.nav:not(.solid)
+ * .brand-logo`), white on the navy card. The sheets set the colour; the drawing
+ * never names one.
  *
- * ─── THE RINGS TURN OPPOSITE WAYS; THE CORE AND THE WORD STAY STILL ────────
- * The sheet moves the mark's two rings (nav.css, only under
- * `prefers-reduced-motion: no-preference`): the outer ring
- * `zl-o` turns one way and the inner ring `zl-i` the other, one turn in 49s.
- * They turn about the canvas centre (256, 256), not their own boxes: the five
- * lone squares make the outer ring's box uneven, and any other origin drifts.
- * The group round them, `zl-t`, is the kit's drawing and stays still.
+ * ─── THE RING TURNS; THE CORE AND THE WORD STAY STILL ──────────────────────
+ * The sheet turns the ring of shields, `zs-r` (nav.css, only under
+ * `prefers-reduced-motion: no-preference`): 45deg in 9.8s, one shield's step,
+ * so every cycle ends on the drawing it began with. It turns about the canvas
+ * centre (256, 256). The group round it, `zs-t`, stays still.
  *
  * Both are decoration (`aria-hidden`, `focusable="false"`): the link that holds
  * the lockup carries its name.
  */
 
-function ring(squares: readonly MarkSquare[]): React.JSX.Element[] {
-  return squares.map(([x, y, side, angle, cx, cy]) => (
-    <rect
-      key={`${x}-${y}`}
-      x={x}
-      y={y}
-      width={side}
-      height={side}
-      fill="currentColor"
-      transform={`rotate(${angle} ${cx} ${cy})`}
-    />
-  ));
-}
-
-/** The mark's groups: `zl-t`, and inside it the two turning rings round the core. */
+/** The mark's groups: `zs-t`, and inside it the turning ring of shields round the core. */
 function MarkGroups(): React.JSX.Element {
+  const { count, ring, stroke, scale, core } = SHIELD_MARK;
   return (
-    <g className="zl-t">
-      <g className="zl-o">{ring(MARK_OUTER)}</g>
-      <g className="zl-i">{ring(MARK_INNER)}</g>
-      <circle cx={MARK_CORE.cx} cy={MARK_CORE.cy} r={MARK_CORE.r} fill="currentColor" />
+    <g className="zs-t">
+      <g
+        className="zs-r"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth={stroke}
+        strokeLinejoin="round"
+      >
+        <g transform={`translate(256 256) scale(${scale})`}>
+          {Array.from({ length: count }, (_, i) => (
+            <path
+              key={i}
+              d={SHIELD_PATH}
+              transform={`rotate(${(360 / count) * i}) translate(0 -${ring})`}
+            />
+          ))}
+        </g>
+      </g>
+      <circle cx={core.cx} cy={core.cy} r={core.r} fill="currentColor" />
     </g>
   );
 }
 
 /**
  * The lockup: the mark, then "zoorik" in outlines. `.brand-logo` sizes it
- * (nav.css: 47.3 × 189.8 at the widest bar, the box's ratio 4.0088); the mark's
- * own `svg` lets its squares overflow the square it is placed in, as they do in
- * the kit.
+ * (nav.css: 56.9 × 181.8 at the widest bar, the box's ratio 3.1956); the mark's
+ * own `svg` lets its shields overflow the square it is placed in.
  */
 export function BrandLogo(): React.JSX.Element {
   const { mark } = LOCKUP;
