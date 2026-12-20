@@ -7,9 +7,9 @@
  * round stroke, at radius 132; the core 73. In the 512 canvas the mark is
  * scaled by 1.37956 about the centre, so the shields' outer tips meet the box
  * the 2.0 mark had (16.302 16.302 479.397 479.397). Beside it "zoorik" in Fira
- * Sans Regular, as outlines: the mark 1.45× the word's first drawing, 40 units
- * from the z, the letters 9% of an em closer than the font sets them. Drawn by
- * the lockup (`BrandLogo`), the mark alone (`BrandMark`) and the tab icons.
+ * Sans Regular, as outlines: the mark 1.3× the word's first drawing, 70 units
+ * from the z, the letters 4.5% of an em closer than the font sets them. Drawn
+ * by the lockup (`BrandLogo`), the mark alone (`BrandMark`) and the tab icons.
  *
  * ─── THE 2.0 MARK ──────────────────────────────────────────────────────────
  * Still drawn by the heroes' turning mark, /careers, the value labs, the
@@ -70,15 +70,15 @@ export const MARK_CORE = { cx: "256", cy: "256", r: "104" } as const;
 /**
  * The lockup's box: the mark in a square at its left (its own box the mark's
  * ink, 16.302 16.302 479.397 479.397), and the word after it, in the units the
- * logo was drawn in. The box's ratio, width over height, is 3.1956.
+ * logo was drawn in. The box's ratio, width over height, is 3.7459.
  */
 export const LOCKUP = {
-  viewBox: "19.062 -13.938 1610.162 503.875",
+  viewBox: "45.125 12.125 1692.212 451.750",
   mark: {
-    x: "19.062",
-    y: "-13.938",
-    width: "503.875",
-    height: "503.875",
+    x: "45.125",
+    y: "12.125",
+    width: "451.750",
+    height: "451.750",
     viewBox: "16.302 16.302 479.397 479.397",
   },
 } as const;
@@ -89,27 +89,27 @@ export const MARK_VIEWBOX = "16.302 16.302 479.397 479.397";
 /** "zoorik" in Fira Sans Regular, one path per glyph: its placement, then its outline. */
 export const WORDMARK: readonly (readonly [transform: string, d: string])[] = [
   [
-    "translate(551.362 374) scale(0.463000 -0.463000)",
+    "translate(555.300 374) scale(0.463000 -0.463000)",
     "M404 527V457L129 77H407L396 0H25V69L299 449H48V527Z",
   ],
   [
-    "translate(708.770 374) scale(0.463000 -0.463000)",
+    "translate(733.543 374) scale(0.463000 -0.463000)",
     "M527 264Q527 182 499.0 119.5Q471 57 418.0 22.5Q365 -12 292 -12Q181 -12 119.0 62.0Q57 136 57 263Q57 345 85.0 407.5Q113 470 166.0 504.5Q219 539 293 539Q404 539 465.5 465.0Q527 391 527 264ZM156 263Q156 62 292 62Q428 62 428 264Q428 465 293 465Q156 465 156 263Z",
   ],
   [
-    "translate(937.491 374) scale(0.463000 -0.463000)",
+    "translate(983.099 374) scale(0.463000 -0.463000)",
     "M527 264Q527 182 499.0 119.5Q471 57 418.0 22.5Q365 -12 292 -12Q181 -12 119.0 62.0Q57 136 57 263Q57 345 85.0 407.5Q113 470 166.0 504.5Q219 539 293 539Q404 539 465.5 465.0Q527 391 527 264ZM156 263Q156 62 292 62Q428 62 428 264Q428 465 293 465Q156 465 156 263Z",
   ],
   [
-    "translate(1166.211 374) scale(0.463000 -0.463000)",
+    "translate(1232.654 374) scale(0.463000 -0.463000)",
     "M376 533 359 443Q335 449 313 449Q264 449 234.0 413.0Q204 377 187 301V0H95V527H174L183 420Q204 479 240.0 509.0Q276 539 324 539Q352 539 376 533Z",
   ],
   [
-    "translate(1303.260 374) scale(0.463000 -0.463000)",
+    "translate(1390.538 374) scale(0.463000 -0.463000)",
     "M187 527V0H95V527ZM205 717Q205 690 187.0 672.5Q169 655 140 655Q112 655 94.0 672.5Q76 690 76 717Q76 744 94.0 762.0Q112 780 140 780Q169 780 187.0 762.0Q205 744 205 717Z",
   ],
   [
-    "translate(1392.168 374) scale(0.463000 -0.463000)",
+    "translate(1500.281 374) scale(0.463000 -0.463000)",
     "M187 750V0H95V739ZM490 527 296 294 512 0H402L193 288L387 527Z",
   ],
 ];

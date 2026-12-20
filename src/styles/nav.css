@@ -68,22 +68,22 @@ section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .brand{display:inline-flex;align-items:center;gap:0;font-size:1.34rem;font-weight:600;letter-spacing:-.045em;color:var(--brand);line-height:1}
 /* ── the logo ──
    The lockup (`BrandLogo`): the mark and "zoorik" in outlines, one colour, navy #050B3D on light grounds and
-   bone #FAF7F3 over the dark hero. Its box keeps the drawing's ratio, 3.1956; its size steps down where the
+   bone #FAF7F3 over the dark hero. Its box keeps the drawing's ratio, 3.7459; its size steps down where the
    full menu sits beside it, so the bar never runs out of room. Phones: as wide as the room beside
    "Book a demo" and the menu button, so both stay whole down to 320px. The footer's is `.site-foot`, where the
    mock writes `footer`: /login has a footer of its own, and no marketing rule reaches a bare element there. */
-.brand-logo{display:block;flex:none;height:1.684em;width:calc(1.684em * 3.1956);color:#050B3D}
-.nav .brand-logo{height:56.9px;width:181.8px}
-.site-foot .brand-logo{height:56.9px;width:181.8px}
-@media(max-width:1180px) and (min-width:1101px){.nav .brand-logo{height:51.7px;width:165.3px}}
-@media(max-width:1100px) and (min-width:1051px){.nav .brand-logo{height:46.5px;width:148.7px}}
-@media(max-width:1050px) and (min-width:1001px){.nav .brand-logo{height:41.4px;width:132.2px}}
-@media(max-width:1000px) and (min-width:761px){.nav .brand-logo{height:54.4px;width:173.7px}}
+.brand-logo{display:block;flex:none;height:1.498em;width:calc(1.498em * 3.7459);color:#050B3D}
+.nav .brand-logo{height:50.6px;width:189.6px}
+.site-foot .brand-logo{height:50.6px;width:189.6px}
+@media(max-width:1180px) and (min-width:1101px){.nav .brand-logo{height:46.0px;width:172.4px}}
+@media(max-width:1100px) and (min-width:1051px){.nav .brand-logo{height:41.4px;width:155.1px}}
+@media(max-width:1050px) and (min-width:1001px){.nav .brand-logo{height:36.8px;width:137.9px}}
+@media(max-width:1000px) and (min-width:761px){.nav .brand-logo{height:48.4px;width:181.2px}}
 @media(max-width:760px){
-  .nav .brand-logo{width:min(165.4px,calc((100vw - 247px) * 0.9587));height:auto;aspect-ratio:3.1956}
-  .site-foot .brand-logo{height:49.2px;width:157.2px}
+  .nav .brand-logo{width:min(172.5px,calc(100vw - 247px));height:auto;aspect-ratio:3.7459}
+  .site-foot .brand-logo{height:43.8px;width:164.0px}
 }
-@media(max-width:340px){.nav .brand-logo{width:min(165.4px,calc((100vw - 224px) * 0.9587))}}
+@media(max-width:340px){.nav .brand-logo{width:min(172.5px,calc(100vw - 224px))}}
 .nav:not(.solid) .brand-logo{color:#FAF7F3}
 /* The ring of shields turns, in the header's and the footer's logo: 45deg in 9.8s, one shield's step, so every cycle
    ends on the drawing it began with. The core and the word stay still, and so does `zs-t`. The ring turns about the
