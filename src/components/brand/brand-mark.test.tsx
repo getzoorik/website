@@ -72,7 +72,7 @@ describe("the Zoorik lockup, the shield logo", () => {
   it("is the mark, then the word in six outlined glyphs, hidden from assistive tech", () => {
     const logo = render(<BrandLogo />).container.querySelector("svg")!;
     expect(logo).toHaveAttribute("class", "brand-logo");
-    expect(logo).toHaveAttribute("viewBox", "19.062 -13.938 1610.162 503.875");
+    expect(logo).toHaveAttribute("viewBox", "45.125 12.125 1692.212 451.750");
     expect(logo).toHaveAttribute("aria-hidden", "true");
     expect(logo).toHaveAttribute("focusable", "false");
     const [mark, word] = [...logo.children];
@@ -85,7 +85,7 @@ describe("the Zoorik lockup, the shield logo", () => {
     expect(logo.textContent).toBe("");
   });
 
-  it("sets the letters 9% of an em closer than the font: each step 0.09 × 463 shorter", () => {
+  it("sets the letters 4.5% of an em closer than the font: each step 0.045 × 463 shorter", () => {
     const logo = render(<BrandLogo />).container.querySelector("svg")!;
     const pens = [...logo.querySelectorAll(":scope > g > path")].map((glyph) =>
       Number(/translate\(([\d.]+) /.exec(glyph.getAttribute("transform")!)![1]),
@@ -93,7 +93,7 @@ describe("the Zoorik lockup, the shield logo", () => {
     /* The browser's own pen positions for "zoorik" at 463px, from the z. */
     const kerned = [608, 807.078, 1077.469, 1347.859, 1526.578, 1657.156];
     pens.forEach((pen, i) => {
-      expect(pen - pens[0]!).toBeCloseTo(kerned[i]! - kerned[0]! - i * 0.09 * 463, 2);
+      expect(pen - pens[0]!).toBeCloseTo(kerned[i]! - kerned[0]! - i * 0.045 * 463, 2);
     });
   });
 });

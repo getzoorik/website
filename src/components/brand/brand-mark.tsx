@@ -57,7 +57,7 @@ function MarkGroups(): React.JSX.Element {
 
 /**
  * The lockup: the mark, then "zoorik" in outlines. `.brand-logo` sizes it
- * (nav.css: 56.9 × 181.8 at the widest bar, the box's ratio 3.1956); the mark's
+ * (nav.css: 50.6 × 189.6 at the widest bar, the box's ratio 3.7459); the mark's
  * own `svg` lets its shields overflow the square it is placed in.
  */
 export function BrandLogo(): React.JSX.Element {
