@@ -2,11 +2,11 @@
  * The Zoorik logo and the brand 2.0 mark. Every number below is the drawing's;
  * this file only gives them names.
  *
- * ─── THE LOGO (the shield logo, chosen 20 Dec 2026) ────────────────────────
- * Eight filled shields round a solid core: each shield 58 × 78 with a 5.5
- * round stroke, at radius 132; the core 73. In the 512 canvas the mark is
- * scaled by 1.37956 about the centre, so the shields' outer tips meet the box
- * the 2.0 mark had (16.302 16.302 479.397 479.397). Beside it "zoorik" in Fira
+ * ─── THE LOGO (the shield logo, seven shields since 24 Dec 2026) ───────────
+ * Seven filled shields round a solid core: each shield 72.416 × 91.85, sharp
+ * cornered, no stroke, at radius 136.175; the core 73. In the 512 canvas the
+ * mark is scaled by 1.31631 about the centre, so the shields' outer tips meet
+ * the box the 2.0 mark had (16.302 16.302 479.397 479.397). Beside it "zoorik" in Fira
  * Sans Regular, as outlines: the mark 1.3× the word's first drawing, 70 units
  * from the z, the letters 4.5% of an em closer than the font sets them. Drawn
  * by the lockup (`BrandLogo`), the mark alone (`BrandMark`) and the tab icons.
@@ -19,16 +19,16 @@
  * five of side 34 on the inner ring at radius 144.46. One colour throughout.
  */
 
-/** One shield, about its own centre, point up; the mark turns eight of them out to the ring. */
-export const SHIELD_PATH = "M0,-39 L29,-26 L29,-2 Q29,27 0,39 Q-29,27 -29,-2 L-29,-26 Z";
+/** One shield, about its own centre, its point at the core; the mark turns seven of them out to the ring. */
+export const SHIELD_PATH =
+  "M0,-45.925 L36.208,-32.038 L36.208,2.432 Q36.208,32.727 0,45.925 Q-36.208,32.727 -36.208,2.432 L-36.208,-32.038 Z";
 
-/** The shield mark in the 512 canvas: eight shields at radius 132, scaled about the centre, and the core. */
+/** The shield mark in the 512 canvas: seven shields at radius 136.175, scaled about the centre, and the core. */
 export const SHIELD_MARK = {
-  count: 8,
-  ring: 132,
-  stroke: "5.5",
-  scale: "1.37956",
-  core: { cx: "256", cy: "256", r: "100.708" },
+  count: 7,
+  ring: 136.175,
+  scale: "1.31631",
+  core: { cx: "256", cy: "256", r: "96.091" },
 } as const;
 
 /** One square of the 2.0 mark: x, y, side, turn, and the centre it turns about. */

@@ -159,15 +159,15 @@ describe("the turning mark's rules", () => {
 describe("the Zoorik logo's motion (the shield logo)", () => {
   const sheet = css("nav.css");
 
-  it("turns the ring of shields 45deg in 9.8s, one shield's step, round a still core and a still word", () => {
-    expect(sheet).toMatch(/@keyframes zsR\{to\{transform:rotate\(45deg\)\}\}/);
+  it("turns the ring of shields a seventh of a turn in 11.2s, one shield's step, round a still core and a still word", () => {
+    expect(sheet).toMatch(/@keyframes zsR\{to\{transform:rotate\(calc\(360deg \/ 7\)\)\}\}/);
     const motion = sheet.match(
       /@media \(prefers-reduced-motion:no-preference\)\{([\s\S]*?)\n\}/,
     )![1]!;
     /* About the canvas centre in the mark's own box; the shorthand names its keyframes, because the build's
        minifier turns a nameless one into `none`. */
     expect(motion).toMatch(
-      /\.brand-logo \.zs-r,\.zl-mark \.zs-r\{transform-box:view-box;transform-origin:256px 256px;animation:zsR 9\.8s linear infinite\}/,
+      /\.brand-logo \.zs-r,\.zl-mark \.zs-r\{transform-box:view-box;transform-origin:256px 256px;animation:zsR 11\.2s linear infinite\}/,
     );
     expect(motion).not.toMatch(/animation:\d/);
     /* Only the ring moves: no rule animates the still group, the core or the word. */
