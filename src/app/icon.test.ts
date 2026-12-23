@@ -32,11 +32,11 @@ describe("the tab icon", () => {
     expect(svg).not.toContain("#3B5BF5");
   });
 
-  it("draws the shield mark: eight shields round the core", () => {
+  it("draws the shield mark: seven shields round the core", () => {
     const shields = svg.match(
-      /<path d="M0,-39 L29,-26 L29,-2 Q29,27 0,39 Q-29,27 -29,-2 L-29,-26 Z"/g,
+      /<path d="M0,-45\.925 L36\.208,-32\.038 L36\.208,2\.432 Q36\.208,32\.727 0,45\.925 Q-36\.208,32\.727 -36\.208,2\.432 L-36\.208,-32\.038 Z"/g,
     );
-    expect(shields).toHaveLength(8);
+    expect(shields).toHaveLength(7);
     expect(svg.match(/<circle /g)).toHaveLength(1);
     /* The 2.0 squares are gone. */
     expect(svg).not.toMatch(/<rect x=/);

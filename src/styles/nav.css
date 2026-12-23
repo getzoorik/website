@@ -85,14 +85,14 @@ section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
 }
 @media(max-width:340px){.nav .brand-logo{width:min(172.5px,calc(100vw - 224px))}}
 .nav:not(.solid) .brand-logo{color:#FAF7F3}
-/* The ring of shields turns, in the header's and the footer's logo: 45deg in 9.8s, one shield's step, so every cycle
+/* The ring of shields turns, in the header's and the footer's logo: a seventh of a turn in 11.2s, one shield's step, so every cycle
    ends on the drawing it began with. The core and the word stay still, and so does `zs-t`. The ring turns about the
    canvas centre, 256 of the mark's 512 box. The same rule moves the mark alone on the free assessment's card
    (`.zl-mark`). Declared only under no-preference, so reduced motion has nothing to stop.
    repo: the shorthand names its keyframes: the build's minifier reads a nameless shorthand as `animation:none`. */
-@keyframes zsR{to{transform:rotate(45deg)}}
+@keyframes zsR{to{transform:rotate(calc(360deg / 7))}}
 @media (prefers-reduced-motion:no-preference){
-  .brand-logo .zs-r,.zl-mark .zs-r{transform-box:view-box;transform-origin:256px 256px;animation:zsR 9.8s linear infinite}
+  .brand-logo .zs-r,.zl-mark .zs-r{transform-box:view-box;transform-origin:256px 256px;animation:zsR 11.2s linear infinite}
 }
 .nav-links{display:flex;gap:clamp(15px,2.35vw,32px);align-items:center}
 .nav-links a:not(.btn){font-size:.97rem;font-weight:450;color:var(--muted);white-space:nowrap;

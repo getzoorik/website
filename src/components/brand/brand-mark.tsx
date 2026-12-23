@@ -20,7 +20,7 @@ import {
  *
  * ─── THE RING TURNS; THE CORE AND THE WORD STAY STILL ──────────────────────
  * The sheet turns the ring of shields, `zs-r` (nav.css, only under
- * `prefers-reduced-motion: no-preference`): 45deg in 9.8s, one shield's step,
+ * `prefers-reduced-motion: no-preference`): a seventh of a turn in 11.2s, one shield's step,
  * so every cycle ends on the drawing it began with. It turns about the canvas
  * centre (256, 256). The group round it, `zs-t`, stays still.
  *
@@ -30,22 +30,16 @@ import {
 
 /** The mark's groups: `zs-t`, and inside it the turning ring of shields round the core. */
 function MarkGroups(): React.JSX.Element {
-  const { count, ring, stroke, scale, core } = SHIELD_MARK;
+  const { count, ring, scale, core } = SHIELD_MARK;
   return (
     <g className="zs-t">
-      <g
-        className="zs-r"
-        fill="currentColor"
-        stroke="currentColor"
-        strokeWidth={stroke}
-        strokeLinejoin="round"
-      >
+      <g className="zs-r" fill="currentColor">
         <g transform={`translate(256 256) scale(${scale})`}>
           {Array.from({ length: count }, (_, i) => (
             <path
               key={i}
               d={SHIELD_PATH}
-              transform={`rotate(${(360 / count) * i}) translate(0 -${ring})`}
+              transform={`rotate(${((360 / count) * i).toFixed(4)}) translate(0 -${ring})`}
             />
           ))}
         </g>

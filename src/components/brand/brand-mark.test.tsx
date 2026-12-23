@@ -29,21 +29,24 @@ describe("the Zoorik mark, the shield logo", () => {
     expect(parts).toEqual(["zs-r", "circle"]);
   });
 
-  it("draws eight shields, one every 45deg at radius 132, with a 5.5 round stroke, round a core of 100.708", () => {
+  it("draws seven shields, one every seventh of a turn at radius 136.175, unstroked, round a core of 96.091", () => {
     const { ring, shields, core } = markOf(render(<BrandMark />).container.querySelector("svg")!);
-    expect(ring).toHaveAttribute("stroke-width", "5.5");
-    expect(ring).toHaveAttribute("stroke-linejoin", "round");
+    expect(ring).not.toHaveAttribute("stroke");
     expect(ring.querySelector(":scope > g")).toHaveAttribute(
       "transform",
-      "translate(256 256) scale(1.37956)",
+      "translate(256 256) scale(1.31631)",
     );
     expect(shields.map((shield) => shield.getAttribute("transform"))).toEqual(
-      [0, 45, 90, 135, 180, 225, 270, 315].map((turn) => `rotate(${turn}) translate(0 -132)`),
+      ["0.0000", "51.4286", "102.8571", "154.2857", "205.7143", "257.1429", "308.5714"].map(
+        (turn) => `rotate(${turn}) translate(0 -136.175)`,
+      ),
     );
     expect(new Set(shields.map((shield) => shield.getAttribute("d")))).toEqual(
-      new Set(["M0,-39 L29,-26 L29,-2 Q29,27 0,39 Q-29,27 -29,-2 L-29,-26 Z"]),
+      new Set([
+        "M0,-45.925 L36.208,-32.038 L36.208,2.432 Q36.208,32.727 0,45.925 Q-36.208,32.727 -36.208,2.432 L-36.208,-32.038 Z",
+      ]),
     );
-    expect(core).toHaveAttribute("r", "100.708");
+    expect(core).toHaveAttribute("r", "96.091");
   });
 
   it("paints in one colour, the ground's: no literal ink", () => {
