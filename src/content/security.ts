@@ -532,10 +532,10 @@ export const securityGroups: readonly SecurityGroup[] = [
           {
             kind: "well",
             lines: [
-              "ID='^https://github\\.com/getzoorik/coral-(agent|lm|threat-sensor)/\\.github/workflows/[a-z-]+\\.yaml@refs/heads/main$'",
+              "ID='^https://github\\.com/getzoorik/coral-(agent|lm|threat-sensor)/\\.github/workflows/(unified-ci|guard-helpers|ci)\\.yaml@refs/heads/main$'",
               'cosign verify-attestation --type spdxjson --certificate-identity-regexp "$ID" \\',
               "  --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/getzoorik/coral/agent:<tag> \\",
-              `  | jq '.payload | @base64d | fromjson | .predicate | select(any(.packages[]; .primaryPackagePurpose == "CONTAINER" and any(.externalRefs[]; .referenceLocator | test("[?&]arch=amd64(&|$)"))))'`,
+              `  | jq -n 'first(inputs | .payload | @base64d | fromjson | .predicate | select(any(.packages[]; .primaryPackagePurpose == "CONTAINER" and any(.externalRefs[]; .referenceLocator | test("[?&]arch=amd64(&|$)")))))'`,
               "cosign download attestation --predicate-type https://spdx.dev/Document ghcr.io/getzoorik/coral/agent:<tag>",
             ],
           },

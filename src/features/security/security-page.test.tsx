@@ -147,8 +147,15 @@ describe("/security", () => {
     const pre = wells[0]!.querySelector("pre")!;
     expect([...pre.querySelectorAll("i")].map((i) => i.textContent)).toEqual(["$ ", "$ ", "$ "]);
     const commands = (pre.textContent ?? "").replace(/\u00a0/g, " ");
+    /* The identity names only the three workflows that sign an image, and the filter prints one document. */
+    expect(commands).toContain(
+      "/\\.github/workflows/(unified-ci|guard-helpers|ci)\\.yaml@refs/heads/main$'",
+    );
     expect(commands).toContain(
       "cosign verify-attestation --type spdxjson --certificate-identity-regexp",
+    );
+    expect(commands).toContain(
+      "| jq -n 'first(inputs | .payload | @base64d | fromjson | .predicate",
     );
     expect(commands).toContain(
       "--certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/getzoorik/coral/agent:<tag>",
