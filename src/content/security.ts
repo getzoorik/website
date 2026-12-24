@@ -554,7 +554,7 @@ export const securityGroups: readonly SecurityGroup[] = [
           {
             kind: "p",
             text: [
-              "The images that run our hosted service are in our private registry. Their SBOMs and build records are available on request at ",
+              "The images that run Coral’s hosted service are in our private registry. Their SBOMs and build records are available on request at ",
               { href: "mailto:founders@zoorik.com", text: "founders@zoorik.com" },
               ".",
             ],
