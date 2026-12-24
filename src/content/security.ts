@@ -4,7 +4,7 @@ import { routes } from "@/config/site";
  * `/security`: every string the page prints, laid out as the approved mock is;
  * the wording was tightened on 3 Nov 2026.
  * Laid out like the FAQ: the Updated line and the summary stay open, then the
- * sections are eleven numbered rows in three groups, Coral, Amoeba, and
+ * sections are twelve numbered rows in three groups, Coral, Amoeba, and
  * Access and data. No closing row, no badges or
  * logos: the mock draws no trust strip, data-flow diagram or permission cards,
  * so the page has none.
@@ -36,6 +36,8 @@ export type SecurityBlock =
       /** `null`: an empty cell, which draws nothing when the table stacks. */
       readonly rows: readonly (readonly (SecurityText | null)[])[];
     }
+  /** A command well: `$ ` only where a command starts, never on a line that continues one. */
+  | { readonly kind: "well"; readonly lines: readonly string[] }
   /** The one line that must stand out: /privacy's untitled callout. */
   | { readonly kind: "callout"; readonly text: SecurityText }
   /** A row of text links with arrows, to the guide or the legal pages. */
@@ -69,8 +71,8 @@ export const securityPage = {
     deck: "What Coral and Amoeba can change, what they send us, and where we keep it.",
   },
   /* 3 Nov 2026: the wording tightened, the internal timings and sizes taken out, Coral's minimum permission and the
-     Cloudflare route outside India added from the Trust center. */
-  updated: "Updated 3 November 2026",
+     Cloudflare route outside India added from the Trust center. 24 Dec 2026: Security and compliance added. */
+  updated: "Updated 24 December 2026",
   /** The summary's title is a paragraph, the list a summary list. */
   summaryTitle: "Summary",
 } as const;
@@ -103,7 +105,7 @@ export const securitySummary: readonly { readonly term: string; readonly text: S
   },
 ];
 
-/** The eleven sections in three groups, in their own order; the numbers run on across the groups. */
+/** The twelve sections in three groups, in their own order; the numbers run on across the groups. */
 export const securityGroups: readonly SecurityGroup[] = [
   {
     id: "sec-coral",
@@ -501,6 +503,60 @@ export const securityGroups: readonly SecurityGroup[] = [
               "These three handle the cluster and VM data we process for you. Our ",
               { href: `${routes.privacy}#sharing`, text: "privacy policy" },
               " lists every company we use.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "security-and-compliance",
+        title: "Security and compliance",
+        body: [
+          {
+            kind: "p",
+            text: [
+              "Every Coral image we ship to your cluster, the agent, the live-migration daemon, the threat sensor and the Guard helpers, carries a signed SBOM in SPDX and in CycloneDX for each platform, and a signed record of how it was built. They sit next to the image in GitHub Container Registry: ",
+              { code: "ghcr.io/getzoorik/coral/agent" },
+              ", ",
+              { code: "coral/lm" },
+              ", ",
+              { code: "coral/threat-sensor" },
+              " and ",
+              { code: "coral/guard-helper" },
+              ".",
+            ],
+          },
+          {
+            kind: "p",
+            text: "Your compliance team can check and fetch them with cosign 3.1 or later and jq, with no account and no request to us. We sign each image in GitHub Actions with no stored key, and Sigstore’s public log records each signing.",
+          },
+          {
+            kind: "well",
+            lines: [
+              "ID='^https://github\\.com/getzoorik/coral-(agent|lm|threat-sensor)/\\.github/workflows/[a-z-]+\\.yaml@refs/heads/main$'",
+              'cosign verify-attestation --type spdxjson --certificate-identity-regexp "$ID" \\',
+              "  --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/getzoorik/coral/agent:<tag> \\",
+              `  | jq '.payload | @base64d | fromjson | .predicate | select(any(.packages[]; .primaryPackagePurpose == "CONTAINER" and any(.externalRefs[]; .referenceLocator | test("[?&]arch=amd64(&|$)"))))'`,
+              "cosign download attestation --predicate-type https://spdx.dev/Document ghcr.io/getzoorik/coral/agent:<tag>",
+            ],
+          },
+          {
+            kind: "p",
+            text: [
+              "The first prints the verified SPDX SBOM of the agent’s linux/amd64 image; for arm64, change amd64. The second prints the signed SBOMs as they are stored, to keep for audit. For CycloneDX use ",
+              { code: "--type cyclonedx" },
+              ", and for the build record ",
+              { code: "--type slsaprovenance1" },
+              ", each with ",
+              { code: "jq '.payload | @base64d | fromjson | .predicate'" },
+              ". Name the image by its release tag, or by the digest of the whole image rather than of one platform.",
+            ],
+          },
+          {
+            kind: "p",
+            text: [
+              "The images that run our hosted service are in our private registry. Their SBOMs and build records are available on request at ",
+              { href: "mailto:founders@zoorik.com", text: "founders@zoorik.com" },
+              ".",
             ],
           },
         ],

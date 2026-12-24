@@ -205,8 +205,8 @@ describe("sitemap.xml", () => {
       "/design-partners": "2026-11-03",
       "/privacy": "2026-11-06",
       "/terms": "2026-11-02",
-      /* /security prints "Updated 3 November 2026". */
-      "/security": "2026-11-03",
+      /* /security prints "Updated 24 December 2026". */
+      "/security": "2026-12-24",
       /* The Trust center prints "Updated 3 November 2026". */
       "/trust": "2026-11-03",
     });

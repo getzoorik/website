@@ -9,6 +9,7 @@ import {
   type SecurityText,
 } from "@/content/security";
 import { DocRow, DocRows, DocUpdated } from "@/features/doc-rows/doc-rows";
+import { CommandLines } from "@/features/documents/doc-command-well";
 import { DocSummary } from "@/features/documents/doc-summary";
 import { DocumentPage } from "@/features/documents/document-page";
 import { DocCallout, DocCode, DocTable } from "@/features/documents/prose";
@@ -17,7 +18,7 @@ import { named } from "@/features/legal/named";
 /**
  * `/security`: the utility hero; then, open over the rows, the Updated line
  * and the summary (its title a paragraph, its list a summary list); then the
- * eleven sections as numbered rows in three groups (`DocRows`). No closing
+ * twelve sections as numbered rows in three groups (`DocRows`). No closing
  * assessment row: the page ends on its last row and the footer.
  *
  * A server component: every word is fixed at build. The client islands are the
@@ -70,6 +71,15 @@ function block(item: SecurityBlock, key: number): ReactNode {
           columns={item.columns}
           rows={item.rows.map((row) => row.map((cell) => (cell === null ? null : text(cell))))}
         />
+      );
+    case "well":
+      /* Drawn here, without the kit's Copy button: the commands hold a placeholder, `<tag>`. */
+      return (
+        <div className="as-well doc-well" key={key}>
+          <pre>
+            <CommandLines lines={item.lines} prompt="$ " />
+          </pre>
+        </div>
       );
     case "callout":
       return (
