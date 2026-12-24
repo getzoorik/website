@@ -9,9 +9,9 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/security" }));
 import SecurityRoute from "@/app/security/page";
 
 /**
- * `/security`: the summary open over the rows, the eleven sections as numbered
- * rows in three groups, the ids a link names, the tables, the callout and the
- * links out, and what the page never carries. Its metadata is in
+ * `/security`: the summary open over the rows, the twelve sections as numbered
+ * rows in three groups, the ids a link names, the tables, the callout, the
+ * command well and the links out, and what the page never carries. Its metadata is in
  * `src/app/metadata.test.ts`.
  */
 
@@ -27,7 +27,11 @@ const GROUPS = [
     "Amoeba",
     ["amoeba-on-your-vms", "amoeba-permissions", "amoeba-data", "what-amoeba-deletes"],
   ],
-  ["sec-access", "Access and data", ["sign-in", "where-data-is-kept", "sub-processors", "report"]],
+  [
+    "sec-access",
+    "Access and data",
+    ["sign-in", "where-data-is-kept", "sub-processors", "security-and-compliance", "report"],
+  ],
 ] as const;
 
 describe("/security", () => {
@@ -46,8 +50,8 @@ describe("/security", () => {
   it("keeps the Updated line and the summary open over the rows", () => {
     const root = page();
     const top = root.querySelector("article.gd-main > .fq-upd.gd-top > .pp-prose")!;
-    /* 3 Nov 2026: the zero-noise rewrite moved the day. */
-    expect(text(top.querySelector(".doc-updated"))).toBe("Updated 3 November 2026");
+    /* 24 Dec 2026: Security and compliance moved the day. */
+    expect(text(top.querySelector(".doc-updated"))).toBe("Updated 24 December 2026");
     const summary = top.querySelector("#summary")!;
     expect(text(summary.querySelector(".sc-sum-t"))).toBe("Summary");
     expect([...summary.querySelectorAll("dt")].map(text)).toEqual([
@@ -62,7 +66,7 @@ describe("/security", () => {
     expect(top.querySelector("details, h2, h3")).toBeNull();
   });
 
-  it("draws the eleven sections as numbered rows, closed, in three groups", () => {
+  it("draws the twelve sections as numbered rows, closed, in three groups", () => {
     const root = page();
     const groups = [...root.querySelectorAll("article.gd-main > section.fq-sec")];
     expect(
@@ -87,6 +91,7 @@ describe("/security", () => {
       "Sign-in and access",
       "Where data is kept",
       "Sub-processors",
+      "Security and compliance",
       "Report a security issue",
     ]);
     expect(root.querySelectorAll("details[open]")).toHaveLength(0);
@@ -135,6 +140,32 @@ describe("/security", () => {
     );
   });
 
+  it("draws the verify and download commands in one well, a prompt only where a command starts, and no Copy button", () => {
+    const root = page();
+    const wells = [...root.querySelectorAll(".fq-body .as-well.doc-well")];
+    expect(wells.map((well) => well.closest("details")!.id)).toEqual(["security-and-compliance"]);
+    const pre = wells[0]!.querySelector("pre")!;
+    expect([...pre.querySelectorAll("i")].map((i) => i.textContent)).toEqual(["$ ", "$ ", "$ "]);
+    const commands = (pre.textContent ?? "").replace(/\u00a0/g, " ");
+    /* The identity names only the three workflows that sign an image, and the filter prints one document. */
+    expect(commands).toContain(
+      "/\\.github/workflows/(unified-ci|guard-helpers|ci)\\.yaml@refs/heads/main$'",
+    );
+    expect(commands).toContain(
+      "cosign verify-attestation --type spdxjson --certificate-identity-regexp",
+    );
+    expect(commands).toContain(
+      "| jq -n 'first(inputs | .payload | @base64d | fromjson | .predicate",
+    );
+    expect(commands).toContain(
+      "--certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/getzoorik/coral/agent:<tag>",
+    );
+    expect(commands).toContain(
+      "cosign download attestation --predicate-type https://spdx.dev/Document ghcr.io/getzoorik/coral/agent:<tag>",
+    );
+    expect(wells[0]!.querySelector("button")).toBeNull();
+  });
+
   it("links out to the Helm install, the guide, the legal pages and the Trust center, and nowhere else", () => {
     const links = [...page().querySelectorAll("article.gd-main a")].filter(
       (a) => !a.closest(".fq-chips"),
@@ -145,6 +176,7 @@ describe("/security", () => {
       ["What connect asks to change", "/coral-guide#what-connect-asks-to-change"],
       ["Every retention period", "/privacy#retention"],
       ["privacy policy", "/privacy#sharing"],
+      ["founders@zoorik.com", "mailto:founders@zoorik.com"],
       ["founders@zoorik.com", "mailto:founders@zoorik.com"],
       ["Privacy policy", "/privacy"],
       ["Terms of use", "/terms"],
