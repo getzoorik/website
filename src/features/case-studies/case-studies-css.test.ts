@@ -25,7 +25,7 @@ function selectors(css: string): string[] {
 }
 
 /**
- * `case-studies.css` is imported by the study, and the App Router keeps a
+ * `case-studies.css` is imported by the Amoeba study, and the App Router keeps a
  * visited route's sheet in the document after navigating away. So every rule
  * here names one of the study's own classes, `cs-`. A rule without one
  * restyles whatever page the reader goes to next. (Value Lab, the hub, has its

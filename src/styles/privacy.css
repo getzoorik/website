@@ -26,14 +26,8 @@
  * 104px down and a section lands on the kit's --doc-top. */
 
 /* /privacy: the document shell, a legal page's date line, the short version, stacked tables with real lists */
-.pp-date{margin:0 0 18px;font-size:.875rem;color:var(--muted)}
-.pp-short{margin:28px 0 8px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-2);scroll-margin-top:calc(var(--nav-h) + 24px)}
-.pp-short-t{font-weight:600;color:var(--text)}
-.pp-short ul{margin:10px 0 16px;padding-left:40px;list-style:disc}
 .pp-prose section{scroll-margin-top:calc(var(--nav-h) + 24px)}
 .pp-prose h3{scroll-margin-top:calc(var(--nav-h) + 24px)}
-.pp-k{margin-top:22px;font-weight:600;color:var(--text)}
-.pp-k + ul{margin-top:8px}
 .pp-prose .doc-call{margin:22px 0}
 .pp-prose .doc-call .doc-call-t{font-weight:600;color:var(--text)}
 .pp-prose .doc-tbl ul{margin:0;padding-left:1.1em}
@@ -41,7 +35,3 @@
 .pp-prose .doc-tbl code{white-space:normal}
 .pp-prose .doc-tbl td:first-child{font-weight:400}
 .pp-prose .doc-tbl td:first-child code{font-weight:500}
-/* a placeholder still to fill: never on /privacy (its test fails on "[OWNER"), drawn on /terms */
-.ph-chip{display:inline;padding:1px 6px;border:1px dashed var(--line);border-radius:var(--r-ctl);color:var(--muted);
-  font-size:.92em;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media (max-width:640px){.pp-short{padding:18px}}

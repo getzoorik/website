@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
@@ -37,17 +37,13 @@ const MAX_STEP = 4;
 /** The mock's own margin: fire slightly before the element reaches the fold. */
 const ROOT_MARGIN = "0px 0px -6% 0px";
 
-export interface RevealProps {
+interface RevealProps {
   readonly children: ReactNode;
   /**
-   * Reveal ORDER, not a delay. Both product sections index by role, so the
-   * copy column is 0 and the console beside it is 1 — the numbers say what
-   * arrives first, and the clock lives here.
+   * Reveal ORDER, not a delay: the numbers say what arrives first, and the
+   * clock lives here.
    */
   readonly order?: number;
-  /** The element to render. The mock reveals divs, section heads, list items
-   *  and the By design cards, which are articles. */
-  readonly as?: "div" | "header" | "section" | "article" | "li" | "p" | "ul";
   readonly className?: string;
   /**
    * The one attribute a revealed element carries in the mock besides its
@@ -56,19 +52,10 @@ export interface RevealProps {
    * write a div.
    */
   readonly id?: string;
-  /** Inline declarations, for the sites where the MOCK carries them. */
-  readonly style?: CSSProperties;
 }
 
-export function Reveal({
-  children,
-  style,
-  order = 0,
-  as: Tag = "div",
-  className,
-  id,
-}: RevealProps): React.JSX.Element {
-  const ref = useRef<HTMLElement | null>(null);
+export function Reveal({ children, order = 0, className, id }: RevealProps): React.JSX.Element {
+  const ref = useRef<HTMLDivElement | null>(null);
   const [shown, setShown] = useState(false);
   const reduced = usePrefersReducedMotion();
 
@@ -122,16 +109,15 @@ export function Reveal({
   }, [shown, delayMs]);
 
   return (
-    <Tag
-      ref={ref as never}
+    <div
+      ref={ref}
       id={id}
       className={[className, "rise", shown ? "set" : undefined].filter(Boolean).join(" ")}
-      style={style}
       /* `data-i` is ORDER and is omitted at 0, exactly as the mock authors it —
          the sheet's selectors key off its presence. */
       data-i={step === 0 ? undefined : step}
     >
       {children}
-    </Tag>
+    </div>
   );
 }

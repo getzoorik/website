@@ -5,7 +5,7 @@ import {
 } from "next/experimental/testing/server";
 import { describe, expect, it } from "vitest";
 
-import { generateStaticParams } from "@/app/learn/[slug]/page";
+import { generateStaticParams } from "@/app/(classic)/learn/[slug]/page";
 import { routes } from "@/config/site";
 import { alternativesPages, versusPages, versusRoute } from "@/content/learn-compare";
 
@@ -142,7 +142,7 @@ describe("the research papers' first address", () => {
   });
 });
 
-describe("the eight pages that moved to the address of their search (D230)", () => {
+describe("the eight pages that moved to the address of their search", () => {
   const moves = [
     ["/learn/how-to-reduce-cloud-costs", routes.cloudCostOptimization],
     ["/learn/reduce-kubernetes-cost", routes.kubernetesCostOptimization],
@@ -171,7 +171,7 @@ describe("the eight pages that moved to the address of their search (D230)", () 
   });
 });
 
-describe("the two Learn articles that moved to the address of their search (owner, 1 Nov 2026)", () => {
+describe("the two Learn articles that moved to the address of their search", () => {
   const moves = [
     ["/learn/hpa-vs-vpa-vs-cluster-autoscaler", "/learn/kubernetes-autoscaling"],
     ["/learn/azure-disk-cost-optimization", "/learn/azure-disk-reservations"],

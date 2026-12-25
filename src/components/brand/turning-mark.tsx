@@ -10,10 +10,7 @@ import {
  * half of the mark at a hero's right edge, translucent, a soft bone glow behind
  * it, one turn every 48 seconds.
  *
- * One source for every surface that draws it: every hero but the home page's
- * (the two product pages, the docs hub, the guides, the FAQs, /assessment,
- * /privacy and /terms; the home hero has none) and the /login panel. Two
- * siblings, in the mock's order: the glow `div`, then the art `svg`. A hero renders them as its
+ * One source for every hero that draws it. Two siblings: the glow `div`, then the art `svg`. A hero renders them as its
  * first two children, ahead of the photo, so they sit over the photo (z −2) and
  * its scrim (z −1) and under the copy (`.hero > .wrap`, z 1).
  *
@@ -26,10 +23,7 @@ import {
  * ─── EVERYTHING ELSE IS THE SHEET'S ────────────────────────────────────────
  * Size, place, glow and turn live in the site system (`.hero .zk-art`,
  * `.hero .zk-glow`, `@keyframes zkTurn`): 702 / 810px in a 1440×900 hero, 560 /
- * 660px in a utility hero, 240 / 320px at 700px and below. The sign-in panel
- * sizes its own (`.login .panel .art`, `.glow`) and paints a stronger glow,
- * which is why both classes are props: `zk-art` / `zk-glow` in a hero (the
- * default), `art` / `glow` on /login.
+ * 660px in a utility hero, 240 / 320px at 700px and below.
  *
  * 🔴 IT IS CENTRED WITH NEGATIVE MARGINS, NEVER A TRANSLATE. The turn is the
  * `rotate` property, and `rotate` composes after `transform`: a translate there
@@ -60,32 +54,15 @@ function ring(squares: readonly MarkSquare[], opacity: string): React.JSX.Elemen
   ));
 }
 
-export interface TurningMarkProps {
-  /** The art's class: `zk-art` in a hero (the default), `art` on the /login panel. */
-  readonly className?: string;
-  /** The glow's class: `zk-glow` in a hero (the default), `glow` on the /login panel. */
-  readonly glowClassName?: string;
-}
-
-/** The mark's art alone, with no glow: the hero's `svg`. */
-function TurningMarkArt({ className }: { readonly className: string }): React.JSX.Element {
-  return (
-    <svg className={className} aria-hidden="true" focusable="false" viewBox="0 0 512 512">
-      {ring(MARK_OUTER, ".26")}
-      {ring(MARK_INNER, ".42")}
-      <circle cx={MARK_CORE.cx} cy={MARK_CORE.cy} r={MARK_CORE.r} fill={BONE} opacity=".14" />
-    </svg>
-  );
-}
-
-export function TurningMark({
-  className = "zk-art",
-  glowClassName = "zk-glow",
-}: TurningMarkProps = {}): React.JSX.Element {
+export function TurningMark(): React.JSX.Element {
   return (
     <>
-      <div className={glowClassName} aria-hidden="true" />
-      <TurningMarkArt className={className} />
+      <div className="zk-glow" aria-hidden="true" />
+      <svg className="zk-art" aria-hidden="true" focusable="false" viewBox="0 0 512 512">
+        {ring(MARK_OUTER, ".26")}
+        {ring(MARK_INNER, ".42")}
+        <circle cx={MARK_CORE.cx} cy={MARK_CORE.cy} r={MARK_CORE.r} fill={BONE} opacity=".14" />
+      </svg>
     </>
   );
 }

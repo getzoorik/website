@@ -8,8 +8,7 @@ import { TurningMark } from "@/components/brand/turning-mark";
  * jsdom applies no sheet, so the size, the place and the turn are measured in a
  * browser; this file holds the markup to the mock's.
  */
-const markOf = (props: Parameters<typeof TurningMark>[0] = {}) =>
-  render(<TurningMark {...props} />).container;
+const markOf = () => render(<TurningMark />).container;
 
 describe("the turning mark", () => {
   it("is the glow, then the art, both hidden from assistive tech", () => {
@@ -58,11 +57,5 @@ describe("the turning mark", () => {
     expect(core).toHaveAttribute("opacity", ".14");
     /* One colour: the accent and the old lilac are gone from the art. */
     expect(art.outerHTML).not.toMatch(/#3B5BF5|#8E98EB/i);
-  });
-
-  it("takes its classes from the surface: the /login panel's are art and glow", () => {
-    const mark = markOf({ className: "art", glowClassName: "glow" });
-    expect(mark.firstElementChild).toHaveAttribute("class", "glow");
-    expect(mark.lastElementChild).toHaveAttribute("class", "art");
   });
 });

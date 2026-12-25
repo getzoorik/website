@@ -10,12 +10,12 @@ import { AskMark } from "@/features/footer/footer-marks";
 import { offSiteProps } from "@/lib/links";
 
 /**
- * "Ask about Zoorik on" (owner, 23 Oct 2026): the Install from row's buttons, one per AI assistant, each opening it
- * with this page's own question typed in (`askQuestion`). The footer is a server component shared by every page, so
- * this one leaf reads the pathname, as `HomeAwareLink` does; the pathname is known at build, so every page prerenders
- * with its own question. `titles` is each page's printed title, by path, from the structured data.
+ * "Ask about Zoorik on": one button per AI assistant, each opening it with this page's own question typed in
+ * (`askQuestion`). The footer is a server component shared by every page, so this one leaf reads the pathname; it is
+ * known at build, so every page prerenders with its own question. `titles` is each page's printed title, by path, from
+ * the structured data.
  *
- * `usePathname` is null outside the app router (a unit test rendering the footer on its own), which reads as home.
+ * `usePathname` is null outside the app router (a unit test rendering the footer on its own).
  */
 export function AskButtons({
   titles,

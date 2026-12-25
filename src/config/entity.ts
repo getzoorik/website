@@ -2,7 +2,7 @@
  * Where Zoorik is described outside its own site, for the structured data's
  * `sameAs`. Pointing at the company's entries in the public knowledge bases
  * lets a search engine tie zoorik.com to this Zoorik and tell it apart from the
- * other companies of the same name. None is shown on a page.
+ * other companies of the same name.
  */
 
 /** Zoorik's Wikidata entry (Q141717592). It names zoorik.com as the official website. */
@@ -12,14 +12,12 @@ export const wikidataEntity = "https://www.wikidata.org/wiki/Q141717592";
 export const crunchbaseProfile = "https://www.crunchbase.com/organization/zoorik";
 
 /**
- * Zoorik's Bluesky account. Its handle is the domain itself, @zoorik.com, which
- * Bluesky checks against the `_atproto` TXT record on zoorik.com. The footer
- * and /about show it; `sameAs` leaves it out while it has no post (owner, 1 Nov
- * 2026, O14).
+ * Zoorik's Bluesky account. Its handle is the domain itself, @zoorik.com, which Bluesky checks against the `_atproto`
+ * TXT record on zoorik.com. The footer shows it; `sameAs` leaves it out while it has no post.
  */
 export const blueskyProfile = "https://bsky.app/profile/zoorik.com";
 
-/** Zoorik's Substack publication: in the footer and on /news, not in `sameAs` while its archive is empty (O14). */
+/** Zoorik's Substack publication: in the footer, not in `sameAs` while its archive is empty. */
 export const substackPublication = "https://zoorik.substack.com";
 
 /** Zoorik's Instagram account. */
@@ -28,16 +26,10 @@ export const instagramProfile = "https://www.instagram.com/getzoorik/";
 /** Zoorik's packages on Artifact Hub (Verified Publisher); it has no organization page of its own. */
 export const artifactHubOrg = "https://artifacthub.io/packages/search?org=zoorik";
 
-/**
- * The name Zoorik holds on npm. It holds no package (the `zoorik` package is a
- * user's), so it is not in `sameAs` (O14) and /marketplaces never links it.
- */
-export const npmOrg = "https://www.npmjs.com/org/zoorik";
-
 /** Zoorik's Gravatar profile. */
 export const gravatarProfile = "https://gravatar.com/getzoorik";
 
-/** Zoorik's organization on Hugging Face (owner, 1 Nov 2026, O13). */
+/** Zoorik's organization on Hugging Face. */
 export const huggingFaceOrg = "https://huggingface.co/zoorik";
 
 /** Zoorik on Wellfound. */

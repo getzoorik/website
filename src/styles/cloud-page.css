@@ -1,5 +1,5 @@
 /* Zoorik marketing — the per-cloud pages: /aks-cost-optimization, /eks-cost-optimization,
- * /azure-managed-disk-cost-optimization and /ebs-cost-optimization (31 Oct 2026; at these addresses since D230).
+ * /azure-managed-disk-cost-optimization and /ebs-cost-optimization (31 Oct 2026; at the root).
  *
  * Ported VERBATIM from the mocks (`aks-cost-optimization.html`…, ten_pages_mock.py): their <style id="ten-pages">, then
  * the rules of /coral's and /amoeba's own mocks that the site's product pages no longer carry (the racks photo, and
@@ -35,6 +35,6 @@
 /* A step card with no figure carries its one line in the closing row card's text (.as-card p). */
 .cl-hero ~ #how .stepc > .step-l{margin-top:12px;max-width:46ch;font-size:1rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
 
-/* The question rows: /pricing's (contact-pricing.css), the FAQ's rows with no number column. */
+/* The question rows: the FAQ's rows with no number column. */
 .cl-hero ~ .doc-body .pr-faq .fq summary{grid-template-columns:minmax(0,1fr) 16px}
 .cl-hero ~ .doc-body .pr-faq .fq > .fq-body{padding-left:0}

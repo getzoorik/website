@@ -134,25 +134,16 @@ body:has(.pp-min) .nav:not(.solid)::before{background:linear-gradient(180deg,#00
 .flist-i.mv svg{width:88px;height:52px;overflow:visible}
 .pf-does .flist li.has-i:not([aria-selected="true"]) h3{color:var(--muted)}
 .mv-base{stroke:var(--line);stroke-width:1}
-.mv-line{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:0}
-.mv-dot,.mv-use,.mv-pod{fill:var(--accent)}
+.mv-use{fill:var(--accent)}
 .mv-req{fill:color-mix(in srgb,var(--accent) 16%,#fff)}
-.mv-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
-.mv-pod-o{fill:none;stroke:var(--accent);stroke-width:1;transform-box:fill-box;transform-origin:center bottom}
-.mv-node{fill:#fff;stroke:#CDD3E4;stroke-width:1}
 .mv-disk{fill:none;stroke:#CDD3E4;stroke-width:1}
 .mv-fill{fill:color-mix(in srgb,var(--accent) 30%,#fff);transform-box:fill-box;transform-origin:left center}
 .mv-ok{fill:var(--good)}
 .mv-save{opacity:0}
-li[aria-selected="true"] .mv-line{animation:mvDraw 4.8s var(--ease) both}
 @keyframes mvDraw{0%{stroke-dashoffset:120}55%,100%{stroke-dashoffset:0}}
-li[aria-selected="true"] .mv-dot{animation:mvIn 4.8s var(--ease) both}
 @keyframes mvIn{0%,50%{opacity:0}62%,100%{opacity:1}}
-li[aria-selected="true"] .mv-rec{animation:mvRec 4.8s var(--ease) both}
 @keyframes mvRec{0%,18%{transform:translateY(0)}55%,100%{transform:translateY(14px)}}
-li[aria-selected="true"] .mv-pod-o{animation:mvFit 4.8s var(--ease) both}
 @keyframes mvFit{0%,18%{transform:none}55%,100%{transform:scale(.68,.6)}}
-li[aria-selected="true"] .mv-mover{animation:mvMove 4.8s var(--ease) both}
 @keyframes mvMove{0%,16%{transform:translate(0,0)}42%,100%{transform:translate(-19px,8px)}}
 li[aria-selected="true"] .mv-gone{animation:mvGone 4.8s var(--ease) both}
 @keyframes mvGone{0%,46%{opacity:1}62%,100%{opacity:0}}
@@ -161,8 +152,7 @@ li[aria-selected="true"] .mv-fill.f2{animation-delay:.25s}li[aria-selected="true
 @keyframes mvGrow{0%{transform:scaleX(0)}45%,100%{transform:scaleX(1)}}
 li[aria-selected="true"] .mv-save{animation:mvIn 4.8s var(--ease) both}
 @media (prefers-reduced-motion:reduce){
-  li[aria-selected] .mv-svg *{animation:none!important}
-  .mv-rec{transform:translateY(14px)}.mv-pod-o{transform:scale(.68,.6)}.mv-mover{transform:translate(-19px,8px)}.mv-gone{opacity:.25}.mv-save{opacity:1}}
+  li[aria-selected] .mv-svg *{animation:none!important}.mv-gone{opacity:.25}.mv-save{opacity:1}}
 /* What is ...: the lead, then the rest behind a quiet opener */
 .pp-more{margin-top:16px}
 .pp-more > summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:500;color:var(--text)}
@@ -186,33 +176,3 @@ li[aria-selected="true"] .mv-save{animation:mvIn 4.8s var(--ease) both}
 .pp-min ~ section .dt{border-color:var(--line-soft)}
 /* the close: the brand's flat navy, not black */
 .pp-min ~ #assess .as-cal{background:var(--brand);border-color:var(--brand)}
-
-/* Install your way: each card its channel's mark and the assessment's terminal (a dark panel, a bar with the system
-   switch or the file's name, the command with its prompt, the white copy button); corners 4px and the bar's dots
-   square. The page's switch and copy keep working: the same .iw-os, pre, .iw-copy and .iw-alt. */
-#install .iw-h{gap:6px 10px}
-.iw-logo{width:22px;height:22px;flex:none;fill:currentColor}
-.iw-logo.zk{color:var(--brand)}.iw-logo.helm{color:#0F1689}.iw-logo.tf{color:#844FBA}
-.iw-term{display:flex;flex-direction:column;min-width:0;margin-top:16px;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);
-  background:#121629;box-shadow:0 30px 60px -32px rgba(15,18,34,.45);overflow:hidden}
-.iw-bar{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 6px 0 14px;border-bottom:1px solid rgba(255,255,255,.07)}
-.iw-dots{display:flex;gap:6px}.iw-dots i{width:8px;height:8px;border-radius:1px;background:rgba(255,255,255,.16)}
-.iw-file{margin-left:6px;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.55)}
-#install .iw-term .iw-os{margin:0 0 0 auto;padding:2px;gap:2px;border:0;border-radius:var(--r-ctl);background:rgba(255,255,255,.06)}
-#install .iw-term .iw-os button{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:var(--r-ctl);color:rgba(255,255,255,.6);font-size:.75rem}
-#install .iw-term .iw-os button[aria-checked="true"]{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
-#install .iw-term .iw-os button[aria-checked="false"]:hover{color:#fff}
-#install .iw-term .iw-os button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:1px}
-.iw-os-m{width:12px;height:12px;flex:none;fill:currentColor}
-#install .iw-term .iw-well{position:relative;flex:1;margin:0;border-radius:0;background:transparent}
-#install .iw-term .iw-well pre{padding:16px 62px 18px 16px;font-size:.8125rem;line-height:1.8}
-#install .iw-term .iw-well:not(:has(.iw-copy)) pre{padding-right:16px;white-space:pre;overflow-wrap:normal;overflow-x:auto}
-#install .iw-term .iw-copy{position:absolute;top:10px;right:10px;width:36px;height:34px;border:0;border-radius:var(--r-ctl);background:#fff;color:var(--text)}
-#install .iw-term .iw-copy:hover{background:#E9ECFB}
-#install .iw-term .iw-copy:active{background:#DCE1EE}
-#install .iw-term .iw-copy[data-done]{background:#83DDB7;color:var(--ground)}
-#install .iw-term .iw-copy:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
-#install .iw-alt{margin-top:12px}
-#install .iw-alt code{padding:2px 6px;border-radius:var(--r-ctl);background:var(--surface-2,#F6F7FB);overflow-wrap:anywhere}
-@media(min-width:641px){#install .iw-alt code{white-space:nowrap}}
-@media(max-width:420px){#install .iw-term .iw-os button{padding:0 7px}}

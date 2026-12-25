@@ -4,17 +4,16 @@ import {
   h3,
   p,
   ul,
-  type ProseBlock,
   type ProseQuestion,
   type ProseSection,
   type ProseTile,
 } from "@/content/prose-blocks";
 
 /**
- * The comparison pages and their hub: Cloud cost optimization tools at /cloud-cost-optimization-library, the versus
- * pages under /cloud-cost-optimization-library/<slug> and each product's alternatives pages. Competitors are named on these pages only
- * (/learn and every other page are name-free): names only, no logos, every claim with its source and the day it was
- * checked. Code identifiers stay name-free, so a versus page is a `slug`, never a key or a file named after a company.
+ * The comparison pages under /cloud-cost-optimization-library: the versus pages at /<slug> and each product's
+ * alternatives page. Competitors are named on these pages and the library's own only (every other page is name-free):
+ * names only, no logos, every claim with its source and the day it was checked. Code identifiers stay name-free, so a
+ * versus page is a `slug`, never a key or a file named after a company.
  */
 
 /**
@@ -26,121 +25,6 @@ export const learnCompareLastUpdated = "3 November 2026";
 /** The day the two alternatives pages' content last changed, for the sitemap's `lastmod` only, as above. */
 export const alternativesLastUpdated = "3 November 2026";
 
-/** The day Cloud cost optimization tools' content last changed, for the sitemap's `lastmod` only, as above. */
-export const cloudCostToolsLastUpdated = "3 November 2026";
-
-/** A question on Cloud cost optimization tools, whose answer may hold a list. */
-export interface LibraryQuestion {
-  readonly question: string;
-  readonly blocks: readonly ProseBlock[];
-}
-
-/** Cloud cost optimization tools' questions, after the calculators, each answered from the tiles' facts or its own
- *  source. */
-const libraryQuestions: readonly LibraryQuestion[] = [
-  {
-    question: "What are the best cloud cost optimization tools?",
-    blocks: [
-      p("The best cloud cost manager depends on where your cost sits:"),
-      ul(
-        "Kubernetes clusters: Coral, Cast AI and Karpenter change pod requests or nodes, so fewer or cheaper machines run.",
-        "VM block storage: Amoeba, Lucidity and Zesty Disk grow and shrink block storage as your data changes.",
-        "Commitments: ProsperOps and nOps manage Savings Plans and Reserved Instances for you.",
-        "VMs, databases and other resources: AWS Compute Optimizer and Azure Advisor recommend rightsizing and flag idle resources.",
-      ),
-    ],
-  },
-  {
-    question: "What is Kubecost?",
-    blocks: [
-      /* The market data: IBM Kubecost's and OpenCost's rows. */
-      p(
-        `Kubecost, now IBM Kubecost, is Kubernetes cost software. It allocates cluster cost for showback, gives rightsizing advice, and can automate request sizing and namespace turndown. Kubecost also created OpenCost, an open-source CNCF project. For tools that change requests and nodes on their own, see [Kubernetes cost optimization tools](${routes.compareCoralAlternatives}).`,
-      ),
-    ],
-  },
-  {
-    question: "What is CloudBolt?",
-    blocks: [
-      /* cloudbolt.io, read 2 Nov 2026. */
-      p(
-        `CloudBolt sells CloudBolt CMP, for hybrid-cloud governance and provisioning, and a platform for cloud resellers. In March 2025 it bought StormForge, which rightsizes Kubernetes container requests. See [StormForge vs Coral](${comparePath}/coral-vs-stormforge).`,
-      ),
-    ],
-  },
-  {
-    question: "What is AWS Cost Optimization Hub?",
-    blocks: [
-      /* docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html */
-      p(
-        "Cost Optimization Hub is an AWS cost management feature. It gathers rightsizing, idle-resource, Savings Plans and Reserved Instance recommendations across your AWS accounts and Regions. Its savings estimates take your Reserved Instances and Savings Plans into account. Its rightsizing and idle recommendations come from AWS Compute Optimizer.",
-      ),
-    ],
-  },
-  {
-    question: "Are AWS and Azure cost management tools free?",
-    blocks: [
-      /* azure.microsoft.com/pricing/details/cost-management and /products/advisor; AWS's Cost Explorer guide and
-         Compute Optimizer pricing page. */
-      ul(
-        "Azure Advisor and Microsoft Cost Management: free for Azure. Some Advisor fixes cost money once applied, such as VM backup.",
-        "AWS Cost Explorer: free in the console. Each paginated API request is charged.",
-        "AWS Compute Optimizer: no additional charge. Enhanced infrastructure metrics are paid.",
-      ),
-    ],
-  },
-];
-
-/**
- * Cloud cost optimization tools: every string it prints, verbatim. Its tiles are `shownGroups` in `learn-market.ts`,
- * each read from the market data, its comparison tiles the live versus pages and the alternatives pages below, and the
- * day the facts were checked is `marketChecked`, which the note prints.
- */
-export const cloudCostToolsPage = {
-  /** The page's `<title>`, as is, and its description. */
-  meta: {
-    title: "Cloud cost management and FinOps tools",
-    description:
-      "Cloud cost management tools for Azure and AWS, from Kubecost to AWS Cost Optimization Hub: what each does, and whether it acts or only recommends.",
-  },
-  /** The h1 and its one line, never a paragraph. */
-  hero: {
-    title: "Cloud cost management tools",
-    deck: "Tools that reduce Azure and AWS costs, and whether each one acts on its own or only recommends.",
-  },
-  /** The tiles, by kind, under the two rows of chips. */
-  tools: {
-    id: "tools",
-    title: "Tools by kind",
-    /** The chips' names for a screen reader, and their first chips. */
-    kinds: { label: "Kind of tool", all: "All" },
-    clouds: { label: "Cloud", all: "All clouds" },
-    /** When the chips leave no tile: the line, then the button that clears them. */
-    none: { line: "No tool matches. ", reset: "Clear the filters" },
-    /** The note under the tiles, around the address. */
-    note: (checked: string) => ({
-      before: `Checked on each company’s own pages, ${checked}. Names are their owners’ trademarks. Something changed? Write to `,
-      after: ".",
-    }),
-  },
-  /** Coral and Amoeba compared: the live versus pages, then the alternatives pages, as tiles. */
-  ours: {
-    id: "ours",
-    title: "Compare Coral and Amoeba",
-  },
-  /** The two calculators, after Compare Coral and Amoeba, in its tiles' style: each tile is the calculator's own. */
-  calculators: {
-    id: "calculators",
-    title: "Free calculators",
-  },
-  /** After the calculators. */
-  questions: {
-    id: "questions",
-    title: "Questions",
-    rows: libraryQuestions,
-  },
-} as const;
-
 /** A source of a versus page's prose: who publishes it, its title as the page prints it (in its quotes), its page. */
 export interface VersusSource {
   readonly publisher: string;
@@ -148,11 +32,11 @@ export interface VersusSource {
   readonly url: `https://${string}`;
 }
 
-/** A Read more tile: a page's own, or another versus page's, titled with its h1 and its library tile line. */
+/** A Read more tile: a page's own, or another versus page's, titled with its h1, over its `line`. */
 export type VersusTile = ProseTile | { readonly versus: string };
 
 export interface VersusPage {
-  /** Its address under Cloud cost optimization tools (`comparePath`). */
+  /** Its address under `comparePath`. */
   readonly slug: string;
   readonly product: ProductId;
   /** The page's `<title>` (through the site's "%s | Zoorik" template) and description; the title is its h1 and the
@@ -167,7 +51,7 @@ export interface VersusPage {
     readonly sources?: string;
     readonly readMore?: string;
   };
-  /** Its tile's line on Cloud cost optimization tools' Compare Coral and Amoeba. */
+  /** Its line on another versus page's Read more tile. */
   readonly line: string;
   /**
    * The day its facts were checked, which its kicker and its fine print print, where it is not the market's
@@ -205,7 +89,7 @@ const NOV_1 = "1 November 2026";
 /** The plan sheet's pass of 2 Nov 2026, the day those two last changed. */
 const NOV_3 = "3 November 2026";
 
-/** The library's tile, last but one on both new pages' Read more, under the footer's name for it. */
+/** The library's tile, last but one on both new pages' Read more. */
 const libraryTile = {
   title: "Cloud cost optimization tools",
   href: routes.cloudCostTools,
@@ -221,9 +105,8 @@ const kubernetesTile = {
 /**
  * The versus pages that are live, each against a tool that is not a direct competitor: one per product (19 Oct 2026),
  * then, since 1 Nov 2026, two more for Coral against the clouds' own tools (Azure Advisor, AWS Compute Optimizer),
- * every claim from its checked sources and drawn as their mocks (ux-design/website/compare-<slug>.html). In this order
- * on Cloud cost optimization tools' two-by-two tiles, the first two keep their row. The other seven are held until the
- * first 10 clients: not built, not shown, not linked.
+ * every claim from its checked sources and drawn as their mocks (ux-design/website/compare-<slug>.html). No other is
+ * built, shown or linked.
  */
 export const versusPages: readonly VersusPage[] = [
   {
@@ -564,7 +447,6 @@ export const versusRoute = (page: VersusPage): `/${string}` => `${comparePath}/$
 export interface AlternativesPage {
   readonly route: string;
   readonly product: ProductId;
-  /** Its h1, and its tile's title on Cloud cost optimization tools. */
   readonly h1: string;
   /** The `<title>`'s own words (before " | Zoorik") and the description, which is its deck unless it has its own. */
   readonly meta: { readonly title: string; readonly description: string };
@@ -572,8 +454,6 @@ export interface AlternativesPage {
   readonly deck?: string;
   /** Its own names for How to choose and The tools, where they are not `alternativesCopy`'s. */
   readonly titles?: { readonly choose?: string; readonly options?: string };
-  /** Its tile's line on Cloud cost optimization tools' Compare Coral and Amoeba. */
-  readonly line: string;
   /** The sections after The tools, in the Learn frame (2 Nov 2026), each drawn only where it is set. */
   readonly sections?: readonly ProseSection[];
   /** Its questions, after The tools (2 Nov 2026). */
@@ -592,7 +472,6 @@ export const alternativesPages: readonly AlternativesPage[] = [
         "Cast AI, Karpenter, Goldilocks, Coral and other Kubernetes cost tools for AKS and EKS: what each one does, and whether it acts or only recommends.",
     },
     deck: "Open-source autoscalers and commercial platforms for AKS and EKS, and whether each acts or only recommends.",
-    line: "Autoscalers and platforms for AKS and EKS, and how each acts.",
     questions: {
       title: "Questions",
       rows: [
@@ -614,7 +493,6 @@ export const alternativesPages: readonly AlternativesPage[] = [
         "Disk autoscalers, cloud features and storage layers for Azure managed disks and Amazon EBS: what each one does, which ones shrink, and where each runs.",
     },
     deck: "Autoscalers, cloud features and storage layers, and which of them can shrink a disk.",
-    line: "Autoscalers and cloud features, and which ones shrink.",
     sections: [
       {
         id: "elastic-san",

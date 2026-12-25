@@ -5,7 +5,7 @@ import type { ProductId } from "@/content/products";
  * A Learn article, as one file under `articles/` writes it: one `Article` per file, named by its slug. The index
  * (`articles.generated.ts`, written by `scripts/gen-learn-index.mjs`) lists every file, and everything per article
  * reads it: the page at its address (`articleRoute`: /learn/<slug>, or its own `route`), its metadata and share card,
- * its structured data, the sitemap and the hub. An article is published when its file is in the index.
+ * its structured data and the sitemap. An article is published when its file is in the index.
  *
  * ─── PLAIN DATA, ONE SMALL MARKUP ──────────────────────────────────────────
  * A run of text is a string, or a list of pieces where a piece is bold, inline code or a link. Product names are
@@ -168,9 +168,6 @@ export interface ArticleHelp {
   readonly links: readonly { readonly label: string; readonly href: string }[];
 }
 
-/** The hub's three subjects, as an article's `hub` names its own. */
-export type LearnHubGroup = "Cloud cost" | "Kubernetes" | "Block storage";
-
 /** The headings the cloud cost pillar lists every article under, in its order. */
 export const learnTopics = [
   "Cloud cost",
@@ -200,7 +197,7 @@ export const relatedTitle: Readonly<Record<LearnTopic, string>> = {
 export interface Article {
   /** The file's name, and the page's address, /learn/<slug>, where it has no `route`. */
   readonly slug: string;
-  /** Its address when it is not /learn/<slug>: a page at the site's root, at the address of its search (D230). */
+  /** Its address when it is not /learn/<slug>: a page at the site's root, at the address of its search. */
   readonly route?: `/${string}`;
   /** The `<title>`, through the site's template, and the share card's title. */
   readonly title: string;
@@ -209,17 +206,11 @@ export interface Article {
   readonly h1: string;
   /** The line under the h1. */
   readonly deck: string;
-  /** The line under the title on the hub's card. */
-  readonly card: string;
   /** The product the article is about, or both. */
   readonly product: ProductId | "both";
-  /** The hub subject it is filed under. */
-  readonly hub: LearnHubGroup;
   /** The heading it sits under in the pillar's list of every article. */
   readonly topic: LearnTopic;
-  /** A comparison's two sides, drawn on its hub card's cover. */
-  readonly versus?: readonly [string, string];
-  /** The day it was published, as an ISO day: the byline, the hub card and the structured data. */
+  /** The day it was published, as an ISO day: the byline and the structured data. */
   readonly published: string;
   /**
    * The day it last changed, as an ISO day: the byline where it differs from `published`, the sitemap and the

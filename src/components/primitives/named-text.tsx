@@ -12,19 +12,10 @@ const literal = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * for every sentence a content file hands the template, so a name added to the
  * copy later is covered without anyone remembering to wrap it.
  */
-export function NamedText({
-  text,
-  name,
-}: {
-  text: string;
-  /** One name, or several where a sentence names more than one (/login's panel:
-   *  "Coral rebalances Kubernetes. Amoeba rightsizes block storage."). */
-  name: string | readonly string[];
-}): React.JSX.Element {
-  const names = typeof name === "string" ? [name] : name;
-  /* Split on a capturing group, so every odd part is a name and every even part
-     the text between two of them. */
-  const parts = text.split(new RegExp(`(${names.map(literal).join("|")})`));
+export function NamedText({ text, name }: { text: string; name: string }): React.JSX.Element {
+  /* Split on a capturing group, so every odd part is the name and every even part
+     the text around it. */
+  const parts = text.split(new RegExp(`(${literal(name)})`));
   return (
     <>
       {parts.map((part, index) => (

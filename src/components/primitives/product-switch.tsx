@@ -1,5 +1,3 @@
-import type { MouseEvent } from "react";
-
 import { ProductMark } from "@/components/brand/product-marks";
 import { products, type ProductId } from "@/content/products";
 
@@ -9,15 +7,13 @@ export function SwitchItem({
   product,
   href,
   current,
-  onClick,
 }: {
   readonly product: ProductId;
   readonly href: string;
   readonly current: boolean;
-  readonly onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }): React.JSX.Element {
   return (
-    <a href={href} aria-current={current ? "page" : undefined} onClick={onClick}>
+    <a href={href} aria-current={current ? "page" : undefined}>
       <ProductMark product={product} />
       <span translate="no">{products[product].name}</span> <small>{products[product].kind}</small>
     </a>

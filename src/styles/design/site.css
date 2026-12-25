@@ -1,0 +1,433 @@
+/* ── the bar and its menus ── */
+.bar{position:fixed;inset:0 0 auto;z-index:30;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 transparent;transition:box-shadow .25s,background-color .2s}
+.bar.is-off,.bar:has(.is-open){background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+.saved,.dark,.foot{--focus:#fff}
+.bar-in{display:flex;align-items:center;height:var(--bar)}
+.bar-logo{display:block;width:150px;margin-right:44px}
+.bar-logo svg,.foot-logo svg{pointer-events:none;display:block;width:100%;height:auto;overflow:visible}
+@media (forced-colors:active){.zk-name{fill:CanvasText}}
+@media (forced-colors:active) and (prefers-color-scheme:dark){#zkb stop:nth-child(1){stop-color:#5D99F8}#zkb stop:nth-child(2){stop-color:#4081E8}#zkb stop:nth-child(3){stop-color:#2C71D9}#zkb stop:nth-child(4){stop-color:#225EBB}#zkb stop:nth-child(5){stop-color:#194A92}#zkb stop:nth-child(6){stop-color:#143A74}#zkb stop:nth-child(7){stop-color:#113162}#zkw stop:nth-child(1){stop-color:#F47B51}#zkw stop:nth-child(2){stop-color:#E56434}#zkw stop:nth-child(3){stop-color:#C75126}#zkw stop:nth-child(4){stop-color:#8E3A1B}#zkw stop:nth-child(5){stop-color:#4E1F0F}#zkw stop:nth-child(6){stop-color:#27110A}}
+.nav{display:flex;gap:32px;height:100%;margin-right:auto}
+.nav-i{display:flex}
+.nav-i>button,.nav-a{display:flex;align-items:center;gap:5px;font-weight:500;font-size:16px;letter-spacing:-.006em;color:var(--ink);transition:color .2s}
+.nav-i>button svg{width:15px;height:15px;margin-top:1px;transition:transform .25s var(--out)}
+.nav-i.is-open>button svg{transform:rotate(180deg)}
+@media (hover:hover){.nav-i>button:hover,.nav-a:hover,.is-open>button{color:var(--act)}}
+.bar-login{margin-right:26px}
+.bar-demo{height:42px;padding:0 18px}
+/* a menu: on the left its picture, from the window's edge to the end of the words' four columns, with the words in white on it; on the right its links, on the line the words in the second card stand on */
+.sheet{position:absolute;inset:100% 0 auto;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 40px -34px rgba(11,14,36,.4);visibility:hidden;opacity:0;transition:opacity .18s,visibility 0s .18s}
+.nav-i.is-open .sheet,html:not(.js) .nav-i:hover .sheet,html:not(.js) .nav-i:focus-within .sheet{visibility:visible;opacity:1;transition:opacity .18s}
+/* from one name to the next, the new menu comes in over the old one, so the page never shines through */
+.nav-i.is-open .sheet{z-index:1}.nav.is-turning .nav-i:not(.is-open) .sheet{transition:opacity 0s .2s,visibility 0s .2s}
+.sheet-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);min-height:360px}
+.sheet-say{--focus:#fff;grid-column:span 4;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:44px 0 40px;color:#fff;clip-path:inset(0 0 0 calc(var(--m)*-1))}
+.sheet-say::before{content:"";position:absolute;z-index:-2;inset:0 0 0 calc(var(--m)*-1);background:linear-gradient(#1B2423,#0E1313)}
+/* the picture is 1024 wide and its calm place for the words begins at 560: that point always stands on the words' line, whatever the window */
+.sheet-pic{position:absolute;z-index:-1;left:-560px;top:0;width:1024px;height:100%;object-fit:cover;transform-origin:78% 40%;scale:1.05;transition:scale 1.5s cubic-bezier(.16,.8,.24,1);animation:shine .4s}
+.is-open .sheet-pic{scale:1}@keyframes shine{from{opacity:0}}
+@media (min-width:2500px){.sheet-pic{-webkit-mask:linear-gradient(90deg,#0000,#000 160px);mask:linear-gradient(90deg,#0000,#000 160px)}}
+@media (forced-colors:active){.sheet-say::before,.sheet-pic{display:none}}
+.sheet-say p{font:400 28px/1.18 var(--d);letter-spacing:-.016em;max-width:10.5em;margin-bottom:18px;text-wrap:balance}
+.sheet-cols{grid-column:span 8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;column-gap:var(--gap);padding:66px 0 20px var(--in)}
+.sheet-cols p{font-size:14px;line-height:20px;color:var(--soft);margin-bottom:7px}
+.sheet-cols a{display:block;padding:9px 0;font-weight:500;font-size:16px;line-height:22px;letter-spacing:-.006em;transition:color .2s}
+@media (hover:hover){.sheet-cols a:hover{color:var(--act)}}
+.bar-menu,.drawer{display:none}
+
+/* ── the first screen: words, then what it does ── */
+.hero{--step:36px;position:relative;isolation:isolate;overflow:clip;padding:calc(var(--bar) + clamp(44px,7.6svh,104px)) 0 clamp(64px,8vw,120px)}
+.air{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.air i{position:absolute;inset:-5%;background:var(--ground-hero) 50% 100%/100% 100%}
+.air i+i{background-image:var(--ground-close);opacity:0}
+.hero-say{text-align:center}
+/* --step is the gap above the switch and the same one under the cards. On a computer the first screen is as high as the window: what is left over stands above the words and at the foot, equally */
+@media screen and (min-width:1024px){
+  .hero{--step:clamp(20px,15svh - 76px,44px);display:flex;flex-direction:column;min-height:min(100svh,1400px);padding-block:var(--bar) 0}
+  .hero::before{content:"";flex:1 0 28px}.hero::after{content:"";flex:1 0 32px}
+  .hero h1{font-size:min(72px,(100vw - 2*var(--m))/20.7)}   /* one line on every computer, about as wide as the line under it: the words are 19.1 em wide */
+}
+.lead{font-size:clamp(18px,1.4vw,21px);line-height:1.5;letter-spacing:-.014em;color:var(--soft);text-wrap:balance}
+.hero .lead{margin-top:16px}
+.stores{margin-top:var(--step);text-align:center;font-size:15px;color:var(--soft)}
+.stores span{display:inline-block}
+.stores a{display:inline-block;margin-left:3px;white-space:nowrap;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}   /* a link looks like one: a line under its words, not under the logo */
+@media (hover:hover){.stores a:hover{text-decoration-thickness:2px}}
+.stores svg{height:13px;width:auto;margin-right:6px;vertical-align:-1.5px}
+
+/* ── what it does: a switch, and the three cards of its side. The white boxes stand still; what is in them changes, and a light runs down to them ── */
+.duo{--c:calc((100% - 2*var(--gap))/6);--blue:#0660BA;margin-top:var(--step)}
+.duo-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin-inline:auto;padding:5px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(3,84,160,.07),0 18px 34px -22px rgba(3,84,160,.55)}
+.duo-tabs :is(button,span){display:flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 26px;font-weight:600;font-size:16px;letter-spacing:-.006em;white-space:nowrap;transition:color .2s}
+.duo-tabs svg{width:20px;height:20px}
+/* the same two names in white on orange, of which one half shows: a letter changes its colour exactly where the orange passes it */
+.duo-lit{position:absolute;inset:5px;display:grid;grid-template-columns:1fr 1fr;background:var(--act);color:#fff;clip-path:inset(0 50% 0 0 round 3px);transition:clip-path .36s var(--move);pointer-events:none;-webkit-user-select:none;user-select:none}
+[data-on="1"] .duo-lit{clip-path:inset(0 0 0 50% round 3px)}
+@media (hover:hover){.duo-tabs [aria-selected=false]:hover{color:var(--act)}}
+
+.duo-tree{position:relative;height:50px}
+.duo-tree::before{content:"";position:absolute;left:calc(50% - 4px);top:8px;width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.duo-tree i{position:absolute;width:2px;top:27px;bottom:0;left:calc(var(--c) - 1px);overflow:hidden;background:#7DB5F0;transition:background-color .25s}
+.duo-tree i:nth-child(1){left:calc(50% - 1px);top:16px;bottom:23px;z-index:1}   /* on top where the lines meet: a lit line has no gap */
+.duo-tree i:is(:nth-child(2),:nth-child(3)){width:auto;height:2px;top:25px;right:50%}
+.duo-tree i:nth-child(3){left:50%;right:calc(var(--c) - 1px)}
+.duo-tree i:nth-child(5){left:calc(50% - 1px)}
+.duo-tree i:nth-child(6){left:calc(100% - var(--c) - 1px)}
+.duo-tree i::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(var(--to,180deg),rgba(255,196,173,0) 20%,#FFC9B4 55%,var(--warm) 90%)}
+.duo-tree i:nth-child(2)::after{--to:270deg;--x:100%}.duo-tree i:nth-child(3)::after{--to:90deg;--x:-100%}
+.is-lit i::after{opacity:1;animation:pass .26s .27s linear both}
+.is-lit i:nth-child(1)::after{animation-duration:.18s;animation-delay:0s}.is-lit i:nth-child(5)::after{animation-delay:.07s}
+.is-lit i:is(:nth-child(2),:nth-child(3))::after{animation-duration:.5s;animation-delay:.07s}
+@keyframes pass{from{translate:var(--x,0) var(--y,-100%)}to{translate:calc(var(--x,0%)*-1) calc(var(--y,-100%)*-1)}}
+.duo-tree i:is(:nth-child(2),:nth-child(3))::after{--y:0%}
+
+.duo-sets{display:grid;row-gap:var(--gap)}
+.duo-set ul:not(.ticks){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);height:100%}
+.duo-card{--late:.19s;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;padding:26px var(--in) 22px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(3,84,160,.04),0 26px 50px -34px rgba(3,84,160,.42)}
+.duo-card:nth-child(2){--late:.08s}
+.badge{width:42px;height:auto;margin-left:-1px;color:#fff}
+.badge use:first-child{fill:var(--blue);transition:fill .25s}
+.duo-card:nth-child(2) .badge use:first-child{fill:#0375DA}.duo-card:nth-child(3) .badge use:first-child{fill:#3D9BEE}
+.duo-card h2{margin-top:15px;font-size:clamp(25px,2.09vw,33px);line-height:1.14;letter-spacing:-.016em}
+.duo-card h2 span{display:block}
+.duo-card a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:4px}   /* over everything in the card: a press on its text counts too */
+.duo-card a:focus-visible{outline:0}.duo-card a:focus-visible::after{outline:2px solid var(--focus);outline-offset:3px}
+.duo-say{display:grid;flex:1;align-self:stretch;margin-top:15px;padding-top:11px;border:solid var(--line);border-width:1px 0 0}
+.duo-say>*{grid-area:1/1}
+.duo-say .ticks{margin:0}
+.duo-more{opacity:0;padding-top:5px;font-size:16px;line-height:1.5}
+.duo-more p{color:var(--soft)}
+.duo-more .more{margin-top:9px;font-size:15px;line-height:20px}
+@media (hover:hover) and (min-width:768px){
+  /* one text leaves before the other comes */
+  .duo-say .ticks,.duo-card:is(:hover,:has(a:focus-visible)) .duo-more{opacity:1;transition:opacity .2s .1s}
+  .duo-more,.duo-card:is(:hover,:has(a:focus-visible)) .ticks{opacity:0;transition:opacity .1s}
+  .duo-card:is(:hover,:has(a:focus-visible)) .badge use:first-child{fill:var(--warm)}
+  /* the line that leads to the card takes the light */
+  .duo:has(.duo-card:hover,.duo-card a:focus-visible) i:nth-child(1),.duo:has(.duo-card:nth-child(1):hover,.duo-card:nth-child(1) a:focus-visible) i:is(:nth-child(2),:nth-child(4)),.duo:has(.duo-card:nth-child(2):hover,.duo-card:nth-child(2) a:focus-visible) i:nth-child(5),.duo:has(.duo-card:nth-child(3):hover,.duo-card:nth-child(3) a:focus-visible) i:is(:nth-child(3),:nth-child(6)){background:var(--warm)}
+}
+@media screen{
+  .js .duo-set{grid-area:1/1}
+  .js .duo-card>*{transition:opacity .26s var(--late)}
+  .js .duo-card :is(.badge,h2 span,.duo-say){transition:opacity .26s var(--late),translate .45s var(--late) var(--out)}   /* never the title itself: its link covers the card */
+  .js .duo-set:not(.is-on){visibility:hidden;z-index:1;pointer-events:none;transition:visibility 0s .1s}
+  .js .duo-set:not(.is-on) .duo-card{background:none;box-shadow:none}
+  .js .duo-set:not(.is-on) .duo-card>*{opacity:0;transition:opacity .1s}
+  .js .duo-set:not(.is-on) .duo-card :is(.badge,h2 span,.duo-say){translate:0 10px;transition:opacity .1s,translate 0s .1s}
+}
+@media (forced-colors:active){.duo-lit{display:none}.duo-tabs [aria-selected=true]{border:2px solid Highlight}.duo-tree i,.duo-tree::before{background:CanvasText}.duo-tabs,.duo-card{border:1px solid CanvasText}}
+
+/* ── a part of the page: a heading, a line, then what it is about ── */
+.part{padding-block:clamp(84px,9.4vw,148px)}
+.pale{background:var(--pale)}
+.head{max-width:1040px;margin-bottom:clamp(40px,4.4vw,68px)}
+.head p{margin-top:18px;max-width:38em;font-size:clamp(17px,1.32vw,20px);line-height:1.55;letter-spacing:-.013em;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.links .more{color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.row+.row{margin-top:clamp(56px,6.4vw,104px)}
+.row-say{grid-column:span 4;padding-right:clamp(16px,3.2vw,56px)}
+.row-say p{margin-top:14px;color:var(--soft)}
+/* the ground is equally wide on all four sides of the window on it, and it is as high as the words beside it */
+.stage{grid-column:span 8;position:relative;display:grid;padding:clamp(44px,3.75vw,64px);border-radius:4px;background:var(--g) 50% 50%/cover;overflow:hidden}
+/* the terminal turns back to its beginning behind a short fade */
+.stage .win>*{transition:opacity .32s}.stage.is-turning .win>*{opacity:0}
+.is-new :is(*,*::before,*::after){transition:none!important}
+.ticks{margin-top:20px;font-size:16px;line-height:1.5}
+.ticks li{position:relative;padding:6px 0 6px 30px}
+.ticks svg{position:absolute;left:-1px;top:8px;width:20px;height:20px;color:#0375DA}
+.hold{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:4px;color:var(--ink);opacity:.62;transition:opacity .2s,background-color .2s}
+.hold svg{width:14px;height:14px;fill:currentColor}
+@media (hover:hover){.hold:hover{opacity:1;background:rgba(255,255,255,.6)}}
+.hold:focus-visible{opacity:1}
+
+/* Reduce cost: one cluster (cluster.js). Security: the same apps as one large shield (shield.js). Where there is room, one picture stays and the words go by it: beside it on a desk, under it on a tablet or a phone.
+   What is read and what is shown come from the same number, so they cannot be out of step. In a low window, on paper and without scripts every text has its own finished picture */
+.say{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;scroll-margin-top:120px}
+.say+.say{margin-top:clamp(56px,6.4vw,104px)}
+.say>:first-child{grid-column:span 4;padding-right:clamp(16px,3.2vw,56px)}
+/* the same shield and the same title as on its card in the first screen */
+.say h3{margin-top:15px;font-weight:400;font-size:clamp(25px,2.09vw,33px);line-height:1.14;letter-spacing:-.016em}.say p:not(.sr){margin-top:12px;color:var(--soft)}
+.shot,.scene{position:relative;border-radius:4px;background:var(--g) 50%/cover;overflow:hidden}
+.shot{grid-column:span 8;aspect-ratio:896/630}
+.shot :is(canvas,img),.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene{display:none}
+/* Security: charcoal to black, azure and orange. Its heading is in the middle, and so is the shield, with two texts on each side */
+.dark{color:#fff;background:var(--dark)}
+.dark .head{max-width:none;text-align:center}
+.dark h2{text-indent:0}
+.dark h2 em{display:block;width:fit-content;margin:0 auto -.16em;padding-bottom:.16em;color:#FE8965;background:linear-gradient(90deg,#FE6D41,#FE8965 16%,#F5A27E 32%,#D3ADAA 44%,#B0C1E4 56%,#7DB5F0 70%,#3D9BEE 86%,#2A8FEA) text;-webkit-text-fill-color:transparent}
+.dark .head p{margin-inline:auto;max-width:46em;color:#D3D9D9}
+.dark .say p:not(.sr){color:#D3D9D9}
+.dark .badge use:first-child{fill:#0375DA}
+.dark .shot{background:#0C1111}
+/* what is only for non-production stands apart from Node optimization: a quiet line of its own, on the three columns of the cards */
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(40px,4.4vw,72px);padding-top:clamp(28px,2.4vw,40px);border-top:1px solid #E3E6F0}
+.extra h3{font-size:clamp(22px,1.64vw,28px);line-height:1.2;max-width:12em}
+.extra .keep{white-space:nowrap}
+.extra p{color:var(--soft);font-size:16px;line-height:1.56;max-width:26em}.extra b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
+.spot{position:absolute}
+@media screen and (min-height:600px){
+  .js .scene{display:block;position:sticky}.js .shot{display:none}
+  .js .say{display:flex;flex-direction:column;align-items:stretch;justify-content:center;margin:0}.js .say>:first-child{padding:0}
+  .js .say :is(h3,p){transition:color .35s}.js .say :is(.ticks,.ticks svg){transition:color .35s}
+  .js .say.is-on .badge use:first-child{fill:var(--warm)}
+  .js .say:not(.is-on) h3{color:#8B90A8}.js .say:not(.is-on) :is(p,ul){color:#6B7089}.js .say:not(.is-on) .ticks svg{color:#8B90A8}.js .say:not(.is-on) .badge use:first-child{fill:#BFDCF9}
+}
+@media screen and (min-height:600px) and (min-width:1024px){
+  .js .tale{--high:clamp(514px,calc(100svh - var(--bar) - 56px),clamp(546px,40vw,640px));--step:min(74svh,var(--high));--rest:calc((var(--high) - var(--step))/2);
+    display:grid;grid-template:var(--rest) repeat(var(--n),var(--step)) var(--rest)/repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .js .scene{grid-area:1/1/-1/9;align-self:start;top:calc(var(--bar) + (100svh - var(--bar) - var(--high))/2);height:var(--high);margin-right:clamp(16px,3.2vw,56px)}
+  .js .say{grid-column:9/-1;scroll-margin-top:calc((100svh - var(--bar) - var(--step))/2 - 24px)}
+  .js .say:nth-child(2){grid-row:2}.js .say:nth-child(3){grid-row:3}.js .say:nth-child(4){grid-row:4}
+}
+@media screen and (min-height:600px) and (max-width:1023px){
+  .js .tale{--high:clamp(300px,47svh,560px)}
+  .js .scene{z-index:1;top:var(--bar);height:var(--high);margin-inline:calc(var(--m)*-1);border-radius:0}
+  .js .say{min-height:calc((100svh - var(--bar) - var(--high))*.9);scroll-margin-top:calc(var(--high) - 24px)}.js .say>:first-child{max-width:36em}
+  .js .say:not(.is-on) h3{color:#6B7089}
+}
+
+@media screen and (min-height:600px){
+  .js .ward{position:relative;height:calc(var(--high) + var(--step)*3.8)}
+  .js .ward-in{position:sticky;height:var(--high)}
+  .js .ward .scene{position:absolute;grid-area:auto;align-self:stretch;width:auto;height:auto;margin:0;overflow:visible;background:none;border-radius:0}
+  .js .ward .say{outline:0}.js .ward .say :is(h3,p,.badge use){transition:color .25s,fill .25s}
+  .js .ward .say.is-on h3{color:#fff}.js .ward .say.is-on p{color:#D3D9D9}.js .ward .say.is-on .badge use:first-child{fill:#EE4B20}
+  .js .ward .say:not(.is-on) h3{color:#AEB8B6}.js .ward .say:not(.is-on) p{color:#8B9694}.js .ward .say:not(.is-on) .badge use:first-child{fill:#0375DA}.js .ward .say:not(.is-on) .badge{color:#fff}
+}
+/* shield and words stand still in the middle of the window while the section is scrolled; it takes no more room than Reduce cost */
+@media screen and (min-height:600px){
+  .js .ward-in{top:calc(var(--bar) + max(0px,(100svh - var(--bar) - var(--high))/2))}
+  .spot{top:calc((var(--i) + .2)*var(--step));scroll-margin-top:calc(max(0px,(100svh - var(--bar) - var(--high))/2) - 24px)}
+}
+@media screen and (min-height:600px) and (min-width:1024px){
+  .js #security{padding-block:clamp(72px,6vw,104px)}.js #security .head{margin-bottom:clamp(20px,2.2vw,36px)}
+  .js .ward{--high:clamp(508px,calc(100svh - var(--bar) - 40px),620px);--step:clamp(260px,30svh,300px)}
+  .js .ward-in{display:grid;grid-template:46% 54%/repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .js .ward .scene{inset:0}
+  .js .ward .say{position:relative;z-index:1;grid-column:1/4;min-height:0;justify-content:flex-start;padding-top:calc(var(--high)*.055)}
+  .js .ward .say:nth-child(n+4){grid-column:10/-1}.js .ward .say:nth-child(2n){grid-row:1}.js .ward .say:nth-child(2n+3){grid-row:2}
+  .js .ward .say p:not(.sr){font-size:16px;line-height:1.56}
+}
+@media screen and (min-height:600px) and (min-width:1024px) and (max-width:1500px){.js .ward .say h3{font-size:26px}.js .ward .say p:not(.sr){font-size:15px;line-height:1.53}}
+/* a low window: the same, a little smaller; a narrow one: smaller words */
+@media screen and (min-height:600px) and (max-height:760px) and (min-width:1024px){.js .ward .badge{width:34px}.js .ward .say h3{margin-top:10px;font-size:24px}.js .ward .say p:not(.sr){margin-top:7px;font-size:15px;line-height:1.5}.js .ward .say{padding-top:calc(var(--high)*.03)}}
+@media screen and (min-height:600px) and (min-width:1024px) and (max-width:1199px){.js .ward .badge{width:36px}.js .ward .say h3{margin-top:10px;font-size:21px}.js .ward .say p:not(.sr){margin-top:7px;font-size:14px;line-height:1.5}}
+@media screen and (min-height:600px) and (max-width:1023px){
+  /* the shield, and under it the words of the step that is shown */
+  .js #security{padding-block:clamp(60px,9vw,96px)}.js #security .head{margin-bottom:clamp(24px,4vw,40px)}
+  .js .ward{--pic:clamp(270px,46svh,400px);--high:calc(var(--pic) + 222px);--step:clamp(158px,22svh,230px)}
+  .js .ward .scene{inset:0 calc(var(--m)*-1) auto;height:var(--pic);z-index:auto}
+  .js .ward .say{position:absolute;inset:calc(var(--pic) + 22px) 0 auto;min-height:0;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}.js .ward .say.is-on{visibility:visible;opacity:1;transition:opacity .22s}
+  .js .ward .say>:first-child{max-width:36em;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+  .js .ward .say .badge{width:36px}.js .ward .say h3{margin:0}.js .ward .say p{grid-column:1/-1}.js .ward .say p:not(.sr){font-size:16px;line-height:1.55}
+}
+@media screen and (min-height:600px) and (min-width:720px) and (max-width:1023px){
+  .js .ward{--pic:clamp(380px,54svh,680px);--high:calc(var(--pic) + 200px)}
+  .js .ward .say>:first-child{display:block;margin-inline:auto;text-align:center}.js .ward .say .badge{display:none}.js .ward .say p:not(.sr){margin-top:10px;font-size:17px}
+}
+
+/* the film, and what it saved */
+.screen{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#0E1313}
+.screen>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.screen[data-film=playing] :is(img,.screen-play),.screen[data-film=paused] img{display:none}
+.screen-play{--s:clamp(56px,6.6vw,84px);outline-offset:-6px}   /* the button grows with the film: it hides as little of the cover on a tablet as on a desk */
+.screen-play i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);display:grid;place-items:center;border-radius:4px;background:var(--act);color:#fff;box-shadow:0 18px 40px -18px rgba(11,14,36,.5);transition:background-color .2s}
+.screen-play svg{width:calc(var(--s)*.4);height:calc(var(--s)*.4);fill:currentColor}
+@media (hover:hover){.screen-play:hover i{background:var(--act-on)}}
+.screen[data-film=paused] .screen-play{inset:50% auto auto 50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2)}
+.chapters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin-top:16px}
+.chapters button{position:relative;padding:6px 0;font-size:15px;line-height:20px;color:var(--soft);transition:color .2s}
+.chapters .is-on{color:var(--ink)}
+.chapters .is-on::after{content:"";position:absolute;inset:32px 0 auto;height:1.5px;background:var(--warm)}
+@media (hover:hover){.chapters button:hover{color:var(--ink)}}
+html:not(.js) .screen video{background:url(/design/film/cover.jpg) 50%/cover}   /* the cover for readers without scripts */
+html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.duo-tree){display:none}
+/* neither file came: a way on, over the cover */
+.screen-else{display:none}.screen[data-film=failed] .screen-play{display:none}.screen[data-film=failed] .screen-else{display:grid;place-content:center;justify-items:center;gap:18px;background:rgba(14,19,19,.84);color:#fff}
+.screen[data-film=loading] .screen-play svg{visibility:hidden}
+.screen[data-film=loading] .screen-play i::after{content:"";position:absolute;inset:0;width:26px;height:26px;margin:auto;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:turn .9s linear infinite}
+/* what it saved: one clean blue, one large figure, one sentence, one white button, all in the middle. As much room above the figure as below the button (--room).
+   The blue grows light to the right, slowly at first, so that the white sentence can be read to its end */
+.saved{--room:clamp(76px,6.1vw,104px);--fig:clamp(128px,15.2vw,260px);color:#fff;text-align:center;background:url(/design/grounds/grain.png),linear-gradient(90deg,#107DDF,#2589E4 20%,#3491E7 36%,#3C95E9 50%,#3E96EA 60%,#4097EA 68%,#479BEC 74%,#52A1EE 80%,#5CA7F1 85%,#68ADF3 90%,#73B3F6 95%,#7FBAF9)}
+.saved .wrap{padding-block:calc(var(--room) - var(--fig)*.088) var(--room)}
+.saved h2{text-indent:0;line-height:inherit;letter-spacing:0}
+.saved b{display:block;position:relative;left:-.0096em;font:300 var(--fig)/.8 var(--d);letter-spacing:-.05em;overflow-wrap:anywhere}
+/* high contrast puts a box behind every word: the figure's box must lie under the sentence, and the footer's name needs a plain ground */
+@media (forced-colors:active){.saved b{position:static}footer.foot{background:Canvas}}
+.saved h2 span{display:block;margin-top:max(27px,calc(var(--fig)*.12));font:300 clamp(24px,2.34vw,40px)/1.2 var(--d);letter-spacing:-.02em}
+.saved .btn{margin-top:clamp(28px,2vw,34px)}
+
+/* works with */
+/* a light tint of the band above it, the same blue running the same way: it leads from the blue to the white below */
+.works{background:linear-gradient(90deg,#D3E7FB,#E3F0FD 50%,#EDF5FE)}
+.works-in{display:flex;align-items:baseline;gap:20px 48px;padding-block:34px}
+.works h2{font:400 16px/24px var(--f);letter-spacing:-.006em;color:var(--soft);white-space:nowrap}
+.works ul{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}
+.works a{font-weight:500;font-size:17px;line-height:26px;letter-spacing:-.01em;transition:color .2s}
+@media (hover:hover){.works a:hover{color:var(--act)}}
+
+/* safe to run */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.2vw,64px) var(--gap)}
+.cells svg{display:block;width:30px;height:30px;margin-left:-3px;color:#0375DA}
+.cells h3{margin-top:18px}
+.cells p{margin-top:8px;padding-right:32px;color:var(--soft);font-size:16px}
+
+/* getting started */
+.steps li{padding:2px 0 36px 26px;border-left:2px solid #E3E6F0;transition:border-color .5s}
+.steps li:last-child{padding-bottom:2px}
+/* beside the terminal the steps spread evenly over its height, so that both start and end together */
+@media (min-width:1024px){.row-say{display:grid}.steps{display:flex;flex-direction:column}.steps li:not(:last-child){flex:1 0 auto}}
+.steps li.is-on{border-color:var(--warm)}
+.steps p{margin-top:6px;text-wrap:balance}
+.steps .btn{margin-top:16px}
+/* the three systems by their logos only, in the line of the words */
+.steps .for{display:flex;align-items:center;gap:13px;text-wrap:nowrap}.for span{flex:none;width:21px;color:var(--ink)}.for span:first-of-type{margin-left:2px}.for svg{display:block;width:100%;height:auto}
+
+/* articles */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+/* a card is its picture; the words stand on its quiet lower part, the titles of all three on one line */
+.reads li{display:grid}
+.reads a{--focus:#fff;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:464/540;padding:28px;border-radius:4px;overflow:hidden;isolation:isolate;background:#344349;color:#fff}
+.reads img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .9s var(--out)}
+.reads a::before{content:"";position:absolute;z-index:-1;inset:46% 0 0;background:linear-gradient(rgba(14,19,19,0),rgba(14,19,19,.12) 22%,rgba(14,19,19,.38) 46%,rgba(14,19,19,.52) 70%,rgba(14,19,19,.58))}
+.reads h3{font-size:clamp(20px,1.64vw,28px);text-wrap:balance}
+.reads p{margin-top:8px;min-height:calc(var(--rows,2)*1.5em);color:#D3D9D9;font-size:16px;line-height:1.5}
+.reads a:focus-visible{outline-offset:-6px}
+@media (max-width:1439px){.reads p{--rows:3}}
+@media (hover:hover){.reads a:hover img{transform:scale(1.04)}}
+
+/* the end */
+.close{padding-block:clamp(110px,12vw,190px) clamp(130px,14vw,220px);text-align:center;background:var(--ground-close) 50% 100%/100% 100%}
+.close h2{font-size:clamp(34px,4vw,64px);text-indent:0}
+.close .lead{margin:18px auto 0;max-width:46em}
+.close .stores{margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+
+/* the footer holds what zoorik.com's footer holds */
+.foot{background:var(--dark);color:#fff}
+.foot .wrap{padding-bottom:30px}
+.foot-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:72px;font-size:15px;line-height:22px}
+.foot a{color:#AEB8B6;transition:color .2s}
+@media (hover:hover){.foot a:not(.foot-logo):hover{color:#fff}}
+.foot-brand{grid-column:span 4;padding-right:clamp(16px,3.2vw,56px)}
+.foot-col{grid-column:span 3}
+.foot-co{grid-column:span 2}
+.foot-logo{display:block;width:150px;margin-top:-6px}
+.foot-say{margin-top:20px;color:#AEB8B6}
+.foot-at{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.foot-at p,.foot-h{grid-column:1/-1;font-weight:600;padding:4px 0}
+.foot-at a{display:flex;align-items:center;gap:9px;padding:4px 0;white-space:nowrap}
+.foot-at .wide{grid-column:1/-1}
+.foot-at svg{flex:none;width:17px;height:17px}
+.foot-social{display:flex;gap:2px;margin:22px 0 0 -10px}
+.foot-social a{display:grid;place-items:center;width:37px;height:37px}
+.foot-social svg{width:17px;height:17px}
+.foot .cut{fill:#1B2423}.foot .cut-line{stroke:#1B2423}
+.foot nav{display:flex;flex-direction:column;align-items:flex-start}
+.foot nav+nav{margin-top:24px}
+.foot nav a{padding:4px 0}
+.foot .ext{display:inline-block;width:10px;height:10px;margin-left:6px;opacity:.7}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 36px;margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;line-height:22px;color:#AEB8B6}
+
+/* ── movement: one slow drift in the first screen; everything else belongs to the product windows ── */
+@media (prefers-reduced-motion:no-preference){
+  .air i{animation:drift 34s ease-in-out infinite alternate;will-change:transform}
+  .air i+i{animation:drift 41s ease-in-out -9s infinite alternate-reverse,mix 26s ease-in-out infinite alternate;will-change:transform,opacity}
+}
+@keyframes drift{from{transform:translate(-2.4%,1.2%) scale(1.02)}to{transform:translate(2.4%,-1.6%) scale(1.08)}}
+@keyframes mix{0%,18%{opacity:0}82%,100%{opacity:.85}}
+
+/* ── narrower ── */
+@media (max-width:1199px){
+  :root{--in:22px}
+  .sheet-cols{padding-top:52px}.nav{gap:20px}.bar-logo{margin-right:28px}.nav-i>button,.nav-a{font-size:15px}.bar-login{margin:0 20px}
+
+  .duo-card{padding:24px var(--in) 20px}.duo-say .ticks{font-size:clamp(14px,1.919vw - 5.65px,16px)}.duo-say li{padding-left:25px;text-wrap:balance}.duo-more{font-size:15px}
+  .chapters{column-gap:10px}.chapters button{font-size:14px}
+  .works-in{gap:12px 28px}.works ul{column-gap:18px}.works a{font-size:16px}
+  .reads a{padding:22px}.reads h3{display:grid;align-content:end;min-height:2lh}
+  .foot-brand{grid-column:1/-1;padding:0 0 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+  .foot-logo,.foot-say,.foot-social{grid-column:1/-1}
+  .foot-say{max-width:30em}
+  .foot-at{grid-template-columns:minmax(0,1fr);align-content:start}
+  .foot-col,.foot-co{grid-column:span 4}
+}
+@media (max-width:1023px){
+  :root{--bar:64px}
+  .nav,.bar-login{display:none}.bar-demo{position:relative;height:38px;padding:0 14px;margin-right:6px;font-size:15px}.bar-demo::after{content:"";position:absolute;inset:-4px 0}
+  .bar-logo{margin-right:auto;width:136px}
+  .bar-menu{display:block;position:relative;width:44px;height:44px;margin-right:-11px}
+  .bar-menu i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .25s var(--out)}
+  .bar-menu i:nth-of-type(1){top:17px}.bar-menu i:nth-of-type(2){top:26px}
+  .bar-menu[aria-expanded=true] i:nth-of-type(1){transform:translateY(4.5px) rotate(45deg)}
+  .bar-menu[aria-expanded=true] i:nth-of-type(2){transform:translateY(-4.5px) rotate(-45deg)}
+  .drawer:not([hidden]){display:flex;flex-direction:column;position:absolute;inset:100% 0 auto;height:calc(100dvh - var(--bar));background:#fff;padding:8px var(--m) 28px;overflow-y:auto;border-top:1px solid var(--line)}
+  .drawer nav{margin-bottom:28px}
+  .drawer :is(summary,.drawer-a){display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font:400 23px/30px var(--d);letter-spacing:-.012em;list-style:none;cursor:pointer}
+  .drawer summary::-webkit-details-marker{display:none}
+  .drawer summary svg{width:20px;height:20px;transition:transform .25s var(--out)}
+  .drawer [open] summary{border-color:transparent}.drawer [open] summary svg{transform:rotate(180deg)}
+  .drawer details p{padding:20px 0 5px;font-size:14px;line-height:20px;color:var(--soft)}.drawer summary+p{padding-top:4px}
+  .drawer details a{display:block;padding:9px 0;font-weight:500;font-size:16.5px}
+  .drawer details[open]{padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .chapters{justify-content:flex-start;gap:4px 22px}.chapters button{font-size:15px}
+  .duo-set ul:not(.ticks){grid-template-columns:minmax(0,1fr);gap:14px}
+  .duo-tree i:not(:nth-child(1),:nth-child(5)){display:none}
+  .duo-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;padding:24px 28px 20px}
+  .duo-card h2{margin:0;font-size:28px}.duo-say{grid-column:1/-1;margin-top:18px}.duo-say .ticks,.duo-more{font-size:16px}.duo-say li{padding-left:30px}
+  .row{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .row>*{grid-column:auto}
+  .extra{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.extra h3{grid-column:1/-1;max-width:none}
+  .say{grid-template-columns:minmax(0,1fr);row-gap:28px}.say>:is(:first-child,.shot){grid-column:auto;padding:0}
+  .row-say{padding-right:0;max-width:36em}
+  .stage{padding:clamp(44px,6vw,56px)}
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .saved{background:url(/design/grounds/grain.png),linear-gradient(90deg,#107DDF,#2589E4 22%,#3491E7 41%,#3C95E9 57%,#3E96EA 68%,#4097EA 77%,#489CEC 82%,#52A1EE 86%,#5EA8F1 90%,#68ADF3 93%,#75B4F6 97%,#7FBAF9)}
+  .works-in{display:block}.works ul{justify-content:flex-start;column-gap:16px;margin-top:10px}.works a{font-size:15px}
+  .reads a{aspect-ratio:auto;min-height:440px;padding:20px}.reads p{--rows:4}
+}
+@media (max-width:719px){
+  body{font-size:16px}
+  h1{font-size:clamp(35px,10.4vw,46px)}
+  .hero{padding-top:calc(var(--bar) + clamp(36px,7svh,64px))}
+  .btns .btn{width:100%;max-width:400px}
+  .stores{font-size:14px;line-height:1.9}
+  .duo-tabs{width:100%;max-width:400px}.duo-tabs :is(button,span){padding:0 8px}
+  .duo-card{column-gap:14px;padding:20px 20px 16px}.duo-card h2{font-size:26px}.duo-say{margin-top:16px}.badge{width:38px}
+  .part{padding-block:76px}
+  #cost h2 em{display:block}
+  .stage{padding:var(--m);margin-inline:calc(var(--m)*-1);border-radius:0}.stage .hold{right:var(--m);bottom:var(--m);color:#fff}   /* there the pause button stands in the dark window: the ground is too narrow for a thumb */
+  .screen{margin-inline:calc(var(--m)*-1);border-radius:0}
+  .chapters{justify-content:flex-start;gap:2px 20px}
+  .cells{grid-template-columns:minmax(0,1fr);row-gap:36px}.cells p{padding-right:0}
+  .reads{grid-template-columns:minmax(0,1fr);row-gap:16px}.reads h3{min-height:0}.reads a{min-height:0;aspect-ratio:350/360;padding:22px}.reads p{--rows:0}
+  .foot-top{padding-top:56px}
+  .foot-brand{display:block}.foot-at{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-col{grid-column:span 6}
+  .foot-co{grid-column:1/-1;margin-top:32px}
+  .foot-co nav{display:block;columns:2;column-gap:var(--gap)}.foot-co .foot-h{column-span:all}
+  .foot-co nav a{display:block;break-inside:avoid}
+  .foot-bar{flex-direction:column;margin-top:44px}
+  .saved{--fig:clamp(128px,38vw,150px);background:url(/design/grounds/grain.png),linear-gradient(172deg,#107DDF,#2589E4 20%,#3491E7 36%,#3C95E9 50%,#3E96EA 60%,#4097EA 68%,#479BEC 74%,#52A1EE 80%,#5CA7F1 85%,#68ADF3 90%,#73B3F6 95%,#7FBAF9)}.saved h2 span{text-wrap:balance}.saved br{display:none}
+}
+@media (max-width:349px){.bar-demo{display:none}.foot-co nav a{font-size:14px}}
+/* a thumb needs more room than a mouse; nothing looks different */
+@media (pointer:coarse){
+  .hold{width:44px;height:44px;right:6px;bottom:6px}
+  .more{position:relative}.more::after{content:"";position:absolute;inset:-8px -4px}
+  .links{row-gap:20px}
+  .chapters{row-gap:0}.chapters button{padding-block:12px}.chapters .is-on::after{top:38px}
+}
+/* a tablet: the shield and its title on the left, what it does on the right */
+@media (min-width:768px) and (max-width:1023px){
+  .duo-card{grid-template-columns:auto minmax(0,1fr) minmax(314px,.9fr);column-gap:16px;padding:20px 28px}
+  .duo-card h2{font-size:clamp(25px,3.25vw,30px)}
+  .duo-say{grid-column:auto;margin:0;padding:0 0 0 28px;border-width:0 0 0 1px}.duo-say li{padding-left:28px}
+}
+/* on a phone, and wherever nothing can be pointed at, the checks stay and the link stands under them */
+@media (hover:none),(max-width:767px){.duo-more{grid-area:2/1;opacity:1;padding:6px 0 4px}.duo-more p{display:none}}
+@media (min-width:1024px) and (max-height:719px){.duo-card{padding-block:20px 18px}.duo-card h2,.duo-say{margin-top:12px}}
+@media print{:is(.stage,.shot,.saved,.dark,.foot){-webkit-print-color-adjust:exact;print-color-adjust:exact}:is(.say,.saved,.screen){break-inside:avoid}.head{break-inside:avoid;break-after:avoid}.bar{position:static}:is(.sheet,.bar-menu,.bar-demo,.hold,.screen-play,.chapters,.duo-tabs,.duo-tree,.duo-more){display:none!important}.duo-say .ticks{opacity:1!important}.duo-sets,.duo-set ul:not(.ticks){display:block}.duo-card{margin-bottom:14px;break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.sheet-pic{animation:none}.hold{display:none}}

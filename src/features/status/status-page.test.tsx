@@ -7,7 +7,7 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => "/status",
 }));
 
-import Status, { metadata } from "@/app/status/page";
+import Status, { metadata } from "@/app/(classic)/status/page";
 import { statusUpdated } from "@/content/status";
 
 /** `/status`: the metadata, the overall line, both products' rows, and what a static page must never print. */

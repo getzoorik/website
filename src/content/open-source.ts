@@ -2,20 +2,15 @@ import { routes } from "@/config/site";
 import type { ProductId } from "@/content/products";
 
 /**
- * /open-source and the three guides under /docs. Text is a small markup-lite: `code`, **bold** and [text](href).
+ * The three guides under /docs. Text is a small markup-lite: `code`, **bold** and [text](href).
  *
- * KEEP EVERY LINE TRUE. The facts, as read from their sources: the public repos are Apache-2.0, only
- * zoorikctl's releases are cosign-signed, the coral-agent chart declares no licence and its source (the Coral agent) is
- * private, and only the assessment has open good first issues. Re-read the sources before changing a line: the
+ * KEEP EVERY LINE TRUE. Re-read the sources before changing a line: the
  * coral-agent chart README, the two module READMEs, getzoorik/.github's CONTRIBUTING, SECURITY and CODE_OF_CONDUCT,
  * the zoorikctl README, and the assessment's and kubernetes-scenarios' CONTRIBUTING files.
  */
 
 /** The guides' printed date ("Updated 3 November 2026"), which the sitemap gives them too. */
 export const openSourceUpdated = "3 November 2026";
-
-/** /open-source prints no date: the day its content last changed, for the sitemap. Move it in the PR that changes it. */
-export const openSourceLastUpdated = "3 November 2026";
 
 export type GuideBlock =
   | { readonly kind: "p"; readonly text: string }
@@ -35,8 +30,8 @@ export type GuideBlock =
     };
 
 /**
- * A guide in the docs guide frame (`OsGuidePage`): the three guides here, and the two troubleshooting pages
- * (`troubleshooting.ts`), which add their own product and date.
+ * A guide in the docs guide frame (`OsGuidePage`): the three guides here, and Amoeba's troubleshooting
+ * (`troubleshooting.ts`), which adds its own product and date.
  */
 export interface OpenSourceGuide {
   readonly route: string;
@@ -53,8 +48,6 @@ export interface OpenSourceGuide {
     readonly title: string;
     /** Its address, where links still point at an older heading's; `sectionSlug(title)` when none. */
     readonly id?: string;
-    /** Its chip on a phone, where that is shorter than the heading; the heading when none. */
-    readonly chip?: string;
     readonly blocks: readonly GuideBlock[];
   }[];
   readonly related: readonly { readonly text: string; readonly href: string }[];
@@ -547,203 +540,3 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
     related: [{ text: "Open source", href: "/open-source" }],
   },
 };
-
-/** A project's link; `who` is a screen-reader lead-in where a row names one place twice ("AKS module on GitHub"). */
-export interface ProjectLink {
-  readonly label: string;
-  readonly href: string;
-  readonly who?: string;
-}
-
-/** One Terraform module's links, after its muted name. */
-export interface ProjectLinkGroup {
-  readonly group: string;
-  readonly links: readonly ProjectLink[];
-}
-
-export interface ProjectRow {
-  readonly name: string;
-  readonly line: string;
-  readonly licence: string | null;
-  readonly links: readonly (ProjectLink | ProjectLinkGroup)[];
-}
-
-export const openSourcePage = {
-  meta: {
-    title: "Open source",
-    description:
-      "Zoorik’s open-source projects, all Apache-2.0: the zoorikctl CLI, the free assessment, Terraform modules, test scenarios for kind, and how to contribute.",
-  },
-  hero: {
-    title: "Open source",
-    deck: "Read exactly what our CLI, assessment and Terraform modules do in your cluster and cloud account.",
-  },
-  /** Under the "Published on" strip, the trust sentence as the facts allow it: signing starts at v0.3.0, and PyPI's
-   *  is a publish attestation. Each project row carries its own licence. */
-  trust:
-    "Every zoorikctl release since v0.3.0 is [signed with Sigstore](https://github.com/getzoorik/zoorikctl#install). Each assessment release on PyPI carries a provenance attestation from its GitHub release workflow.",
-  projects: {
-    title: "Projects",
-    /* The Helm chart has no licence and no GitHub link: its source is private and it declares none. The chart and the
-       Terraform modules end on their install guide, as zoorikctl ends on Install. */
-    rows: [
-      {
-        name: "zoorikctl",
-        line: "The CLI that connects a cluster to Coral and sets up its cloud permissions.",
-        licence: "Apache-2.0",
-        links: [
-          {
-            label: "GitHub",
-            href: "https://github.com/getzoorik/zoorikctl",
-          },
-          {
-            label: "Releases",
-            href: "https://github.com/getzoorik/zoorikctl/releases",
-          },
-          {
-            label: "Homebrew",
-            href: "https://github.com/getzoorik/homebrew-tap",
-          },
-          {
-            label: "Scoop",
-            href: "https://github.com/getzoorik/scoop-bucket",
-          },
-          {
-            label: "Install",
-            href: "/coral#install",
-          },
-        ],
-      },
-      {
-        name: "kubernetes-scenarios",
-        line: "Ready-made Kubernetes situations for testing cost optimizers on kind.",
-        licence: "Apache-2.0",
-        links: [
-          {
-            label: "GitHub",
-            href: "https://github.com/getzoorik/kubernetes-scenarios",
-          },
-        ],
-      },
-      {
-        name: "assessment",
-        line: "The free assessment for Kubernetes and block storage.",
-        licence: "Apache-2.0",
-        links: [
-          {
-            label: "GitHub",
-            href: "https://github.com/getzoorik/assessment",
-          },
-          {
-            label: "PyPI",
-            href: "https://pypi.org/project/zoorik/",
-          },
-          {
-            label: "Good first issues",
-            href: "https://github.com/getzoorik/assessment/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
-          },
-        ],
-      },
-      {
-        name: "Terraform modules",
-        line: "Coral’s cloud permissions for AKS and EKS.",
-        licence: "Apache-2.0",
-        links: [
-          {
-            group: "AKS",
-            links: [
-              {
-                label: "GitHub",
-                href: "https://github.com/getzoorik/terraform-azurerm-zoorik-coral",
-                who: "AKS module on ",
-              },
-              {
-                label: "Terraform Registry",
-                href: "https://registry.terraform.io/modules/getzoorik/zoorik-coral/azurerm",
-                who: "AKS module on the ",
-              },
-            ],
-          },
-          {
-            group: "EKS",
-            links: [
-              {
-                label: "GitHub",
-                href: "https://github.com/getzoorik/terraform-aws-zoorik-coral",
-                who: "EKS module on ",
-              },
-              {
-                label: "Terraform Registry",
-                href: "https://registry.terraform.io/modules/getzoorik/zoorik-coral/aws",
-                who: "EKS module on the ",
-              },
-            ],
-          },
-          {
-            label: "Install",
-            href: routes.docsInstallTerraform,
-          },
-        ],
-      },
-      {
-        name: "website",
-        line: "The source of zoorik.com.",
-        licence: "Apache-2.0",
-        links: [
-          {
-            label: "GitHub",
-            href: "https://github.com/getzoorik/website",
-          },
-        ],
-      },
-      {
-        name: "Helm chart",
-        line: "The chart that installs the Coral agent.",
-        licence: null,
-        links: [
-          {
-            label: "Artifact Hub",
-            href: "https://artifacthub.io/packages/helm/zoorik/coral-agent",
-          },
-          {
-            label: "Install",
-            href: routes.docsInstallHelm,
-          },
-        ],
-      },
-    ] as readonly ProjectRow[],
-  },
-  contribute: {
-    title: "Contribute",
-    rows: [
-      {
-        title: "How to contribute",
-        line: "Pick an issue, run a repository and open a pull request.",
-        href: "/docs/contributing",
-      },
-      {
-        title: "Good first issues",
-        line: "Small issues across our repositories that say where to start.",
-        href: "https://github.com/search?q=org%3Agetzoorik+label%3A%22good+first+issue%22+state%3Aopen&type=issues",
-      },
-      {
-        title: "Contributing guide",
-        line: "The rules for every repository that has no guide of its own.",
-        href: "https://github.com/getzoorik/.github/blob/main/CONTRIBUTING.md",
-      },
-      {
-        title: "Code of conduct",
-        line: "The Contributor Covenant, which everyone here follows.",
-        href: "https://github.com/getzoorik/.github/blob/main/CODE_OF_CONDUCT.md",
-      },
-      {
-        title: "Security policy",
-        line: "How to report a vulnerability privately, and what happens next.",
-        href: "https://github.com/getzoorik/.github/blob/main/SECURITY.md",
-      },
-    ] as readonly { readonly title: string; readonly line: string; readonly href: string }[],
-  },
-  /** The foot, muted: what is not open. Never "the parts you run yourself are open source": the agent's source is private. */
-  foot: "Coral’s agent and its optimization engine are not open source. The engine runs as our service.",
-  route: routes.openSource,
-} as const;

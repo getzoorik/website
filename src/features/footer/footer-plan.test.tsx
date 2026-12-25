@@ -4,22 +4,22 @@ import { join } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/amoeba" }));
 
 import { footerColumns } from "@/content/footer";
 import { FooterSection } from "@/features/footer/footer-section";
 
 /**
- * The ten pages the footer drew before they were built (owner, 30 Oct 2026:
- * "just put it there"), built on 31 Oct 2026. Every line the footer draws leads
- * to a page this app builds, and each of the ten sits at the site's root.
+ * Every line the footer draws leads to a page this app builds, and each of the
+ * per-cloud and Works with pages sits at the site's root.
  */
 
-/** Every page.tsx under src/app, as its route. */
+/** Every page.tsx under src/app, as its route: a folder in brackets, `(classic)`, is not part of it. */
 function pageRoutes(dir = "src/app", base = ""): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return pageRoutes(path, `${base}/${name}`);
+    if (statSync(path).isDirectory())
+      return pageRoutes(path, name.startsWith("(") ? base : `${base}/${name}`);
     return name === "page.tsx" ? [base === "" ? "/" : base] : [];
   });
 }
@@ -33,8 +33,7 @@ describe("the footer's per-cloud and Works with pages", () => {
       .flatMap((list) => list.links.map((link) => link.href))
       .filter((href) => href.startsWith("/"));
     for (const href of own) expect(built, href).toContain(href);
-    /* Each product on each cloud, and every Works with line: built, and at the site's root (owner, 29 Oct 2026), the
-       four per-cloud pages at the address of their search (D230). */
+    /* Each product on each cloud, and every Works with line. */
     const ten = [
       ...footerColumns[0]!.links.filter((link) => link.named),
       ...footerColumns.find((list) => list.heading === "Works with")!.links,

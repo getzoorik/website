@@ -19,10 +19,10 @@ import { DocumentPage } from "@/features/documents/document-page";
 import { named } from "@/features/legal/named";
 
 /**
- * `/amoeba-value-lab`: Amoeba on our own Azure lab VMs, the second Value Lab study, drawn with the Coral
- * study's parts in GiB (`case-study-parts.tsx`):
+ * `/amoeba-value-lab`: Amoeba on our own Azure lab VMs, a Value Lab study, drawn with the parts in
+ * `case-study-parts.tsx`:
  *
- *   the hero        the kicker, the headline with its green line, the opening; no download (there is no PDF)
+ *   the hero        the kicker, the headline with its green line, the opening
  *   the result band the date and "Published by Zoorik", the four figures in one line, what Amoeba is
  *   the frame       the six numbered sections, each name beside its text
  *   the closing row for Amoeba
@@ -84,7 +84,6 @@ export function AmoebaStudyPage(): React.JSX.Element {
           caption={felt.caption}
           unit={felt.unit}
           alt={felt.alt}
-          className="cs-hb is-ms"
           rows={felt.stages.map((stage) => ({
             name: stage.name,
             value: stage.p99,
@@ -112,7 +111,7 @@ export function AmoebaStudyPage(): React.JSX.Element {
     ),
     "the-result": (
       <>
-        <Steps {...a.result.pool} className="cs-wf is-3" />
+        <Steps {...a.result.pool} />
         <div className="cs-two">
           <StudyTable
             caption={a.result.table.caption}

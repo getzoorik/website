@@ -1,3 +1,4 @@
+import { routes } from "@/config/site";
 import type { ProductId } from "@/content/products";
 
 /**
@@ -9,11 +10,13 @@ import type { ProductId } from "@/content/products";
  * and no trademark line.
  *
  * 🔴 A STORE THAT DOES NOT LIST A PRODUCT HOLDS `null` FOR IT. Each product's
- * line names only the stores that list it, with no Coral fallback. Both stores
- * list both products. Buttons that name no product (the footer, /about) open
- * Zoorik's own page in each store, where both products are listed; the
+ * line names only the stores that list it, with no Coral fallback. Buttons that
+ * name no product (the footer's) open Zoorik's own page in each store; the
  * structured data claims only the listings that exist. Put each URL here when
  * it is live; nothing else changes.
+ *
+ * AWS shows none of our listings to everyone at the moment, so its button leads
+ * to /marketplaces, which says how to buy there.
  */
 
 export type MarketplaceId = "aws" | "microsoft";
@@ -22,24 +25,18 @@ export interface Marketplace {
   readonly id: MarketplaceId;
   readonly name: string;
   /** Each product's listing, or `null` in a store that does not list it. */
-  readonly listings: { readonly coral: string; readonly amoeba: string | null };
+  readonly listings: { readonly coral: string | null; readonly amoeba: string | null };
   /** Zoorik's own page in the store, which lists every product it sells there. */
   readonly profile: string;
-  /** Where the home hero's line sends a buyer: every Zoorik product in the store, side by side. */
-  readonly catalogue: string;
 }
 
-/** AWS first, as the mock's line reads. */
+/** AWS first. */
 export const marketplaces: readonly Marketplace[] = [
   {
     id: "aws",
     name: "AWS Marketplace",
-    listings: {
-      coral: "https://aws.amazon.com/marketplace/pp/prodview-kx44lqme4vwys",
-      amoeba: "https://aws.amazon.com/marketplace/pp/prodview-u52eig5hqarzy",
-    },
-    profile: "https://aws.amazon.com/marketplace/seller-profile?id=seller-mtaavozrqchlk",
-    catalogue: "https://aws.amazon.com/marketplace/seller-profile?id=seller-mtaavozrqchlk",
+    listings: { coral: null, amoeba: null },
+    profile: routes.marketplaces,
   },
   {
     id: "microsoft",
@@ -50,22 +47,16 @@ export const marketplaces: readonly Marketplace[] = [
     },
     profile:
       "https://marketplace.microsoft.com/en-us/partners/04f64eb0-8878-4f14-9578-bc5d104737e7/overview",
-    catalogue: "https://marketplace.microsoft.com/en-us/search/products?page=1&search=zoorik",
   },
 ];
 
 /** Zoorik's own page in each store, which its structured data lists among its profiles. */
-export const storeProfiles: readonly string[] = marketplaces.map(
-  (marketplace) => marketplace.profile,
-);
+export const storeProfiles: readonly string[] = marketplaces
+  .map((marketplace) => marketplace.profile)
+  .filter((profile) => profile.startsWith("https://"));
 
-/** The line's own words: "Available in" one store "and" the other; the home
- *  hero's line names both products, "Coral and Amoeba are available in". */
-export const marketplaceWords = {
-  lead: "Available in",
-  namedLead: " are available in",
-  join: " and ",
-} as const;
+/** Between the two stores in a product's line. */
+export const marketplaceWords = { join: " and " } as const;
 
 /** The stores that list a product, in the line's order. */
 export function storesListing(product: ProductId): readonly Marketplace[] {

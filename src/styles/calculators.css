@@ -1,4 +1,4 @@
-/* the two calculators (30 Oct 2026), as the mocks' <style id="calculators"> writes them: the form on the white card,
+/* the two calculators (30 Oct 2026), as the mocks' \3c style id="calculators"> writes them: the form on the white card,
    the result on the dark one (Value Lab's Saved so far panel: its kicker, figure and line; the rows are the guides'
    download rows). The cloud and disk type are the Coral guide's segmented switch; region, size and the number fields
    are /events' select and search field.
@@ -24,16 +24,9 @@
 .calc-in:focus-within,.calc-sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .calc-in.is-bad{border-color:var(--crit)}
 .calc-h{margin-top:8px;font-size:var(--fs-small);line-height:1.5;color:var(--muted);text-wrap:pretty}
-.calc-h a,.calc-note a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:3px}
+.calc-h a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:3px}
 .calc-m{margin-top:8px;font-size:var(--fs-small);font-weight:500;line-height:1.5;color:var(--text)}
 .calc-m::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:var(--crit)}
-.calc-more{margin-top:22px;border-top:1px solid var(--line)}
-.calc-more > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 0;font-size:.9375rem;font-weight:500;
-  color:var(--text);cursor:pointer;list-style:none}
-.calc-more > summary::-webkit-details-marker{display:none}
-.calc-more > summary .fq-chev{width:16px;height:16px;color:var(--muted);transition:transform var(--d-fast) var(--ease)}
-.calc-more[open] > summary .fq-chev{transform:rotate(180deg)}
-.calc-more > .calc-f{margin-top:16px}
 .calc-r{color:#fff}
 .calc-k{font-size:var(--fs-small);font-weight:500;color:rgba(255,255,255,.82)}
 .calc-n{margin-top:8px;font-size:1rem;color:rgba(255,255,255,.78)}
@@ -47,9 +40,6 @@
 .calc-rows dt{font-size:.9375rem;line-height:1.4;color:rgba(255,255,255,.78)}
 .calc-rows dd{margin:0;font-size:.9375rem;font-weight:500;line-height:1.4;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
 .calc-rows > .is-note{display:block}
-.calc-note{margin-top:14px;font-size:var(--fs-small);line-height:1.55;color:rgba(255,255,255,.66);text-wrap:pretty}
-.calc-note b{font-weight:600;color:#fff}
-.calc-rows .calc-note{margin:0}
 .calc-stop{margin-top:12px;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.78)}
 .calc-src{margin-top:20px;max-width:none}
 .calc-close{max-width:62ch;margin:0 0 28px;font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:pretty}

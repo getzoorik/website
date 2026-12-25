@@ -23,18 +23,14 @@ export const assessContent = {
   contact: {
     title: "Talk to the builders",
     /** Split around the product names, so a page that belongs to one product
-     *  names only it: "…who build Coral and Amoeba." on home and the docs hub,
-     *  "…who build Coral." on `/coral` and its guide and FAQ. The
+     *  names only it: "…who build Amoeba." on `/amoeba` and its guide and FAQ,
+     *  "…who build Coral and Amoeba." on every page about both. The
      *  names render with `translate="no"`. */
     body: {
       before: "Thirty minutes with the people who build ",
       after: ".",
     },
-    /**
-     * Both products, in the order the sentence names them: Coral, then Amoeba,
-     * as every mock writes it. This sentence is copy: its order is the
-     * mock's, written here, not read from `productOrder`.
-     */
+    /** Both products, in the order the sentence names them. */
     both: ["coral", "amoeba"] as const satisfies readonly ProductId[],
     /** The calendar. Off-site, so it opens in a new tab, says so, and ends on
      *  the external arrow. The same "Book a demo" the bar carries. */

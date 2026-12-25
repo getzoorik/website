@@ -14,15 +14,11 @@ import { DownloadGlyph } from "@/features/documents/document-glyphs";
  * white until it scrolls past it, as on every page. The turning Zoorik mark
  * (`TurningMark`) sits half past its right edge at the utility hero's size.
  *
- * Left: the h1, then on a guide or an FAQ "Choose a product" and the [Coral | Amoeba] switch, then the
- * deck. Right, on the guide and the case study: the download block, aligned to
- * the bottom of the text, stacked under it below 981px. `/docs` and `/privacy`
- * draw the h1 and the deck only. No eyebrow, breadcrumb, date line or second
- * line in the h1, except on the case study, which the mock gives a kicker over
- * its h1 and a second, green line inside it (`.cs-hero`), on a glossary
- * term, whose kicker is its trail back to Learn and the glossary, with no deck
- * under its h1 (`.gl-hero`), and on the works-with pages, whose eyebrow "Works
- * with" stands over the h1 in the home hero's name style (`.hero-ey`).
+ * Left: the h1, then on the guide and the FAQ "Choose a product" and the [Coral | Amoeba] switch, then the
+ * deck. Right, on the guide: the download block, aligned to the bottom of the text, stacked under it below 981px.
+ * No breadcrumb, date line or second line in the h1, except on the case study, which has a kicker over its h1 and a
+ * second, green line inside it (`.cs-hero`), and on a glossary term, whose kicker is its trail back to Learn and the
+ * glossary, with no deck under its h1 (`.gl-hero`).
  */
 
 /** One file in the download block: its label ("PDF") and the registry entry it reads. */
@@ -45,8 +41,6 @@ export interface DocumentHeroProps {
   readonly deck?: ReactNode;
   /** A small line over the h1: the case study's kind, product and date, a glossary term's trail (`.cs-kick`). */
   readonly kicker?: ReactNode;
-  /** The eyebrow over the h1, the home hero's name line (`.hero-ey`, works-with.css): the works-with pages'. */
-  readonly eyebrow?: ReactNode;
   /** A page's own class on the hero, beside `hero doc-hero` (the case study's `cs-hero`). */
   readonly className?: string;
   readonly productSwitch?: HeroSwitch;
@@ -54,8 +48,6 @@ export interface DocumentHeroProps {
   readonly downloads?: readonly HeroDownload[];
   /** Anything else beside the text, in the files' place (Value Lab's "Saved so far"). */
   readonly aside?: ReactNode;
-  /** Buttons under the deck, in the home hero's row (`.hero-cta`): /pricing's assessment and Book a demo. */
-  readonly actions?: ReactNode;
 }
 
 /**
@@ -89,7 +81,7 @@ function ProductSwitch({ menu, current }: HeroSwitch): React.JSX.Element {
  * The download block: one bordered block, one row per file. The facts are read
  * from the file at build ("11 pages · 0.3 MB", a no-break space between each
  * number and its unit); the accessible name carries them whole ("Download the
- * Coral product guide, PDF, 11 pages, 0.3 MB, A4").
+ * Amoeba product guide, PDF, 11 pages, 0.3 MB, A4").
  */
 function DownloadBlock({
   downloads,
@@ -122,21 +114,17 @@ export function DocumentHero({
   title,
   deck,
   kicker,
-  eyebrow,
   className,
   productSwitch,
   downloads = [],
   aside,
-  actions,
 }: DocumentHeroProps): React.JSX.Element {
   const text = (
     <>
       {kicker ? <p className="cs-kick">{kicker}</p> : null}
-      {eyebrow ? <p className="hero-ey">{eyebrow}</p> : null}
       <h1>{title}</h1>
       {productSwitch ? <ProductSwitch {...productSwitch} /> : null}
       {deck ? <p className="doc-deck">{deck}</p> : null}
-      {actions}
     </>
   );
 

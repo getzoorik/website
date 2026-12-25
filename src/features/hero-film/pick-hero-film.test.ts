@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { HeroFilmFormat, HeroFilmId } from "@/features/hero-film/hero-films";
+import type { HeroFilmFormat } from "@/features/hero-film/hero-films";
 import {
   heroFilmCodecs,
   heroFilmFormat,
@@ -10,7 +10,6 @@ import {
 } from "@/features/hero-film/pick-hero-film";
 
 const FOLDER = "https://media.zoorik.com/hero-films/";
-const FILMS: readonly HeroFilmId[] = ["gargantua", "datagrid"];
 const PIXELS = [640, 1170, 1440, 1999, 2000, 2880, 2999, 3000, 3840, 5120];
 
 /** Every browser the pick tells apart: whether it plays AV1, and HEVC. */
@@ -25,13 +24,13 @@ const BROWSERS = [
 const formatOf = (av1: boolean, hevc: boolean): HeroFilmFormat =>
   av1 ? "av1" : hevc ? "hevc" : "h264";
 
-/** The mocks' film script (make_options.py, make_product_pages.py), word for word but for the folder. */
-function mockScript(id: HeroFilmId, px: number, av1: boolean, hevc: boolean) {
+/** The pick, written out: the file names a screen and a browser should get. */
+function expected(px: number, av1: boolean, hevc: boolean) {
   const k = px >= 3000 ? "2160" : px >= 2000 ? "1440" : "1080";
   const c = av1 ? "-av1" : hevc ? "-hevc" : "";
   return {
-    poster: `${FOLDER}hero-${id}-poster-${k}.jpg`,
-    src: `${FOLDER}hero-${id}-${c || k !== "2160" ? k : "1440"}${c}.mp4`,
+    poster: `${FOLDER}hero-datagrid-poster-${k}.jpg`,
+    src: `${FOLDER}hero-datagrid-${c || k !== "2160" ? k : "1440"}${c}.mp4`,
   };
 }
 
@@ -53,7 +52,7 @@ describe("heroFilmSize", () => {
 });
 
 describe("heroFilmFormat", () => {
-  it("asks for AV1, then HEVC, with the mocks' codec strings, and never for H.264", () => {
+  it("asks for AV1, then HEVC, and never for H.264", () => {
     const asked: string[] = [];
     expect(
       heroFilmFormat((type) => {
@@ -79,38 +78,35 @@ describe("heroFilmFormat", () => {
 });
 
 describe("pickHeroFilm", () => {
-  it("picks what the mocks' script picks, at every size, for every browser, for both films", () => {
-    for (const id of FILMS) {
-      for (const px of PIXELS) {
-        for (const [av1, hevc] of BROWSERS) {
-          expect(
-            pickHeroFilm(id, heroFilmSize(px), formatOf(av1, hevc)),
-            `${id} ${px} ${av1} ${hevc}`,
-          ).toEqual(mockScript(id, px, av1, hevc));
-        }
+  it("picks the screen's poster and film, at every size, for every browser", () => {
+    for (const px of PIXELS) {
+      for (const [av1, hevc] of BROWSERS) {
+        expect(pickHeroFilm(heroFilmSize(px), formatOf(av1, hevc)), `${px} ${av1} ${hevc}`).toEqual(
+          expected(px, av1, hevc),
+        );
       }
     }
   });
 
   it("gives a 4K screen the 2160 film in AV1 or HEVC, with its 2160 poster", () => {
-    expect(pickHeroFilm("gargantua", 2160, "av1")).toEqual({
-      poster: `${FOLDER}hero-gargantua-poster-2160.jpg`,
-      src: `${FOLDER}hero-gargantua-2160-av1.mp4`,
+    expect(pickHeroFilm(2160, "av1")).toEqual({
+      poster: `${FOLDER}hero-datagrid-poster-2160.jpg`,
+      src: `${FOLDER}hero-datagrid-2160-av1.mp4`,
     });
-    expect(pickHeroFilm("datagrid", 2160, "hevc").src).toBe(`${FOLDER}hero-datagrid-2160-hevc.mp4`);
+    expect(pickHeroFilm(2160, "hevc").src).toBe(`${FOLDER}hero-datagrid-2160-hevc.mp4`);
   });
 
   it("gives a 4K screen with neither AV1 nor HEVC the 1440 H.264 film, its poster at 4K", () => {
-    expect(pickHeroFilm("gargantua", 2160, "h264")).toEqual({
-      poster: `${FOLDER}hero-gargantua-poster-2160.jpg`,
-      src: `${FOLDER}hero-gargantua-1440.mp4`,
+    expect(pickHeroFilm(2160, "h264")).toEqual({
+      poster: `${FOLDER}hero-datagrid-poster-2160.jpg`,
+      src: `${FOLDER}hero-datagrid-1440.mp4`,
     });
-    expect(pickHeroFilm("datagrid", 2160, "h264").src).toBe(`${FOLDER}hero-datagrid-1440.mp4`);
+    expect(pickHeroFilm(2160, "h264").src).toBe(`${FOLDER}hero-datagrid-1440.mp4`);
   });
 
   it("gives the H.264 film at its own size up to 1440", () => {
-    expect(pickHeroFilm("datagrid", 1440, "h264").src).toBe(`${FOLDER}hero-datagrid-1440.mp4`);
-    expect(pickHeroFilm("gargantua", 1080, "h264").src).toBe(`${FOLDER}hero-gargantua-1080.mp4`);
+    expect(pickHeroFilm(1440, "h264").src).toBe(`${FOLDER}hero-datagrid-1440.mp4`);
+    expect(pickHeroFilm(1080, "h264").src).toBe(`${FOLDER}hero-datagrid-1080.mp4`);
   });
 });
 
@@ -125,10 +121,14 @@ interface Reader {
 }
 
 /** Runs `heroFilmScript` as a page would, on a stand-in for its element; what it set. */
-function runScript(
-  id: HeroFilmId,
-  { screen, inner = 0, dpr = 1, av1 = false, hevc = false, reduced = false }: Reader,
-) {
+function runScript({
+  screen,
+  inner = 0,
+  dpr = 1,
+  av1 = false,
+  hevc = false,
+  reduced = false,
+}: Reader) {
   const video = {
     poster: "",
     src: "",
@@ -152,7 +152,7 @@ function runScript(
     "innerWidth",
     "devicePixelRatio",
     "matchMedia",
-    heroFilmScript(id),
+    heroFilmScript,
   )({ currentScript: { parentNode: video } }, { width: screen }, inner, dpr, (query: string) => ({
     matches: reduced && query === "(prefers-reduced-motion: reduce)",
   }));
@@ -160,31 +160,29 @@ function runScript(
 }
 
 describe("heroFilmScript, the pick inline in the element", () => {
-  it("picks what pickHeroFilm picks, at every size, for every browser, for both films", () => {
-    for (const id of FILMS) {
-      for (const px of PIXELS) {
-        for (const [av1, hevc] of BROWSERS) {
-          const set = runScript(id, { screen: px, av1, hevc });
-          expect({ poster: set.poster, src: set.src }, `${id} ${px} ${av1} ${hevc}`).toEqual(
-            pickHeroFilm(id, heroFilmSize(px), formatOf(av1, hevc)),
-          );
-          expect(set.autoplay).toBe(true);
-          expect(set.played).toBe(1);
-        }
+  it("picks what pickHeroFilm picks, at every size, for every browser", () => {
+    for (const px of PIXELS) {
+      for (const [av1, hevc] of BROWSERS) {
+        const set = runScript({ screen: px, av1, hevc });
+        expect({ poster: set.poster, src: set.src }, `${px} ${av1} ${hevc}`).toEqual(
+          pickHeroFilm(heroFilmSize(px), formatOf(av1, hevc)),
+        );
+        expect(set.autoplay).toBe(true);
+        expect(set.played).toBe(1);
       }
     }
   });
 
   it("measures the larger of the screen and the window, in device pixels", () => {
-    const at = (reader: Reader) => runScript("gargantua", { av1: true, ...reader });
-    expect(at({ screen: 1440, dpr: 2 }).src).toBe(`${FOLDER}hero-gargantua-1440-av1.mp4`);
-    expect(at({ screen: 1280, inner: 2560 }).src).toBe(`${FOLDER}hero-gargantua-1440-av1.mp4`);
-    expect(at({ screen: 1920, dpr: 2 }).src).toBe(`${FOLDER}hero-gargantua-2160-av1.mp4`);
-    expect(at({ screen: 390, dpr: 3 }).poster).toBe(`${FOLDER}hero-gargantua-poster-1080.jpg`);
+    const at = (reader: Reader) => runScript({ av1: true, ...reader });
+    expect(at({ screen: 1440, dpr: 2 }).src).toBe(`${FOLDER}hero-datagrid-1440-av1.mp4`);
+    expect(at({ screen: 1280, inner: 2560 }).src).toBe(`${FOLDER}hero-datagrid-1440-av1.mp4`);
+    expect(at({ screen: 1920, dpr: 2 }).src).toBe(`${FOLDER}hero-datagrid-2160-av1.mp4`);
+    expect(at({ screen: 390, dpr: 3 }).poster).toBe(`${FOLDER}hero-datagrid-poster-1080.jpg`);
   });
 
   it("under reduced motion sets the poster alone and takes autoplay off", () => {
-    const set = runScript("datagrid", { screen: 1440, dpr: 2, av1: true, reduced: true });
+    const set = runScript({ screen: 1440, dpr: 2, av1: true, reduced: true });
     expect(set).toMatchObject({
       poster: `${FOLDER}hero-datagrid-poster-1440.jpg`,
       src: "",

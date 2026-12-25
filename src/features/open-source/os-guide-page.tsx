@@ -1,5 +1,3 @@
-import type { ComponentType } from "react";
-
 import { Arrow } from "@/components/primitives/arrow";
 import { routes } from "@/config/site";
 import { openSourceUpdated, type GuideBlock, type OpenSourceGuide } from "@/content/open-source";
@@ -11,8 +9,8 @@ import { OsCommandWell } from "@/features/open-source/os-command-well";
 import { OsText } from "@/features/open-source/os-text";
 
 /**
- * The guides in the article frame: the three install and contributing guides under /docs and the two
- * troubleshooting pages. Each section's name beside its text, nothing folded.
+ * The guides in the article frame: the three install and contributing guides under /docs and Amoeba's
+ * troubleshooting. Each section's name beside its text, nothing folded.
  * The top line is "Updated 1 November 2026 · Published by Zoorik" (the guide's own date where it has one), then the
  * short answer where there is one. Command
  * wells have "$ " on a command's first line only, and a Copy button; values, YAML and HCL blocks scroll sideways with
@@ -35,22 +33,13 @@ export const sectionSlug = (title: string): string =>
     .slice(0, 7)
     .join("-");
 
-/**
- * One block of a guide's section, as the guides draw it. The works-with pages draw theirs with it too, their text set
- * by `RichText` (their mocks print inline code whole); a guide's is `OsText`, the default.
- */
-export function Block({
-  block,
-  Text = OsText,
-}: {
-  readonly block: GuideBlock;
-  readonly Text?: ComponentType<{ readonly text: string }>;
-}) {
+/** One block of a guide's section. */
+function Block({ block }: { readonly block: GuideBlock }): React.JSX.Element {
   switch (block.kind) {
     case "p":
       return (
         <p>
-          <Text text={block.text} />
+          <OsText text={block.text} />
         </p>
       );
     case "ul":
@@ -58,7 +47,7 @@ export function Block({
         <ul>
           {block.items.map((item) => (
             <li key={item}>
-              <Text text={item} />
+              <OsText text={item} />
             </li>
           ))}
         </ul>
@@ -70,7 +59,7 @@ export function Block({
             <li key={item}>
               <div>
                 <p>
-                  <Text text={item} />
+                  <OsText text={item} />
                 </p>
               </div>
             </li>
@@ -99,7 +88,7 @@ export function Block({
             <tr role="row">
               {block.head.map((label) => (
                 <th scope="col" role="columnheader" key={label}>
-                  <Text text={label} />
+                  <OsText text={label} />
                 </th>
               ))}
             </tr>
@@ -110,7 +99,7 @@ export function Block({
                 {cells.map((cell, index) => (
                   <td role="cell" data-label={block.head[index]} key={index}>
                     <div>
-                      <Text text={cell} />
+                      <OsText text={cell} />
                     </div>
                   </td>
                 ))}
@@ -155,8 +144,8 @@ export function OsGuidePage({
           return {
             id: sectionId,
             title: named(section.title),
-            /* A chip is plain text, as the mocks draw it: a name's span inside a chip loses the space before it. */
-            chip: section.chip ?? section.title,
+            /* A chip is plain text: a name's span inside a chip loses the space before it. */
+            chip: section.title,
             body: section.blocks.map((block, index) => <Block block={block} key={index} />),
           };
         })}

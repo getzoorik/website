@@ -2,10 +2,8 @@
  * The small up-right arrow after a link that leaves the site.
  *
  * It is the eye's half of the new-tab warning; `NewTabHint` is the ear's, and a
- * link that opens a new tab carries both. Two links carry the hint without the
- * arrow, as the mocks draw them: the bar's Book a demo and /design-partners's
- * Book a call. An address in the middle of a sentence has the arrow too (the
- * privacy policy's).
+ * link that opens a new tab carries both. The bar's Book a demo carries the hint
+ * without the arrow.
  *
  * Sized and set on its line by `.ext` in the site system: 12px with 2px of
  * room, `display:inline`, so in plain text it stays beside the word. Inside a

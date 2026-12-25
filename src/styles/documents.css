@@ -81,39 +81,7 @@
 
 /* ── the reading layout: a rail, then one column; one left edge with the hero ── */
 .doc-body{padding-bottom:clamp(56px,6vw,88px)}
-.doc-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:64px;align-items:start}
 .doc-main{min-width:0;max-width:var(--doc-col)}
-.doc-rail{display:none}
-@media (min-width:981px){ .doc-layout{grid-template-columns:var(--doc-rail) minmax(0,var(--doc-col))} .doc-rail{display:block} .doc-toc{display:none} }
-/* the rail scrolls itself when taller than the window, then hands the wheel on to the page */
-.doc-rail{position:sticky;top:104px;max-height:calc(100vh - 128px);overflow:auto;padding:2px 0 2px 2px}
-.doc-rail > p{margin-bottom:12px;font-size:.8125rem;font-weight:500;color:var(--muted)}
-.doc-rail ol,.doc-toc ol{list-style:none;margin:0;padding:0}
-.doc-rail ol a,.doc-rail .rl{display:block;padding:6px 0 6px 14px;border-left:2px solid var(--line-soft);font-size:.875rem;line-height:1.45;color:var(--muted);
-  transition:color var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease)}
-.doc-rail ol a[aria-current="true"]{color:var(--text);border-left-color:var(--accent)}
-@media (hover:hover){.doc-rail ol a:hover{color:var(--text)}}
-.doc-rail a:focus-visible{outline-offset:-2px}
-.doc-rail .doc-top{margin-top:20px}
-/* a section's sub-parts, one step in (/trust's security overview) */
-.doc-rail ol.rl-sub a{padding-left:28px;font-size:.8125rem}
-.doc-toc ol.rl-sub{padding:0 0 0 16px}
-.doc-toc ol.rl-sub a{font-size:.875rem}
-.doc-top svg{transition:transform var(--d-fast) var(--ease)}
-@media (hover:hover){.doc-top:hover svg{transform:translateY(-2px) !important}}
-.doc-top:focus-visible svg{transform:translateY(-2px) !important}
-
-/* under 981px the rail folds into one line at the top of the column */
-.doc-toc{margin-bottom:20px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff}
-.doc-toc > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;cursor:pointer;list-style:none;
-  font-size:.9375rem;font-weight:500;-webkit-tap-highlight-color:transparent}
-.doc-toc > summary::-webkit-details-marker{display:none}
-.doc-toc > summary:focus-visible{outline-offset:-2px;border-radius:var(--r-card)}
-.doc-toc > summary svg{width:16px;height:16px;color:var(--muted);transition:transform var(--d-fast) var(--ease)}
-.doc-toc[open] > summary svg{transform:rotate(180deg)}
-.doc-toc ol{padding:0 16px 8px}
-.doc-toc ol a{display:block;padding:10px 0;border-top:1px solid var(--line-soft);font-size:.9375rem;line-height:1.4;color:var(--text)}
-@media (hover:hover){.doc-toc ol a:hover{color:var(--accent)}}
 
 /* the summary: what the guide says first, as terms and their text */
 .doc-sum{margin:0 0 64px;border-top:1px solid var(--line)}
@@ -130,7 +98,6 @@
   .doc-hero-grid{gap:20px}
   .dl-r{padding-block:12px}
   .as-switch a{padding-block:6px}
-  .doc-toc{margin-bottom:16px}
   .doc-sum dt,.doc-sum dd{font-size:.875rem;line-height:1.55}
   .doc-sum dt,.doc-sum dd,.doc-sum dd > p:first-child{display:inline}
   .doc-sum dt{margin-right:.3em;color:var(--text)}
@@ -138,22 +105,21 @@
 }
 
 /* links in running text (`.pp-short`: the privacy policy's short version, above its prose) */
-.doc-sum a,.doc-prose a,.fq-body a,.doc-call a,.pp-short a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);
+.doc-sum a,.doc-prose a,.fq-body a,.doc-call a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);
   text-underline-offset:3px;transition:text-decoration-color var(--d-fast) var(--ease)}
-@media (hover:hover){.doc-sum a:hover,.doc-prose a:hover,.fq-body a:hover,.doc-call a:hover,.pp-short a:hover{text-decoration-color:var(--accent)}}
+@media (hover:hover){.doc-sum a:hover,.doc-prose a:hover,.fq-body a:hover,.doc-call a:hover{text-decoration-color:var(--accent)}}
 .doc-main [id][tabindex="-1"]:focus{outline:none}
 
 /* ── prose: one measure, one rhythm ── */
 .doc-prose{font-size:1.0625rem;line-height:1.7;color:var(--text);overflow-wrap:break-word}
 .doc-prose > section + section{margin-top:72px}
-.doc-prose section[id],.doc-prose h2,.doc-prose h3,.doc-fold,section.fq-sec[id],.fq-sec h2,.fq{scroll-margin-top:var(--doc-top)}
-.doc-prose h2,.res-head h2{font-size:clamp(1.5rem,1.25rem + .7vw,2rem);font-weight:600;line-height:1.2;letter-spacing:-.022em}
+.doc-prose section[id],.doc-prose h2,.doc-prose h3,section.fq-sec[id],.fq-sec h2,.fq{scroll-margin-top:var(--doc-top)}
+.doc-prose h2{font-size:clamp(1.5rem,1.25rem + .7vw,2rem);font-weight:600;line-height:1.2;letter-spacing:-.022em}
 .doc-prose h3{margin-top:40px;font-size:1.125rem;font-weight:600;line-height:1.35;letter-spacing:-.015em}
 .doc-prose h4,.doc-prose h3.doc-sub{margin-top:28px;font-size:1rem;font-weight:600;letter-spacing:-.006em;line-height:1.5}
 .doc-prose h2 + *,.doc-prose h3 + *,.doc-prose h4 + *{margin-top:12px}
 .doc-prose p{margin-top:16px}
 .doc-prose p,.doc-prose li,.fq-body li,.fq-body p{text-wrap:pretty}
-.doc-prose .doc-lede{margin-top:12px;font-size:1.125rem;line-height:1.6;color:var(--muted)}
 .doc-prose b,.doc-prose strong,.fq-body b{font-weight:600}
 .doc-prose code,.fq-body code,.doc-call code,.doc-sum code{padding:.1em .38em;border:1px solid var(--line-soft);border-radius:var(--r-ctl);background:var(--surface-2);
   font-family:var(--code);font-size:.85em;overflow-wrap:anywhere;font-variant-numeric:normal}
@@ -175,20 +141,6 @@
 .doc-steps > li > div > :first-child{margin-top:0}
 .doc-steps .doc-st{font-weight:600}
 .doc-steps .doc-st + *{margin-top:4px}
-
-/* the long sections: each subsection folds under its own heading (a link or an address that names one opens it) */
-.doc-fold{border-bottom:1px solid var(--line)}
-.doc-prose .doc-fold:not(.doc-fold + .doc-fold){margin-top:32px;border-top:1px solid var(--line)}
-.doc-fold > summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:16px;align-items:start;padding:18px 0;cursor:pointer;list-style:none;
-  -webkit-tap-highlight-color:transparent}
-.doc-fold > summary::-webkit-details-marker{display:none}
-.doc-fold > summary:focus-visible{outline-offset:2px}
-.doc-prose .doc-fold > summary h3{margin:0;transition:color var(--d-fast) var(--ease)}
-@media (hover:hover){.doc-fold > summary:hover h3{color:var(--accent)}}
-.doc-fold > summary .fq-chev{margin-top:calc((1.125rem * 1.35 - 16px) / 2)}
-.doc-fold[open] > summary .fq-chev{transform:rotate(180deg);color:var(--text)}
-.doc-fold-b{padding:0 0 28px}
-.doc-fold-b > :first-child{margin-top:0}
 
 /* the callout: one kind, a wash and a hairline */
 .doc-call{margin-top:24px;padding:20px 22px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:var(--r-card);
@@ -238,7 +190,6 @@
 :where(.doc-well) .as-copy:active{background:rgba(255,255,255,.1);transition-duration:var(--z-press,90ms)}
 .as-well:where(.doc-well) :focus-visible{outline:2px solid var(--accent-dark);outline-offset:-3px}
 .doc-well{margin-top:16px}
-.doc-well-note{margin-top:8px !important;font-size:.875rem;color:var(--muted)}
 /* a one-line command stays one line at every width: it scrolls sideways under a fade, the copy button stays put */
 .as-well:where(.doc-well).is-line pre{line-height:24px;white-space:pre;overflow-wrap:normal;overflow-x:auto;overflow-y:hidden;
   scrollbar-width:none;overscroll-behavior-x:contain}
@@ -280,20 +231,18 @@
 .fq-sec-b > .doc-call{margin-top:0}
 .fq-list{border-top:1px solid var(--line)}
 .doc-call + .fq-list{margin-top:20px}
-.fq-dl,.fq-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+.fq-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
   font-size:.875rem;color:var(--muted)}
-.fq-dl a,.fq-ask a{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text);transition:color var(--d-fast) var(--ease)}
-.fq-dl a svg,.fq-ask a svg{width:14px;height:14px;flex:none;color:var(--accent)}
-.fq-dl small{margin-left:2px;font-size:.8125rem;font-weight:500;color:var(--muted);white-space:nowrap}
-.fq-dl + .fq-ask{margin-top:0;padding-top:16px;border-top:0}
+.fq-ask a{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text);transition:color var(--d-fast) var(--ease)}
+.fq-ask a svg{width:14px;height:14px;flex:none;color:var(--accent)}
 .fq-ask{column-gap:8px}
-@media (hover:hover){.fq-dl a:hover,.fq-ask a:hover{color:var(--accent)}}
+@media (hover:hover){.fq-ask a:hover{color:var(--accent)}}
 @media (min-width:981px){
   .fq-sec{display:grid;grid-template-columns:var(--doc-rail) minmax(0,var(--doc-col));gap:0 64px;align-items:start}
   .fq-sec h2{position:sticky;top:var(--doc-top);padding-right:8px}
   .fq-sec h2 + .fq-sec-b{margin-top:0}
   .fq-sec + .fq-sec{margin-top:64px}
-  .fq-dl,.fq-ask{max-width:var(--doc-col);margin-left:calc(var(--doc-rail) + 64px)}
+  .fq-ask{max-width:var(--doc-col);margin-left:calc(var(--doc-rail) + 64px)}
   .fq-upd{max-width:var(--doc-col);margin-left:calc(var(--doc-rail) + 64px)}
 }
 @media (max-width:980px){
@@ -326,37 +275,6 @@
 
 /* ── the Docs hub: one group per product, doc tiles with their PDFs ──
    The tiles themselves (.dt*) are the site system's; the group h2 shares the document h2's rule above. */
-/* the one-pager has no page to open: its head names it, the PDF row under it downloads it */
-.dt-h{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:14px;min-height:84px;padding:20px 22px;color:var(--text)}
-.res-group + .res-group{margin-top:clamp(48px,5vw,72px)}
-.res-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.res-head .res-mk{width:24px;height:24px;flex:none}
-.res-head p{flex:1 1 auto;min-width:0;font-size:.9375rem;color:var(--muted)}
-.res-head h2 + p{margin-left:4px}
-.res-group .dt-grid{margin-top:24px}
-/* a PDF link keeps its label on one line; in a narrow tile its facts drop under the label */
-.res-group .dt-pdf{container-type:inline-size}
-.res-group .dt-pdf a span{white-space:nowrap}
-@container (max-width:280px){
-  .res-group .dt-pdf a{display:grid;grid-template-columns:14px minmax(0,auto);column-gap:8px;row-gap:0}
-  .res-group .dt-pdf a small{grid-column:2}
-}
-@supports (grid-template-rows:subgrid){
-  @media (min-width:981px){
-    .res-group .dt-grid{grid-template-rows:auto auto}
-    .res-group .dt{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-    .res-group .dt-pdf{margin-top:0;align-content:flex-start}
-  }
-}
-@media (max-width:560px){.res-head p{flex-basis:100%;margin-left:0 !important;order:3}.res-head .alink{margin-left:auto}
-  /* stacked on a phone: the tiles close up a little, so both groups fit in about three screens */
-  .res-group + .res-group{margin-top:40px}
-  .res-group .dt-grid{gap:12px;margin-top:20px}
-  .res-group .dt-pdf{padding-block:10px}}
-
-/* after the two groups, one line to the articles */
-.res-more{margin-top:clamp(40px,4.5vw,64px);padding-top:20px;border-top:1px solid var(--line)}
-@media (max-width:560px){.res-more{margin-top:32px}}
 
 /* ── placeholders: a fact the sources don't give yet (the Amoeba guide and FAQ). "To come: " is the placeholder's own
    text, at 500 (`.ph-k`), and each one carries data-nosnippet, so a search result never quotes it ── */
@@ -367,12 +285,10 @@
 .as-well:where(.doc-well) .ph{color:rgba(255,255,255,.66)}
 
 @media (prefers-reduced-motion:reduce){
-  .dl-r,.doc-rail ol a,.doc-toc > summary svg,.fq > summary h3,.fq-chev,:where(.doc-well) .as-copy,.os-sw button,.doc-top svg,
-  .as-switch a,.fq-chips a,.fq-dl a,.fq-ask a,.doc-fold > summary h3{transition:none}
-  .doc-top:hover svg,.doc-top:focus-visible svg{transform:none !important}
+  .dl-r,.fq > summary h3,.fq-chev,:where(.doc-well) .as-copy,.os-sw button,.as-switch a,.fq-chips a,.fq-ask a{transition:none}
 }
 @media print{
-  .doc-rail,.doc-toc,.fq-chips,.fq-chev{display:none}
+  .fq-chips,.fq-chev{display:none}
   .fq-sec h2{position:static}
   .fq-body{padding-left:32px}
   /* a document prints its text: no fixed bar over every page, no skip link at the foot of each, no
@@ -390,6 +306,3 @@
 /* the Related line: a muted .875rem line after a named guide section */
 .doc-related{margin-top:16px;font-size:.875rem;line-height:1.6;color:var(--muted)}
 .doc-prose .doc-related a,.doc-related a{color:var(--accent)}
-
-/* the hub's Open source group: the code brackets in the accent, in the product marks' slot */
-.res-head .op-mk{color:var(--accent)}

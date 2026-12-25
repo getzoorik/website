@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { readFileSync } from "node:fs";
 
 import { describe, expect, it, vi } from "vitest";
@@ -13,12 +14,20 @@ vi.mock("next/font/google", () => ({
 
 const { metadata: layout } = await import("./layout");
 const pages = {
-  "/": (await import("./page")).metadata,
-  "/assessment": (await import("./assessment/page")).metadata,
-  "/login": (await import("./login/page")).metadata,
-  "/amoeba": (await import("./amoeba/page")).metadata,
-  "/coral": (await import("./coral/page")).metadata,
+  "/": (await import("./(design)/(home)/page")).metadata,
+  "/login": (await import("./(design)/login/page")).metadata,
+  "/amoeba": (await import("./(classic)/amoeba/page")).metadata,
+  "/coral": (await import("./(design)/(pages)/coral/page")).metadata,
 };
+
+/** A picture's size, from a PNG's header or a JPEG's frame marker. */
+function pictureSize(file: Buffer): { width: number; height: number } {
+  if (file.subarray(1, 4).toString("latin1") === "PNG")
+    return { width: file.readUInt32BE(16), height: file.readUInt32BE(20) };
+  let at = 2;
+  while (file[at + 1]! < 0xc0 || file[at + 1]! > 0xc2) at += 2 + file.readUInt16BE(at + 2);
+  return { width: file.readUInt16BE(at + 7), height: file.readUInt16BE(at + 5) };
+}
 
 describe("social cards", () => {
   it("keeps the layout's card free of anything one page owns", () => {
@@ -30,7 +39,7 @@ describe("social cards", () => {
   it("gives every page its own og:url, title and description, on the shared base", () => {
     for (const [path, page] of Object.entries(pages)) {
       const og = page.openGraph as Record<string, unknown>;
-      /* the home page draws its og:url itself, with the slash (page.test.tsx) */
+      /* the home page draws its og:url itself, with the slash (src/design/pages.test.tsx) */
       expect(og.url, path).toBe(path === "/" ? undefined : path);
       expect(og.title, path).toBeTruthy();
       expect(og.description, path).toBeTruthy();
@@ -41,7 +50,7 @@ describe("social cards", () => {
   it("cards the home page with its title and its description", () => {
     /* The card repeats the page's head. */
     const home = pages["/"].openGraph as Record<string, unknown>;
-    expect(home.title).toBe("Zoorik | Kubernetes and block storage optimization");
+    expect(home.title).toBe("Zoorik | Unified Kubernetes Infrastructure Optimization");
     expect(home.description).toBe(pages["/"].description);
   });
 
@@ -52,9 +61,9 @@ describe("social cards", () => {
     expect(amoeba.description).toBe(
       "Amoeba rightsizes Azure managed disks and Amazon EBS volumes on Windows and Linux VMs to your data, autonomously and without any downtime.",
     );
-    expect(coral.title).toBe("Coral: Kubernetes optimization | Zoorik");
+    expect(coral.title).toBe("How Zoorik works: Kubernetes optimization | Zoorik");
     expect(coral.description).toBe(
-      "Coral rebalances pod requests and removes spare nodes on AKS and EKS to reduce Kubernetes cost, autonomously and without any downtime.",
+      "Connect an AKS or EKS cluster once. From then on Zoorik reduces its cost and keeps it secure, autonomously without downtime.",
     );
     /* No page of its own: the X card is the layout's, filled from openGraph. */
     expect(pages["/amoeba"]).not.toHaveProperty("twitter");
@@ -68,12 +77,10 @@ describe("social cards", () => {
       ...Object.values(pageCards),
       ...learnArticles.map(articleCard),
     ]) {
-      const png = readFileSync(`public${image.url}`);
-      expect(png.subarray(1, 4).toString("latin1"), image.url).toBe("PNG");
-      expect(png.readUInt32BE(16), image.url).toBe(1200);
-      expect(png.readUInt32BE(20), image.url).toBe(630);
+      const file = readFileSync(`public${image.url}`);
+      expect(pictureSize(file), image.url).toEqual({ width: 1200, height: 630 });
       /* the size of a card platforms fetch quickly */
-      expect(png.length, image.url).toBeLessThan(200 * 1024);
+      expect(file.length, image.url).toBeLessThan(200 * 1024);
       expect(image.alt, image.url).toBeTruthy();
     }
   });
@@ -86,19 +93,20 @@ describe("social cards", () => {
     /* An article drawn no card of its own yet shows the /learn card. */
     expect(cardFor("/learn/no-card-yet")).toBe(pageCards["/learn"]);
     for (const [path, card] of Object.entries(pageCards)) {
-      expect(card.url, path).toMatch(/^\/og\/pages\/[a-z0-9-]+\.png$/);
+      expect(card.url, path).toMatch(/^\/og\/pages\/([a-z0-9-]+\.png|zoorik-[a-z0-9-]+\.jpg)$/);
       expect(card.alt, path).toMatch(/^Zoorik\. .+[.?!]$/);
     }
   });
 
   it("puts a page's own card on it, and the brand card on the home page", () => {
     /* A new card, a new name: platforms cache cards by URL. */
-    expect(socialImage.url).toBe("/og/zoorik-reduce-cloud-cost-autonomously-1200x630.png");
-    expect(socialImage.alt).toBe("Zoorik. Reduce cloud cost, autonomously.");
+    expect(socialImage.url).toBe(
+      "/og/zoorik-unified-kubernetes-infrastructure-optimization-1200x630.jpg",
+    );
+    expect(socialImage.alt).toBe("Zoorik. Unified Kubernetes Infrastructure Optimization.");
     const cardOf: Record<keyof typeof pages, unknown> = {
       "/": socialImage,
-      "/assessment": pageCards["/assessment"],
-      "/login": pageCards["/login"],
+      "/login": socialImage,
       "/amoeba": pageCards["/amoeba"],
       "/coral": pageCards["/coral"],
     };

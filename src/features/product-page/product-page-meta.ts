@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { pageTitle, routes } from "@/config/site";
 import { pageOpenGraph } from "@/config/social";
-import { productStructuredData } from "@/config/structured-data";
+import { pageStructuredData } from "@/config/structured-data";
 import type { ProductPageContent } from "@/content/product-page";
 
 /**
@@ -10,11 +10,6 @@ import type { ProductPageContent } from "@/content/product-page";
  * content file so the title a search shows, the card a link unfurls into and
  * the JSON-LD all say what the page says.
  */
-
-/** The page's own path: `/amoeba` or `/coral`, from the one route table. */
-export function productPagePath(content: ProductPageContent): "/amoeba" | "/coral" {
-  return routes[content.product];
-}
 
 /**
  * The title goes through the layout's "%s | Zoorik" template; og:title is the
@@ -24,7 +19,7 @@ export function productPagePath(content: ProductPageContent): "/amoeba" | "/cora
  * (`pageCards`, found by its address).
  */
 export function productPageMetadata(content: ProductPageContent): Metadata {
-  const path = productPagePath(content);
+  const path = routes[content.product];
   return {
     title: content.meta.title,
     description: content.meta.description,
@@ -36,7 +31,7 @@ export function productPageMetadata(content: ProductPageContent): Metadata {
   };
 }
 
-/** JSON-LD: the organisation, the site, the page and its trail, then this product's app (`productStructuredData`). */
+/** JSON-LD: the organisation, the site, the page and its trail, then this product's app. */
 export function productPageStructuredData(content: ProductPageContent) {
-  return productStructuredData(content.product);
+  return pageStructuredData(routes[content.product]);
 }

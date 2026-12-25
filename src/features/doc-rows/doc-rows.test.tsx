@@ -2,14 +2,12 @@ import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { DocRelated, DocRow, DocRows, DocUpdated, LinkRow } from "@/features/doc-rows/doc-rows";
+import { DocRelated, DocRow, DocRows, DocUpdated } from "@/features/doc-rows/doc-rows";
 import { DocPlaceholder } from "@/features/documents/doc-placeholder";
-import { DocTable } from "@/features/documents/prose";
 
 /**
- * The numbered rows in groups, the one frame the FAQs, the guides, /terms,
- * /security and /learn share: the three frames' classes, a row's summary, a
- * link row, and the sheet's place. Each page's own test covers its content.
+ * The rows in groups, the one frame the FAQ, the guide and the Learn articles share: the frames' classes, a row's
+ * summary, and the sheet's place. Each page's own test covers its content.
  */
 
 const group = (id: string, rows: React.ReactNode) => ({ id, title: id, chip: id, rows });
@@ -27,7 +25,7 @@ describe("DocRows", () => {
             </DocRow>,
           ),
         ]}
-        end={<p className="fq-dl">Download</p>}
+        end={<p className="fq-ask">Ask</p>}
       />,
     );
     const article = container.querySelector(".sec.doc-body > .wrap > nav.fq-chips + article")!;
@@ -35,7 +33,7 @@ describe("DocRows", () => {
     expect([...article.children].map((child) => child.className)).toEqual([
       "fq-upd",
       "fq-sec",
-      "fq-dl",
+      "fq-ask",
     ]);
     const section = article.querySelector("section#one")!;
     expect(section).toHaveAttribute("aria-labelledby", "one-h");
@@ -44,19 +42,20 @@ describe("DocRows", () => {
     ).not.toBeNull();
   });
 
-  it("draws the rows' frame with gd-main and gd-top, and the closing line in gd-foot", () => {
+  it("draws an article's frame, its open block, its sections and its foot set as prose", () => {
     const { container } = render(
       <DocRows
-        frame="rows"
+        frame="article"
         top={<p>open</p>}
         groups={[group("one", null), group("two", null)]}
-        foot={<p className="ln-foot">foot</p>}
+        foot={<p>foot</p>}
       />,
     );
     const article = container.querySelector("article")!;
-    expect(article.className).toBe("doc-main fq-main gd-main");
-    expect(article.firstElementChild!.className).toBe("fq-upd gd-top");
-    expect(article.lastElementChild!.className).toBe("fq-upd gd-foot");
+    expect(article.className).toBe("doc-main fq-main ar-frame");
+    expect(article.firstElementChild!.className).toBe("fq-upd doc-prose");
+    expect(article.querySelector("section#one > div")!.className).toBe("fq-sec-b doc-prose");
+    expect(article.lastElementChild!.className).toBe("fq-upd ar-foot doc-prose");
     expect(
       [...container.querySelectorAll(".fq-chips a")].map((a) => a.getAttribute("href")),
     ).toEqual(["#one", "#two"]);
@@ -120,22 +119,6 @@ describe("a row", () => {
     expect(summary.querySelector(".fq-n")!.textContent).toBe("07");
     expect(row.querySelector(":scope > .fq-body")!.className).toBe("fq-body doc-prose");
   });
-
-  it("is one link on /learn: numeral, title, line and date, an arrow where the chevron goes", () => {
-    const { container } = render(
-      <LinkRow href="/learn/x" n={3} title="Title" line="Line." updated="Updated 9 October 2026" />,
-    );
-    const row = container.querySelector("a.ln-row")!;
-    expect(row).toHaveAttribute("href", "/learn/x");
-    expect([...row.children].map((child) => child.getAttribute("class"))).toEqual([
-      "fq-n",
-      "ln-rt",
-      "ln-go",
-    ]);
-    expect(
-      [...row.querySelector(".ln-rt")!.children].map((child) => child.tagName.toLowerCase()),
-    ).toEqual(["h3", "span", "span"]);
-  });
 });
 
 describe("the pieces the rows share with the documents kit", () => {
@@ -146,24 +129,10 @@ describe("the pieces the rows share with the documents kit", () => {
     expect(ph.innerHTML).toBe('<span class="ph-k">To come: </span>the console address');
   });
 
-  it("leaves an empty table cell empty, so a stacked nw-tbl hides it", () => {
-    const { container } = render(
-      <DocTable
-        className="nw-tbl"
-        columns={[{ label: "A" }, { label: "B" }]}
-        rows={[["one", null]]}
-      />,
-    );
-    expect(container.querySelector("table")!.className).toBe("doc-tbl nw-tbl");
-    const cells = [...container.querySelectorAll("td")];
-    expect(cells.map((cell) => cell.innerHTML)).toEqual(["<div>one</div>", ""]);
-    expect(cells[1]).toHaveAttribute("data-label", "B");
-  });
-
-  it("loads its sheet after the privacy page's, as the mocks order them", () => {
-    const globals = readFileSync("src/app/globals.css", "utf8");
-    expect(globals.indexOf('"../styles/doc-rows.css"')).toBeGreaterThan(
-      globals.indexOf('"../styles/privacy.css"'),
+  it("loads its sheet after the documents' own", () => {
+    const globals = readFileSync("src/app/(classic)/globals.css", "utf8");
+    expect(globals.indexOf('"../../styles/doc-rows.css"')).toBeGreaterThan(
+      globals.indexOf('"../../styles/documents.css"'),
     );
   });
 });

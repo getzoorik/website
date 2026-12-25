@@ -1,16 +1,8 @@
-import {
-  LOCKUP,
-  MARK_VIEWBOX,
-  SHIELD_MARK,
-  SHIELD_PATH,
-  WORDMARK,
-} from "@/components/brand/mark-geometry";
+import { LOCKUP, SHIELD_MARK, SHIELD_PATH, WORDMARK } from "@/components/brand/mark-geometry";
 
 /**
- * The Zoorik logo, the shield logo (20 Dec 2026): the lockup beside the bar's
- * links, in the footer and on /login (`BrandLogo`), and the mark alone on the
- * free assessment's card in What we offer (`BrandMark`). The numbers live in
- * `mark-geometry.ts`.
+ * The Zoorik logo, the shield logo: the lockup beside the bar's links and in the
+ * footer. The numbers live in `mark-geometry.ts`.
  *
  * ─── ONE COLOUR, AND THE GROUND SETS IT ────────────────────────────────────
  * The shields, the core and the word paint in `currentColor`: navy #050B3D on
@@ -73,21 +65,6 @@ export function BrandLogo(): React.JSX.Element {
           <path key={transform} transform={transform} d={d} />
         ))}
       </g>
-    </svg>
-  );
-}
-
-/** The mark alone, in the box the lockup gives it: its slot sizes it (`.ofx-free-i .zl-mark`). */
-export function BrandMark(): React.JSX.Element {
-  return (
-    <svg
-      className="zl-mark"
-      viewBox={MARK_VIEWBOX}
-      overflow="visible"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <MarkGroups />
     </svg>
   );
 }

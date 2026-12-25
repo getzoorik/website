@@ -5,16 +5,16 @@ import { named } from "@/features/legal/named";
 import { LearnFrame } from "@/features/learn/learn-parts";
 
 /**
- * `/learn/glossary`, in the Learn hub's own parts:
+ * `/learn/glossary`, the glossary's hub:
  *
  *   hero      the link back to /learn over the h1 (`gl-kl`, as on a term: it keeps the kicker's quiet colour), and
  *             its line
  *   groups    Kubernetes, Block storage, FinOps and pricing: each a section head with its count and the words after
  *             it ("17 terms, from requests and limits to AKS and EKS"), then one tile per term, A–Z by the term's name, its h1
- *             over its definition's first sentence (the hub's More from Zoorik tiles, `LinkTile`), two up from 981px
+ *             over its definition's first sentence (`LinkTile`), two up from 981px
  *             (`lr-2`, learn.css)
  *
- * Then the site's closing assessment row, as on every Learn page but /learn. Every tile is a term of the glossary
+ * Then the site's closing assessment row. Every tile is a term of the glossary
  * index (`@/content/learn/glossary`), so a new term file is a new tile with no change here. A server component with
  * no script.
  */

@@ -1,11 +1,11 @@
 "use client";
 
-import { Fragment, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
 /**
- * The calculators' controls, as the mocks draw them: the Coral guide's segmented switch (a radio group, one tab stop,
- * the arrow keys move the choice), /events' select and its search field's frame holding a number with its unit, and
- * the field's message and help lines. Each is one `.calc-f` in the form.
+ * The disk calculator's controls: a segmented switch (a radio group, one tab stop, the arrow keys move the choice), a
+ * select, and a frame holding a number with its unit, the field's message and its help line. Each is one `.calc-f` in
+ * the form.
  */
 
 /** A segmented switch: `role="radiogroup"`, the chosen button `aria-checked` and the one tab stop. */
@@ -68,29 +68,20 @@ export function CalcSwitch<V extends string>({
   );
 }
 
-/** A labelled select: plain options, or options in named groups. */
+/** A labelled select. */
 export function CalcSelect({
   id,
   label,
   value,
-  groups,
+  options,
   onChange,
 }: {
   readonly id: string;
   readonly label: string;
   readonly value: string;
-  readonly groups: readonly {
-    readonly label?: string;
-    readonly options: readonly (readonly [string, string])[];
-  }[];
+  readonly options: readonly (readonly [string, string])[];
   readonly onChange: (value: string) => void;
 }): React.JSX.Element {
-  const options = (list: readonly (readonly [string, string])[]) =>
-    list.map(([option, text]) => (
-      <option value={option} key={option}>
-        {text}
-      </option>
-    ));
   return (
     <div className="calc-f">
       <label className="calc-l" htmlFor={id}>
@@ -102,22 +93,18 @@ export function CalcSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
-        {groups.map((group, index) =>
-          group.label ? (
-            <optgroup label={group.label} key={group.label}>
-              {options(group.options)}
-            </optgroup>
-          ) : (
-            <Fragment key={index}>{options(group.options)}</Fragment>
-          ),
-        )}
+        {options.map(([option, text]) => (
+          <option value={option} key={option}>
+            {text}
+          </option>
+        ))}
       </select>
     </div>
   );
 }
 
 /**
- * A number field in /events' field frame, its unit inside on the right; then its message (shown, with the frame in
+ * A number field, its unit inside on the right; then its message (shown, with the frame in
  * the critical colour, while the field holds a value the calculator can't use), then its help line.
  */
 export function CalcNumber({
@@ -134,9 +121,9 @@ export function CalcNumber({
   readonly label: string;
   readonly unit: string;
   readonly value: string;
-  readonly message?: string | null;
-  readonly help?: ReactNode;
-  /** A field that takes only whole numbers (nodes, max pods, a disk's size): a phone offers digits, no point. */
+  readonly message: string | null;
+  readonly help: ReactNode;
+  /** A field that takes only whole numbers (a disk's size): a phone offers digits, no point. */
   readonly whole?: boolean;
   readonly onChange: (value: string) => void;
 }): React.JSX.Element {
@@ -151,7 +138,7 @@ export function CalcNumber({
           type="number"
           inputMode={whole ? "numeric" : "decimal"}
           value={value}
-          aria-describedby={help ? `${id}-m ${id}-h` : `${id}-m`}
+          aria-describedby={`${id}-m ${id}-h`}
           aria-invalid={message ? true : false}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -162,16 +149,14 @@ export function CalcNumber({
       <p className="calc-m" id={`${id}-m`} hidden={!message}>
         {message ?? ""}
       </p>
-      {help ? (
-        <p className="calc-h" id={`${id}-h`}>
-          {help}
-        </p>
-      ) : null}
+      <p className="calc-h" id={`${id}-h`}>
+        {help}
+      </p>
     </div>
   );
 }
 
-/** One row of a result's list: its name, then its figure (`dd#o-…`, as the mocks name each one). */
+/** One row of a result's list: its name, then its figure (`#o-...`). */
 export function CalcRow({
   id,
   rowId,
@@ -180,9 +165,9 @@ export function CalcRow({
   children,
 }: {
   readonly id: string;
-  /** A row that can give way (the pod memory on EKS, Azure's tier rows): `#<id>-row`. */
+  /** A row that can give way (Azure's tier rows): `#<id>-row`. */
   readonly rowId?: boolean;
-  readonly term: ReactNode;
+  readonly term: string;
   readonly hidden?: boolean;
   readonly children: ReactNode;
 }): React.JSX.Element {

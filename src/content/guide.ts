@@ -1,8 +1,7 @@
 import type { DocumentId } from "@/content/documents";
 
 /**
- * The shape of a product guide's content, shared by `/coral-guide` and
- * `/amoeba-guide` (one template draws both). `Id` is the guide's own list of
+ * The shape of a product guide's content (`/amoeba-guide`). `Id` is the guide's own list of
  * anchors, so a cross-reference can only name a group or a row on its own page.
  *
  * ─── LAID OUT LIKE THE FAQ ─────────────────────────────────────────────────
@@ -42,18 +41,8 @@ export type GuideText<Id extends string> = string | readonly GuideInline<Id>[];
 
 export interface GuideColumn {
   readonly label: string;
-  /** The column's width in the mock. */
+  /** The column's width. */
   readonly width: string;
-}
-
-/** One system under the install's OS switch. */
-export interface GuideOsOption {
-  readonly os: "mac" | "linux" | "windows";
-  /** The button's label, and the system the copy button names. */
-  readonly name: string;
-  readonly prompt: "$ " | "PS> ";
-  /** The command's lines, without prompts: what Copy copies. */
-  readonly lines: readonly string[];
 }
 
 export interface GuideCallout<Id extends string> {
@@ -62,19 +51,10 @@ export interface GuideCallout<Id extends string> {
   readonly body: readonly GuideBlock<Id>[];
 }
 
-/**
- * A numbered item with more under its first line: a list, then a line of its
- * own (the Coral guide's "Custom policies" steps).
- */
-export interface GuideListItem<Id extends string> {
-  readonly text: GuideText<Id>;
-  readonly body: readonly GuideBlock<Id>[];
-}
-
 export type GuideBlock<Id extends string> =
   | { readonly kind: "p"; readonly text: GuideText<Id> }
   | { readonly kind: "ul"; readonly items: readonly GuideText<Id>[] }
-  | { readonly kind: "ol"; readonly items: readonly (GuideText<Id> | GuideListItem<Id>)[] }
+  | { readonly kind: "ol"; readonly items: readonly GuideText<Id>[] }
   /** A group subhead between continuation tables: `h3.doc-sub`, with no id. */
   | { readonly kind: "subhead"; readonly title: string }
   | {
@@ -91,21 +71,8 @@ export type GuideBlock<Id extends string> =
       readonly rows: readonly (readonly GuideText<Id>[])[];
       readonly continuation?: true;
     }
-  /**
-   * A command well with no copy button: connect and disconnect (one line each),
-   * the YAML example, and a line that is still a placeholder (it wraps).
-   */
-  | {
-      readonly kind: "well";
-      /** The command's lines, without prompts. */
-      readonly lines: readonly GuideText<Id>[];
-      readonly prompt?: "$ ";
-      readonly yaml?: true;
-      /** The line under the well. */
-      readonly note?: string;
-    }
-  /** The install: one well under the [macOS | Linux | Windows] switch, with its copy button. */
-  | { readonly kind: "os"; readonly options: readonly GuideOsOption[] };
+  /** A command well with no copy button, each line after its `$ ` prompt. */
+  | { readonly kind: "well"; readonly lines: readonly GuideText<Id>[] };
 
 /** One row: a subsection, opening in place onto its text. */
 export interface GuideRow<Id extends string> {
@@ -132,7 +99,7 @@ export interface GuideContent<Id extends string> {
   readonly hero: {
     readonly title: string;
     readonly deck: string;
-    /** The download block's rows; none while the guide has no PDF. */
+    /** The download block's rows. */
     readonly downloads: readonly { readonly label: string; readonly document: DocumentId }[];
   };
   /** "Updated 9 October 2026": the column's first line. */

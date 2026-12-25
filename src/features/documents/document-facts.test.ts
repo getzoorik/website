@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { documents, publishedDocuments, type DocumentId } from "@/content/documents";
+import { documents, type DocumentId } from "@/content/documents";
 import { documentFacts } from "@/features/documents/document-facts";
 
 /**
@@ -13,7 +13,8 @@ import { documentFacts } from "@/features/documents/document-facts";
  * of at least one page, that its line is the size of the file on disk, and that
  * `public/docs/` and `public/_headers` serve exactly the published documents.
  */
-const published = publishedDocuments.map((document) => document.id);
+const ids = Object.keys(documents) as DocumentId[];
+const published = ids.filter((id) => documents[id].released);
 
 /** The `_headers` rules: a path line followed by indented header lines. */
 function headerRules(): { path: string; lines: string[] }[] {
@@ -39,18 +40,17 @@ describe("the published documents", () => {
     expect(facts.bytes).toBe(statSync(file).size);
     expect(facts.pages).toBeGreaterThan(0);
     expect(facts.paper).toBe("A4");
-    expect(facts.line).toMatch(/^PDF · \d+\u00a0pages? · (\d\.\d\u00a0MB|\d+\u00a0KB) · A4$/);
     expect(facts.short).toMatch(/^\d+\u00a0pages? · (\d\.\d\u00a0MB|\d+\u00a0KB)$/);
     expect(facts.spoken).toMatch(/^PDF, \d+ pages?, (\d\.\d MB|\d+ KB), A4$/);
   });
 
   it("are exactly the files under public/docs/: nothing held, nothing else", () => {
     const files = readdirSync(join(process.cwd(), "public", "docs")).sort();
-    expect(files).toEqual(publishedDocuments.map((document) => document.pdf.slice(6)).sort());
+    expect(files).toEqual(published.map((id) => documents[id].pdf.slice(6)).sort());
   });
 
   it("leave a held document unread: it has no file to read", () => {
-    const held = (Object.keys(documents) as DocumentId[]).filter((id) => !documents[id].released);
+    const held = ids.filter((id) => !documents[id].released);
     for (const id of held) expect(() => documentFacts(id), id).toThrow(/is held/);
   });
 
@@ -72,7 +72,7 @@ describe("the published documents", () => {
     const named = headerRules()
       .map((rule) => rule.path)
       .filter((path) => path.endsWith(".pdf"));
-    expect(named.sort()).toEqual(publishedDocuments.map((document) => document.pdf).sort());
+    expect(named.sort()).toEqual(published.map((id) => documents[id].pdf).sort());
   });
 
   it("send the guide's PDF to the guide, the FAQ's to the FAQ and each one-pager to its product", () => {

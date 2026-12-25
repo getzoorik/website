@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 /* The nav and the footer read the pathname. */
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs" }));
 
-import Contributing from "@/app/docs/contributing/page";
-import InstallCoralWithHelm from "@/app/docs/install-coral-with-helm/page";
-import InstallCoralWithTerraform from "@/app/docs/install-coral-with-terraform/page";
+import Contributing from "@/app/(classic)/docs/contributing/page";
+import InstallCoralWithHelm from "@/app/(classic)/docs/install-coral-with-helm/page";
+import InstallCoralWithTerraform from "@/app/(classic)/docs/install-coral-with-terraform/page";
 
 /**
  * The three guides under /docs: the article frame, the top line, the command

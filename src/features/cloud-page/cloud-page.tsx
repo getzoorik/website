@@ -7,48 +7,38 @@ import { Chips } from "@/components/primitives/chips";
 import { Reveal } from "@/components/primitives/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageStructuredData } from "@/config/structured-data";
-import type { AmoebaCloudPage, CloudPageContent, CoralCloudPage } from "@/content/cloud-pages";
+import type { CloudPageContent } from "@/content/cloud-pages";
 import { AssessSection } from "@/features/assess/assess-section";
 import { UnnumberedRow } from "@/features/doc-rows/doc-rows";
 import { DocumentFolds } from "@/features/documents/document-folds";
-import { LinkTile } from "@/features/documents/link-tile";
 import { DocTable } from "@/features/documents/prose";
 import { richText } from "@/features/documents/rich-text";
 import { FooterSection } from "@/features/footer/footer-section";
 import { HeroPhoto } from "@/features/hero/hero-photo";
-import heroImage from "@/features/hero/hero-racks-graded.webp";
 import { StepCard } from "@/features/how-it-works/how-it-works-section";
 import { sectionSlug } from "@/features/open-source/os-guide-page";
-import { InstallYourWay } from "@/features/product-page/install-your-way";
 import { ReadMore } from "@/features/product-page/read-more";
 
 /**
- * A per-cloud page: `/aks-cost-optimization`, `/eks-cost-optimization`, `/azure-managed-disk-cost-optimization` and
- * `/ebs-cost-optimization` are this template with four contents (`cloud-pages.ts`), TEMPLATES.md's Cloud template as
- * the mocks draw it (`aks-cost-optimization.html`…).
+ * A per-cloud page: `/azure-managed-disk-cost-optimization` and `/ebs-cost-optimization` are this template with two
+ * contents (`cloud-pages.ts`).
  *
  * ─── THE ORDER ─────────────────────────────────────────────────────────────
- * Hero (the product hero's ground: the glow, the turning mark and the racks photo; the footer label as the eyebrow,
- * the search phrase, one line, Estimate your saving and the Runs on chips) → What <product> does on <cloud> (/coral's
- * "What is Coral?" text column alone) → How it works on <cloud> (the page's one band: the product's three cards, one
- * line each) → the guides' sections (the name in the rail, the text in the docs column, framed as /pricing frames its
- * questions): what connect or onboarding sets up, then on Amoeba what the VMs need and the questions → on Coral, Works
- * with (a tile for each works-with page), /coral's Install your way, then the questions → Read more → the closing row.
- * Two white sections in a row share one gap (the site system's `.sec + .sec`).
+ * Hero (the glow, the turning mark and the racks photo; the footer label as the eyebrow, the search phrase, one line,
+ * Estimate your saving and the Runs on chips) → What Amoeba does on <cloud> (/amoeba's "What is Amoeba?" text column
+ * alone) → How it works on <cloud> (the page's one band: three cards, one line each) → the guides' sections (the name
+ * in the rail, the text in the docs column): what onboarding sets up, what the VMs need and the questions → Read more
+ * → the closing row. Two white sections in a row share one gap (the site system's `.sec + .sec`).
  *
  * ─── REUSED, NOT COPIED ────────────────────────────────────────────────────
  * The bar, the turning mark, the photo, the chips, the step cards, the docs table, the question rows and their folds,
- * the doc tiles, Install your way, Read more, the closing row and the footer are the site's own components. This
- * page's sheet (cloud-page.css) holds only what the site's sheets don't: the photo's box, the hero line's wrap, the
- * eyebrow, the About column, the cards' line and the question rows' two rules.
- *
- * ─── LEFT OUT, ON PURPOSE ──────────────────────────────────────────────────
- * No film band, Watch button, badges, offering rows, marketplace line, "Compatible with" row or range card: a step
- * card has no figure, mark or key, and nothing on the page is a figure or a price.
+ * Read more, the closing row and the footer are the site's own components. This page's sheet (cloud-page.css) holds
+ * only what the site's sheets don't: the photo's box, the hero line's wrap, the eyebrow, the About column, the cards'
+ * line and the question rows' two rules.
  *
  * ─── STATIC ────────────────────────────────────────────────────────────────
  * A server component with no request data, so each page is prerendered at build. The islands (the bar, the reveals,
- * the photo's fallback, Install your way's switch and copy, the folds) hydrate on top.
+ * the photo's fallback, the folds) hydrate on top.
  */
 
 /** The hero: the ground, the eyebrow over the h1, the line, one button, then the Runs on chips. */
@@ -57,12 +47,7 @@ function CloudHero({ content }: { readonly content: CloudPageContent }): React.J
   return (
     <header className="hero pp-hero cl-hero" id="top">
       <TurningMark />
-      <HeroPhoto
-        src={heroImage.src}
-        className="hero-photo"
-        width={heroImage.width}
-        height={heroImage.height}
-      />
+      <HeroPhoto />
       <div className="wrap hero-in">
         <p className="hero-ey">{richText(hero.eyebrow)}</p>
         <h1>{hero.title}</h1>
@@ -80,7 +65,7 @@ function CloudHero({ content }: { readonly content: CloudPageContent }): React.J
   );
 }
 
-/** What <product> does on <cloud> (`#about`): /coral's "What is Coral?" column, its paragraphs all in view. */
+/** What Amoeba does on <cloud> (`#about`): /amoeba's "What is Amoeba?" column, its paragraphs all in view. */
 function CloudAbout({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   const { about } = content;
   return (
@@ -99,7 +84,7 @@ function CloudAbout({ content }: { readonly content: CloudPageContent }): React.
   );
 }
 
-/** How it works on <cloud> (`#how`, the band): the product's three cards, each with its one line. */
+/** How it works on <cloud> (`#how`, the band): three cards, each with its one line. */
 function CloudHow({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   const { how } = content;
   return (
@@ -118,17 +103,6 @@ function CloudHow({ content }: { readonly content: CloudPageContent }): React.JS
   );
 }
 
-/** The guides' frame around the sections that follow each other (`.sec.doc-body > .wrap > .doc-main.fq-main`). */
-function DocFrame({ children }: { readonly children: ReactNode }): React.JSX.Element {
-  return (
-    <div className="sec doc-body">
-      <div className="wrap">
-        <article className="doc-main fq-main">{children}</article>
-      </div>
-    </div>
-  );
-}
-
 /** One of the guides' sections: its name in the rail, its text in the docs column. */
 function DocSection({
   id,
@@ -138,7 +112,7 @@ function DocSection({
 }: {
   readonly id: string;
   readonly title: string;
-  /** The question rows: /pricing's (`pr-faq`), and not set as prose. */
+  /** The question rows (`pr-faq`), not set as prose. */
   readonly rows?: boolean;
   readonly children: ReactNode;
 }): React.JSX.Element {
@@ -160,7 +134,7 @@ function List({ items }: { readonly items: readonly string[] }): React.JSX.Eleme
   );
 }
 
-/** What connect (or onboarding) sets up (`#setup`): the docs table, stacked on a phone, then what to know. */
+/** What onboarding sets up (`#setup`): the docs table, stacked on a phone, then what to know. */
 function Setup({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   const { title, table, notes } = content.setup;
   return (
@@ -175,8 +149,8 @@ function Setup({ content }: { readonly content: CloudPageContent }): React.JSX.E
   );
 }
 
-/** What your VMs need (`#needs`, Amoeba): the list, then where the full list is. */
-function Needs({ content }: { readonly content: AmoebaCloudPage }): React.JSX.Element {
+/** What your VMs need (`#needs`): the list, then where the full list is. */
+function Needs({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   const { title, items, after } = content.needs;
   return (
     <DocSection id="needs" title={title}>
@@ -186,7 +160,7 @@ function Needs({ content }: { readonly content: AmoebaCloudPage }): React.JSX.El
   );
 }
 
-/** The questions (`#questions`): /pricing's rows, the FAQ's with no number column, closed; a link to one opens it. */
+/** The questions (`#questions`): the FAQ's rows with no number column, closed; a link to one opens it. */
 function Questions({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   const { title, rows } = content.questions;
   return (
@@ -207,59 +181,6 @@ function Questions({ content }: { readonly content: CloudPageContent }): React.J
   );
 }
 
-/** Works with (`#works-with`, Coral): a tile for each works-with page that applies on this cloud. */
-function WorksWith({ content }: { readonly content: CoralCloudPage }): React.JSX.Element {
-  const { title, tiles } = content.worksWith;
-  return (
-    <section className="sec" id="works-with" aria-labelledby="works-with-h">
-      <div className="wrap">
-        <div className="sec-hrow">
-          <h2 id="works-with-h">{title}</h2>
-        </div>
-        <div className="dt-grid">
-          {tiles.map((tile) => (
-            <LinkTile
-              href={tile.href}
-              title={tile.title}
-              line={richText(tile.line)}
-              key={tile.href}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * The middle of the page. On Coral: the setup in the guides' frame, then Works with and Install your way, then the
- * questions in the frame again. On Amoeba: the setup, what the VMs need and the questions, one after another in one
- * frame, as /security's sections sit in theirs.
- */
-function CloudBody({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
-  if (content.product === "coral") {
-    return (
-      <>
-        <DocFrame>
-          <Setup content={content} />
-        </DocFrame>
-        <WorksWith content={content} />
-        <InstallYourWay cloud={content.cloud} title={content.installTitle} />
-        <DocFrame>
-          <Questions content={content} />
-        </DocFrame>
-      </>
-    );
-  }
-  return (
-    <DocFrame>
-      <Setup content={content} />
-      <Needs content={content} />
-      <Questions content={content} />
-    </DocFrame>
-  );
-}
-
 export function CloudPage({ content }: { readonly content: CloudPageContent }): React.JSX.Element {
   return (
     <>
@@ -272,16 +193,18 @@ export function CloudPage({ content }: { readonly content: CloudPageContent }): 
         <CloudHero content={content} />
         <CloudAbout content={content} />
         <CloudHow content={content} />
-        <CloudBody content={content} />
+        {/* The guides' frame around the sections that follow each other. */}
+        <div className="sec doc-body">
+          <div className="wrap">
+            <article className="doc-main fq-main">
+              <Setup content={content} />
+              <Needs content={content} />
+              <Questions content={content} />
+            </article>
+          </div>
+        </div>
         <ReadMore content={content} />
-        <AssessSection
-          product={content.product}
-          after={
-            content.product === "coral" && content.calculator
-              ? richText(content.calculator)
-              : undefined
-          }
-        />
+        <AssessSection product={content.product} />
       </main>
       <FooterSection />
     </>

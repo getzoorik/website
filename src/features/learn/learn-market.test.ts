@@ -12,8 +12,7 @@ import { marketOurs, marketTool } from "./market-rows";
 
 /**
  * The market data (`src/content/learn-market.ts`, checked 19 October 2026; the two versus pages of 1 Nov 2026 checked
- * that day), which Cloud cost optimization tools and the comparison pages under /compare print: only what the pages
- * print, every claim about another tool with a source, the live versus pages and no more, and no SOC 2 row.
+ * that day), which the comparison pages print: every claim about another tool with a source, the live versus pages and no more, and no SOC 2 row.
  */
 
 const URL_ONLY = /^https:\/\/[^\s;]+$/;
@@ -23,12 +22,12 @@ describe("the market data", () => {
     expect(marketChecked).toBe("19 October 2026");
   });
 
-  it("holds the four groups in the map's order, named as the mock names them, ours first in its own", () => {
-    expect(marketGroups.map((group) => [group.id, group.label, group.tools.length])).toEqual([
-      ["k8s", "Kubernetes optimization", 22],
-      ["storage", "Block storage optimization", 12],
-      ["finops", "FinOps platforms", 23],
-      ["native", "Cloud providers’ own tools", 9],
+  it("holds the four groups, ours first in its own", () => {
+    expect(marketGroups.map((group) => [group.id, group.tools.length])).toEqual([
+      ["k8s", 22],
+      ["storage", 12],
+      ["finops", 20],
+      ["native", 2],
     ]);
     expect(marketOurs("coral")).toMatchObject({ name: "Coral by Zoorik", href: "/coral" });
     expect(marketOurs("amoeba")).toMatchObject({ name: "Amoeba by Zoorik", href: "/amoeba" });

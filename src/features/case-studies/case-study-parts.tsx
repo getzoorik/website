@@ -6,7 +6,6 @@ import {
   type CaseStudyCostStep,
   type CaseStudyDiskCard,
   type CaseStudyIcon,
-  type CaseStudyMachine,
   type CaseStudyStep,
   type CaseStudyText,
 } from "@/content/case-studies";
@@ -15,13 +14,12 @@ import { named } from "@/features/legal/named";
 import { share } from "@/lib/share";
 
 /**
- * What the Value Lab studies share: the Coral study (`case-study-page.tsx`) and the Amoeba study
- * (`amoeba-study-page.tsx`) draw the same parts, in the site's figure style:
+ * The parts the Amoeba study (`amoeba-study-page.tsx`) is drawn with, in the site's figure style:
  *
  *   the result band  the date and "Published by Zoorik", the four figures in one line, what the product is
- *   the frame        /security's (`DocRows`, `frame="article"`): each numbered section's name beside its text
- *   the cards        a machine or a disk as a hairline card: its badge, name, what it is, its squares, its price
- *                    or size, a note; in a row, or as a swap with an arrow between
+ *   the frame        `DocRows`, `frame="article"`: each numbered section's name beside its text
+ *   the cards        a VM or a disk as a hairline card: its badge, name, what it is, its squares, its size, a note; in
+ *                    a row, or as a swap with an arrow between
  *   the steps        a step's head (mark, title, date), then its card with the picture and a pill
  *   the figures      the bars (one per row, the longest at 78% of the track), the steps on one scale, a table, and
  *                    the share removed as a ring
@@ -41,7 +39,7 @@ export function Text({ text }: { readonly text: CaseStudyText }): ReactNode {
   );
 }
 
-/** The PDF's own marks, one stroke icon each. */
+/** The marks, one stroke icon each. */
 const ICON_PATHS: Record<CaseStudyIcon, ReactNode> = {
   node: (
     <>
@@ -64,15 +62,9 @@ const ICON_PATHS: Record<CaseStudyIcon, ReactNode> = {
       <path d="M9 12l2 2 4-4" />
     </>
   ),
-  doc: (
-    <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5M9 13h6M9 17h4" />
-    </>
-  ),
 };
 
-export function Icon({ icon }: { readonly icon: CaseStudyIcon }): React.JSX.Element {
+function Icon({ icon }: { readonly icon: CaseStudyIcon }): React.JSX.Element {
   return (
     <svg
       className="cs-ic"
@@ -89,83 +81,32 @@ export function Icon({ icon }: { readonly icon: CaseStudyIcon }): React.JSX.Elem
   );
 }
 
-/** One card: its badge, its name, what it is, its squares, its price or size, and a note under it. */
-function Card({
-  tone,
-  badge,
-  name,
-  kind,
-  squares,
-  price,
-  note,
-}: {
-  readonly tone: CaseStudyMachine["tone"];
-  readonly badge: string;
-  readonly name: string;
-  readonly kind?: string;
-  readonly squares: ReactNode;
-  readonly price: ReactNode;
-  readonly note?: string;
-}): React.JSX.Element {
+/**
+ * One VM or one disk: its badge, its name, what it is, each disk a run of squares (one per 8 GiB, a run wrapping as a
+ * whole), its size, and a note under it.
+ */
+export function DiskCard({ card }: { readonly card: CaseStudyDiskCard }): React.JSX.Element {
   return (
-    <div className={`cs-mc is-${tone}`}>
-      <span className="cs-badge">{badge}</span>
-      <span className="cs-mn">{name}</span>
-      {kind ? <span className="cs-mk">{named(kind)}</span> : null}
-      {squares}
-      {price ? <span className="cs-mp">{price}</span> : null}
-      {note ? <span className="cs-mnote">{named(note)}</span> : null}
+    <div className={`cs-mc is-${card.tone}`}>
+      <span className="cs-badge">{card.badge}</span>
+      <span className="cs-mn">{card.name}</span>
+      {card.kind ? <span className="cs-mk">{named(card.kind)}</span> : null}
+      {card.disks.length > 0 ? (
+        <span className="cs-cores is-disks" aria-hidden="true">
+          {card.disks.map((gib, disk) => (
+            <span key={disk}>
+              {Array.from({ length: gib / GIB_PER_SQUARE }, (_, square) => (
+                <i key={square} />
+              ))}
+            </span>
+          ))}
+        </span>
+      ) : null}
+      {card.size ? <span className="cs-mp">{card.size}</span> : null}
+      {card.note ? <span className="cs-mnote">{named(card.note)}</span> : null}
     </div>
   );
 }
-
-/** One machine: its CPU as squares, its monthly price. */
-export function Machine({ machine }: { readonly machine: CaseStudyMachine }): React.JSX.Element {
-  return (
-    <Card
-      {...machine}
-      squares={
-        <span className="cs-cores" aria-hidden="true">
-          {Array.from({ length: machine.cpu }, (_, core) => (
-            <i key={core} />
-          ))}
-        </span>
-      }
-      price={
-        <>
-          {machine.price}
-          <small> a month</small>
-        </>
-      }
-    />
-  );
-}
-
-/** One VM or one disk: each disk a run of squares, one square per 8 GiB, a run wrapping as a whole; its size. */
-export function DiskCard({ card }: { readonly card: CaseStudyDiskCard }): React.JSX.Element {
-  return (
-    <Card
-      {...card}
-      squares={
-        card.disks.length > 0 ? (
-          <span className="cs-cores is-disks" aria-hidden="true">
-            {card.disks.map((gib, disk) => (
-              <span key={disk}>
-                {Array.from({ length: gib / GIB_PER_SQUARE }, (_, square) => (
-                  <i key={square} />
-                ))}
-              </span>
-            ))}
-          </span>
-        ) : null
-      }
-      price={card.size}
-    />
-  );
-}
-
-/** A picture's words for a screen reader: one image, its label. None leaves the cards as they are. */
-const picture = (label?: string) => (label ? { role: "img", "aria-label": label } : {});
 
 /** Cards side by side: three, or two (`is-2`). */
 export function CardRow({
@@ -174,11 +115,11 @@ export function CardRow({
   children,
 }: {
   readonly className?: string;
-  readonly label?: string;
+  readonly label: string;
   readonly children: ReactNode;
 }): React.JSX.Element {
   return (
-    <div className={className} {...picture(label)}>
+    <div className={className} role="img" aria-label={label}>
       {children}
     </div>
   );
@@ -190,12 +131,12 @@ export function Swap({
   before,
   after,
 }: {
-  readonly label?: string;
+  readonly label: string;
   readonly before: ReactNode;
   readonly after: ReactNode;
 }): React.JSX.Element {
   return (
-    <div className="cs-swap" {...picture(label)}>
+    <div className="cs-swap" role="img" aria-label={label}>
       {before}
       <svg
         viewBox="0 0 24 24"
@@ -309,7 +250,7 @@ export function StudyBand({
   );
 }
 
-/** A study's sections in /security's frame: the number beside each section's name, its text beside it. */
+/** A study's sections in the article frame: the number beside each section's name, its text beside it. */
 export function StudyFrame({
   sections,
   foot,
@@ -318,7 +259,7 @@ export function StudyFrame({
     readonly id: string;
     /** The h2's words: plain, or with the product's name kept out of translation. */
     readonly title: ReactNode;
-    /** The chip on a phone: plain text, as the mocks draw it. */
+    /** The chip on a phone: plain text. */
     readonly chip: string;
     readonly body: ReactNode;
   }[];
@@ -346,28 +287,24 @@ export function StudyFrame({
   );
 }
 
-/** One row of the bars: its name, its share of the track, its figure, and what follows the bar. */
-export interface BarRow {
-  readonly name: string;
-  readonly value: number;
-  readonly label: string;
-  readonly after?: string;
-}
-
 /** Bars, one per row, on one scale: the longest at 78% of the track, its figure after the bar. */
 export function Bars({
   caption,
   unit,
   alt,
-  className = "cs-hb",
   rows,
   up,
 }: {
   readonly caption: string;
   readonly unit: string;
   readonly alt: string;
-  readonly className?: string;
-  readonly rows: readonly BarRow[];
+  /** Each row: its name, its share of the track, its figure, and what follows the bar. */
+  readonly rows: readonly {
+    readonly name: string;
+    readonly value: number;
+    readonly label: string;
+    readonly after: string;
+  }[];
   /** The green line under the bars. */
   readonly up: ReactNode;
 }): React.JSX.Element {
@@ -378,7 +315,7 @@ export function Bars({
         <span>{caption}</span>
         <small>{unit}</small>
       </figcaption>
-      <div className={className} role="img" aria-label={alt}>
+      <div className="cs-hb is-ms" role="img" aria-label={alt}>
         <div>
           {rows.map((row) => (
             <p className="cs-hr" key={row.name}>
@@ -387,7 +324,7 @@ export function Bars({
                 <i style={{ width: `${((row.value / longest) * 78).toFixed(1)}%` }} />
                 <b>{row.label}</b>
               </span>
-              {row.after ? <small>{row.after}</small> : null}
+              <small>{row.after}</small>
             </p>
           ))}
         </div>
@@ -410,7 +347,6 @@ export function Steps({
   alt,
   top,
   steps,
-  className = "cs-wf",
 }: {
   readonly caption: string;
   readonly unit: string;
@@ -418,7 +354,6 @@ export function Steps({
   /** The scale's top: where it started. */
   readonly top: number;
   readonly steps: readonly CaseStudyCostStep[];
-  readonly className?: string;
 }): React.JSX.Element {
   return (
     <figure className="cs-fig">
@@ -426,15 +361,15 @@ export function Steps({
         <span>{caption}</span>
         <small>{unit}</small>
       </figcaption>
-      <div className={className} role="img" aria-label={alt}>
+      <div className="cs-wf is-3" role="img" aria-label={alt}>
         {steps.map((step) => (
           <div className="cs-col" key={step.name}>
             <div className="cs-plot">
               <span
                 className={BAR[step.kind]}
                 style={{
-                  bottom: share(step.from, top, 2),
-                  height: share(step.amount, top, 2),
+                  bottom: share(step.from, top),
+                  height: share(step.amount, top),
                 }}
               >
                 <b>{step.label}</b>
@@ -462,14 +397,14 @@ const CELL: Record<NonNullable<CaseStudyCell["tone"]>, string> = {
  */
 export function StudyTable({
   caption,
-  className = "cs-tb",
+  className,
   measure,
   columns,
   rows,
   cap,
 }: {
   readonly caption: string;
-  readonly className?: string;
+  readonly className: string;
   /** The rows' column, named for a screen reader only; none when `columns` names it. */
   readonly measure?: string;
   readonly columns: readonly string[];

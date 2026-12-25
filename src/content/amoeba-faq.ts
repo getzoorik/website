@@ -4,7 +4,7 @@ import type { FaqSection } from "@/content/faq";
 /**
  * `/amoeba-faq`: every string the page prints: 8 groups ("About Amoeba" first),
  * 30 questions, their short answers, and the two callouts atop their groups.
- * Written at product level (docs PRODUCT-LEVEL-AMOEBA.md): what Amoeba does,
+ * Written at product level: what Amoeba does,
  * none of its internal numbers, the answer first, and each fact in the answer
  * that asks for it. The mock's typography is kept: curly quotes and
  * apostrophes, and a no-break space before a unit.
@@ -13,9 +13,6 @@ import type { FaqSection } from "@/content/faq";
  * else: the draft's technical answers are for Zoorik's own team and never reach
  * this site, nor do its deck, fine print, cards, sources or gaps.
  * `src/app/internal-docs.test.ts` fails if they come back.
- *
- * No fact is still to come. A later one would be a whole bullet carried as a
- * `{ ph }` segment; filling it is replacing that segment with text.
  *
  * ─── THE IDS ARE A CONTRACT ────────────────────────────────────────────────
  * Group and question ids are stored as fixed strings and never derived from

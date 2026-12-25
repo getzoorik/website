@@ -1,5 +1,4 @@
 import { glossaryPath, routes } from "@/config/site";
-import { cardFor, type ShareImage } from "@/config/social";
 
 import { glossaryFiles } from "./glossary.generated";
 import { glossaryGroups, type GlossaryGroupId, type GlossaryTerm } from "./glossary-term";
@@ -33,11 +32,6 @@ export function glossarySlugOf(href: string): string | null {
 /** A term's name: its words before the brackets that hold its other names ("Spot instance"). */
 export const termName = (term: GlossaryTerm): string => term.term.replace(/\s*\(.*\)\s*$/, "");
 
-/** A term's share card: its own where it has one, else the glossary's (`cardFor`). */
-export function termCard(term: GlossaryTerm): ShareImage {
-  return cardFor(termRoute(term));
-}
-
 /**
  * `/learn/glossary`, the hub: every string it prints. Its title goes through the layout's template ("Cloud computing
  * terms: a cloud cost glossary | Zoorik"); its h1 is the title's first words, and the line under it says what the
@@ -65,8 +59,6 @@ export const glossaryPage = {
   crumb: "Glossary",
   /** After a group's count, beside its head: "10 terms", then the group's `about`. */
   count: { one: "term", many: "terms" },
-  /** Its tile's line in /learn's Calculators, glossary and more. */
-  line: "Plain definitions of the terms behind cloud cost.",
   /** Each group's heading on the hub. */
   groups: {
     kubernetes: "Kubernetes terms",

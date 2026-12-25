@@ -24,13 +24,13 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => pathname.current,
 }));
 
-import * as coralRoute from "@/app/cloud-cost-optimization-library/coral-alternatives/page";
-import * as amoebaRoute from "@/app/cloud-cost-optimization-library/amoeba-alternatives/page";
+import * as coralRoute from "@/app/(classic)/cloud-cost-optimization-library/coral-alternatives/page";
+import * as amoebaRoute from "@/app/(classic)/cloud-cost-optimization-library/amoeba-alternatives/page";
 
 import { marketTool } from "./market-rows";
 
 /**
- * The two alternatives pages, under /compare: the hero with the checked day, four questions, then the options, our
+ * The two alternatives pages: the hero with the checked day, four questions, then the options, our
  * product first, every tool from the market data in the page's order, linked to its own page, and the one live versus
  * page per product against a listed tool linked from its tool; then the page's own sections and questions, in the
  * Learn frame (2 Nov 2026). Names are read from the data, never typed here.

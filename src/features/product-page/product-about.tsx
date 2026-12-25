@@ -8,16 +8,14 @@ import { OfferingDrawing } from "@/features/product-page/offering-drawing";
 import { OfferingTour } from "@/features/product-page/offering-tour";
 
 /**
- * What is <product>? (`#about-coral`, `#about-amoeba`), with What <product>
- * does on its right.
+ * What is <product>? (`#about-amoeba`), with What <product> does on its right.
  *
  * Left, the heading asks the question and the lead paragraph says what the
  * product is. The other two (who it is for, what you see with it) sit behind a
  * quiet "More about <product>" (`details.pp-more`): folded, but in the page, for
- * search and for a screen reader (owner, 23 Oct 2026). Each paragraph is set as
+ * search and for a screen reader. Each paragraph is set as
  * an article's text (`Text`), its product names kept out of translation and its
- * links in the prose's own style: /coral links its subject's pillar and the
- * autoscalers it works with, /amoeba the btrfs pool (owner, 1 Nov 2026).
+ * links in the prose's own style.
  *
  * Right (`div.pf-does#what`), the twin heading on the same line, the offering
  * rows and the Runs on chips. Each row is its 88×52 drawing (`OfferingDrawing`),

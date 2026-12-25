@@ -4,26 +4,19 @@ import { KubernetesMark } from "@/components/brand/cloud-marks";
 import type { ProductId } from "@/content/products";
 
 /**
- * The two product marks, drawn wherever the page names a product: the nav,
- * each home block's lockup, the product heroes, the login cards and the
- * assessment's first step.
+ * The two product marks, drawn wherever a page names a product: the nav,
+ * the product hero, the guides' and FAQs' product switch and the Topic pages' cards.
  *
- * Like the cloud marks, each takes the class its surface gives it, because the
- * mock sizes one drawing many ways (`.nav-prod svg`, `.lockup svg`,
- * `.as-mk`). Both are `aria-hidden`: the name is always set in text beside
- * them.
+ * Like the cloud marks, each takes the class its surface gives it. Both are
+ * `aria-hidden`: the name is always set in text beside them.
  */
 
-export interface ProductMarkProps {
+interface ProductMarkProps {
   readonly className?: string;
 }
 
-/**
- * Amoeba: the blue blob, with a white hub and a dark spindle.
- *
- * It replaces the orange and black disk platter everywhere that mark stood.
- */
-export function AmoebaMark({ className }: ProductMarkProps): JSX.Element {
+/** Amoeba: the blue blob, with a white hub and a dark spindle. */
+function AmoebaMark({ className }: ProductMarkProps): JSX.Element {
   return (
     <svg className={className} viewBox="8 7 87 87" aria-hidden="true">
       <path
@@ -44,7 +37,7 @@ export function AmoebaMark({ className }: ProductMarkProps): JSX.Element {
  * rather than `KubernetesMark` used directly, so that the day Coral gets its
  * mark there is one drawing to replace and every surface follows.
  */
-export function CoralMark({ className }: ProductMarkProps): JSX.Element {
+function CoralMark({ className }: ProductMarkProps): JSX.Element {
   return <KubernetesMark className={className} />;
 }
 

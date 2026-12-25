@@ -6,17 +6,17 @@ import { describe, expect, it, vi } from "vitest";
 
 import AwsCostOptimization, {
   metadata as awsCostOptimizationMeta,
-} from "@/app/aws-cost-optimization/page";
+} from "@/app/(classic)/aws-cost-optimization/page";
 import AzureCostOptimization, {
   metadata as azureCostOptimizationMeta,
-} from "@/app/azure-cost-optimization/page";
+} from "@/app/(classic)/azure-cost-optimization/page";
 import { comparePath, keepsHash, navState, routes } from "@/config/site";
 import { pageCards } from "@/config/social";
 import { pageStructuredData } from "@/config/structured-data";
 import { versusPages, versusRoute } from "@/content/learn-compare";
 import { marketGroups } from "@/content/learn-market";
-import { findTerm, glossarySlugOf } from "@/content/learn/glossary";
-import { findArticle, isLiveHref, learnSlugOf } from "@/content/learn/published";
+import { glossarySlugOf } from "@/content/learn/glossary";
+import { isLiveHref, learnSlugOf } from "@/content/learn/published";
 import {
   awsCostOptimizationPage,
   azureCostOptimizationPage,
@@ -435,10 +435,7 @@ describe.each(cases)("%s", (path, c) => {
     expect(own.length).toBeGreaterThan(10);
     for (const href of own) {
       const where = href.split("#")[0]!.split("?")[0]!;
-      const article = learnSlugOf(where);
-      const term = glossarySlugOf(where);
-      if (article) expect(findArticle(article), href).toBeDefined();
-      else if (term) expect(findTerm(term), href).toBeDefined();
+      if (learnSlugOf(where) || glossarySlugOf(where)) expect(isLiveHref(where), href).toBe(true);
       else if (where.startsWith(`${comparePath}/`))
         expect(versusPages.map(versusRoute), href).toContain(where);
       else expect(live.has(where), href).toBe(true);

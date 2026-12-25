@@ -191,15 +191,11 @@ export function formatSize(bytes: number, space = " "): string {
 export const pageCount = (pages: number, space = " ") =>
   `${pages}${space}${pages === 1 ? "page" : "pages"}`;
 
-/** Everything a download line, a facts line or an accessible name needs. */
+/** Everything a download line or its accessible name needs. */
 export interface DocumentFacts {
   readonly pages: number;
   readonly bytes: number;
   readonly paper: string;
-  /** As printed: "PDF · 11 pages · 0.3 MB · A4", with a no-break space inside each figure. */
-  readonly line: string;
-  /** The same with ordinary spaces, for an accessible name. */
-  readonly plain: string;
   /**
    * What the pages print beside a PDF link or on a download tile:
    * "11 pages · 0.3 MB". A no-break space between each number and its unit, so
@@ -221,15 +217,12 @@ export function pdfFacts(bytes: Uint8Array): DocumentFacts {
   const shape = readPdfShape(bytes);
   const paper = paperName(shape.width, shape.height);
   const size = bytes.byteLength;
-  const parts = (space: string) => [pageCount(shape.pages, space), formatSize(size, space), paper];
   return {
     pages: shape.pages,
     bytes: size,
     paper,
-    line: ["PDF", ...parts(NBSP)].join(" · "),
-    plain: ["PDF", ...parts(" ")].join(" · "),
-    /* No format and no paper: the mocks print neither; the accessible name carries both. */
+    /* No format and no paper: the accessible name carries both. */
     short: [pageCount(shape.pages, NBSP), formatSize(size, NBSP)].join(" · "),
-    spoken: ["PDF", ...parts(" ")].join(", "),
+    spoken: ["PDF", pageCount(shape.pages), formatSize(size), paper].join(", "),
   };
 }

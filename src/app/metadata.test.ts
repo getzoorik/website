@@ -1,78 +1,62 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/font/google", () => ({
   Inter: () => ({ variable: "font-inter", className: "font-inter" }),
   IBM_Plex_Mono: () => ({ variable: "font-plex-mono", className: "font-plex-mono" }),
+  Barlow: () => ({ variable: "font-barlow", className: "font-barlow" }),
 }));
 
 const { metadata: layout } = await import("./layout");
-const { metadata: home } = await import("./page");
-const { metadata: assessment } = await import("./assessment/page");
-const { metadata: login, viewport: loginViewport } = await import("./login/page");
-const { metadata: amoeba } = await import("./amoeba/page");
-const { metadata: coral } = await import("./coral/page");
-const { metadata: docs } = await import("./docs/page");
-const { metadata: coralGuide } = await import("./coral-guide/page");
-const { metadata: coralFaq } = await import("./coral-faq/page");
-const { metadata: amoebaFaq } = await import("./amoeba-faq/page");
-const { metadata: privacy } = await import("./privacy/page");
-const { metadata: terms } = await import("./terms/page");
-const { metadata: security } = await import("./security/page");
-const { metadata: learn } = await import("./learn/page");
+const { viewport: designViewport } = await import("./(design)/layout");
+const { viewport: classicViewport } = await import("./(classic)/layout");
+const { metadata: home } = await import("./(design)/(home)/page");
+const { metadata: login } = await import("./(design)/login/page");
+const { metadata: signup } = await import("./(design)/signup/page");
+const { metadata: amoeba } = await import("./(classic)/amoeba/page");
+const { metadata: amoebaFaq } = await import("./(classic)/amoeba-faq/page");
 
+/* The pages of the design are checked against their list in src/design/pages.test.tsx. */
 describe("page metadata", () => {
   it("resolves every relative URL against the canonical origin", () => {
     expect(String(layout.metadataBase)).toBe("https://zoorik.com/");
   });
 
-  it("titles every page through one template, and the home page takes the default", () => {
-    expect(layout.title).toEqual({
-      default: "Zoorik | Kubernetes and block storage optimization",
-      template: "%s | Zoorik",
-    });
-    expect(home).not.toHaveProperty("title");
-    expect(assessment.title).toBe("Cloud cost assessment");
+  it("titles every page through one template, and the home page with the whole title", () => {
+    const title = "Zoorik | Unified Kubernetes Infrastructure Optimization";
+    expect(layout.title).toEqual({ default: title, template: "%s | Zoorik" });
+    expect(home.title).toEqual({ absolute: title });
     expect(login.title).toBe("Sign in");
+    expect(signup.title).toBe("Sign up for free");
     expect(amoeba.title).toBe("Amoeba: Block storage optimization");
-    expect(coral.title).toBe("Coral: Kubernetes optimization");
   });
 
   it("keeps each full title within the 60 characters a search result shows", () => {
     /* "<title> | Zoorik", at most 60. */
-    const { template } = layout.title as { template: string };
-    const full = (title: unknown) => template.replace("%s", String(title));
-    expect(full(amoeba.title)).toBe("Amoeba: Block storage optimization | Zoorik");
-    expect(full(coral.title)).toBe("Coral: Kubernetes optimization | Zoorik");
-    for (const title of [amoeba.title, coral.title, assessment.title])
-      expect(full(title).length).toBeLessThanOrEqual(60);
-    expect((layout.title as { default: string }).default).toHaveLength(50);
+    const { default: whole, template } = layout.title as { default: string; template: string };
+    expect(template.replace("%s", String(amoeba.title)).length).toBeLessThanOrEqual(60);
+    expect(whole).toHaveLength(55);
   });
 
-  it("describes the home page and each product page in its own words, and the right product's", () => {
+  it("describes the home page and Amoeba's in their own words", () => {
     expect(home.description).toBe(
-      "Zoorik: cloud optimization for businesses. Coral rebalances Kubernetes and Amoeba rightsizes block storage on Azure and AWS, without any downtime.",
+      "Zoorik continuously secures and optimizes Kubernetes infrastructure on AKS and EKS, reducing costs and security risks autonomously without downtime.",
     );
     expect(amoeba.description).toBe(
       "Amoeba rightsizes Azure managed disks and Amazon EBS volumes on Windows and Linux VMs to your data, autonomously and without any downtime.",
     );
-    expect(coral.description).toBe(
-      "Coral rebalances pod requests and removes spare nodes on AKS and EKS to reduce Kubernetes cost, autonomously and without any downtime.",
-    );
-    /* Coral is never shown on Windows or Linux. */
-    expect(String(coral.description)).not.toMatch(/Windows|Linux/);
   });
 
   it("puts a canonical on the indexed pages only, never in the layout", () => {
     expect(layout).not.toHaveProperty("alternates");
-    /* the home page draws its canonical itself, with the slash (page.test.tsx) */
+    /* the home page draws its canonical itself, with the slash (src/design/pages.test.tsx) */
     expect(home).not.toHaveProperty("alternates");
-    expect(assessment.alternates).toEqual({ canonical: "/assessment" });
     expect(amoeba.alternates).toEqual({ canonical: "/amoeba" });
-    expect(coral.alternates).toEqual({ canonical: "/coral" });
     expect(amoeba).not.toHaveProperty("robots");
-    expect(coral).not.toHaveProperty("robots");
-    expect(login).not.toHaveProperty("alternates");
-    expect(login.robots).toEqual({ index: false, follow: true });
+    for (const page of [login, signup]) {
+      expect(page).not.toHaveProperty("alternates");
+      expect(page.robots).toEqual({ index: false, follow: true });
+    }
   });
 
   it("lets every indexed page show a large image preview and an uncapped snippet (the layout's robots)", () => {
@@ -84,51 +68,9 @@ describe("page metadata", () => {
     });
   });
 
-  it("paints /login's browser chrome in the panel's ground, not the brand navy", () => {
-    /* The sign-in mock sets #0B0D14, `--ground`; the layout's #070F52 serves every other page. */
-    expect(loginViewport.themeColor).toBe("#0B0D14");
-  });
-});
-
-describe("the documents section's metadata", () => {
-  it("titles, describes and canonicalises /docs in the mock's words", () => {
-    expect(docs.title).toBe("Product docs");
-    expect(docs.description).toBe(
-      "Guides, FAQs, one-pagers, install steps and troubleshooting for Coral (Kubernetes cost optimization) and Amoeba (block storage optimization).",
-    );
-    expect(docs.alternates).toEqual({ canonical: "/docs" });
-    expect(docs).not.toHaveProperty("robots");
-    expect(docs.openGraph).toMatchObject({
-      url: "/docs",
-      title: "Product docs | Zoorik",
-    });
-  });
-
-  /* Each page's title is its own short name, and the layout's template puts " | Zoorik" after it. */
-  it("titles, describes and canonicalises the Coral guide as its mock does", () => {
-    expect(coralGuide.title).toBe("Coral product guide");
-    expect(coralGuide.description).toBe(
-      "Connect AKS or EKS to Coral: what it installs, how it rebalances requests and nodes, what data it sends, and how you stay in control.",
-    );
-    expect(coralGuide.alternates).toEqual({ canonical: "/coral-guide" });
-    expect(coralGuide).not.toHaveProperty("robots");
-    expect(coralGuide.openGraph).toMatchObject({
-      url: "/coral-guide",
-      title: "Coral product guide | Zoorik",
-    });
-  });
-
-  it("titles, describes and canonicalises the Coral FAQ as its mock does", () => {
-    expect(coralFaq.title).toBe("Coral FAQ");
-    expect(coralFaq.description).toBe(
-      "How Coral rebalances requests and nodes on AKS and EKS, keeps workloads safe, and works with HPA, KEDA, Karpenter, NAP and the Cluster Autoscaler.",
-    );
-    expect(coralFaq.alternates).toEqual({ canonical: "/coral-faq" });
-    expect(coralFaq).not.toHaveProperty("robots");
-    expect(coralFaq.openGraph).toMatchObject({
-      url: "/coral-faq",
-      title: "Coral FAQ | Zoorik",
-    });
+  it("paints the browser's chrome in the ground each design opens on", () => {
+    expect(designViewport.themeColor).toBe("#FFFFFF");
+    expect(classicViewport.themeColor).toBe("#070F52");
   });
 
   it("titles, describes and canonicalises the Amoeba FAQ as its mock does", () => {
@@ -141,62 +83,6 @@ describe("the documents section's metadata", () => {
       url: "/amoeba-faq",
       title: "Amoeba FAQ | Zoorik",
       description,
-    });
-  });
-});
-
-describe("the numbered-row pages' metadata", () => {
-  it("titles, describes and canonicalises /terms as its mock does, and indexes it", () => {
-    expect(terms.title).toBe("Terms of use");
-    expect(terms.description).toBe(
-      "The agreement between Zoorik and the organisations that use zoorik.com, Coral and Amoeba: accounts, data, fees, liability and Indian law.",
-    );
-    expect(terms.alternates).toEqual({ canonical: "/terms" });
-    expect(terms).not.toHaveProperty("robots");
-    expect(terms.openGraph).toMatchObject({ url: "/terms", title: "Terms of use | Zoorik" });
-  });
-
-  it("titles, describes and canonicalises /security as its mock does, and indexes it", () => {
-    expect(security.title).toBe("Security");
-    expect(security.description).toBe(
-      "What Coral and Amoeba can change in your cloud, what they send to Zoorik, where we keep it, and how to report a security issue.",
-    );
-    expect(security.alternates).toEqual({ canonical: "/security" });
-    expect(security).not.toHaveProperty("robots");
-    expect(security.openGraph).toMatchObject({
-      url: "/security",
-      title: "Security | Zoorik",
-    });
-  });
-
-  it("titles, describes and canonicalises /learn as its mock does, and indexes it", () => {
-    /* The hub's h1 is "Zoorik Learn"; its title goes through the template like every page's. */
-    expect(learn.title).toBe("Kubernetes, block storage and cloud cost guides");
-    expect(learn.description).toBe(
-      "How-tos and comparisons for AKS and EKS clusters, Azure managed disks, Amazon EBS and cloud cost, each sourced from the official docs.",
-    );
-    expect(learn.alternates).toEqual({ canonical: "/learn" });
-    expect(learn).not.toHaveProperty("robots");
-    expect(learn.openGraph).toMatchObject({
-      url: "/learn",
-      title: "Kubernetes, block storage and cloud cost guides | Zoorik",
-    });
-  });
-});
-
-describe("the privacy policy's metadata", () => {
-  it("titles, describes and canonicalises /privacy, and indexes it", () => {
-    expect(privacy.title).toBe("Privacy policy");
-    expect(privacy.description).toBe(
-      "How Zoorik collects, uses and protects personal data across zoorik.com, Coral and Amoeba.",
-    );
-    expect(privacy.alternates).toEqual({ canonical: "/privacy" });
-    expect(privacy).not.toHaveProperty("robots");
-    expect(privacy.openGraph).toMatchObject({
-      url: "/privacy",
-      title: "Privacy policy | Zoorik",
-      description:
-        "How Zoorik collects, uses and protects personal data across zoorik.com, Coral and Amoeba.",
     });
   });
 });

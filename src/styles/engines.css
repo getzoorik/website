@@ -221,21 +221,6 @@
   @keyframes zSlotLag{ 0%,10%{clip-path:inset(-.3em 0 100% 0)}
                        100%  {clip-path:inset(-.3em 0 -.3em 0)} }
   @keyframes zTypeLag{ 0%,10%{translate:0 var(--z-slot)} 100%{translate:0 0} }
-
-  .rise.set h2 .lm       {animation:zSlot var(--z-line) var(--ease)}
-  .rise.set h2 .lm > span{animation:zType var(--z-line) var(--ease)}
-
-  .rise.set h2 .lm:nth-child(2)       {animation:zSlotLag calc(var(--z-line) + var(--z-step)) var(--ease)}
-  .rise.set h2 .lm:nth-child(2) > span{animation:zTypeLag calc(var(--z-line) + var(--z-step)) var(--ease)}
-}
-/* Fail-closed, in the house pattern. The existing guard covers .step-top,
-   .hw-lead and .hw-leg and all their descendants, so it already reaches all
-   three marks; it does not reach into an h2. PROBE THIS IN BOTH DIRECTIONS
-   before believing it — inject an infinite keyframe onto .lm in a scratch build
-   and confirm getAnimations() reports it with the media condition off and zero
-   with it on. A guard that has never been seen to bite is a comment. */
-@media(prefers-reduced-motion:reduce){
-  .rise h2 .lm, .rise h2 .lm > span{animation:none !important}
 }
 
 

@@ -1,64 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * The prose kit every document is written in (the document mocks), one
- * measure and one rhythm: 17px / 1.7 text, h2, h3 and h4, lists with 5px dots,
- * accent links, inline code, numbered steps, one callout and tables that stack
- * below 640px. A guide's subsections open in place as numbered rows
- * (`DocRow`, in `src/features/doc-rows`). The command wells are `DocCommandWell`
- * and `DocOsWell` (client islands).
- *
- * Plain elements inside `<DocProse>` are already styled: `<p>`, `<ul>`, `<ol>`,
- * `<a>`, `<code>`, `<b>` and `<h3 id>`. The components below are the pieces
- * that carry structure or ARIA of their own.
+ * The pieces of a document's prose that carry structure or ARIA of their own: a subhead, numbered steps, a callout,
+ * inline code and a table that stacks below 640px. Plain elements inside `.doc-prose` (`<p>`, `<ul>`, `<ol>`, `<a>`,
+ * `<code>`, `<b>`, `<h3>`) are styled by the sheet alone.
  */
-
-/**
- * The guide's reading column: every section of a prose document goes inside it.
- * A page with rules of its own adds its class (`/privacy`: `pp-prose`).
- */
-export function DocProse({
-  className,
-  children,
-}: {
-  readonly className?: string;
-  readonly children: ReactNode;
-}): React.JSX.Element {
-  return <div className={className ? `doc-prose ${className}` : "doc-prose"}>{children}</div>;
-}
-
-export interface DocSectionProps {
-  /** The anchor id: the contract for shared links, kept when the heading changes. */
-  readonly id: string;
-  readonly title: string;
-  /** The muted 18px paragraph under the h2. */
-  readonly lede?: ReactNode;
-  /**
-   * Name the section by its heading: the h2 takes `<id>-h` and the section
-   * `aria-labelledby` it, as the privacy mock marks up its fifteen sections. A
-   * named section is a region a screen reader can jump between.
-   */
-  readonly labelled?: boolean;
-  readonly children?: ReactNode;
-}
-
-/** One `<section id>` with its h2 and lede; sections sit 72px apart and land under the bar. */
-export function DocSection({
-  id,
-  title,
-  lede,
-  labelled,
-  children,
-}: DocSectionProps): React.JSX.Element {
-  const headingId = labelled ? `${id}-h` : undefined;
-  return (
-    <section id={id} aria-labelledby={headingId}>
-      <h2 id={headingId}>{title}</h2>
-      {lede ? <p className="doc-lede">{lede}</p> : null}
-      {children}
-    </section>
-  );
-}
 
 /**
  * A group subhead between continuation tables: an h3 drawn at the h4 size
@@ -94,77 +40,34 @@ export function DocSteps({ steps }: { readonly steps: readonly DocStep[] }): Rea
   );
 }
 
-export interface DocCalloutProps {
-  /**
-   * "Review it first", "Good to know", "Stopping Amoeba". None for a callout
-   * that is one sentence to stand out (the privacy policy's "Once a snapshot is
-   * deleted…"): its body is the whole of it.
-   */
-  readonly title?: ReactNode;
-  /**
-   * A legal page's callout inside a numbered row (`pp-call`, /terms and
-   * /security): the privacy sheet's margins, where `.pp-prose` cannot reach it.
-   */
-  readonly legal?: boolean;
-  readonly children: ReactNode;
-}
-
 /**
  * A callout: an `<aside>` inside its section, so it is not a page landmark.
  * One kind: an accent wash and a hairline, the title a plain
  * line of text with no glyph. A title is one run of text in a block, so a name
  * in it (`<span translate="no">`) spaces like any other word.
  */
-export function DocCallout({ title, legal, children }: DocCalloutProps): React.JSX.Element {
+export function DocCallout({
+  title,
+  children,
+}: {
+  readonly title: ReactNode;
+  readonly children: ReactNode;
+}): React.JSX.Element {
   return (
-    <aside className={legal ? "doc-call pp-call" : "doc-call"}>
-      {title ? <p className="doc-call-t">{title}</p> : null}
+    <aside className="doc-call">
+      <p className="doc-call-t">{title}</p>
       {children}
     </aside>
   );
 }
 
-/** A command-line flag: two hyphens, then a word that may hold more hyphens. */
-const FLAG = /(--[a-z][\w-]*)/;
-
-/**
- * Inline code whose command-line flags stay whole: each flag sits in a
- * `.nb` span that does not wrap, as the mocks mark them. Chrome may break
- * a line after any hyphen, so on a phone "--now" read "--" at the end of one
- * line and "now" on the next, and "--anonymize-clusters" read "-" then
- * "-anonymize-clusters". The spaces between words still wrap, and copying the
- * code still yields the plain text.
- */
-export function DocCode({
-  children,
-  breaks,
-}: {
-  readonly children: string;
-  /** The guides' wider rule (`codeBreaks`) in place of the flags alone. */
-  readonly breaks?: boolean;
-}): React.JSX.Element {
-  if (breaks) return <code>{codeBreaks(children)}</code>;
-  /* A capturing split: the flags land at the odd indexes. */
-  const parts = children.split(FLAG);
-  return (
-    <code>
-      {parts.length === 1
-        ? children
-        : parts.map((part, index) =>
-            index % 2 === 1 ? (
-              <span className="nb" key={index}>
-                {part}
-              </span>
-            ) : (
-              <Fragment key={index}>{part}</Fragment>
-            ),
-          )}
-    </code>
-  );
-}
-
 /** After a dot or a slash that a word character follows: where a long name may part. */
 const NAME_JOINT = /(?<=[/.])(?=\w)/;
+
+/** Inline code in a guide or an FAQ, with `codeBreaks`' break points. */
+export function DocCode({ children }: { readonly children: string }): React.JSX.Element {
+  return <code>{codeBreaks(children)}</code>;
+}
 
 /**
  * A guide's inline code, broken where it may part and held where it may not:
@@ -194,21 +97,15 @@ export function codeBreaks(text: string): ReactNode {
 
 export interface DocTableColumn {
   readonly label: string;
-  /** The header as it is drawn, where it keeps a name out of translation; `label` when none. */
-  readonly head?: ReactNode;
-  /** The PDF's column width, e.g. "24%". */
+  /** The column's width, e.g. "24%". */
   readonly width?: string;
 }
 
 export interface DocTableProps {
   readonly columns: readonly DocTableColumn[];
-  /**
-   * One array of cells per row, in column order. The first cell is the row's
-   * title. `null` is a cell left empty: it draws nothing, so a table marked
-   * `nw-tbl` hides it, label and all, when it stacks.
-   */
+  /** One array of cells per row, in column order. The first cell is the row's title. */
   readonly rows: readonly (readonly ReactNode[])[];
-  /** A page's own class beside `doc-tbl`: /security's `nw-tbl`. */
+  /** A page's own class beside `doc-tbl`: `nw-tbl`. */
   readonly className?: string;
   /**
    * A continuation table: its header is visually hidden (still read), because
@@ -232,9 +129,8 @@ export interface DocTableProps {
  * element and every run of text between them is a grid item of its own. A cell
  * that reads "Hosts <span>Coral</span> and <span>Amoeba</span>…" would be
  * dealt out across the label column and the content column, one fragment per
- * row (the privacy mock does exactly that at 390). One wrapper is one item, so
- * the content stays one block beside its label at every width; it changes
- * nothing in a table-cell.
+ * row. One wrapper is one item, so the content stays one block beside its label
+ * at every width; it changes nothing in a table-cell.
  */
 export function DocTable({
   columns,
@@ -256,7 +152,7 @@ export function DocTable({
         <tr role="row">
           {columns.map((column) => (
             <th scope="col" role="columnheader" key={column.label}>
-              {column.head ?? column.label}
+              {column.label}
             </th>
           ))}
         </tr>
@@ -266,7 +162,7 @@ export function DocTable({
           <tr role="row" key={row}>
             {cells.map((cell, index) => (
               <td role="cell" data-label={columns[index]?.label} key={index}>
-                {cell === null ? null : <div>{cell}</div>}
+                <div>{cell}</div>
               </td>
             ))}
           </tr>

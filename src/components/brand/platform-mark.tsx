@@ -4,14 +4,10 @@ import { AwsMark, AzureMark, LinuxMark, WindowsMark } from "@/components/brand/c
 import type { Platform } from "@/content/products";
 
 /**
- * A platform's mark as it sits in a chip: the "Runs on" chips, the clouds on a
- * login card.
- *
- * The mock gives the marks the same classes in all of those places — none on
- * Azure or Windows, `aws` on the smile, `tux` on the penguin — and each
- * surface's own sheet sizes and inks them from there (`.chip svg.aws`,
- * `.login .az .tux`). So the classes are fixed here, and a surface that frames
- * a mark differently draws it from `cloud-marks` itself.
+ * A platform's mark as it sits in a "Runs on" chip: no class on Azure or
+ * Windows, `aws` on the smile, `tux` on the penguin, which the sheet sizes and
+ * inks from there (`.chip svg.aws`). A surface that frames a mark differently
+ * draws it from `cloud-marks` itself.
  */
 export interface PlatformMarkProps {
   readonly platform: Platform;
@@ -25,7 +21,6 @@ export function PlatformMark({ platform, idSuffix }: PlatformMarkProps): JSX.Ele
     case "aks":
       return <AzureMark idSuffix={idSuffix} />;
     case "aws":
-    case "eks":
       return <AwsMark className="aws" />;
     case "windows":
       return <WindowsMark />;

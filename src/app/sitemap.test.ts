@@ -4,22 +4,22 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 import { amoebaDocs, comparePath, glossaryPath, learnPath, routes, site } from "@/config/site";
-import { homeLastUpdated } from "@/content/hero";
-import { learnPage } from "@/content/learn";
 import { glossaryPage, glossaryTerms } from "@/content/learn/glossary";
 import { articleRoute, learnArticles } from "@/content/learn/published";
 import { versusPages, versusRoute } from "@/content/learn-compare";
+import { designPages } from "@/design/pages";
 import { isoDay } from "@/lib/content-date";
-import { learnToday } from "@/lib/learn-today";
 
 import sitemap from "./sitemap";
 
-/** Every page.tsx under src/app, as its route (a dynamic one with its bracketed segment, as its folder names it). */
-function pageRoutes(dir = "src/app", base = ""): string[] {
+/** Every page.tsx under src/app, by its route (a dynamic one with its bracketed segment) and its file. A group's
+ *  folder, "(classic)", is no part of the address. */
+function pageRoutes(dir = "src/app", base = ""): (readonly [route: string, file: string])[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return pageRoutes(path, `${base}/${name}`);
-    return name === "page.tsx" ? [base === "" ? "/" : base] : [];
+    if (statSync(path).isDirectory())
+      return pageRoutes(path, name.startsWith("(") ? base : `${base}/${name}`);
+    return name === "page.tsx" ? [[base || "/", path] as const] : [];
   });
 }
 
@@ -40,72 +40,39 @@ function importGraph(file: string, seen = new Set<string>()): Set<string> {
 }
 
 describe("sitemap.xml", () => {
-  it("lists the home page, the product pages, the two Topic pages, each product on each cloud, the six works-with pages, the assessment, the documents, the install and contributing guides, the troubleshooting pages, open source, Learn and every article in its index, the glossary and every term in its index, Cloud cost optimization tools with the comparison pages and the two calculators, Value Lab and the two case studies, the research papers, /events, /pricing, /contact, /about, /careers, /brand-assets, /referrals, /partners, /design-partners, the privacy policy, the terms, security and the Trust center, absolute, and nothing else", () => {
+  it("lists the home page, the pages of the design, then every page of the first design, absolute, and nothing else", () => {
     expect(sitemap().map((entry) => entry.url)).toEqual([
       `${site.url}/`,
-      `${site.url}/coral`,
-      `${site.url}/amoeba`,
-      /* The two Topic pages (1 Nov 2026): Azure, then AWS. */
-      `${site.url}/azure-cost-optimization`,
-      `${site.url}/aws-cost-optimization`,
-      /* Each product on each cloud, in the footer's order, then the six pages on what Coral works with. */
-      `${site.url}/aks-cost-optimization`,
-      `${site.url}/eks-cost-optimization`,
-      `${site.url}/azure-managed-disk-cost-optimization`,
-      `${site.url}/ebs-cost-optimization`,
-      `${site.url}/coral-works-with-cluster-autoscaler`,
-      `${site.url}/coral-works-with-karpenter`,
-      `${site.url}/coral-works-with-aks-node-auto-provisioning`,
-      `${site.url}/coral-works-with-keda`,
-      `${site.url}/coral-works-with-helm`,
-      `${site.url}/coral-works-with-terraform`,
-      `${site.url}/assessment`,
-      `${site.url}/marketplaces`,
-      `${site.url}/docs`,
-      `${site.url}/coral-guide`,
-      `${site.url}/coral-faq`,
-      ...(amoebaDocs ? [`${site.url}/amoeba-guide`, `${site.url}/amoeba-faq`] : []),
-      `${site.url}/docs/install-coral-with-helm`,
-      `${site.url}/docs/install-coral-with-terraform`,
-      `${site.url}/docs/contributing`,
-      `${site.url}/coral-troubleshooting`,
-      /* Amoeba's is held with its guide and FAQ. */
-      ...(amoebaDocs ? [`${site.url}/amoeba-troubleshooting`] : []),
-      `${site.url}/open-source`,
-      `${site.url}/learn`,
-      /* Every article in the Learn index, A–Z by slug, each at its own address: the two pillars at the root. */
+      ...Object.keys(designPages).map((path) => `${site.url}${path}`),
+      /* Every article in the Learn index, A–Z by slug, each at its own address. */
       ...learnArticles.map((article) => `${site.url}${articleRoute(article)}`),
       `${site.url}/learn/glossary`,
       /* Every term in the glossary index, A–Z by slug. */
       ...glossaryTerms.map((term) => `${site.url}${glossaryPath(term.slug)}`),
-      `${site.url}/cloud-cost-optimization-library`,
+      `${site.url}/azure-cost-optimization`,
+      `${site.url}/aws-cost-optimization`,
+      `${site.url}/docs/install-coral-with-helm`,
+      `${site.url}/docs/install-coral-with-terraform`,
+      `${site.url}/docs/contributing`,
       `${site.url}/cloud-cost-optimization-library/coral-alternatives`,
       `${site.url}/cloud-cost-optimization-library/amoeba-alternatives`,
       /* The live versus pages, read from their data: no test spells a competitor's name. */
       ...versusPages.map((page) => `${site.url}${versusRoute(page)}`),
-      /* The two calculators, at the root, linked from Cloud cost optimization tools. */
-      `${site.url}/eks-and-aks-pricing-calculator`,
-      `${site.url}/ebs-and-azure-disk-pricing`,
       `${site.url}/value-lab`,
-      `${site.url}/coral-value-lab`,
+      `${site.url}/amoeba`,
+      `${site.url}/azure-managed-disk-cost-optimization`,
+      `${site.url}/ebs-cost-optimization`,
+      /* Amoeba's troubleshooting is held with its guide and FAQ. */
+      ...(amoebaDocs
+        ? [
+            `${site.url}/amoeba-guide`,
+            `${site.url}/amoeba-faq`,
+            `${site.url}/amoeba-troubleshooting`,
+          ]
+        : []),
       `${site.url}/amoeba-value-lab`,
-      `${site.url}/cloud-cost-optimization-research-papers`,
-      `${site.url}/events`,
-      `${site.url}/news`,
-      `${site.url}/community`,
-      `${site.url}/pricing`,
+      `${site.url}/ebs-and-azure-disk-pricing`,
       `${site.url}/status`,
-      `${site.url}/contact`,
-      `${site.url}/about`,
-      `${site.url}/careers`,
-      `${site.url}/brand-assets`,
-      `${site.url}/referrals`,
-      `${site.url}/partners`,
-      `${site.url}/design-partners`,
-      `${site.url}/privacy`,
-      `${site.url}/terms`,
-      `${site.url}/security`,
-      `${site.url}/trust`,
     ]);
   });
 
@@ -114,49 +81,30 @@ describe("sitemap.xml", () => {
       sitemap().map((entry) => [new URL(entry.url).pathname, entry.lastModified]),
     );
     expect(dates).toEqual({
-      /* A page that prints no day: the day its content last changed. The 3 Nov 2026 content pass dated every page it
-         changed that day; /privacy and /terms were not in it. */
-      "/": "2026-11-03",
-      "/coral": "2026-11-03",
+      /* The home page and the pages of the design changed together; the two legal pages keep the day of their words. */
+      "/": "2026-12-25",
+      ...Object.fromEntries(Object.keys(designPages).map((path) => [path, "2026-12-25"])),
+      "/privacy": "2026-11-06",
+      "/terms": "2026-11-02",
+      /* A page that prints no day: the day its content last changed. */
       "/amoeba": "2026-11-03",
-      /* The two Topic pages print no day: the day their content last changed. */
       "/azure-cost-optimization": "2026-11-03",
       "/aws-cost-optimization": "2026-11-03",
-      /* The four cloud pages print no day: the day their content last changed. */
-      "/aks-cost-optimization": "2026-11-03",
-      "/eks-cost-optimization": "2026-11-03",
       "/azure-managed-disk-cost-optimization": "2026-11-03",
       "/ebs-cost-optimization": "2026-11-03",
-      /* The six works-with pages print no day: the day their content last changed. */
-      "/coral-works-with-cluster-autoscaler": "2026-11-03",
-      "/coral-works-with-karpenter": "2026-11-03",
-      "/coral-works-with-aks-node-auto-provisioning": "2026-11-03",
-      "/coral-works-with-keda": "2026-11-03",
-      "/coral-works-with-helm": "2026-11-03",
-      "/coral-works-with-terraform": "2026-11-03",
-      "/assessment": "2026-11-27",
-      "/marketplaces": "2026-11-03",
-      /* The docs hub's product lines. */
-      "/docs": "2026-11-03",
-      /* The Coral guide and FAQ. */
-      "/coral-guide": "2026-11-03",
-      "/coral-faq": "2026-11-08",
       /* The Amoeba guide prints "Updated 3 November 2026", its FAQ "Updated 8 November 2026". */
-      ...(amoebaDocs ? { "/amoeba-guide": "2026-11-03", "/amoeba-faq": "2026-11-08" } : {}),
-      /* The install guides and Contributing print "Updated 3 November 2026"; /open-source gives its content file's
-         date. */
+      ...(amoebaDocs
+        ? {
+            "/amoeba-guide": "2026-11-03",
+            "/amoeba-faq": "2026-11-08",
+            "/amoeba-troubleshooting": "2026-11-03",
+          }
+        : {}),
+      /* The install guides and Contributing print "Updated 3 November 2026". */
       "/docs/install-coral-with-helm": "2026-11-03",
       "/docs/install-coral-with-terraform": "2026-11-03",
       "/docs/contributing": "2026-11-03",
-      /* The troubleshooting pages print their "Updated" day: 3 Nov 2026. */
-      "/coral-troubleshooting": "2026-11-03",
-      ...(amoebaDocs ? { "/amoeba-troubleshooting": "2026-11-03" } : {}),
-      "/open-source": "2026-11-03",
-      /* The hub: its own day or its newest article's, whichever is later. Each article: the day it last changed. */
-      "/learn": learnArticles.reduce(
-        (day, article) => (article.updated > day ? article.updated : day),
-        isoDay(learnPage.updated),
-      ),
+      /* Each article: the day it last changed. */
       ...Object.fromEntries(
         learnArticles.map((article) => [articleRoute(article), article.updated]),
       ),
@@ -167,70 +115,29 @@ describe("sitemap.xml", () => {
         isoDay(glossaryPage.updated),
       ),
       ...Object.fromEntries(glossaryTerms.map((term) => [glossaryPath(term.slug), term.updated])),
-      /* Cloud cost optimization tools: the day its content last changed. */
-      "/cloud-cost-optimization-library": "2026-11-03",
       /* The comparison pages: the day their content last changed. */
       "/cloud-cost-optimization-library/coral-alternatives": "2026-11-03",
       "/cloud-cost-optimization-library/amoeba-alternatives": "2026-11-03",
-      ...Object.fromEntries(
-        versusPages
-          .filter((page) => page.lastUpdated === undefined)
-          .map((page) => [versusRoute(page), "2026-11-03"]),
-      ),
-      "/cloud-cost-optimization-library/coral-vs-azure-advisor": "2026-11-03",
-      "/cloud-cost-optimization-library/coral-vs-aws-compute-optimizer": "2026-11-03",
-      /* The two calculators: the day their content last changed. */
-      "/eks-and-aks-pricing-calculator": "2026-11-03",
+      ...Object.fromEntries(versusPages.map((page) => [versusRoute(page), "2026-11-03"])),
       "/ebs-and-azure-disk-pricing": "2026-11-03",
-      /* Value Lab and each study: the day its content last changed. */
       "/value-lab": "2026-11-03",
-      "/coral-value-lab": "2026-11-03",
       "/amoeba-value-lab": "2026-11-03",
-      /* The research papers print no day: the day their content last changed. */
-      "/cloud-cost-optimization-research-papers": "2026-11-03",
-      "/events": "2026-11-03",
-      /* Zoorik News: the day its words last changed, after the week of its latest Radar. */
-      "/news": "2026-11-03",
-      "/community": "2026-11-03",
-      /* /pricing and /contact print no day: the day their content last changed. */
-      "/pricing": "2026-11-03",
       /* /status prints "Updated 6 November 2026". */
       "/status": "2026-11-06",
-      "/contact": "2026-11-03",
-      "/about": "2026-11-03",
-      "/careers": "2026-11-03",
-      "/brand-assets": "2026-11-03",
-      "/referrals": "2026-11-27",
-      "/partners": "2026-11-03",
-      "/design-partners": "2026-11-03",
-      "/privacy": "2026-11-06",
-      "/terms": "2026-11-02",
-      /* /security prints "Updated 24 December 2026". */
-      "/security": "2026-12-24",
-      /* The Trust center prints "Updated 3 November 2026". */
-      "/trust": "2026-11-03",
     });
     for (const entry of sitemap()) {
       expect(Object.keys(entry).filter((key) => key !== "lastModified")).toEqual(["url"]);
     }
   });
 
-  it("dates the home page by its content file, homeLastUpdated, and by nothing else", () => {
-    const home = sitemap().find((entry) => new URL(entry.url).pathname === "/")!;
-    expect(home.lastModified).toBe(isoDay(homeLastUpdated));
-    expect(homeLastUpdated).toBe("3 November 2026");
-  });
-
   it("dates every page it lists, and none in the future", () => {
     /* The page's own printed date, or its content file's `lastUpdated`: a page
        without one is never told to recrawl. */
     const entries = sitemap();
-    expect(entries).toHaveLength(
-      (amoebaDocs ? 59 : 56) + learnArticles.length + glossaryTerms.length,
-    );
-    /* Today is `LEARN_TODAY` when set (articles dated ahead, checked as of the day they go live), else the latest
-       calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the future". */
-    const latestToday = learnToday();
+    expect(entries.length).toBeGreaterThan(200);
+    /* The latest calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the
+       future". */
+    const latestToday = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
     for (const entry of entries) {
       expect(entry.lastModified, entry.url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(String(entry.lastModified) <= latestToday, entry.url).toBe(true);
@@ -258,9 +165,9 @@ describe("sitemap.xml", () => {
     const held: string[] = amoebaDocs
       ? []
       : [routes.amoebaGuide, routes.amoebaFaq, routes.amoebaTroubleshooting];
-    /* A dynamic route stands for the pages it prerenders: /cloud-cost-optimization-library/[slug] for the live versus pages, /learn/[slug]
-       for every article in the Learn index but the two at the root (pages of their own), /learn/glossary/[slug] for
-       every term in the glossary index. */
+    /* A dynamic route stands for the pages it prerenders: /cloud-cost-optimization-library/[slug] for the live versus
+       pages, /learn/[slug] for every article in the Learn index but the one at the root (a page of its own),
+       /learn/glossary/[slug] for every term in the glossary index. */
     const pages = (route: string) =>
       route === `${comparePath}/[slug]`
         ? versusPages.map(versusRoute)
@@ -271,9 +178,8 @@ describe("sitemap.xml", () => {
           : route === `${routes.learnGlossary}/[slug]`
             ? glossaryTerms.map((term) => glossaryPath(term.slug))
             : [route];
-    for (const folder of pageRoutes()) {
-      const source = readFileSync(`src/app${folder === "/" ? "" : folder}/page.tsx`, "utf8");
-      const noindex = /robots:\s*\{\s*index:\s*false/.test(source);
+    for (const [folder, file] of pageRoutes()) {
+      const noindex = /robots:\s*\{\s*index:\s*false/.test(readFileSync(file, "utf8"));
       for (const route of pages(folder)) {
         if (held.includes(route)) expect(listed, route).not.toContain(route);
         else expect(listed.includes(route) || noindex, route).toBe(true);

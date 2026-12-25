@@ -184,12 +184,8 @@
   letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hw-dot{flex:none;width:8px;height:8px;border-radius:50%;transform:translateY(-1px)}
 .d-accent{background:var(--accent)}
-.d-tint{background:color-mix(in srgb,var(--accent) 34%,var(--surface))}
 .d-line{background:var(--line)}
 .d-good{background:var(--good)}
-/* the whole, and the nothing: an outline is a mark that encloses no quantity. Value
-   and material do the separating here; no hue is invented to do it. */
-.d-ring{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
 
 /* NOTHING IN HERE MOVES, ON PURPOSE. Every length, angle and stop is authored in the
    markup or the stylesheet, so all three marks are correct in their first painted

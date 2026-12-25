@@ -1,26 +1,19 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { amoebaStudy, caseStudiesHub, caseStudy } from "@/content/case-studies";
-import { documents } from "@/content/documents";
+import { amoebaStudy, caseStudiesHub } from "@/content/case-studies";
 
 /* The nav and the footer read the pathname. */
 const pathname = vi.hoisted(() => ({ current: "/value-lab" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
-import ValueLabRoute, { metadata as hubMeta } from "@/app/value-lab/page";
-import CaseStudyRoute, { metadata as studyMeta } from "@/app/coral-value-lab/page";
-import AmoebaStudyRoute, { metadata as amoebaMeta } from "@/app/amoeba-value-lab/page";
+import AmoebaStudyRoute, { metadata as amoebaMeta } from "@/app/(classic)/amoeba-value-lab/page";
+import ValueLabRoute, { metadata as hubMeta } from "@/app/(classic)/value-lab/page";
 
 /**
- * Value Lab and its case studies: the metadata, the hub (what the studies saved
- * so far, the two studies' cards, "Want to be next?" under them, the closing row), the
- * study's hero and download, the result band, the six numbered sections in
- * /security's frame, the drawings, the closing row for Coral, no placeholder,
- * and where the site links them: each study in the footer's Resources column,
- * never the header. Their
- * sitemap entries are in `src/app/sitemap.test.ts`; the PDF's file and header
- * in `src/features/documents/document-facts.test.ts`.
+ * Value Lab: the metadata, the hub (what the studies saved so far, the two studies' cards, "Want to be next?" under
+ * them, the closing row), the Amoeba study's hero, result band, numbered sections and drawings, no placeholder, and
+ * where the site links the studies: in the footer's Resources column, never the header.
  */
 
 const text = (el: Element | null): string => (el?.textContent ?? "").replace(/[\s ]+/g, " ").trim();
@@ -29,18 +22,10 @@ const hub = () => {
   pathname.current = "/value-lab";
   return render(<ValueLabRoute />).container;
 };
-const study = () => {
-  pathname.current = "/coral-value-lab";
-  return render(<CaseStudyRoute />).container;
-};
 const amoeba = () => {
   pathname.current = "/amoeba-value-lab";
   return render(<AmoebaStudyRoute />).container;
 };
-
-const PDF = "/docs/coral-case-study-dev-cluster.pdf";
-/** A download's name carries the file's facts, read from it at build: "PDF, 5 pages, 0.2 MB, A4". */
-const SPOKEN = /^Download the case study, PDF, \d+ pages?, \d\.\d MB, A4$/;
 
 describe("the case studies' metadata", () => {
   it("titles, describes and canonicalises the hub", () => {
@@ -53,26 +38,6 @@ describe("the case studies' metadata", () => {
     expect(hubMeta.openGraph).toMatchObject({
       url: "/value-lab",
       title: "Value Lab | Zoorik",
-    });
-  });
-
-  it("titles, describes and canonicalises the study", () => {
-    expect(studyMeta.title).toBe("How we reduced our AKS machine cost by 58%");
-    expect(studyMeta.description).toBe(
-      "AKS cost reduction case study: eight days after we connected Coral, our development cluster’s machines cost $154.76 a month instead of $368.65.",
-    );
-    expect(studyMeta.alternates).toEqual({ canonical: "/coral-value-lab" });
-    expect(studyMeta.openGraph).toMatchObject({
-      url: "/coral-value-lab",
-      title: "How we reduced our AKS machine cost by 58% | Zoorik",
-      images: [
-        {
-          url: "/og/pages/value-lab-coral-dev-cluster.png",
-          width: 1200,
-          height: 630,
-          alt: "Zoorik. How we reduced our own cluster’s machine bill by 58%.",
-        },
-      ],
     });
   });
 
@@ -118,7 +83,7 @@ describe("/value-lab", () => {
     );
     expect(total).toHaveClass("dl", "vl-total");
     expect(total!.querySelector(".vl-tk .vl-sig")).toHaveAttribute("aria-hidden", "true");
-    /* The label, then the date pushed to the right edge by its own margin, as the mock writes them. */
+    /* The label, then the date pushed to the right edge by its own margin. */
     expect(text(total!.querySelector(".vl-tk"))).toBe("Saved so farAs of 12 Oct 2026");
     expect(text(total!.querySelector(".vl-tk time"))).toBe("As of 12 Oct 2026");
     expect(total!.querySelector(".vl-tk time")).toHaveAttribute("datetime", "2026-10-12");
@@ -128,12 +93,9 @@ describe("/value-lab", () => {
     );
   });
 
-  it("reads the total from the studies: each bill before less each bill after", () => {
-    const [only] = caseStudiesHub.studies;
-    expect(caseStudiesHub.studies).toHaveLength(1);
-    expect(caseStudiesHub.total.amount).toBeCloseTo(only!.before.value - only!.after.value, 6);
-    /* The study's own figure for it. */
-    expect(caseStudy.band.stats[1].value).toBe("$213.89");
+  it("prints the Coral card's bill before less its bill after as the total", () => {
+    const [coral] = caseStudiesHub.cards;
+    expect(caseStudiesHub.total.amount).toBeCloseTo(coral!.before.value - coral!.after.value, 6);
   });
 
   it("puts the two studies side by side on the band and Want to be next? (the design partner program) on a row under them, rising as they arrive", () => {
@@ -198,8 +160,6 @@ describe("/value-lab", () => {
     expect(text(newest!.querySelector(".vl-per"))).toBe("btrfs pool");
     expect(newest!.querySelector("a.btn-ink")).toHaveAttribute("href", "/amoeba-value-lab");
     expect(text(newest!.querySelector("a.btn-ink"))).toBe("Read the Amoeba Value Lab study");
-    /* Saved so far stays the Coral study's alone, as the mock draws it. */
-    expect(caseStudiesHub.studies.map((one) => one.href)).toEqual(["/coral-value-lab"]);
   });
 
   it("lists no client study until the first one exists, and ends on the closing row for both products", () => {
@@ -212,190 +172,6 @@ describe("/value-lab", () => {
     expect(row.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
     expect(text(row.querySelector("#contact p"))).toBe(
       "Thirty minutes with the people who build Coral and Amoeba.",
-    );
-  });
-});
-
-describe("/coral-value-lab", () => {
-  it("opens on the PDF's kicker, headline and opening, with its download beside them", () => {
-    const hero = study().querySelector("main > header.hero.doc-hero.cs-hero#top")!;
-    expect(text(hero.querySelector(".cs-kick"))).toBe(
-      "Value Lab · Coral on Azure Kubernetes Service · October 2026",
-    );
-    const h1 = hero.querySelector("h1")!;
-    expect(text(h1)).toBe("How we reduced our own AKS cluster’s machine cost by 58%");
-    expect(text(h1.querySelector(".cs-g"))).toBe("machine cost by 58%");
-    expect(text(hero.querySelector(".doc-deck b"))).toBe("$154.76 a month instead of $368.65");
-    const download = hero.querySelector(".doc-hero-grid > .dl > a.dl-r")!;
-    expect(download).toHaveAttribute("href", PDF);
-    expect(download).toHaveAttribute("download");
-    expect(download.getAttribute("aria-label")).toMatch(SPOKEN);
-    expect(text(download.querySelector(".dl-t"))).toBe("Download the PDF");
-  });
-
-  it("puts the result first: the date and publisher, the four figures in one line, what Coral is", () => {
-    const band = study().querySelector("main > section.cs-band")!;
-    expect(band).toHaveAttribute("aria-label", "The result");
-    const byline = band.querySelector("p.doc-updated")!;
-    expect(text(byline)).toBe("12 October 2026 · Published by Zoorik");
-    expect(byline.querySelector("a")).toHaveAttribute("href", "/about");
-    const stats = [...band.querySelectorAll(".cs-stats > p.cs-stat")];
-    expect(
-      stats.map((stat) => [
-        text(stat.querySelector(".cs-v")),
-        text(stat.querySelector(".cs-k")),
-        stat.querySelector(".cs-v")!.classList.contains("is-good"),
-      ]),
-    ).toEqual([
-      ["−58%", "machine cost", true],
-      ["$213.89", "saved a month, about $2,567 a year", true],
-      ["10 → 6", "CPU, on 2 machines instead of 3", false],
-      ["8 days", "after connecting Coral", false],
-    ]);
-    expect(text(band.querySelector(".doc-call p"))).toMatch(
-      /^Coral is Zoorik’s Kubernetes cost optimization for AKS and EKS\./,
-    );
-  });
-
-  it("numbers the PDF's six sections, each name beside its text, with no On this page list", () => {
-    const container = study();
-    const ids = [
-      "the-starting-point",
-      "connecting-coral",
-      "what-coral-did",
-      "how-the-apps-came-through",
-      "how-the-apps-stayed-safe",
-      "the-result",
-    ];
-    const sections = [...container.querySelectorAll("article.ar-frame > section.fq-sec")];
-    expect(sections.map((section) => section.id)).toEqual(ids);
-    expect(
-      sections.map((section) => [
-        text(section.querySelector("h2 .cs-no")),
-        text(section.querySelector("h2 > span:last-child")),
-      ]),
-    ).toEqual([
-      ["1", "Starting point"],
-      ["2", "Connecting Coral"],
-      ["3", "What Coral did"],
-      ["4", "Effect on the apps"],
-      ["5", "Safeguards"],
-      ["6", "Result"],
-    ]);
-    for (const section of sections) {
-      expect(section.querySelector("h2 .cs-no")).toHaveAttribute("aria-hidden", "true");
-      expect(section.lastElementChild).toHaveClass("fq-sec-b", "doc-prose");
-    }
-    expect(
-      [...container.querySelectorAll("nav.fq-chips a")].map((a) => a.getAttribute("href")),
-    ).toEqual(ids.map((id) => `#${id}`));
-    expect(container.querySelector(".doc-rail, .doc-toc")).toBeNull();
-  });
-
-  it("draws the machines as cards, their CPU as squares", () => {
-    const start = study().querySelector("#the-starting-point")!;
-    const cards = [...start.querySelectorAll(".cs-mrow > .cs-mc")];
-    expect(cards.map((card) => card.className)).toEqual([
-      "cs-mc is-keep",
-      "cs-mc is-old",
-      "cs-mc is-old",
-    ]);
-    expect(cards.map((card) => card.querySelectorAll(".cs-cores > i").length)).toEqual([2, 4, 4]);
-    expect([...start.querySelectorAll(".cs-sum > *")].map(text)).toEqual([
-      "On 4 October 2026, when Coral was connected",
-      "3 machines · 10 CPU · $368.65 a month",
-    ]);
-  });
-
-  it("tells what Coral did in three dated steps, each with what it saved", () => {
-    const did = study().querySelector("#what-coral-did")!;
-    expect([...did.querySelectorAll(".cs-chap > h3")].map((h3) => [h3.id, text(h3)])).toEqual([
-      ["node-optimization", "Node optimization: one worker removed"],
-      ["workload-optimization", "Workload optimization: apps resized"],
-      ["rebalancing", "Rebalancing: a cheaper worker"],
-    ]);
-    expect([...did.querySelectorAll(".cs-date")].map(text)).toEqual([
-      "6 Oct",
-      "from 8 Oct",
-      "12 Oct",
-    ]);
-    expect([...did.querySelectorAll(".cs-pill")].map(text)).toEqual([
-      "−$147.46 a month",
-      "Less reserved, more room per machine",
-      "−$66.43 a month",
-    ]);
-    const reserve = did.querySelector(".cs-reserve")!;
-    expect(reserve).toHaveAttribute("role", "img");
-    expect(
-      [...reserve.querySelectorAll<HTMLElement>(".cs-rr.is-now i b")].map((b) => b.style.width),
-    ).toEqual(["55.1%", "84.4%"]);
-  });
-
-  it("charts how long each single-copy app was down, longest at 78%", () => {
-    const bars = study().querySelector("#how-the-apps-came-through .cs-hb")!;
-    expect(bars).toHaveAttribute("role", "img");
-    expect(bars.getAttribute("aria-label")).toMatch(
-      /^Seconds until back up, for each app that runs a single copy: Backend service A, 82 seconds; .*Certificate sync, 5 seconds\.$/,
-    );
-    const rows = [...bars.querySelectorAll<HTMLElement>(".cs-hr")];
-    expect(rows).toHaveLength(11);
-    expect(rows[0]!.querySelector<HTMLElement>("i")!.style.width).toBe("78%");
-    expect(text(rows[0]!.querySelector("b"))).toBe("82 s");
-  });
-
-  it("opens The result on the cost steps, one scale, then the table and the share removed", () => {
-    const result = study().querySelector("#the-result")!;
-    const steps = result.querySelector(".cs-fig .cs-wf")!;
-    expect(steps).toHaveAttribute("role", "img");
-    const bars = [...steps.querySelectorAll<HTMLElement>(".cs-bar")];
-    /* Read as numbers: the page prints two decimals ("60.00%"), and jsdom normalises them away. */
-    const pct = (value: string) => Number.parseFloat(value);
-    expect(
-      bars.map((bar) => [bar.className, pct(bar.style.bottom), pct(bar.style.height), text(bar)]),
-    ).toEqual([
-      ["cs-bar is-start", 0, 100, "$368.65"],
-      ["cs-bar is-drop", 60, 40, "−$147.46"],
-      ["cs-bar is-drop", 41.98, 18.02, "−$66.43"],
-      ["cs-bar is-end", 0, 41.98, "$154.76"],
-    ]);
-    const table = result.querySelector(".cs-two table.cs-tb")!;
-    expect(
-      [...table.querySelectorAll<HTMLTableRowElement>("tbody tr")].map((tr) =>
-        [...tr.cells].map(text),
-      ),
-    ).toEqual([
-      ["Machines", "3", "2", "1 fewer"],
-      ["CPU", "10", "6", "4 fewer"],
-      ["Per month", "$368.65", "$154.76", "$213.89 less"],
-      ["Per year", "$4,423.80", "$1,857.12", "$2,566.68 less"],
-    ]);
-    const donut = result.querySelector("svg.cs-donut")!;
-    expect(donut).toHaveAttribute("aria-label", "58% less");
-    expect(donut.querySelectorAll("circle")[1]).toHaveAttribute(
-      "stroke-dasharray",
-      "204.15 351.86",
-    );
-  });
-
-  it("ends the study on the PDF, the whole card one link, then the fine print and the closing row", () => {
-    const container = study();
-    const card = container.querySelector("#the-result a.cs-dl")!;
-    expect(card).toHaveAttribute("href", PDF);
-    expect(card).toHaveAttribute("download");
-    expect(card.getAttribute("aria-label")).toMatch(SPOKEN);
-    expect(text(card.querySelector(".cs-dl-t"))).toBe(
-      "How we reduced our own AKS cluster’s machine cost by 58%",
-    );
-    expect(text(card.querySelector(".cs-dl-f"))).toMatch(/^Value Lab · PDF · \d+ pages? · /);
-    expect(documents["coral-case-study"].pdf).toBe(PDF);
-    const foot = container.querySelector("article.ar-frame > .fq-upd.ar-foot:last-child")!;
-    expect(text(foot)).toBe(
-      "Zoorik’s own development cluster on Azure Kubernetes Service, 4 to 12 October 2026. Costs are Azure pay-as-you-go list prices for its machines, at 730 hours a month. App figures cover the cluster’s own apps. Results depend on each cluster’s apps and machines.",
-    );
-    const row = container.querySelector("section#assess")!;
-    expect(row.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
-    expect(text(row.querySelector("#contact p"))).toBe(
-      "Thirty minutes with the people who build Coral.",
     );
   });
 });
@@ -600,18 +376,16 @@ describe("/amoeba-value-lab", () => {
   });
 });
 
-describe("all three pages", () => {
+describe("both pages", () => {
   it.each([
     ["the hub", hub],
-    ["the study", study],
     ["the Amoeba study", amoeba],
   ])(
     "%s ships no placeholder; the footer's Resources column links each study after Research papers, never the header",
     (_, page) => {
       const container = page();
       expect(container.innerHTML).not.toMatch(/\[OWNER|ph-chip|To come/);
-      /* Outside the page itself, only the footer leads to the studies, and none to the hub: /learn's More from Zoorik
-         and the sitemap do. */
+      /* Outside the page itself, only the footer leads to the studies, and nothing to the hub. */
       const outside = [
         ...container.querySelectorAll(
           "a[href='/value-lab'], a[href='/coral-value-lab'], a[href='/amoeba-value-lab']",

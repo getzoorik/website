@@ -11,7 +11,6 @@ import { plainText, richText } from "@/features/documents/rich-text";
 import { ProseBlocks, proseText, ReadMoreRow } from "@/features/documents/prose-blocks";
 import { FooterSection } from "@/features/footer/footer-section";
 import { HeroPhoto } from "@/features/hero/hero-photo";
-import heroImage from "@/features/hero/hero-racks-graded.webp";
 import { sectionSlug } from "@/features/open-source/os-guide-page";
 
 /**
@@ -46,12 +45,7 @@ function TopicHero({ content }: { readonly content: TopicContent }): React.JSX.E
   return (
     <header className="hero pp-hero cl-hero tp-hero" id="top">
       <TurningMark />
-      <HeroPhoto
-        src={heroImage.src}
-        className="hero-photo"
-        width={heroImage.width}
-        height={heroImage.height}
-      />
+      <HeroPhoto />
       <div className="wrap hero-in">
         <p className="hero-ey">{richText(hero.eyebrow)}</p>
         <h1>{hero.title}</h1>

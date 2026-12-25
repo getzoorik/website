@@ -13,17 +13,17 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => pathname.current,
 }));
 
-import AmoebaGuidePage, { metadata } from "@/app/amoeba-guide/page";
+import AmoebaGuidePage, { metadata } from "@/app/(classic)/amoeba-guide/page";
 import { AmoebaGuide } from "@/features/amoeba-guide/amoeba-guide";
 
 /**
- * `/amoeba-guide` (laid out like the FAQ, as the Coral guide is): the page's
+ * `/amoeba-guide` (laid out like the FAQ): the page's
  * own contract on top of the
  * documents kit, which `documents.test.tsx` covers: the groups and their
  * numbered rows, the ids a link made before the rows still lands on, the hero
  * and its PDF, the Updated line and the summary, the Related lines, the
  * 12 placeholders, the connect well, the role table's codes, and the words the
- * site never prints. It describes Amoeba at product level (owner, 27 Oct 2026):
+ * site never prints. It describes Amoeba at product level:
  * the move only goes forward, with no soak, no going back and no band.
  *
  * The page component is rendered, not the route: while `amoebaDocs` is off the

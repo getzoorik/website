@@ -1,18 +1,19 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { BrandLogo, BrandMark } from "@/components/brand/brand-mark";
+import { BrandLogo } from "@/components/brand/brand-mark";
 
 /**
- * The Zoorik logo, the shield logo: the lockup and the mark alone.
+ * The Zoorik logo, the shield logo.
  * jsdom applies no sheet, so the motion is read from nav.css in globals.test.ts
  * and watched in a browser; this file holds the drawing: the mark's two groups,
  * the ring the sheet turns and the still core, the shield geometry, one colour,
  * and the word in outlines.
  */
 
-/** The mark's groups and shields, as any render of it draws them. */
-function markOf(root: Element) {
+/** The mark's groups and shields, as the lockup draws them. */
+function markOf() {
+  const root = render(<BrandLogo />).container.querySelector("svg > svg")!;
   const still = root.querySelector(":scope > g.zs-t")!;
   const ring = still.querySelector(":scope > g.zs-r")!;
   return {
@@ -25,12 +26,12 @@ function markOf(root: Element) {
 
 describe("the Zoorik mark, the shield logo", () => {
   it("is the still group, holding the turning ring and the core", () => {
-    const { parts } = markOf(render(<BrandMark />).container.querySelector("svg")!);
+    const { parts } = markOf();
     expect(parts).toEqual(["zs-r", "circle"]);
   });
 
   it("draws seven shields, one every seventh of a turn at radius 136.175, unstroked, round a core of 96.091", () => {
-    const { ring, shields, core } = markOf(render(<BrandMark />).container.querySelector("svg")!);
+    const { ring, shields, core } = markOf();
     expect(ring).not.toHaveAttribute("stroke");
     expect(ring.querySelector(":scope > g")).toHaveAttribute(
       "transform",
@@ -50,24 +51,13 @@ describe("the Zoorik mark, the shield logo", () => {
   });
 
   it("paints in one colour, the ground's: no literal ink", () => {
-    for (const element of [<BrandMark key="mark" />, <BrandLogo key="logo" />]) {
-      const svg = render(element).container.querySelector("svg")!;
-      const inks = new Set(
-        [...svg.querySelectorAll("[fill], [stroke]")].flatMap((el) =>
-          ["fill", "stroke"].map((name) => el.getAttribute(name)).filter(Boolean),
-        ),
-      );
-      expect(inks).toEqual(new Set(["currentColor"]));
-    }
-  });
-
-  it("is the mark alone in the box the lockup gives it, hidden from assistive tech", () => {
-    const mark = render(<BrandMark />).container.querySelector("svg")!;
-    expect(mark).toHaveAttribute("class", "zl-mark");
-    expect(mark).toHaveAttribute("viewBox", "16.302 16.302 479.397 479.397");
-    expect(mark).toHaveAttribute("overflow", "visible");
-    expect(mark).toHaveAttribute("aria-hidden", "true");
-    expect(mark).toHaveAttribute("focusable", "false");
+    const svg = render(<BrandLogo />).container.querySelector("svg")!;
+    const inks = new Set(
+      [...svg.querySelectorAll("[fill], [stroke]")].flatMap((el) =>
+        ["fill", "stroke"].map((name) => el.getAttribute(name)).filter(Boolean),
+      ),
+    );
+    expect(inks).toEqual(new Set(["currentColor"]));
   });
 });
 
@@ -82,7 +72,6 @@ describe("the Zoorik lockup, the shield logo", () => {
     expect(mark!.tagName.toLowerCase()).toBe("svg");
     expect(mark).toHaveAttribute("viewBox", "16.302 16.302 479.397 479.397");
     expect(mark).toHaveAttribute("overflow", "visible");
-    expect(markOf(mark!).parts).toEqual(["zs-r", "circle"]);
     /* "zoorik", no font needed: one path per glyph, and no text node anywhere. */
     expect(word!.querySelectorAll(":scope > path")).toHaveLength(6);
     expect(logo.textContent).toBe("");

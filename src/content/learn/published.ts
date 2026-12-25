@@ -1,6 +1,7 @@
-import { learnPath } from "@/config/site";
+import { learnPath, routes } from "@/config/site";
 import { cardFor, type ShareImage } from "@/config/social";
 import { authors, type Author } from "@/content/authors";
+import { designPages } from "@/design/pages";
 
 import type { Article } from "./article";
 import { articleFiles } from "./articles.generated";
@@ -8,42 +9,63 @@ import { findTerm, glossarySlugOf } from "./glossary";
 
 /**
  * The Learn index: every published article, read from the generated list of article files. Everything per article
- * reads it (the page and its metadata, the structured data, the sitemap and the hub), so publishing an article is
- * adding its file, and a link to an article that is not published yet is never drawn.
+ * reads it (the page and its metadata, the structured data and the sitemap), so publishing an article is adding its
+ * file, and a link to an article that is not published yet is never drawn.
  */
 
-/** Every published article, A–Z by slug. */
+/** Every published article with a file here, A–Z by slug. */
 export const learnArticles: readonly Article[] = articleFiles.map((entry) => entry.article);
 
 const bySlug = new Map(learnArticles.map((article) => [article.slug, article]));
+
+/** What another page needs to list or link an article. */
+export type ArticleHead = Pick<Article, "slug" | "route" | "h1" | "topic">;
+
+/** The articles that are pages of the design (`src/app/(design)`): they have no file here, and the others link them. */
+const designArticles: readonly ArticleHead[] = [
+  {
+    slug: "reduce-kubernetes-cost",
+    route: routes.kubernetesCostOptimization,
+    h1: designPages[routes.kubernetesCostOptimization].heading,
+    topic: "Kubernetes cost basics",
+  },
+  {
+    slug: "kubernetes-pod-right-sizing",
+    h1: designPages[routes.requestsVsLimits].heading,
+    topic: "Kubernetes cost basics",
+  },
+  {
+    slug: "karpenter-vs-cluster-autoscaler",
+    h1: designPages[routes.karpenterVsClusterAutoscaler].heading,
+    topic: "Kubernetes autoscaling",
+  },
+];
+
+/** Every published article, wherever its page is. */
+export const listedArticles: readonly ArticleHead[] = [...learnArticles, ...designArticles];
+
+const headBySlug = new Map(listedArticles.map((article) => [article.slug, article]));
 
 /** The published article with this slug, if there is one. */
 export function findArticle(slug: string): Article | undefined {
   return bySlug.get(slug);
 }
 
-/** The published article with this slug; a slug that is not published throws, at build. */
-export function articleAt(slug: string): Article {
-  const article = bySlug.get(slug);
-  if (!article) throw new Error(`No published Learn article "${slug}"`);
-  return article;
-}
-
 /**
  * An article's address: the one its file names (`route`), else /learn/<slug>. Every page, list and index that leads
  * to an article builds its address here.
  */
-export const articleRoute = (article: Article): `/${string}` =>
+export const articleRoute = (article: Pick<Article, "slug" | "route">): `/${string}` =>
   article.route ?? learnPath(article.slug);
 
 /** The articles with an address of their own (`route`), by that address. */
-const byRoute: ReadonlyMap<string, Article> = new Map(
-  learnArticles.flatMap((article) => (article.route ? [[article.route, article] as const] : [])),
+const byRoute: ReadonlyMap<string, ArticleHead> = new Map(
+  listedArticles.flatMap((article) => (article.route ? [[article.route, article] as const] : [])),
 );
 
 /** The published article served at this address of its own (`route`); none there throws, at build. */
 export function articleServedAt(route: `/${string}`): Article {
-  const article = byRoute.get(route);
+  const article = learnArticles.find((entry) => entry.route === route);
   if (!article) throw new Error(`No published Learn article at "${route}"`);
   return article;
 }
@@ -61,7 +83,7 @@ export function learnSlugOf(href: string): string | null {
 /** Whether a link may be drawn: anything but a link to a Learn article or a glossary term that is not published. */
 export function isLiveHref(href: string): boolean {
   const slug = learnSlugOf(href);
-  if (slug !== null) return bySlug.has(slug);
+  if (slug !== null) return headBySlug.has(slug);
   const term = glossarySlugOf(href);
   return term === null || findTerm(term) !== undefined;
 }
@@ -76,7 +98,7 @@ export function titleLink(link: { readonly text: string; readonly href: string }
 } {
   const slug = learnSlugOf(link.href);
   if (slug === null) return link;
-  const article = bySlug.get(slug);
+  const article = headBySlug.get(slug);
   return article ? { text: article.h1, href: link.href } : { text: link.text, href: null };
 }
 

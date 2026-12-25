@@ -15,14 +15,8 @@ import { FooterSection } from "@/features/footer/footer-section";
  * assessment row, then the footer.
  *
  * The closing row is the site's own: "Estimate your saving" to
- * `/assessment` and "Book a demo". The PDFs' "Need help?" and
- * "Pick a time" are not ported, and there is no print link (the PDF is the
- * print version). Nothing on a document page rises into place, so the row's
- * cards are drawn still (`reveal={false}`), as the generated mocks draw them.
- *
- * A legal page leaves the row out (`assessmentRow={false}`): it ends on its
- * last section and the footer. Every other
- * document keeps it, which is the default.
+ * `/assessment` and "Book a demo". Nothing on a document page rises into place, so the row's
+ * cards are drawn still (`reveal={false}`).
  *
  * A server component with no request data: every document page is prerendered
  * at build, and its download facts are read from the files then.
@@ -32,13 +26,7 @@ export interface DocumentPageProps {
   readonly hero: DocumentHeroProps;
   /** The documents' product: the closing row's button opens its assessment and names only it. */
   readonly product?: ProductId;
-  /**
-   * The closing assessment row after the body. On by default; off on `/privacy`.
-   *
-   * 🔴 THE ROW CARRIES `id="contact"`, the anchor every "Contact" link on the
-   * site points at. A page that leaves it out and has its own `#contact` (the
-   * policy's §15) must never turn it back on: two elements would share the id.
-   */
+  /** The closing assessment row after the body. On by default; off on `/status`. */
   readonly assessmentRow?: boolean;
   /** One line over the closing row's cards (the calculators' "This is the list price of one node size…"). */
   readonly assessmentLead?: ReactNode;

@@ -3,48 +3,41 @@ import type { Metadata } from "next";
 import { routes, site } from "@/config/site";
 import { alternativesPages, versusPages, versusRoute } from "@/content/learn-compare";
 import type { ProductId } from "@/content/products";
+import { designPages } from "@/design/pages";
 
 /** The X account the footer links to (x.com/getzoorik), named as every page's card site and creator. */
 export const xHandle = "@getzoorik";
 
 /**
- * The brand kit's card, brand 2.0: the logo and the tagline "Reduce cloud cost, autonomously.",
- * with no marketplace line. Stored as an 8-bit palette PNG like every page card, 174 KB instead
- * of the kit's 1.2 MB, the picture unchanged. Platforms cache cards by URL, so a re-encoded or
+ * The brand's card: the home page's, and that of a page with none of its own. Platforms cache a card by its URL, so a
  * new picture gets a new file name.
  */
 export const socialImage = {
-  url: "/og/zoorik-reduce-cloud-cost-autonomously-1200x630.png",
+  url: "/og/zoorik-unified-kubernetes-infrastructure-optimization-1200x630.jpg",
   width: 1200,
   height: 630,
-  type: "image/png",
-  alt: "Zoorik. Reduce cloud cost, autonomously.",
+  type: "image/jpeg",
+  alt: "Zoorik. Unified Kubernetes Infrastructure Optimization.",
 } as const;
 
-/** A share card: a 1200 × 630 PNG in `public/og/`, and the words it shows. */
+/** A share card: a 1200 × 630 picture in `public/og/`, and the words it shows. */
 export interface ShareImage {
-  readonly url: `/og/${string}.png`;
+  readonly url: `/og/${string}.${"jpg" | "png"}`;
   readonly width: 1200;
   readonly height: 630;
-  readonly type: "image/png";
+  readonly type: "image/jpeg" | "image/png";
   readonly alt: string;
 }
 
 /** A card from its picture and its words. */
-export const shareImage = (url: ShareImage["url"], alt: string): ShareImage => ({
+const shareImage = (url: ShareImage["url"], alt: string): ShareImage => ({
   url,
   width: 1200,
   height: 630,
-  type: "image/png",
+  type: url.endsWith(".jpg") ? "image/jpeg" : "image/png",
   alt,
 });
 
-/**
- * Every page's own card, by its address: the brand card above with the page's own words where the tagline sits,
- * drawn by the brand kit from these same words and stored as a palette PNG in `public/og/pages/`. Platforms cache a
- * card by its URL, so a redrawn card gets a new file name. Each `alt` reads the card: its name, then its words. The
- * home page has none of its own: it shows the brand card.
- */
 /**
  * A product's comparison pages, its alternatives page then its versus pages: they share one card, except a versus page
  * with its own (`card`, below).
@@ -63,27 +56,19 @@ const versusCard = (slug: string): { file: string; words: string; paths: `/${str
   return { file: page.slug, words: page.meta.title, paths: [versusRoute(page)] };
 };
 
+/**
+ * The cards of the pages that keep the first design: the first brand's card with the page's own words, in
+ * `public/og/pages/`. Each `alt` reads the card.
+ */
 const CARDS: readonly {
   readonly file: string;
   readonly words: string;
   readonly paths: readonly `/${string}`[];
 }[] = [
-  { file: "kubernetes-optimization-coral", words: "Kubernetes optimization", paths: ["/coral"] },
   {
     file: "block-storage-optimization-amoeba",
     words: "Block storage optimization",
     paths: ["/amoeba"],
-  },
-  /* Each product on each cloud, then the six pages on what Coral works with (31 Oct 2026). */
-  {
-    file: "aks-cost-optimization",
-    words: "AKS cost optimization with Coral",
-    paths: [routes.aksCostOptimization],
-  },
-  {
-    file: "eks-cost-optimization",
-    words: "EKS cost optimization with Coral",
-    paths: [routes.eksCostOptimization],
   },
   {
     file: "azure-managed-disk-cost-optimization",
@@ -96,37 +81,6 @@ const CARDS: readonly {
     paths: [routes.ebsCostOptimization],
   },
   {
-    file: "coral-works-with-cluster-autoscaler",
-    words: "Coral works with Cluster Autoscaler",
-    paths: [routes.coralWorksWithClusterAutoscaler],
-  },
-  {
-    file: "coral-works-with-karpenter",
-    words: "Coral works with Karpenter",
-    paths: [routes.coralWorksWithKarpenter],
-  },
-  {
-    file: "coral-works-with-aks-node-auto-provisioning",
-    words: "Coral works with AKS node auto provisioning",
-    paths: [routes.coralWorksWithNodeAutoProvisioning],
-  },
-  {
-    file: "coral-works-with-keda",
-    words: "Coral works with KEDA",
-    paths: [routes.coralWorksWithKeda],
-  },
-  {
-    file: "coral-works-with-helm",
-    words: "Coral works with Helm",
-    paths: [routes.coralWorksWithHelm],
-  },
-  {
-    file: "coral-works-with-terraform",
-    words: "Coral works with Terraform",
-    paths: [routes.coralWorksWithTerraform],
-  },
-  /* The two Topic pages (1 Nov 2026). */
-  {
     file: "azure-cost-optimization",
     words: "Azure cost optimization: how to reduce Azure costs",
     paths: [routes.azureCostOptimization],
@@ -136,10 +90,6 @@ const CARDS: readonly {
     words: "AWS cost optimization: how to reduce AWS costs",
     paths: [routes.awsCostOptimization],
   },
-  { file: "cloud-cost-assessment", words: "Cloud cost assessment", paths: ["/assessment"] },
-  { file: "docs", words: "Product guides, FAQs and one-pagers", paths: ["/docs"] },
-  { file: "coral-guide", words: "Coral product guide", paths: [routes.coralGuide] },
-  { file: "coral-faq", words: "Coral FAQ", paths: [routes.coralFaq] },
   { file: "amoeba-guide", words: "Amoeba product guide", paths: [routes.amoebaGuide] },
   { file: "amoeba-faq", words: "Amoeba FAQ", paths: [routes.amoebaFaq] },
   {
@@ -158,32 +108,16 @@ const CARDS: readonly {
     paths: ["/docs/contributing"],
   },
   {
-    file: "coral-troubleshooting",
-    words: "Coral troubleshooting",
-    paths: [routes.coralTroubleshooting],
-  },
-  {
     file: "amoeba-troubleshooting",
     words: "Amoeba troubleshooting",
     paths: [routes.amoebaTroubleshooting],
-  },
-  { file: "open-source", words: "Open source", paths: ["/open-source"] },
-  {
-    file: "kubernetes-and-block-storage-cost-guides",
-    words: "Kubernetes and block storage cost guides",
-    paths: ["/learn"],
-  },
-  {
-    file: "cloud-cost-optimization-and-finops-tools",
-    words: "Cloud cost optimization tools and FinOps tools",
-    paths: [routes.cloudCostTools],
   },
   {
     file: "kubernetes-cost-tools",
     words: "Kubernetes cost tools compared",
     paths: comparisonsOf("coral"),
   },
-  /* Coral's two versus pages against the clouds' own tools (1 Nov 2026), each with its own card. */
+  /* Coral's two versus pages against the clouds' own tools, each with its own card. */
   versusCard("coral-vs-azure-advisor"),
   versusCard("coral-vs-aws-compute-optimizer"),
   {
@@ -197,48 +131,16 @@ const CARDS: readonly {
     paths: ["/value-lab"],
   },
   {
-    file: "value-lab-coral-dev-cluster",
-    words: "How we reduced our own cluster’s machine bill by 58%",
-    paths: [routes.caseStudyCoralDevCluster],
-  },
-  {
     file: "value-lab-amoeba-lab-vms",
     words: "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
     paths: [routes.caseStudyAmoebaLabVms],
-  },
-  { file: "events", words: "Cloud cost, FinOps and Kubernetes events", paths: ["/events"] },
-  { file: "news", words: "Cloud cost, Kubernetes and FinOps updates", paths: ["/news"] },
-  { file: "community", words: "FinOps and cloud cost communities", paths: ["/community"] },
-  {
-    file: "research-cloud-cost-optimization",
-    words: "Cloud cost optimization research",
-    paths: [routes.research],
-  },
-  { file: "about", words: "Who builds Coral and Amoeba", paths: ["/about"] },
-  { file: "careers", words: "Work with us, remotely", paths: ["/careers"] },
-  { file: "brand-assets", words: "The Zoorik logo, colours and words", paths: ["/brand-assets"] },
-  { file: "referrals", words: "Referral program", paths: ["/referrals"] },
-  { file: "partners", words: "Partner program", paths: ["/partners"] },
-  { file: "design-partners", words: "Design partner program", paths: ["/design-partners"] },
-  { file: "marketplaces", words: "Marketplaces, reviews and installs", paths: ["/marketplaces"] },
-  { file: "privacy", words: "Privacy policy", paths: ["/privacy"] },
-  { file: "terms", words: "Terms of use", paths: ["/terms"] },
-  { file: "security", words: "Security and data handling", paths: ["/security"] },
-  {
-    file: "eks-pricing-and-aks-pricing-calculator",
-    words: "EKS pricing and AKS pricing calculator for nodes",
-    paths: [routes.eksAndAksPricingCalculator],
   },
   {
     file: "amazon-ebs-pricing-and-azure-disk-cost-calculator",
     words: "Amazon EBS pricing and Azure disk cost calculator",
     paths: [routes.ebsAndAzureDiskPricing],
   },
-  { file: "pricing", words: "How Coral and Amoeba are priced", paths: [routes.pricing] },
-  { file: "contact", words: "Contact Zoorik", paths: [routes.contact] },
   { file: "status", words: "Coral and Amoeba status", paths: [routes.status] },
-  { file: "trust", words: "Security overview, DPA and sub-processors", paths: [routes.trust] },
-  { file: "login", words: "Sign in", paths: ["/login"] },
   {
     file: "learn-azure-disk-reservations",
     words: "Azure disk reservations: are they worth it?",
@@ -275,19 +177,9 @@ const CARDS: readonly {
     paths: ["/learn/kubernetes-cost-estimation"],
   },
   {
-    file: "learn-kubernetes-pod-right-sizing-step-by-step",
-    words: "Kubernetes pod right sizing, step by step",
-    paths: ["/learn/kubernetes-pod-right-sizing"],
-  },
-  {
     file: "learn-poor-architecture-cloud-costs",
     words: "How poor architecture increases your cloud costs",
     paths: ["/learn/poor-architecture-cloud-bill"],
-  },
-  {
-    file: "kubernetes-cost-optimization",
-    words: "Kubernetes cost optimization: requests, then nodes",
-    paths: [routes.kubernetesCostOptimization],
   },
   {
     file: "learn-shrink-an-azure-managed-disk",
@@ -349,7 +241,6 @@ const CARDS: readonly {
     words: "Azure disk snapshot cost: incremental vs full",
     paths: ["/learn/azure-disk-snapshot-cost"],
   },
-  /* The articles and guides of the 1 Nov 2026 release, each by its title. */
   {
     file: "learn-aks-cost-analysis",
     words: "AKS cost analysis: what the add-on shows",
@@ -496,11 +387,6 @@ const CARDS: readonly {
     paths: ["/learn/karpenter-cost-optimization"],
   },
   {
-    file: "learn-karpenter-vs-cluster-autoscaler",
-    words: "Karpenter vs Cluster Autoscaler on EKS and AKS",
-    paths: ["/learn/karpenter-vs-cluster-autoscaler"],
-  },
-  {
     file: "learn-keda-vs-hpa-vs-vpa",
     words: "KEDA vs HPA vs VPA: where event-driven scaling fits",
     paths: ["/learn/keda-vs-hpa-vs-vpa"],
@@ -590,7 +476,6 @@ const CARDS: readonly {
     words: "What is KEDA? Kubernetes event-driven autoscaling",
     paths: ["/learn/what-is-keda"],
   },
-  /* The articles of the 2 Nov 2026 release, each by its title. */
   {
     file: "learn-aws-nat-gateway-pricing",
     words: "AWS NAT gateway pricing and how to reduce it",
@@ -986,11 +871,19 @@ const CARDS: readonly {
 
 const sentence = (words: string): string => (/[.?!]$/.test(words) ? words : `${words}.`);
 
-export const pageCards: Readonly<Record<string, ShareImage>> = Object.fromEntries(
-  CARDS.flatMap(({ file, words, paths }) =>
-    paths.map((path) => [path, shareImage(`/og/pages/${file}.png`, `Zoorik. ${sentence(words)}`)]),
+/** Every page's own card, by its address. Platforms cache a card by its URL, so a redrawn one gets a new file name. */
+export const pageCards: Readonly<Record<string, ShareImage>> = Object.fromEntries([
+  ...CARDS.flatMap(({ file, words, paths }) =>
+    paths.map(
+      (path) => [path, shareImage(`/og/pages/${file}.png`, `Zoorik. ${sentence(words)}`)] as const,
+    ),
   ),
-);
+  /* The pages of the design: each card says the page's own heading. */
+  ...Object.entries(designPages).map(
+    ([path, { card, heading }]) =>
+      [path, shareImage(`/og/pages/zoorik-${card}.jpg`, `Zoorik. ${sentence(heading)}`)] as const,
+  ),
+]);
 
 /** A page's card: its own; else, for a glossary term, the glossary's; for a Learn article, the /learn card; else the
  *  brand card. */

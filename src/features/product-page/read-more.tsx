@@ -1,46 +1,39 @@
 import { Arrow } from "@/components/primitives/arrow";
 import { NamedText } from "@/components/primitives/named-text";
 import { documents } from "@/content/documents";
-import { productOrder, products } from "@/content/products";
+import { products } from "@/content/products";
 import type { ProductPageContent, ReadMoreTile } from "@/content/product-page";
 import { documentFacts } from "@/features/documents/document-facts";
 import { ArrowGlyph, DocGlyph, DownloadGlyph } from "@/features/documents/document-glyphs";
 import { formatSize, pageCount } from "@/lib/pdf-facts";
 
 /**
- * Read more (`#read-coral`, `#read-amoeba`): the product's documents as doc
- * tiles, after How it works and before the closing row.
+ * Read more (`#read-amoeba`), on /amoeba and the per-cloud pages: the product's
+ * documents as doc tiles, before the closing row.
  *
- * A heading row (the product's docs and guides, "Coral docs and guides", and "All
- * docs" into this product's group on the hub), then six tiles, two by two from 981px (`.dt-2x2`): the guide and the
- * FAQ are pages and end on an arrow; the one-pager is a download and ends on
- * the download glyph; the fourth is the product's /learn article, and the last
- * two are its clouds' pages (owner, 1 Nov 2026). A product's
- * name in a title is kept out of translation. Nothing here rises: the row is
- * reference, not a reveal.
+ * A heading row (the product's docs and guides, and "All docs" into this product's group on the hub), then the tiles,
+ * two by two from 981px (`.dt-2x2`): a page ends on an arrow, a download on the download glyph. A product's name in a
+ * tile is kept out of translation. Nothing here rises: the row is reference, not a reveal.
+ *
  * ─── THE ONE-PAGER'S LINE IS MEASURED, NEVER TYPED ─────────────────────────
- * "1 page · 83 KB" and the tile's name, "Download the Coral one-pager, PDF,
+ * "1 page · 83 KB" and the tile's name, "Download the Amoeba one-pager, PDF,
  * 1 page, 83 KB, A4", are read at build from the file the site serves
- * (`documentFacts`), the same facts the Docs hub prints, so the two can never
- * disagree. 🔴 The mocks' "77 KB" and "85 KB" are literals typed from older
- * files: copying them would print a size no file has.
+ * (`documentFacts`).
  *
  * Only what is published is drawn: a product with no tile gets no row at all
  * (see `amoeba-page.ts`).
- *
- * The per-cloud pages (`/aks-cost-optimization`, `/ebs-cost-optimization`…) draw the same row
- * from their own tiles, so it takes only the product and the row. A product's
- * name in a page tile's line is kept out of translation too ("The volume type
- * Amoeba’s pool uses on AWS").
  */
-
-/** Every name a tile's title can carry. */
-const NAMES = productOrder.map((id) => products[id].name);
 
 /** Inside each figure, so "1 page" and "83 KB" never break across a line. */
 const NBSP = " ";
 
-function Tile({ tile }: { readonly tile: ReadMoreTile }): React.JSX.Element {
+function Tile({
+  tile,
+  name,
+}: {
+  readonly tile: ReadMoreTile;
+  readonly name: string;
+}): React.JSX.Element {
   if (tile.kind === "page") {
     return (
       <article className="dt">
@@ -48,13 +41,13 @@ function Tile({ tile }: { readonly tile: ReadMoreTile }): React.JSX.Element {
           <DocGlyph className="dt-ic" />
           <span>
             <span className="dt-t">
-              <NamedText text={tile.title} name={NAMES} />
+              <NamedText text={tile.title} name={name} />
             </span>{" "}
             <span className="dt-l">
-              <NamedText text={tile.line} name={NAMES} />
+              <NamedText text={tile.line} name={name} />
             </span>
           </span>
-          <ArrowGlyph className="dt-go" weight={2.2} />
+          <ArrowGlyph className="dt-go" />
         </a>
       </article>
     );
@@ -92,13 +85,14 @@ export function ReadMore({
   const { readMore, product } = content;
   if (readMore.tiles.length === 0) return null;
   const headingId = `read-${product}-h`;
+  const name = products[product].name;
 
   return (
     <section className="sec" id={`read-${product}`} aria-labelledby={headingId}>
       <div className="wrap">
         <div className="sec-hrow">
           <h2 id={headingId}>
-            <NamedText text={readMore.title} name={NAMES} />
+            <NamedText text={readMore.title} name={name} />
           </h2>
           <a className="alink" href={readMore.allDocs.href}>
             {readMore.allDocs.label}
@@ -107,7 +101,7 @@ export function ReadMore({
         </div>
         <div className="dt-grid dt-2x2">
           {readMore.tiles.map((tile) => (
-            <Tile tile={tile} key={tile.title} />
+            <Tile tile={tile} name={name} key={tile.title} />
           ))}
         </div>
       </div>

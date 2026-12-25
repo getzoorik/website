@@ -17,23 +17,19 @@ import { HeroFilm } from "@/features/hero-film/hero-film";
 import { offSiteProps } from "@/lib/links";
 
 /**
- * A product page's hero, as the home page's (owner, 23 Oct 2026: "the same with
- * … this motion video … that minimalism"): one screen over the data grid film,
- * under a scrim in the film's own ground (#000817), so the bar reads bone over
- * it until it scrolls past.
+ * The product page's hero: one screen over the data grid film, under a scrim in
+ * the film's own ground (#000817), so the bar reads bone over it until it
+ * scrolls past.
  *
  * Only these, in order (`.pp-min`): the product's mark and name, small; the h1,
- * the product's search term; the home page's own line for the product; one
- * button, Estimate your saving, same tab, to this product's assessment; and one
- * quiet line, "Coral is available in AWS Marketplace and Microsoft
- * Marketplace". Gone: the badges, the offering tags, the "Watch the 2-minute
- * film" button (the film band is right below), the "Compatible with" row, the
- * ranges card, the turning mark and its glow.
+ * the product's search term; the page's one line; one button, Estimate your
+ * saving, same tab, to the assessment; and one quiet line, "Amoeba is available
+ * in AWS Marketplace and Microsoft Marketplace".
  *
- * The film is the film lane's `HeroFilm`, the hero's first child: its own
- * script picks the poster and the film for this screen and browser as the page
- * is parsed, both from media.zoorik.com, and the poster alone under reduced
- * motion. Where its frame sits is this page's sheet (product-tour.css).
+ * The film is the hero's first child: its own script picks the poster and the
+ * film for this screen and browser as the page is parsed, both from
+ * media.zoorik.com, and the poster alone under reduced motion. Where its frame
+ * sits is this page's sheet (product-tour.css).
  */
 
 /** Each store's cloud, drawn before its name: the marks the "Runs on" chips draw. */
@@ -43,14 +39,14 @@ const storeMark: Record<MarketplaceId, () => JSX.Element> = {
 };
 
 /**
- * "Coral is available in AWS Marketplace and Microsoft Marketplace" (`hx-mkt`,
+ * "Amoeba is available in AWS Marketplace and Microsoft Marketplace" (`hx-mkt`,
  * "marks over words"): each store's name after its cloud's mark, a link to this
  * product's own listing there. Each opens a new tab and says so to a screen
  * reader; the line takes no arrow, as the mock draws it. The lead names the
  * product, so no link repeats it.
  *
  * 🔴 A PRODUCT LISTED IN NO STORE DRAWS NO LINE, and a line names only the
- * stores that list it (`storesListing`), with no Coral fallback.
+ * stores that list it (`storesListing`).
  */
 function ProductMarketplaces({ product }: { readonly product: ProductId }): JSX.Element | null {
   const stores = storesListing(product);
@@ -84,7 +80,7 @@ export function ProductHero({ content }: { content: ProductPageContent }): JSX.E
 
   return (
     <header className="hero pp-hero pp-min" id="top">
-      <HeroFilm film="datagrid" />
+      <HeroFilm />
       <div className="wrap hero-in">
         <p className="pp-eye" translate="no">
           <ProductMark product={product} />

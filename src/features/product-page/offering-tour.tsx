@@ -9,7 +9,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * While at least half of What <product> does is in view, each row is read for
  * `DWELL_MS`, then the next; after the last, the first. The row being read
  * plays its drawing in that time (product-tour.css, on `aria-selected`); no
- * tint and no progress line mark it (owner, 23 Oct 2026). A click, Enter or
+ * tint and no progress line mark it. A click, Enter or
  * Space holds the row chosen, and the arrows move the hold; a pointer resting
  * on a row for `HOVER_MS` shows it and pauses the turn until it leaves; a link
  * to a row (`#id`) holds that row. Under reduced motion nothing turns: the

@@ -111,7 +111,7 @@ function Cell({ cell }: { readonly cell: VersusCell }): React.JSX.Element {
   );
 }
 
-/** A Read more tile: a page's own, or another versus page's, named by its title, with its library tile line. */
+/** A Read more tile: a page's own, or another versus page's, named by its title over its line. */
 function readMoreTile(tile: VersusTile): ProseTile {
   if (!("versus" in tile)) return tile;
   const page = versusPages.find((entry) => entry.slug === tile.versus);

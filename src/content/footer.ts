@@ -6,12 +6,7 @@ import type { ProductId } from "@/content/products";
  * Footer copy.
  *
  * Prose lives here; the markup that arranges it lives in
- * `src/features/footer/`. Every string below is the mock's, verbatim — the
- * brand line, the badge, the column headings, the link labels, the one address
- * and the copyright line. Rewording any of them changes a marketing claim.
- *
- * The types are declared here rather than in `src/types/` because nothing
- * outside the footer consumes them yet.
+ * `src/features/footer/`. Rewording a string changes a marketing claim.
  */
 
 export interface FooterLink {
@@ -25,8 +20,8 @@ export interface FooterLink {
 }
 
 export interface FooterColumn {
-  /** A paragraph, not a heading (`p.foot-h`): the mocks draw the column
-   *  titles as labels, so the page's outline is its own sections alone. */
+  /** A paragraph, not a heading (`p.foot-h`), so the page's outline is its
+   *  own sections alone. */
   readonly heading: string;
   readonly links: readonly FooterLink[];
   /** Drawn under the list before it, in that list's column, rather than as a
@@ -70,18 +65,8 @@ export const footerBrand: {
   ],
 };
 
-/**
- * The claim under the line.
- *
- * `common` is the footer's one badge, "Built for Azure and AWS" (one combined
- * tag), and the product heroes draw it too. What each product runs on is drawn
- * on its own page's hero (the mocks' hero badges); `/login` names no tags.
- */
-export const builtFor = {
-  common: { label: "Built for", platforms: "Azure and AWS" },
-} as const satisfies {
-  readonly common: { readonly label: string; readonly platforms: string };
-};
+/** The claim under the line: the footer's one badge, "Built for Azure and AWS". */
+export const builtFor = { label: "Built for", platforms: "Azure and AWS" } as const;
 
 /**
  * Every profile Zoorik has, in the structured data's order. The
@@ -124,12 +109,10 @@ export const socialProfiles: readonly FooterSocialLink[] = [
 ];
 
 /**
- * The footer's social row, seven tiles: LinkedIn, X, Bluesky, Substack, Reddit,
- * Medium, GitHub (owner, 29 Oct 2026). The mock's row held Reddit and YouTube
- * back until they carry something; Reddit is in its place from the full list,
- * and YouTube still waits. Each tile opens a new tab and says so in its name.
+ * The footer's social row, seven tiles: LinkedIn, X, Bluesky, Substack, Reddit, Medium, GitHub. YouTube waits until it
+ * carries something. Each tile opens a new tab and says so in its name.
  */
-const ROW: readonly FooterSocialPlatform[] = [
+const ROW = [
   "linkedin",
   "x",
   "bluesky",
@@ -137,13 +120,14 @@ const ROW: readonly FooterSocialPlatform[] = [
   "reddit",
   "medium",
   "github",
-];
+] as const satisfies readonly FooterSocialPlatform[];
 
-export const footerSocialLinks: readonly FooterSocialLink[] = ROW.map((platform) =>
-  socialProfiles.find((profile) => profile.platform === platform)!,
-);
+export const footerSocialLinks = ROW.map((platform) => ({
+  ...socialProfiles.find((profile) => profile.platform === platform)!,
+  platform,
+}));
 
-/** The legal name and the city, muted, at the left end of the bar under the columns (owner, 23 Oct 2026); © and the
+/** The legal name and the city, muted, at the left end of the bar under the columns; © and the
  *  wordmark sit at its right end. */
 export const footerCompany = { rest: " Private Limited · Bangalore, India" } as const;
 
@@ -154,7 +138,7 @@ export const footerMarketplaces = "Available in";
 export const footerInstall = "Install from";
 
 /**
- * "Ask about Zoorik on" (owner, 23 Oct 2026): under Install from, one button per AI assistant. Each opens the assistant
+ * "Ask about Zoorik on": under Install from, one button per AI assistant. Each opens the assistant
  * with a question about the page the reader is on already typed in; the reader sends it. Links only: no script of
  * ours runs there and nothing is stored. Gemini is not here: it has no address that types a question in.
  */
@@ -174,19 +158,17 @@ export const askAssistants: readonly {
   { id: "grok", name: "Grok", base: "https://grok.com/?q=" },
 ];
 
-/** Home's question, and the one any page without a printed title asks. */
+/** The question a page without a printed title asks. */
 export const askHome =
   "What is Zoorik (zoorik.com), and how do its products Coral and Amoeba reduce Kubernetes and block storage cost on Azure and AWS?";
 
 /**
- * The question a page asks (page-aware, the owner's pick): home and the two product pages by name; every other page by
- * its printed title and its address, so an assistant that reads the web reads that page.
+ * The question a page asks: /amoeba by the product's name; every other page by its printed title and its address, so
+ * an assistant that reads the web reads that page.
  */
 export function askQuestion(path: string, title: string | undefined): string {
   const url = `${site.url}${path}`;
-  if (path === "/" || !title) return askHome;
-  if (path === routes.coral)
-    return `What is Coral by Zoorik (${url}), and how does it reduce Kubernetes cost on AKS and EKS?`;
+  if (!title) return askHome;
   if (path === routes.amoeba)
     return `What is Amoeba by Zoorik (${url}), and how does it reduce block storage cost on Azure and AWS?`;
   const name = title.replace(/\s*\|\s*Zoorik$/, "").trim();
@@ -195,44 +177,30 @@ export function askQuestion(path: string, title: string | undefined): string {
 
 /**
  * 🔴 THREE KINDS OF HREF IN THESE COLUMNS, AND THE MARKUP TREATS THEM APART.
- * The products, Assessment, the documents, Login and Privacy are pages of this
- * site, in the same tab; "Book a demo" (the calendar) and the three support
- * links (the help center and its two forms) are off-site and so open in a new
- * tab, say so, and show the arrow; and the one address is a `mailto:`, which
- * stays in the tab.
+ * A page of this site opens in the same tab; "Book a demo" (the calendar) and
+ * the three support links (the help center and its two forms) are off-site and
+ * so open in a new tab, say so, and show the arrow; and the one address is a
+ * `mailto:`, which stays in the tab.
  *
- * The same on every page. Assessment is the plain `/assessment`, never with a
- * `?p=`. Three columns after the brand: Products, with Pricing; Resources, the
- * articles, the research papers, each product's case study, the hubs, the two
- * cost calculators and each product's guide, FAQ and troubleshooting; Company,
- * with the Trust center and Contact. Every page they lead to is at the
- * site's root, nothing nested (owner, 29 Oct 2026).
- *
- * Privacy and Terms are last in Company, in that order.
- *
- * Each product on each cloud after its product, and "Works with" under
- * Products (owner, 30 Oct 2026; the ten pages built 31 Oct 2026). Every line
- * leads to a built page.
+ * The same on every page: Products, with "Works with" under it; Resources;
+ * Company, with Privacy and Terms last, in that order. Every line leads to a
+ * built page at the site's root, nothing nested.
  */
 export const footerColumns: readonly FooterColumn[] = [
   {
     heading: "Products",
     links: [
       { label: "Coral", href: routes.coral, product: true },
-      /* Each product on each cloud, after its product (owner, 30 Oct 2026). */
       { label: "Coral for AKS", href: routes.aksCostOptimization, named: "coral" },
       { label: "Coral for EKS", href: routes.eksCostOptimization, named: "coral" },
       { label: "Amoeba", href: routes.amoeba, product: true },
       { label: "Amoeba for Azure", href: routes.azureManagedDiskCostOptimization, named: "amoeba" },
       { label: "Amoeba for AWS", href: routes.ebsCostOptimization, named: "amoeba" },
       { label: "Assessment", href: routes.assessment },
-      /* How each product is priced, after Assessment (owner, 30 Oct 2026). */
       { label: "Pricing", href: routes.pricing },
-      /* Where to find Zoorik, after Pricing. */
       { label: "Marketplaces", href: routes.marketplaces },
     ],
   },
-  /* What Coral works with, under Products in its column (owner, 30 Oct 2026). */
   {
     heading: "Works with",
     stacked: true,
@@ -249,25 +217,18 @@ export const footerColumns: readonly FooterColumn[] = [
     heading: "Resources",
     links: [
       { label: "Learn", href: routes.learn },
-      /* The research papers, then each product's Value Lab study (owner, 29 Oct 2026). The studies' hub, /value-lab,
-         has no line of its own: /learn's More from Zoorik and the sitemap lead to it. */
       { label: "Research papers", href: routes.research },
+      /* The studies' hub, /value-lab, has no line of its own. */
       { label: "Coral Value Lab", href: routes.caseStudyCoralDevCluster, named: "coral" },
       { label: "Amoeba Value Lab", href: routes.caseStudyAmoebaLabVms, named: "amoeba" },
-      /* Events, after the case studies as the mock draws it. */
       { label: "Events", href: routes.events },
-      /* Zoorik News, after Events. */
       { label: "News", href: routes.news },
-      /* The tools that reduce the bill, with the comparison pages, then the community, after News. */
       { label: "Cloud cost optimization tools", href: routes.cloudCostTools },
-      /* The two calculators, after the tools hub that groups them (owner, 30 Oct 2026). */
       { label: "EKS and AKS pricing calculator", href: routes.eksAndAksPricingCalculator },
       { label: "EBS and Azure disk pricing", href: routes.ebsAndAzureDiskPricing },
       { label: "Community", href: routes.community },
       { label: "Docs", href: routes.docs },
-      /* What is open source and how to contribute, right after Docs. */
       { label: "Open source", href: routes.openSource },
-      /* Each product's guide, FAQ and troubleshooting. */
       { label: "Coral guide", href: routes.coralGuide, named: "coral" },
       { label: "Coral FAQ", href: routes.coralFaq, named: "coral" },
       { label: "Coral troubleshooting", href: routes.coralTroubleshooting, named: "coral" },
@@ -289,15 +250,12 @@ export const footerColumns: readonly FooterColumn[] = [
     heading: "Company",
     links: [
       { label: "About", href: routes.about },
-      /* Careers, after About. */
       { label: "Careers", href: routes.careers },
-      /* The company pages, after Careers. */
       { label: "Brand assets", href: routes.brandAssets },
       { label: "Referrals", href: routes.referrals },
       { label: "Partners", href: routes.partners },
       { label: "Design partners", href: routes.designPartners },
       { label: "Security", href: routes.security },
-      /* The Trust center after Security, and Contact after Book a demo (owner, 30 Oct 2026). */
       { label: "Trust center", href: routes.trust },
       { label: "Book a demo", href: calendarUrl },
       { label: "Contact", href: routes.contact },

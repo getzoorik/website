@@ -9,7 +9,7 @@ import { ArticlePage } from "@/features/learn/article-page";
 
 /**
  * What a Learn article's address serves, wherever the article lives: /learn/<slug>, or its own `route` at the site's
- * root (/cloud-cost-optimization, /kubernetes-cost-optimization). One metadata function and one page, so the two
+ * root (/cloud-cost-optimization). One metadata function and one page, so the two
  * kinds of address never differ but by where they are.
  */
 

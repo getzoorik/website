@@ -158,7 +158,7 @@ describe("the printed facts", () => {
     expect(pageCount(11)).toBe("11 pages");
   });
 
-  it("join into the download line, its plain twin, the short line pages print and the spoken form", () => {
+  it("join into the short line pages print and the spoken form", () => {
     const pdf = classic(
       [
         "<</Type /Catalog /Pages 2 0 R>>",
@@ -168,8 +168,6 @@ describe("the printed facts", () => {
       "<</Size 4 /Root 1 0 R>>",
     );
     const facts = pdfFacts(pdf);
-    expect(facts.line).toBe("PDF · 1 page · 1 KB · A4");
-    expect(facts.plain).toBe("PDF · 1 page · 1 KB · A4");
     /* The figures keep their unit on the same line; the dot between them may break. */
     expect(facts.short).toBe("1\u00a0page · 1\u00a0KB");
     expect(facts.spoken).toBe("PDF, 1 page, 1 KB, A4");
