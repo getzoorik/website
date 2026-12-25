@@ -100,19 +100,9 @@
 .cs-date{flex:none;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);font-size:.8125rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .cs-stage{margin-top:12px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff}
 .doc-prose .cs-stage > p:first-child{margin:0;font-size:1rem;line-height:1.65}
-.cs-stage > .cs-mrow,.cs-stage > .cs-swap,.cs-stage > .cs-reserve{margin-top:18px}
+.cs-stage > .cs-mrow,.cs-stage > .cs-swap{margin-top:18px}
 .cs-pill{display:inline-block;margin-top:16px;padding:4px 12px;border-radius:var(--r-pill);background:#E3F5EF;font-size:.875rem;font-weight:600;
   color:#117D60;font-variant-numeric:tabular-nums}
-/* what the apps reserve: before and now on one bar scale per resource */
-.doc-prose .cs-rh{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:.9375rem;color:var(--text)}
-.cs-rh b{font-weight:600;color:#117D60;white-space:nowrap}
-.doc-prose .cs-rr{display:grid;grid-template-columns:52px minmax(0,1fr) 84px;align-items:center;gap:10px;margin:6px 0 0;font-size:.8125rem;color:var(--muted)}
-.doc-prose .cs-rh + .cs-rr{margin-top:8px}
-.cs-rr i{display:block;height:10px;border-radius:5px;background:var(--surface-2)}
-.cs-rr i b{display:block;height:100%;border-radius:inherit;background:#C9CEDF}
-.cs-rr.is-now i b{background:var(--accent)}
-.cs-rr span:last-child{text-align:right;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
-.cs-reserve > div + div{margin-top:18px}
 /* the swap: before, an arrow, after */
 .cs-swap{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:8px}
 .cs-swap > svg{justify-self:center;width:22px;height:22px;color:var(--accent)}
@@ -142,16 +132,6 @@
 .cs-donut .cs-ds{font:400 11px var(--sans);fill:var(--muted)}
 .doc-prose .cs-cap{margin:12px 0 0;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
 /* the download card at the end: the whole card is the link */
-.doc-prose a.cs-dl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:40px;padding:16px 18px;
-  border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-2);color:var(--text);text-decoration:none;
-  transition:border-color var(--d-fast) var(--ease)}
-.cs-dl > .cs-ib{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-card);background:#E4E8FE}
-.cs-dl-t{display:block;font-size:.9375rem;font-weight:600;line-height:1.35}
-.cs-dl-f{display:block;margin-top:2px;font-size:.8125rem;color:var(--muted)}
-.cs-dl-go{display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:600;color:var(--accent);white-space:nowrap}
-.cs-dl-go svg{width:16px;height:16px}
-@media (hover:hover){.doc-prose a.cs-dl:hover{border-color:var(--card-hover)}}
-.doc-prose a.cs-dl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cs-fine{margin-top:28px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:.8125rem;line-height:1.55;color:var(--muted)}
 @media (max-width:760px){
   /* two by two on a narrow screen: the line breaks after the second figure */
@@ -174,8 +154,6 @@
   .cs-cores i{width:11px;height:11px;border-radius:2px}
   .cs-mp{font-size:1rem}
   .cs-mp small{display:block;font-size:.75rem}
-  .doc-prose a.cs-dl{grid-template-columns:40px minmax(0,1fr)}
-  .cs-dl-go{grid-column:2}
 }
 @media (max-width:560px){
   .cs-v{font-size:1.5rem}

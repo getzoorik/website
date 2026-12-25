@@ -6,8 +6,7 @@ import type { GuideContent } from "@/content/guide";
  * `/docs/amoeba-product-guide.pdf` was drawn from an earlier version of this
  * text; regenerate it when this copy changes.
  *
- * Laid out like the FAQ, as the Coral guide is: eleven groups, 34 numbered
- * rows. It describes Amoeba at product level (owner, 27 Oct 2026): what Amoeba
+ * Laid out like the FAQ: eleven groups, 34 numbered rows. It describes Amoeba at product level: what Amoeba
  * does, never its internal thresholds, sizes or timings. The move only goes
  * forward, and a VM's one setting is Auto or Manual shrinks.
  *
@@ -318,7 +317,6 @@ export const amoebaGuide: GuideContent<AmoebaGuideAnchor> = {
                     {
                       kind: "well",
                       lines: [[{ ph: "the connect script, exactly as the console prints it" }]],
-                      prompt: "$ ",
                     },
                     {
                       kind: "p",

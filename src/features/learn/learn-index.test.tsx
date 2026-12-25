@@ -5,7 +5,7 @@ import { cleanup, render } from "@testing-library/react";
 import { createElement, type ComponentType } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { glossaryPath, learnPath } from "@/config/site";
+import { comparePath, glossaryPath, learnPath } from "@/config/site";
 import { authors } from "@/content/authors";
 import type { ArticleBlock } from "@/content/learn/article";
 import { articleFiles } from "@/content/learn/articles.generated";
@@ -13,7 +13,6 @@ import { glossaryTerms } from "@/content/learn/glossary";
 import { articleAuthor, articleRoute, learnArticles } from "@/content/learn/published";
 import { versusPages, versusRoute } from "@/content/learn-compare";
 import { isoDay, printedDay } from "@/lib/content-date";
-import { learnToday } from "@/lib/learn-today";
 
 /* The nav and the footer read the pathname: each page is rendered at its own. */
 const pathname = vi.hoisted(() => ({ current: "/" }));
@@ -22,36 +21,45 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => pathname.current,
 }));
 
-import LearnArticle from "@/app/learn/[slug]/page";
-import GlossaryTermPage from "@/app/learn/glossary/[slug]/page";
+import LearnArticle from "@/app/(classic)/learn/[slug]/page";
+import GlossaryTermPage from "@/app/(classic)/learn/glossary/[slug]/page";
 
 import { ArticleFigure } from "./article-figures";
 
 /**
  * The Learn index and the rules every article file keeps, whatever it says: its slug is its file's name, its days
- * are real and not ahead of today (`LEARN_TODAY` when set), its author is one of `authors.ts`, every figure it names
- * is drawn, and no page that links into Learn draws a link to a page that does not exist.
+ * are real and not ahead of today, its author is one of `authors.ts`, every figure it names
+ * is drawn, and no page of the first design that links into Learn
+ * draws a link to a page that does not exist (the design's pages: `src/design/pages.test.tsx`).
  */
+
+/** The latest calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the future". */
+const today = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
 
 const blocksOf = (slug: string): readonly ArticleBlock[] => {
   const article = learnArticles.find((entry) => entry.slug === slug)!;
   return [...(article.lead ?? []), ...article.sections.flatMap((section) => section.blocks)];
 };
 
-/** Every page route the app serves: each page.tsx folder, each article, each glossary term and each versus page. */
-function routes(dir = "src/app", base = ""): string[] {
+/**
+ * Every page the app serves, by its address, with its file: each page.tsx folder (a group in brackets is no part of the
+ * address), each article, each glossary term and each versus page.
+ */
+function served(dir = "src/app", base = ""): (readonly [route: string, file: string])[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return routes(path, `${base}/${name}`);
+    if (statSync(path).isDirectory())
+      return served(path, name.startsWith("(") ? base : `${base}/${name}`);
     if (name !== "page.tsx") return [];
     if (base === "/learn/[slug]")
       return learnArticles
         .filter((article) => article.route === undefined)
-        .map((article) => learnPath(article.slug));
+        .map((article) => [learnPath(article.slug), path] as const);
     if (base === "/learn/glossary/[slug]")
-      return glossaryTerms.map((term) => glossaryPath(term.slug));
-    if (base === "/compare/[slug]") return versusPages.map(versusRoute);
-    return [base === "" ? "/" : base];
+      return glossaryTerms.map((term) => [glossaryPath(term.slug), path] as const);
+    if (base === `${comparePath}/[slug]`)
+      return versusPages.map((page) => [versusRoute(page), path] as const);
+    return [[base === "" ? "/" : base, path] as const];
   });
 }
 
@@ -67,7 +75,6 @@ describe("the Learn index", () => {
   });
 
   it("dates every article by real ISO days, published on or before today, and updated no earlier", () => {
-    const today = learnToday();
     for (const article of learnArticles) {
       for (const day of [article.published, article.updated]) {
         expect(day, article.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -137,7 +144,7 @@ describe("the Learn index", () => {
             `${article.slug}-${index + 1}`,
           ).toBe(true),
         );
-      /* Every article carries its drawn cover, shown under its byline and on its /learn tile (21 Oct 2026). The
+      /* Every article carries its drawn cover, shown under its byline. The
          generator sets `cover` only when the file exists as it runs, so an article built before its cover lands
          would ship without one. */
       expect(article.cover, article.slug).toBe(
@@ -149,7 +156,14 @@ describe("the Learn index", () => {
 
   /* It renders every article and glossary term, and the pages that link into Learn. */
   it("draws no link to a page that does not exist, on Learn or the pages that link into it", async () => {
-    const known = new Set(routes());
+    const known = new Map(served());
+    /** A page with an address of its own, from its file. */
+    const pageAt = async (route: string) => {
+      const page = (await import(/* @vite-ignore */ join(process.cwd(), known.get(route)!))) as {
+        default: ComponentType;
+      };
+      return createElement(page.default);
+    };
     const pages: [string, () => Promise<React.JSX.Element>][] = [
       /* Each article at its own address: /learn/[slug], or its page at the site's root. */
       ...learnArticles.map(
@@ -157,12 +171,7 @@ describe("the Learn index", () => {
           [
             articleRoute(article),
             article.route
-              ? async () => {
-                  const page = (await import(
-                    /* @vite-ignore */ join(process.cwd(), `src/app${article.route}/page.tsx`)
-                  )) as { default: ComponentType };
-                  return createElement(page.default);
-                }
+              ? () => pageAt(article.route!)
               : () => LearnArticle({ params: Promise.resolve({ slug: article.slug }) }),
           ] as [string, () => Promise<React.JSX.Element>],
       ),
@@ -173,26 +182,8 @@ describe("the Learn index", () => {
             () => GlossaryTermPage({ params: Promise.resolve({ slug: term.slug }) }),
           ] as [string, () => Promise<React.JSX.Element>],
       ),
-      ...[
-        "learn",
-        "learn/glossary",
-        "coral-guide",
-        "coral-faq",
-        "amoeba-guide",
-        "amoeba-faq",
-        "coral",
-        "amoeba",
-      ].map(
-        (folder) =>
-          [
-            `/${folder}`,
-            async () => {
-              const page = (await import(
-                /* @vite-ignore */ join(process.cwd(), `src/app/${folder}/page.tsx`)
-              )) as { default: ComponentType };
-              return createElement(page.default);
-            },
-          ] as [string, () => Promise<React.JSX.Element>],
+      ...["/learn/glossary", "/amoeba-guide", "/amoeba-faq", "/amoeba"].map(
+        (route) => [route, () => pageAt(route)] as [string, () => Promise<React.JSX.Element>],
       ),
     ];
     const missing: string[] = [];

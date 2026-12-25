@@ -13,8 +13,7 @@ import {
   type VersusPage,
 } from "@/content/learn-compare";
 import { marketChecked, marketGroups, marketMarks, versusFacts } from "@/content/learn-market";
-import { findTerm, glossarySlugOf } from "@/content/learn/glossary";
-import { findArticle, isLiveHref, learnSlugOf } from "@/content/learn/published";
+import { isLiveHref } from "@/content/learn/published";
 import { products } from "@/content/products";
 
 /* The nav and the footer read the pathname; `notFound` stays Next's own. */
@@ -24,7 +23,7 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => pathname.current,
 }));
 
-import * as route from "@/app/cloud-cost-optimization-library/[slug]/page";
+import * as route from "@/app/(classic)/cloud-cost-optimization-library/[slug]/page";
 import {
   getRedirectUrl,
   unstable_getResponseFromNextConfig,
@@ -100,19 +99,18 @@ describe("the versus route", () => {
     expect(Object.keys(rowCounts)).toEqual(versusPages.map((entry) => entry.slug));
     for (const entry of versusPages)
       expect(versusRoute(entry)).toBe(`${comparePath}/${entry.slug}`);
-    /* No file or folder under the tools hub is named after a company: its own page, the one dynamic segment for the
-       versus pages, and the two alternatives pages. */
-    expect(readdirSync(`src/app${comparePath}`).sort()).toEqual(
+    /* No file or folder is named after a company: the one dynamic segment for the versus pages, and the two
+       alternatives pages. */
+    expect(readdirSync(`src/app/(classic)${comparePath}`).sort()).toEqual(
       [
         "[slug]",
-        "page.tsx",
         ...alternativesPages.map((entry) => entry.route.slice(`${comparePath}/`.length)),
       ].sort(),
     );
-    expect(readdirSync(`src/app${comparePath}/[slug]`)).toEqual(["page.tsx"]);
+    expect(readdirSync(`src/app/(classic)${comparePath}/[slug]`)).toEqual(["page.tsx"]);
   });
 
-  it("takes each page's old address under /learn to its own address under the tools hub, with a 301", async () => {
+  it("takes each page's old address under /learn to its own address, with a 301", async () => {
     const old = [
       ...versusPages.map((entry) => [`/learn/compare/${entry.slug}`, versusRoute(entry)] as const),
       ...alternativesPages.map(
@@ -429,7 +427,7 @@ describe.each(
 
   it("opens on the short answer, the first paragraph before At a glance, with no label", async () => {
     const root = await page(entry);
-    /* The hero is the h1 and its one line (owner, 2 Nov 2026). */
+    /* The hero is the h1 and its one line. */
     expect(root.querySelector("header.lv-hero p:not(.vp-kick):not(.doc-deck)")).toBeNull();
     const short = root.querySelector("section#glance > .wrap > p.lv-intro:first-child")!;
     expect(short).not.toBeNull();
@@ -548,10 +546,7 @@ describe.each(
     expect(own.length).toBeGreaterThan(0);
     for (const href of own) {
       const where = href.split("#")[0]!.split("?")[0]!;
-      const article = learnSlugOf(where);
-      const term = glossarySlugOf(where);
-      if (article) expect(findArticle(article), href).toBeDefined();
-      else if (term) expect(findTerm(term), href).toBeDefined();
+      if (where.startsWith("/learn/")) expect(isLiveHref(where), href).toBe(true);
       else if (where.startsWith(`${comparePath}/`))
         expect(versusPages.map(versusRoute), href).toContain(where);
       else expect(live.has(where), href).toBe(true);

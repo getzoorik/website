@@ -7,7 +7,7 @@ import {
 
 /**
  * The Zoorik mark on Value Lab's featured study: the brand mark, still, every square and the core in `--zm-sq`
- * (navy, set by `.vl-own`). The site's `BrandMark` turns its rings; this one does not move.
+ * (navy, set by `.vl-own`). It does not move.
  */
 function squares(ring: readonly MarkSquare[]): React.JSX.Element[] {
   return ring.map(([x, y, side, angle, cx, cy]) => (

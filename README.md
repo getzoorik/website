@@ -1,13 +1,11 @@
 <p align="center">
-  <img alt="Zoorik. Reduce cloud cost, autonomously." src=".github/brand/zoorik-reveal-tagline-banner-on-navy-960x240.gif" width="100%">
+  <img alt="Zoorik. Unified Kubernetes Infrastructure Optimization." src=".github/brand/zoorik-banner-2560x640.jpg" width="100%">
 </p>
 
 # zoorik.com
 
-The source of [zoorik.com](https://zoorik.com), the website of Zoorik. Zoorik reduces cloud cost
-autonomously: [Coral](https://zoorik.com/coral) optimizes Kubernetes on AKS and EKS, and
-[Amoeba](https://zoorik.com/amoeba) optimizes block storage on Windows and Linux VMs, on Azure and
-AWS.
+The source of [zoorik.com](https://zoorik.com), the website of Zoorik. Zoorik keeps Kubernetes
+clusters on AKS and EKS secure and reduces their cost, autonomously without downtime.
 
 The site is built with [Next.js](https://nextjs.org) and served by
 [OpenNext](https://opennext.js.org/cloudflare) on Cloudflare Workers. Every page is prerendered at
@@ -44,16 +42,18 @@ npm run preview
 
 | Path | What it holds |
 |---|---|
-| `src/app/` | One folder per page (its route, metadata and structured data), plus `sitemap.ts` and `robots.ts` |
-| `src/content/` | The words each page prints |
+| `src/app/(design)/` | One folder per page in the site's design, with the words it prints; plus the home page and the two sign-in pages |
+| `src/design/` | What those pages are made of: `kit.tsx` (the pieces), `pages.ts` (every page's title, description and place), the header, the footer, the icons and the scripts |
+| `src/styles/design/` | Their styles |
+| `src/app/(classic)/` | The pages that keep the site's first design: the Learn articles, the glossary, Amoeba, comparisons and install guides |
+| `src/content/`, `src/features/`, `src/components/`, `src/styles/` | The words, sections, shared parts and styles of those pages |
 | `src/content/learn/articles/` | One file per Learn article, named by its slug; a new file is a new page at `/learn/<slug>` |
-| `src/features/learn/figures/` | Each Learn article's own diagrams, one module per diagram, imported by its article |
+| `src/config/` | Addresses, share cards and structured data for every page |
 | `scripts/` | `gen-learn-index.mjs`, which lists the Learn articles before dev, typecheck, test and build; `learn-from-draft.mjs`, which writes an article and its diagrams from its draft; and `gen-authors.mjs`, which writes `src/content/authors.ts`; the last two share `curly-quotes.mjs` |
-| `src/features/` | Each page's sections and their tests |
-| `src/components/` | Parts shared across pages: the header, marks and buttons |
-| `src/styles/` | The site's sheets |
-| `src/edge/` | The Worker code that serves the films' byte ranges |
-| `public/` | Files served as they are: films, posters, PDFs and share cards |
+| `public/` | Files served as they are: pictures, the logo, PDFs and share cards |
+
+The two groups never share a style sheet. Every link is a plain anchor, so each page is a full load
+and only its own styles are on it.
 
 ## Deploy
 

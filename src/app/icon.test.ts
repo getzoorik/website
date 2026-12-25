@@ -14,32 +14,19 @@ describe("the tab icon", () => {
 
   it("ships an SVG icon where the App Router looks for it", () => {
     expect(svg).toContain("<svg");
-    /* Square, or browsers letterbox it into the tab: the shield logo's
-       favicon, authored on a 64 canvas. */
-    expect(svg).toContain('viewBox="0 0 64 64"');
-    expect(svg).toContain("<title>Zoorik</title>");
+    /* Square, or browsers letterbox it into the tab. */
+    expect(svg).toContain('viewBox="0 0 176 176"');
+    expect(svg).toContain('aria-label="Zoorik"');
   });
 
-  it("is a navy tile with the bone mark on it", () => {
-    /* 🔴 THE GROUND IS PART OF THE ICON, not something to strip as decoration.
-       A tab supplies no background of its own, so a mark shipped transparent
-       reads as ink-on-whatever. The tile is the brand navy #050B3D and
-       the mark on it is bone, which holds against a light tab strip and a dark
-       one alike. */
-    expect(svg).toContain('<rect width="64" height="64" rx="14" fill="#050B3D"/>');
-    expect(svg).toContain("#FAF7F3");
-    /* One ink for the mark, core included. */
-    expect(svg).not.toContain("#3B5BF5");
-  });
-
-  it("draws the shield mark: seven shields round the core", () => {
-    const shields = svg.match(
-      /<path d="M0,-45\.925 L36\.208,-32\.038 L36\.208,2\.432 Q36\.208,32\.727 0,45\.925 Q-36\.208,32\.727 -36\.208,2\.432 L-36\.208,-32\.038 Z"/g,
-    );
-    expect(shields).toHaveLength(7);
-    expect(svg.match(/<circle /g)).toHaveLength(1);
-    /* The 2.0 squares are gone. */
-    expect(svg).not.toMatch(/<rect x=/);
+  it("is a charcoal tile with the logo's sign on it", () => {
+    /* The ground is part of the icon: a tab supplies none of its own, and a transparent mark would read
+       differently on a light tab strip and on a dark one. */
+    expect(svg).toContain('<rect width="176" height="176" rx="38" fill="#111717"/>');
+    /* The sign's two parts, the orange one and the blue one, each in its own gradient. */
+    const parts = [...svg.matchAll(/<path fill="url\(#([^)]+)\)"/g)].map(([, id]) => id);
+    expect(parts).toHaveLength(2);
+    for (const id of parts) expect(svg).toContain(`<radialGradient id="${id}"`);
   });
 
   it("ships an apple-touch-icon at the size iOS asks for", () => {
@@ -55,7 +42,7 @@ describe("the tab icon", () => {
 
 describe("favicon.ico", () => {
   /* Browsers and crawlers still ask for /favicon.ico by name; without the file it
-     is a 404 on every first visit. The shield logo's tab icon: 16, 32 and 48
+     is a 404 on every first visit. The tab icon again: 16, 32 and 48
      PNG images in one ICO container. */
   const ico = readFileSync("src/app/favicon.ico");
 

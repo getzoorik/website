@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Zoorik marketing site.
+
+   ─── WHY THE MOCK'S STYLESHEET IS PORTED RATHER THAN REWRITTEN ─────────────
+   The acceptance criterion for this site is that it matches the mock exactly.
+   The mock carries ~1800 lines of hand-authored CSS built on scroll-driven
+   animation, `@property`-registered custom properties, `clip-path` reveals and
+   a documented radius scale — and rewriting that as utility classes would be a
+   re-interpretation, judged by eye, of a design that was authored precisely.
+
+   So the mock's sheet is ported VERBATIM and split along its OWN section
+   markers into `src/styles/*.css`, one file per area of the page. Each file is
+   a contiguous slice of the original, which is what keeps it diffable against
+   the design it came from.
+
+   Tailwind is still here and still useful: the tokens below are mapped through
+   `@theme inline`, so a utility class resolves to the same value the ported
+   sheet uses. Layout scaffolding in a component can be utilities; the visual
+   identity comes from the sheet.
+
+   ─── WHY THESE ARE GLOBAL AND NOT CSS MODULES ──────────────────────────────
+   The mock's selectors cross section boundaries — the motion layer targets
+   elements inside every section, and the console styles reach into the hero.
+   CSS Modules hash their class names, so splitting these into modules would
+   silently break every selector that spans two files, and the failure would be
+   visual rather than a build error. Global, split by concern, is the honest
+   shape for a port.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* The styles of the pages that keep the site's first design. THE ORDER MATTERS: where two rules tie on specificity the
+   later one wins, so a sheet that moves in this list changes pages with nothing in the diff to say so. */
+@import "../../styles/products.css";
+@import "../../styles/assess.css";
+@import "../../styles/product-page.css";
+
+/* The main sheet, split by concern. */
+@import "../../styles/tokens.css";
+@import "../../styles/sections.css";
+@import "../../styles/nav.css";
+@import "../../styles/hero.css";
+@import "../../styles/elastic.css";
+@import "../../styles/how-it-works.css";
+@import "../../styles/footer.css";
+@import "../../styles/motion.css";
+
+/* The site system, then the header's menus and the product page's tour. */
+@import "../../styles/site-system.css";
+@import "../../styles/nav-menus.css";
+@import "../../styles/product-tour.css";
+
+/* The pages' own blocks: the documents, the numbered rows, then the reading pass. */
+@import "../../styles/documents.css";
+@import "../../styles/privacy.css";
+@import "../../styles/doc-rows.css";
+@import "../../styles/engines.css";
+@import "../../styles/home.css";
+
+/* Tailwind's theme, mapped from the tokens above so a utility and a ported rule
+   can never disagree about what "accent" means. One direction only: the tokens
+   are the source, this is the projection. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-wash: var(--accent-wash);
+  --color-ground: var(--ground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --font-sans: var(--sans);
+  --font-mono: var(--code);
+
+  --radius-hair: var(--r-hair);
+  --radius-ctl: var(--r-ctl);
+  --radius-card: var(--r-card);
+  --radius-shell: var(--r-shell);
+  --radius-pill: var(--r-pill);
+
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+
+  --spacing-s3: var(--s3);
+  --spacing-s4: var(--s4);
+  --spacing-s5: var(--s5);
+  --spacing-s6: var(--s6);
+  --spacing-s7: var(--s7);
+}

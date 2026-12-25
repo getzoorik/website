@@ -109,7 +109,7 @@
    to the focus ring. The hero's focusable controls sit inside the type column,
    where the ::after scrim is opaque --ground, so the 7.01:1 holds there by the same
    construction the nav's contrast already relies on. */
-.hero,.sec-ground,.cta-panel,.as-cal,.nav:not(.solid){--z-focus:var(--accent-dark)}
+.hero,.as-cal,.nav:not(.solid){--z-focus:var(--accent-dark)}
 /* ...except the drop menu, which is white in both bar states: #8095F9 on #FFFFFF is 2.8:1,
    under the 3:1 a focus ring needs, so it takes --accent (5.25:1) whatever the bar is doing. */
 .nav-drop{--z-focus:var(--accent)}
@@ -124,8 +124,8 @@
    user-select is NOT applied to .btn-ink: its four labels are sentences ("See how
    much you'll save"), and a sentence must stay selectable, copyable and
    translatable. The tap-highlight suppression applies to it all the same. */
-.btn,.btn-ink,.soc,.cta-form button,.nav-toggle{-webkit-tap-highlight-color:transparent}
-.btn,.soc,.cta-form button,.nav-toggle{-webkit-user-select:none;user-select:none}
+.btn,.btn-ink,.soc,.nav-toggle{-webkit-tap-highlight-color:transparent}
+.btn,.soc,.nav-toggle{-webkit-user-select:none;user-select:none}
 
 /* One transition list per control, restated IN FULL. Not a bare transition-property
    override: the earlier shorthands set per-property duration and easing LISTS, and
@@ -146,8 +146,6 @@
      transform var(--d-fast) var(--spring),scale var(--d-fast) var(--ease)}
 .soc{transition:color var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease),
      transform var(--d-fast) var(--spring),scale var(--d-fast) var(--ease)}
-.cta-form button{transition:background var(--d-fast) var(--ease),
-     transform var(--d-fast) var(--spring),scale var(--d-fast) var(--ease)}
 
 /* THE PRESS. One depth for every control on the page, so they read as one
    instrument. transform:none cancels the hover lift so a press always goes DOWN
@@ -157,9 +155,9 @@
    duration override inside :active is the whole of the asymmetry: down in 90ms,
    back over 200ms, which is how a real switch behaves. Not gated by (hover:hover):
    a press is exactly what a touch user does. No will-change anywhere. */
-.btn:active,.btn-ink:active,.soc:active,.cta-form button:active,.nav-toggle:active{
+.btn:active,.btn-ink:active,.soc:active,.nav-toggle:active{
   transform:none;scale:.985;transition-duration:var(--z-press)}
 
 /* The keyboard gets the choreography the pointer gets. A hover-only arrow was
    built for half the users. */
-.btn-ink:focus-visible svg,.cta-form button:focus-visible svg{transform:translateX(3px)}
+.btn-ink:focus-visible svg{transform:translateX(3px)}

@@ -14,16 +14,16 @@ import {
   type ArticleText,
 } from "@/content/learn/article";
 import {
-  articleAt,
   articleAuthor,
   articleCard,
   articleRoute,
+  findArticle,
   isLiveHref,
   learnArticles,
   learnSlugOf,
+  listedArticles,
   titleLink,
 } from "@/content/learn/published";
-import { learnPillars } from "@/content/learn";
 import { products } from "@/content/products";
 import { ArticlePage } from "@/features/learn/article-page";
 import { articleMetadata } from "@/features/learn/article-route";
@@ -39,15 +39,12 @@ vi.mock("next/navigation", async (original) => ({
 
 import CloudCostOptimization, {
   metadata as cloudCostOptimizationMeta,
-} from "@/app/cloud-cost-optimization/page";
-import KubernetesCostOptimization, {
-  metadata as kubernetesCostOptimizationMeta,
-} from "@/app/kubernetes-cost-optimization/page";
+} from "@/app/(classic)/cloud-cost-optimization/page";
 import LearnArticle, {
   dynamicParams,
   generateMetadata,
   generateStaticParams,
-} from "@/app/learn/[slug]/page";
+} from "@/app/(classic)/learn/[slug]/page";
 
 /**
  * The Learn articles, every one in the index, laid out like /security: the metadata, the outline and its addresses,
@@ -68,17 +65,16 @@ const words = (value: string): string => value.replace(/\s+/g, " ").trim();
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
-/** The two articles at the site's root (D230): each is a page of its own, at the address its file names. */
+/** The published article with this slug. */
+const articleAt = (slug: string): Article => findArticle(slug)!;
+
+/** The article at the site's root: a page of its own, at the address its file names. */
 const rootPages: Readonly<
   Record<string, { readonly Page: () => React.JSX.Element; readonly metadata: Metadata }>
 > = {
   [routes.cloudCostOptimization]: {
     Page: CloudCostOptimization,
     metadata: cloudCostOptimizationMeta,
-  },
-  [routes.kubernetesCostOptimization]: {
-    Page: KubernetesCostOptimization,
-    metadata: kubernetesCostOptimizationMeta,
   },
 };
 
@@ -142,7 +138,12 @@ const runsIn = (blocks: readonly ArticleBlock[]): readonly ArticleText[] =>
     }
   });
 
-const pillars = new Set(learnPillars.map((entry) => entry.pillar));
+/** Each subject's pillar, first under its topic. */
+const pillars = new Set([
+  "how-to-reduce-cloud-costs",
+  "reduce-kubernetes-cost",
+  "azure-disk-reservations",
+]);
 
 /**
  * The pillar's generated list: every other published article under its topic's heading, in the topics' order, a
@@ -153,7 +154,7 @@ const everyGroups = (article: Article) =>
     .map((topic) => ({
       topic,
       id: topic.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      articles: learnArticles
+      articles: listedArticles
         .filter((other) => other.slug !== article.slug && other.topic === topic)
         .sort(
           (a, b) =>
@@ -221,14 +222,14 @@ const closingProduct = (article: Article) =>
 
 /** Where each page a Related tile links to keeps its anchors. */
 const ANCHOR_SOURCES: Record<string, string> = {
-  "/coral-faq": "src/content/coral-faq.ts",
-  "/coral-guide": "src/content/coral-guide.ts",
+  "/coral-faq": "src/app/(design)/(pages)/coral-faq/page.tsx",
+  "/coral-guide": "src/app/(design)/(pages)/coral-guide/page.tsx",
   "/amoeba-faq": "src/content/amoeba-faq.ts",
   "/amoeba-guide": "src/content/amoeba-guide.ts",
 };
 
 describe("/learn/[slug]", () => {
-  it("prerenders every article in the index but the two at the site's root, and nothing else", async () => {
+  it("prerenders every article in the index but the one at the site's root, and nothing else", async () => {
     expect(dynamicParams).toBe(false);
     expect(generateStaticParams()).toEqual(
       learnArticles
@@ -243,20 +244,17 @@ describe("/learn/[slug]", () => {
   });
 });
 
-describe("the Learn articles at the site's root (D230)", () => {
-  it("are the cloud cost and Kubernetes pillars, each at the address its file names", () => {
+describe("the Learn articles at the site's root", () => {
+  it("are the cloud cost pillar alone, at the address its file names", () => {
     expect(
       learnArticles.flatMap((article) => (article.route ? [[article.slug, article.route]] : [])),
-    ).toEqual([
-      ["how-to-reduce-cloud-costs", routes.cloudCostOptimization],
-      ["reduce-kubernetes-cost", routes.kubernetesCostOptimization],
-    ]);
-    expect([...rootArticlePaths].sort()).toEqual(Object.keys(rootPages).sort());
+    ).toEqual([["how-to-reduce-cloud-costs", routes.cloudCostOptimization]]);
+    expect(rootArticlePaths).toEqual(Object.keys(rootPages));
   });
 
   it("are each a page of their own at the root, and the article any link to that address names", () => {
     for (const route of rootArticlePaths) {
-      expect(readdirSync(`src/app${route}`), route).toEqual(["page.tsx"]);
+      expect(readdirSync(`src/app/(classic)${route}`), route).toEqual(["page.tsx"]);
       const slug = learnSlugOf(route);
       expect(slug, route).not.toBeNull();
       expect(articleRoute(articleAt(slug!))).toBe(route);

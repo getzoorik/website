@@ -2,7 +2,7 @@ import { act, fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const pathname = vi.hoisted(() => ({ current: "/coral" }));
+const pathname = vi.hoisted(() => ({ current: "/amoeba" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
 import { amoebaDocs, amoebaOnePager, learnPath, menuLabelHref, navMenus } from "@/config/site";
@@ -64,8 +64,6 @@ beforeEach(() => {
 
 afterEach(() => {
   document.removeEventListener("click", stayOnPage);
-  /* What /assessment's first-paint script and switch set (`first-paint.ts`), which the bar no longer reads. */
-  document.documentElement.removeAttribute("data-ap");
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -75,7 +73,7 @@ const text = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " "
 /** A menu's word: its link. */
 const labelOf = (dd: Element) => text(dd.querySelector(".nv-lbl"));
 
-function renderNav(path = "/coral") {
+function renderNav(path = "/amoeba") {
   pathname.current = path;
   const view = render(<SiteNav />);
   const dd = (label: string) =>
@@ -96,7 +94,7 @@ function renderNav(path = "/coral") {
 
 describe("the bar", () => {
   it("runs Coral, Amoeba, Assessment, the Docs menu, Login, Book a demo, then the toggle", () => {
-    const { container } = renderNav("/");
+    const { container } = renderNav();
     const items = [...container.querySelector(".nav-links")!.children].map((el) =>
       el.matches(".nv-dd") ? `${labelOf(el)} ▾` : text(el) || el.className,
     );
@@ -112,8 +110,7 @@ describe("the bar", () => {
   });
 
   it("leaves Product guide and FAQ out, in the bar and the drawer: the Docs menu leads to them", () => {
-    /* Owner, 23 Oct 2026: "Docs is the only menu". */
-    for (const path of ["/", "/coral-guide", "/amoeba-faq"]) {
+    for (const path of ["/amoeba", "/amoeba-guide", "/amoeba-faq"]) {
       const { container, unmount } = renderNav(path);
       const nav = container.querySelector("nav")!;
       /* No link, button or drawer label of their name: Docs' rows say "Guide, FAQ and one-pager". */
@@ -125,7 +122,8 @@ describe("the bar", () => {
       expect(names, path).not.toContain("FAQ");
       expect(names, path).not.toContain("FAQ menu");
       const hrefs = [...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-      for (const page of ["/coral-guide", "/coral-faq", "/amoeba-guide", "/amoeba-faq"]) {
+      /* Amoeba's row of the Docs menu is the one that leads to a guide: the docs page is about Zoorik. */
+      for (const page of ["/coral-guide", "/coral-faq", "/amoeba-faq"]) {
         expect(hrefs, path).not.toContain(page);
       }
       unmount();
@@ -133,7 +131,7 @@ describe("the bar", () => {
   });
 
   it("draws each product with its mark and keeps the names out of translation", () => {
-    const { container } = renderNav("/");
+    const { container } = renderNav();
     const products = [...container.querySelectorAll(".nav-links > a.nav-prod")];
     expect(products.map((a) => [a.textContent, a.getAttribute("translate")])).toEqual([
       ["Coral", "no"],
@@ -143,13 +141,13 @@ describe("the bar", () => {
   });
 
   it("keeps Login in the bar as the link the CSS shows down to 1001px", () => {
-    const login = renderNav("/").link("Login");
+    const login = renderNav().link("Login");
     expect(login).toHaveAttribute("href", "/login");
     expect(login).toHaveTextContent("Login");
   });
 
   it("sends Book a demo to the calendar in a new tab, said aloud and with no arrow", () => {
-    const demo = renderNav("/").container.querySelector<HTMLAnchorElement>(".nav-links > a.btn")!;
+    const demo = renderNav().container.querySelector<HTMLAnchorElement>(".nav-links > a.btn")!;
     expect(demo).toHaveClass("btn-solid");
     expect(demo).toHaveAttribute("href", "https://cal.com/zoorik/talk");
     expect(demo).toHaveAttribute("target", "_blank");
@@ -158,17 +156,14 @@ describe("the bar", () => {
     expect(demo.querySelector("svg")).toBeNull();
   });
 
-  it("names the wordmark for where it goes: the top at home, the home page elsewhere", () => {
-    const home = renderNav("/").container.querySelector(".brand")!;
-    expect(home).toHaveAttribute("href", "#top");
-    expect(home).toHaveAttribute("aria-label", "Zoorik, back to top");
-    const away = renderNav("/docs").container.querySelector(".brand")!;
-    expect(away).toHaveAttribute("href", "/");
-    expect(away).toHaveAttribute("aria-label", "Zoorik home");
+  it("sends the wordmark home, and says so", () => {
+    const brand = renderNav().container.querySelector(".brand")!;
+    expect(brand).toHaveAttribute("href", "/");
+    expect(brand).toHaveAttribute("aria-label", "Zoorik home");
   });
 
   it("renders its one menu, Docs, closed, the button controlling its card", () => {
-    const { container } = renderNav("/");
+    const { container } = renderNav();
     const pairs = [...container.querySelectorAll(".nv-dd")].map((dd) => {
       const btn = dd.querySelector("button.nv-btn")!;
       const card = dd.querySelector<HTMLElement>(".nv-menu")!;
@@ -185,13 +180,12 @@ describe("the bar", () => {
 });
 
 /**
- * Assessment is a plain link to the assessment, on every page, drawn as Login
- * is; its page switches product itself. Docs is a word, a link to the hub's
- * Coral group, and a chevron that opens its menu.
+ * Assessment is a plain link, on every page, drawn as Login is. Docs is a word,
+ * a link to the docs, and a chevron that opens its menu.
  */
 describe("the links and the menu's word", () => {
   it("draws Assessment as a plain link, as Login is, and Docs as a link and a chevron", () => {
-    const { container } = renderNav("/");
+    const { container } = renderNav();
     const plain = [...container.querySelectorAll(".nav-links > a.nav-opt")];
     expect(plain.map((a) => [text(a), a.getAttribute("href")])).toEqual([
       ["Assessment", "/assessment"],
@@ -219,42 +213,32 @@ describe("the links and the menu's word", () => {
     expect(tog.querySelector("svg.nv-chev")).toHaveAttribute("aria-hidden", "true");
   });
 
-  /* Amoeba's own pages included: the rule has no exception. */
   it.each([
-    "/",
-    "/coral",
-    "/coral-guide",
-    "/coral-faq",
     "/amoeba",
     "/amoeba-guide",
     "/amoeba-faq",
-    "/assessment",
-    "/docs",
-    "/learn",
+    "/status",
+    "/value-lab",
+    "/learn/glossary",
     /* An article, whichever the index lists first. */
     learnPath(learnArticles[0]!.slug),
-    "/about",
-    "/privacy",
-  ])(
-    "on %s, lead to the assessment and the hub's Coral group, in the bar and the drawer",
-    (path) => {
-      const { container } = renderNav(path);
-      expect(
-        [...container.querySelectorAll(".nav-links > a.nav-opt, .nav-links a.nv-lbl")].map((a) => [
-          text(a),
-          a.getAttribute("href"),
-        ]),
-      ).toEqual([
-        ["Assessment", "/assessment"],
-        ["Docs", "/docs#coral"],
-        ["Login", "/login"],
-      ]);
-      const drawer = [...container.querySelectorAll(".nav-drop .wrap > a")].find(
-        (a) => text(a) === "Assessment",
-      );
-      expect(drawer).toHaveAttribute("href", "/assessment");
-    },
-  );
+  ])("on %s, lead to the assessment and the docs, in the bar and the drawer", (path) => {
+    const { container } = renderNav(path);
+    expect(
+      [...container.querySelectorAll(".nav-links > a.nav-opt, .nav-links a.nv-lbl")].map((a) => [
+        text(a),
+        a.getAttribute("href"),
+      ]),
+    ).toEqual([
+      ["Assessment", "/assessment"],
+      ["Docs", "/docs"],
+      ["Login", "/login"],
+    ]);
+    const drawer = [...container.querySelectorAll(".nav-drop .wrap > a")].find(
+      (a) => text(a) === "Assessment",
+    );
+    expect(drawer).toHaveAttribute("href", "/assessment");
+  });
 
   it("lead to each row set's first row, Coral's, which no switch holds back", () => {
     for (const menu of navMenus) {
@@ -263,32 +247,15 @@ describe("the links and the menu's word", () => {
     }
   });
 
-  it("carry the section's current mark, and aria-current only on this very page", () => {
-    /* /learn is in Docs, but `/docs#coral` is another page. */
-    const learn = renderNav("/learn");
-    expect(learn.word("Docs")).toHaveClass("is-cur");
-    expect(learn.button("Docs")).toHaveClass("is-cur");
-    expect(learn.word("Docs")).not.toHaveAttribute("aria-current");
-    learn.unmount();
-    /* /docs is: the word is a jump to its own `#coral` group. */
-    const docs = renderNav("/docs");
-    expect(docs.word("Docs")).toHaveAttribute("aria-current", "page");
-    expect(docs.button("Docs")).not.toHaveAttribute("aria-current");
-    docs.unmount();
-    /* A guide or an FAQ is in Docs, and no row of the menu is it. */
+  it("carry the section's current mark, and never aria-current: the hub is another page", () => {
     const faq = renderNav("/amoeba-faq");
     expect(faq.word("Docs")).toHaveClass("is-cur");
     expect(faq.button("Docs")).toHaveClass("is-cur");
     expect(faq.word("Docs")).not.toHaveAttribute("aria-current");
-    faq.unmount();
-    /* On the assessment its link is this very page: it names no product. */
-    const assessment = renderNav("/assessment");
-    expect(assessment.link("Assessment")).toHaveAttribute("aria-current", "page");
-    expect(assessment.link("Assessment")).not.toHaveClass("is-cur");
   });
 
   it("follow Docs' word on a click without opening its menu", async () => {
-    const { word, button } = renderNav("/");
+    const { word, button } = renderNav();
     await userEvent.click(word("Docs"));
     expect(button("Docs")).toHaveAttribute("aria-expanded", "false");
   });
@@ -303,15 +270,15 @@ describe("the menus' rows", () => {
     ]);
 
   it("list Docs' products, then All docs, Zoorik Learn and Open source, in the one card", () => {
-    const { card, container } = renderNav("/");
-    /* Docs is the only menu: Assessment's page switches product itself. */
+    const { card, container } = renderNav();
+    /* Docs is the only menu. */
     expect(container.querySelectorAll(".nv-menu")).toHaveLength(1);
     /* No Amoeba row while all of Amoeba's documents are held: the hub has no
        `#amoeba` group for it to land on. */
     expect(rows(card("Docs"))).toEqual([
-      ["Coral", "Guide, FAQ and one-pager", "/docs#coral"],
+      ["Coral", "Guide, FAQ and one-pager", "/docs"],
       ...(amoebaDocs || amoebaOnePager
-        ? [["Amoeba", "Guide, FAQ and one-pager", "/docs#amoeba"]]
+        ? [["Amoeba", "Guide, FAQ and one-pager", "/amoeba-guide"]]
         : []),
       ["All docs", "", "/docs"],
       ["Zoorik Learn", "Kubernetes, block storage and cloud cost guides", "/learn"],
@@ -322,7 +289,7 @@ describe("the menus' rows", () => {
   it("set the Learn row after All docs, under its own hairline, with the book in the marks' slot", () => {
     /* The Learn row, after All docs: a 20px accent book where the products
        draw their marks. */
-    const { card } = renderNav("/");
+    const { card } = renderNav();
     const docs = card("Docs");
     const learn = docs.querySelector<HTMLAnchorElement>("a.nv-item.nv-learn")!;
     /* Open source follows it, the last row, under no hairline of its own. */
@@ -340,7 +307,7 @@ describe("the menus' rows", () => {
     "leave Amoeba's guide and FAQ out of the menus and the drawer while they are held",
     () => {
       /* The held state: `amoebaDocs` is off. */
-      const { container } = renderNav("/");
+      const { container } = renderNav();
       const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
       expect(hrefs).not.toContain("/amoeba-guide");
       expect(hrefs).not.toContain("/amoeba-faq");
@@ -362,12 +329,12 @@ describe("the menus' rows", () => {
     },
   );
 
-  it("would lead to the hub's Amoeba group the day any Amoeba document is released", () => {
+  it("leads to the Amoeba guide while any Amoeba document is released", () => {
     /* The Docs menu's Amoeba row and drawer chip follow the hub: there is an
        `#amoeba` group to land on exactly when one of the two holds is lifted. */
     const docs = navMenus.find((menu) => menu.key === "docs")!;
     expect(docs.rows.map((row) => row.href)).toEqual(
-      amoebaDocs || amoebaOnePager ? ["/docs#coral", "/docs#amoeba"] : ["/docs#coral"],
+      amoebaDocs || amoebaOnePager ? ["/docs", "/amoeba-guide"] : ["/docs"],
     );
   });
 
@@ -396,7 +363,7 @@ describe("the menus' rows", () => {
   });
 
   it("draw a 20px-class mark per product row and an arrow on the foot row, all hidden", () => {
-    const { card } = renderNav("/");
+    const { card } = renderNav();
     const docs = card("Docs");
     /* One per product row, the Learn row's book and the Open source row's brackets. */
     expect(docs.querySelectorAll("svg.nv-mk")).toHaveLength(
@@ -413,99 +380,37 @@ describe("the menus' rows", () => {
 });
 
 /**
- * What each page marks as current: the product link, Assessment or Login in
- * the bar, Docs' `.is-cur`, the row inside the menu and its drawer chip, the
- * drawer row, and the word that is this very page.
+ * What each page marks as current: the product link in the bar and the drawer,
+ * and Docs' `.is-cur`.
  */
 describe("the current page", () => {
-  function stateOf(path: string) {
-    const { container } = renderNav(path);
-    const one = (selector: string) => {
-      const found = [...container.querySelectorAll(selector)];
-      expect(found.length, `${path} ${selector}`).toBeLessThanOrEqual(1);
-      return found[0];
-    };
-    const bar = one('.nav-links > a:not(.nv-lbl)[aria-current="page"]');
-    const section = one("a.nv-lbl.is-cur");
-    const row = one('.nv-menu a[aria-current="page"]');
-    const chip = one('.nd-row a[aria-current="page"]');
-    const drawerRow = one('.nav-drop .wrap > a[aria-current="page"]');
-    const word = one('a.nv-lbl[aria-current="page"]');
-    /* A word and its chevron are one control: the mark is on both or neither. */
-    for (const dd of container.querySelectorAll(".nv-split")) {
-      expect(dd.querySelector(".nv-lbl")!.classList.contains("is-cur"), path).toBe(
-        dd.querySelector(".nv-tog")!.classList.contains("is-cur"),
-      );
-    }
-    const menuOf = (el: Element | undefined) => {
-      if (!el) return "";
-      const dd = el.closest(".nv-dd");
-      return dd ? labelOf(dd) : text(el.closest(".nd-grp")!.querySelector(".nd-h"));
-    };
-    return [
-      text(bar ?? null),
-      text(section ?? null),
-      row ? `${menuOf(row)} › ${text(row.querySelector("b"))}` : "",
-      chip ? `${menuOf(chip)} › ${text(chip)}` : "",
-      text(drawerRow ?? null),
-      text(word ?? null),
-    ];
-  }
-
   it.each([
-    ["/", "", "", "", "", "", ""],
-    ["/coral", "Coral", "", "", "", "Coral", ""],
-    ["/amoeba", "Amoeba", "", "", "", "Amoeba", ""],
-    /* The link names no product, so it is this very page as prerendered. */
-    ["/assessment", "Assessment", "", "", "", "Assessment", ""],
-    /* The guides and FAQs are in Docs, and no row of its menu is any of them. */
-    ["/coral-guide", "", "Docs", "", "", "", ""],
-    ["/coral-faq", "", "Docs", "", "", "", ""],
-    ["/amoeba-guide", "", "Docs", "", "", "", ""],
-    ["/amoeba-faq", "", "Docs", "", "", "", ""],
-    ["/docs", "", "Docs", "Docs › All docs", "Docs › All", "", "Docs"],
-    /* The Learn hub marks Docs and its own row; every article marks Docs alone. */
-    ["/learn", "", "Docs", "Docs › Zoorik Learn", "Docs › Zoorik Learn", "", ""],
-    ...learnArticles.map((article): string[] => [
-      learnPath(article.slug),
-      "",
-      "Docs",
-      "",
-      "",
-      "",
-      "",
-    ]),
-    ["/open-source", "", "Docs", "Docs › Open source", "Docs › Open source", "", ""],
-    ["/login", "Login", "", "", "", "Login", ""],
-    ["/about", "", "", "", "", "", ""],
-    ["/security", "", "", "", "", "", ""],
-    ["/privacy", "", "", "", "", "", ""],
-    ["/terms", "", "", "", "", "", ""],
-    ["/docs/", "", "Docs", "Docs › All docs", "Docs › All", "", "Docs"],
-  ])("on %s", (path, bar, button, row, chip, drawerRow, word) => {
-    expect(stateOf(path)).toEqual([bar, button, row, chip, drawerRow, word]);
+    ["/amoeba", "Amoeba", ""],
+    ["/amoeba-guide", "", "Docs"],
+    ["/amoeba-faq", "", "Docs"],
+    ["/amoeba-troubleshooting", "", "Docs"],
+    ["/docs/contributing", "", "Docs"],
+    ["/docs/contributing/", "", "Docs"],
+    ["/docs/install-coral-with-helm", "", "Docs"],
+    ["/docs/install-coral-with-terraform", "", "Docs"],
+    ["/learn/glossary", "", "Docs"],
+    ...learnArticles.map((article): string[] => [learnPath(article.slug), "", "Docs"]),
+    ["/status", "", ""],
+    ["/value-lab", "", ""],
+    ["/amoeba-value-lab", "", ""],
+  ])("on %s", (path, link, section) => {
+    const { container, word, button } = renderNav(path);
+    const marked = (selector: string) =>
+      [...container.querySelectorAll(`${selector} [aria-current="page"]`)].map(text);
+    expect(marked(".nav-links")).toEqual(link ? [link] : []);
+    expect(marked(".nav-drop")).toEqual(link ? [link] : []);
+    /* A word and its chevron are one control: the mark is on both or neither. */
+    expect(word("Docs").classList.contains("is-cur")).toBe(section === "Docs");
+    expect(button("Docs").classList.contains("is-cur")).toBe(section === "Docs");
   });
 
-  it.each(["coral", "amoeba"])(
-    "marks Assessment as this very page on /assessment on %s, and holds it as the switch moves",
-    async (product) => {
-      /* Set by the page's first-paint script and its switch; the bar does not read it. */
-      document.documentElement.setAttribute("data-ap", product);
-      const { container } = renderNav("/assessment");
-      const marked = () =>
-        [...container.querySelectorAll('[aria-current="page"]')].map(
-          (a) => `${a.className || "drawer"} ${a.getAttribute("href")}`,
-        );
-      expect(marked()).toEqual(["nav-opt /assessment", "drawer /assessment"]);
-      await act(async () => {
-        document.documentElement.setAttribute("data-ap", product === "coral" ? "amoeba" : "coral");
-      });
-      expect(marked()).toEqual(["nav-opt /assessment", "drawer /assessment"]);
-    },
-  );
-
   it("never marks a menu button with aria-current: it is not a page", () => {
-    for (const path of ["/assessment", "/coral-guide", "/coral-faq", "/docs"]) {
+    for (const path of ["/amoeba", "/amoeba-guide", "/amoeba-faq"]) {
       const { container } = renderNav(path);
       expect(container.querySelector(".nv-btn[aria-current]"), path).toBeNull();
     }
@@ -546,7 +451,7 @@ describe("a menu", () => {
   });
 
   it("puts Assessment, then its word, its chevron and its rows in the Tab order, and Escape back on the chevron", async () => {
-    const { link, word, button, card } = renderNav("/");
+    const { link, word, button, card } = renderNav();
     link("Assessment").focus();
 
     await userEvent.tab();
@@ -559,7 +464,7 @@ describe("a menu", () => {
     expect(button("Docs")).toHaveFocus();
 
     const rows = [...card("Docs").querySelectorAll("a")];
-    expect(rows[0]).toHaveAttribute("href", "/docs#coral");
+    expect(rows[0]).toHaveAttribute("href", "/docs");
     await userEvent.tab();
     expect(rows[0]).toHaveFocus();
     await userEvent.keyboard("{Escape}");
@@ -568,7 +473,7 @@ describe("a menu", () => {
   });
 
   it("passes from a closed menu's chevron to Login, past its rows", async () => {
-    const { word, button, link } = renderNav("/");
+    const { word, button, link } = renderNav();
     word("Docs").focus();
     await userEvent.tab();
     expect(button("Docs")).toHaveFocus();
@@ -590,7 +495,7 @@ describe("a menu", () => {
   });
 
   it("closes when its word is followed", async () => {
-    const { word, button, card } = renderNav("/docs");
+    const { word, button, card } = renderNav();
     await userEvent.click(button("Docs"));
     expect(card("Docs").hidden).toBe(false);
     await userEvent.click(word("Docs"));
@@ -641,13 +546,11 @@ describe("a menu", () => {
     expect(button("Docs")).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("closes when one of its rows is followed, the page's own row included", async () => {
-    const { button, card } = renderNav("/docs");
+  it("closes when one of its rows is followed", async () => {
+    const { button, card } = renderNav();
     await userEvent.click(button("Docs"));
-    const own = card("Docs").querySelector<HTMLAnchorElement>('a[aria-current="page"]')!;
-    expect(own).toHaveAttribute("href", "/docs");
 
-    await userEvent.click(own);
+    await userEvent.click(card("Docs").querySelector("a.nv-foot")!);
     expect(button("Docs")).toHaveAttribute("aria-expanded", "false");
     expect(card("Docs").hidden).toBe(true);
   });
@@ -698,7 +601,7 @@ describe("a menu under a mouse", () => {
     const { dd, button, word } = renderNav();
     fireEvent.mouseEnter(dd("Docs"));
     expect(button("Docs")).toHaveAttribute("aria-expanded", "true");
-    expect(word("Docs")).toHaveAttribute("href", "/docs#coral");
+    expect(word("Docs")).toHaveAttribute("href", "/docs");
   });
 
   it("opens on hover and closes 180ms after the pointer leaves", () => {
@@ -756,7 +659,7 @@ describe("a menu under a mouse", () => {
 
   it("closes a hover-opened menu on Escape wherever focus is, and leaves focus there", () => {
     /* WCAG 1.4.13: content a hover shows can be put away without moving the
-       pointer. The mock's script heard Escape only inside the menu. */
+       pointer. */
     const { dd, button, link } = renderNav();
     const login = link("Login");
     login.focus();
@@ -789,8 +692,8 @@ describe("a menu under a mouse", () => {
   });
 });
 
-async function openDrawer(path = "/coral") {
-  const view = renderNav(path);
+async function openDrawer() {
+  const view = renderNav();
   const toggle = view.getByRole("button", { name: "Open menu" });
   await userEvent.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -799,7 +702,7 @@ async function openDrawer(path = "/coral") {
 
 describe("the drawer", () => {
   it("lists the two product links, Assessment, the Docs group, then Login: five in all", () => {
-    const { container } = renderNav("/");
+    const { container } = renderNav();
     const drawer = container.querySelector(".nav-drop > .wrap")!;
     const items = [...drawer.children].map((el) =>
       el.matches(".nd-grp")

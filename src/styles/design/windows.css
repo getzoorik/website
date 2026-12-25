@@ -1,0 +1,28 @@
+/* ═══ the product windows: the console's own type, colours, corners and words. The Overview is the film's cover, the terminal stands beside the three steps ═══ */
+.win{--text:#0f1222;--muted:#646a82;--rule:#e4e7f2;--rule-2:#eff1f8;--good:#12a97a;--good-ink:#117d60;--high:#d9821f;--crit:#e03e5c;--crit-ink:#c33854;--acc:#3b5bf5;--d1:#7c6ff0;--d2:#2fc3ae;--d3:#5fb4f5;--d4:#f5b75a;
+  position:relative;container-type:inline-size;min-width:0;background:#fff;color:var(--text);border-radius:4px;font:400 13px/1.45 var(--f);letter-spacing:0;text-align:left;box-shadow:0 0 0 1px rgba(15,18,34,.05),0 2px 4px rgba(60,26,12,.05),0 28px 56px -28px rgba(60,26,12,.42);cursor:default}
+.win p{margin:0;max-width:none;color:inherit;font-size:inherit;text-wrap-style:auto}
+.win b{font-weight:500}
+.win small{font-size:12px;color:var(--muted)}
+.win em{font-style:normal;color:var(--muted)}
+.win .good{color:var(--good-ink)}
+.win code{font:400 12px/1.5 var(--mono)}
+@keyframes turn{to{rotate:360deg}}
+.tm{display:grid;align-content:center;padding:30px clamp(28px,2.7vw,46px);background:#0b0d14;color:#e4e7f2;font:400 14.5px/1.75 var(--mono);box-shadow:0 0 0 1px rgba(15,18,34,.3),0 28px 56px -28px rgba(60,26,12,.6)}
+.tm-cmd{position:relative;padding-left:2ch}
+.tm-cmd::before{content:"$";position:absolute;left:0;color:#8f97b8}
+.tm[data-os=windows] .tm-cmd{padding-left:4ch}.tm[data-os=windows] .tm-cmd::before{content:"PS>"}
+.tm-cmd span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.tm-cmd i{font-style:normal}
+.tm-cmd i+i{visibility:hidden}
+.tm-cmd{transition:opacity .25s}
+.tm-two{margin-top:16px!important}
+.tm-two span+span{margin-left:2ch}
+.tm ul{margin-top:14px}
+.tm li{position:relative;padding-left:2ch;color:#c3c9dd;transition:opacity .25s}
+.tm li::before{content:"✓";position:absolute;left:0;color:#8CA2FF}
+.tm li:last-child{color:#fff}
+@media (prefers-reduced-motion:reduce){.win *,.win *::before,.win *::after{animation:none!important}}
+@media (max-width:1023px){.tm{font-size:clamp(12.5px,1.7vw,14.5px)}}
+@media (max-width:719px){.tm{padding:22px 14px 28px;font-size:clamp(10.4px,2.9vw,12.5px)}}
+@media (max-width:349px){.tm{padding-bottom:42px}}   /* the pause button gets a line of its own */

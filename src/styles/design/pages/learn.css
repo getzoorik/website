@@ -1,0 +1,2 @@
+/* an article on one line: its title on the line of the second card, author and date on the line of the third */
+@media (min-width:800px) and (max-width:1023px),(min-width:1280px){.side:not(#more) .line-say{display:grid;grid-template-columns:calc(50% + 10px) minmax(0,1fr);column-gap:var(--gap);align-items:baseline}.side:not(#more) .line-say>span{margin-top:0}}

@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { productFilms } from "@/content/product-films";
+import { amoebaFilm } from "@/content/product-films";
 import { youtubeEmbed, youtubeId } from "@/features/product-page/film-parts";
 import { FilmPlayer } from "@/features/product-page/film-player";
 
-const film = productFilms.coral;
+const film = amoebaFilm;
 const url = film.url!;
 const origin = () => window.location.origin;
 const embed = (start: number, muted: boolean) => youtubeEmbed(url, start, muted, origin());
@@ -16,8 +16,8 @@ const player = () => (
   <FilmPlayer
     url={url}
     poster={film.poster}
-    posterLabel="Watch the 2-minute Coral film on YouTube (opens in a new tab)"
-    playerTitle="Coral: the 2-minute film, on YouTube"
+    posterLabel="Watch the 2-minute Amoeba film on YouTube (opens in a new tab)"
+    playerTitle="Amoeba: the 2-minute film, on YouTube"
     soundLabel="Turn on sound"
     chaptersLabel="Chapters of the film"
     chapters={film.chapters}
@@ -77,17 +77,17 @@ afterEach(() => {
 
 describe("YouTube's player address", () => {
   it("reads the video's id from either kind of address", () => {
-    expect(youtubeId("https://youtu.be/aHRnAWhbzlo")).toBe("aHRnAWhbzlo");
+    expect(youtubeId("https://youtu.be/H221xeryon4")).toBe("H221xeryon4");
     expect(youtubeId("https://www.youtube.com/watch?v=H221xeryon4&t=21s")).toBe("H221xeryon4");
     expect(() => youtubeId("https://example.com/")).toThrow();
   });
 
   it("is the privacy-enhanced player, muted only when asked, taking commands from the page", () => {
     expect(youtubeEmbed(url, 0, true)).toBe(
-      "https://www.youtube-nocookie.com/embed/aHRnAWhbzlo?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&mute=1",
+      "https://www.youtube-nocookie.com/embed/H221xeryon4?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&mute=1",
     );
     expect(youtubeEmbed(url, 21, false, "https://zoorik.com")).toBe(
-      "https://www.youtube-nocookie.com/embed/aHRnAWhbzlo?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&start=21&enablejsapi=1&origin=https%3A%2F%2Fzoorik.com",
+      "https://www.youtube-nocookie.com/embed/H221xeryon4?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&start=21&enablejsapi=1&origin=https%3A%2F%2Fzoorik.com",
     );
   });
 });
@@ -109,7 +109,7 @@ describe("the film on the page", () => {
     arrive();
     const frame = container.querySelector(".pf-film-p.pf-film-on > iframe")!;
     expect(frame).toHaveAttribute("src", embed(0, false));
-    expect(frame).toHaveAttribute("title", "Coral: the 2-minute film, on YouTube");
+    expect(frame).toHaveAttribute("title", "Amoeba: the 2-minute film, on YouTube");
     expect(frame.getAttribute("allow")).toContain("autoplay");
     expect(container.querySelector(".pf-sound")).toBeNull();
   });
@@ -192,10 +192,10 @@ describe("the film on the page", () => {
     const { container } = render(player());
     const chapter = (label: string) =>
       [...container.querySelectorAll(".pf-ch a")].find((a) => a.textContent?.includes(label))!;
-    fireEvent.click(chapter("Monitoring"));
-    expect(container.querySelector("iframe")).toHaveAttribute("src", embed(21, false));
-    fireEvent.click(chapter("Live migration"));
-    expect(container.querySelector("iframe")).toHaveAttribute("src", embed(72, false));
+    fireEvent.click(chapter("Onboard VMs"));
+    expect(container.querySelector("iframe")).toHaveAttribute("src", embed(15, false));
+    fireEvent.click(chapter("Autopilot"));
+    expect(container.querySelector("iframe")).toHaveAttribute("src", embed(78, false));
   });
 
   it("leaves a click that asks for a new tab to the link: YouTube, at that chapter", () => {

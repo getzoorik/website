@@ -5,8 +5,8 @@ import { StepMarkFigure } from "@/features/how-it-works/step-marks";
 import { Reveal } from "@/components/primitives/reveal";
 
 /**
- * How it works — one product's three cards, three marks, and the figures inside
- * them, as `/coral` and `/amoeba` draw them.
+ * How it works — three cards, three marks, and the figures inside them, as
+ * `/amoeba` draws them; the per-cloud pages' cards carry one line instead.
  *
  * ─── A SERVER COMPONENT ────────────────────────────────────────────────────
  * The cards reveal through `Reveal`, which owns the observer and the stagger.
@@ -27,21 +27,18 @@ import { Reveal } from "@/components/primitives/reveal";
  * 🔴 THE DOT CLASSES ARE WRITTEN OUT, NOT BUILT FROM THE TONE.
  * `` `hw-dot d-${tone}` `` would render identically today and would be
  * invisible to every grep, every find-in-files and every dead-CSS pass that
- * ever asks "is `.d-tint` still used?". A `Record` keyed by the union also
+ * ever asks "is `.d-line` still used?". A `Record` keyed by the union also
  * fails closed: add a tone to `LegendTone` without a class here and the build
  * stops.
  */
 const legendDotClass: Record<LegendTone, string> = {
   accent: "hw-dot d-accent",
-  tint: "hw-dot d-tint",
   line: "hw-dot d-line",
   good: "hw-dot d-good",
-  ring: "hw-dot d-ring",
 };
 
 /**
- * A card with no figure, mark or key: a per-cloud page's (`/aks-cost-optimization`,
- * `/azure-managed-disk-cost-optimization`…). It keeps the product's card name, and its note where the card has one,
+ * A card with no figure, mark or key: a per-cloud page's. It has the card's name, and its note where the card has one,
  * then says one line about that cloud (`p.step-l`, the closing row card's text, in cloud-page.css). The line is drawn
  * as given, so a name in it stays out of translation.
  */
@@ -62,8 +59,7 @@ interface StepCardProps {
 }
 
 /**
- * Exported for the product pages, which show one product's three cards, and for
- * the per-cloud pages, whose three cards carry one line each (`LineStep`).
+ * One card, for /amoeba (`Step`) and for the per-cloud pages, whose three cards carry one line each (`LineStep`).
  *
  * A step with a note sets its title and the note together in one div beside the
  * numeral, as the mocks draw it (`.step-top > div`); a step without one keeps the

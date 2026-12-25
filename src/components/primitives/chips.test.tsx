@@ -39,14 +39,13 @@ describe("Chips", () => {
 
   it("draws each platform's mark, with the classes the site system sizes and inks", () => {
     const { container } = render(
-      <Chips id="coral-runs" label="Runs on" items={["aks", "eks", "linux"]} />,
+      <Chips id="runs" label="Runs on" items={["azure", "aws", "linux"]} />,
     );
     const marks = [...container.querySelectorAll(".chip > svg")];
 
     expect(marks).toHaveLength(3);
     for (const mark of marks) expect(mark).toHaveAttribute("aria-hidden", "true");
-    /* AKS draws Azure, EKS the AWS smile (`.aws`, 22x12), Linux the penguin
-       (`.tux`, in the text ink). */
+    /* Azure, the AWS smile (`.aws`, 22x12) and the penguin (`.tux`, in the text ink). */
     expect(marks[0]).toHaveAttribute("data-mark", "azure");
     expect(marks[1]).toHaveClass("aws");
     expect(marks[2]).toHaveClass("tux");
@@ -55,7 +54,7 @@ describe("Chips", () => {
   it("keeps every gradient id unique when two rows draw Azure on one page", () => {
     const { container } = render(
       <>
-        <Chips id="coral-runs" label="Runs on" items={["aks"]} />
+        <Chips id="hero-runs" label="Runs on" items={["azure"]} />
         <Chips id="amoeba-runs" label="Runs on" items={["azure"]} />
       </>,
     );
@@ -63,35 +62,5 @@ describe("Chips", () => {
 
     expect(ids.length).toBeGreaterThan(2);
     expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("sets a platform with an address as a link chip: the item holds the link, which keeps the chip's box", () => {
-    const { container } = render(
-      <Chips
-        id="coral-runs"
-        label="Runs on"
-        items={[{ platform: "aks", href: "/aks-cost-optimization" }, "linux"]}
-      />,
-    );
-    const [linked, plain] = [...container.querySelectorAll("ul.chips-g > li")];
-
-    expect(linked).not.toHaveAttribute("class");
-    const a = linked!.querySelector(":scope > a.chip")!;
-    expect(a).toHaveAttribute("href", "/aks-cost-optimization");
-    expect(a).not.toHaveAttribute("target");
-    expect(a.textContent).toBe("AKS");
-    expect(a.querySelector("svg")).toHaveAttribute("data-mark", "azure");
-    expect(plain).toHaveClass("chip");
-    expect(plain!.querySelector("a")).toBeNull();
-  });
-
-  it("sets a plain word as a chip with no mark", () => {
-    const { container } = render(
-      <Chips id="works" label="Compatible with your native" items={[{ text: "Karpenter" }]} />,
-    );
-    const chip = container.querySelector(".chip")!;
-
-    expect(chip.textContent).toBe("Karpenter");
-    expect(chip.querySelector("svg")).toBeNull();
   });
 });

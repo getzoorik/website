@@ -3,13 +3,12 @@
 import { useEffect } from "react";
 
 /**
- * The folds of a document: the FAQ's questions and the guide's folded
- * subsections are closed `<details>` on load, and this opens the one a reader
+ * The rows that open in place (`details.fq`) are closed on load, and this opens the one a reader
  * is sent to. A script with no markup of its own: the page renders it once.
  *
- *  - An address that names one (`/coral-faq#nodes-held`) opens it on load and,
+ *  - An address that names one (`/amoeba-faq#is-there-downtime`) opens it on load and,
  *    two frames later, lands it under the bar. Nothing else opens.
- *  - An in-page link into one ("question 16", "Per-workload settings") opens it
+ *  - An in-page link into one opens it
  *    (the others stay as they are), scrolls to it (smooth; at once under
  *    reduced motion or beyond two screens), focuses its summary and writes
  *    `#id` with `replaceState`, so Back still leaves the page.
@@ -17,17 +16,16 @@ import { useEffect } from "react";
  *  - Printing opens every fold in the column, and closing the print restores
  *    each one as it was.
  *
- * 🔴 ITS CLICK HANDLER LISTENS IN THE CAPTURE PHASE AND STOPS THE JUMP, as the
- * mock's does. The site's in-page script (`InPageLinks`) leaves a click whose
+ * 🔴 ITS CLICK HANDLER LISTENS IN THE CAPTURE PHASE AND STOPS THE JUMP. The site's in-page script (`InPageLinks`) leaves a click whose
  * default is already prevented alone, so a link into a fold is handled here
- * once, and every other in-page link (the rail, the folded contents, the FAQ's
+ * once, and every other in-page link (the FAQ's
  * group chips, a section cross-reference) is still the site's. A modified click
  * (Ctrl, Cmd, Shift or Alt) is left to the browser.
  *
- * Toggling a question or a fold by hand never touches the address.
+ * Toggling a row by hand never touches the address.
  */
 
-const FOLDS = "details.fq, details.doc-fold";
+const FOLDS = "details.fq";
 
 export function DocumentFolds(): null {
   useEffect(() => {

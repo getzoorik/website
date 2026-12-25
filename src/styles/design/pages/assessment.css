@@ -1,0 +1,3 @@
+/* the command stands on the eight columns in the middle */
+@media (min-width:1024px){.assessment-run{max-width:calc((100% + var(--gap))*8/12 - var(--gap));margin-inline:auto}}
+.assessment-run .code{box-shadow:0 26px 50px -34px rgba(3,84,160,.42)}

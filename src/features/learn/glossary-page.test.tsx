@@ -6,13 +6,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { glossaryPath, routes } from "@/config/site";
 import { cardFor, pageCards } from "@/config/social";
 import type { ArticleBlock, ArticleItem, ArticleText } from "@/content/learn/article";
-import { findTerm, glossaryTerms, termCard } from "@/content/learn/glossary";
+import { findTerm, glossaryTerms } from "@/content/learn/glossary";
 import { glossaryFiles } from "@/content/learn/glossary.generated";
 import { glossaryGroups, type GlossaryTerm } from "@/content/learn/glossary-term";
 import { isLiveHref, learnSlugOf } from "@/content/learn/published";
 import { products } from "@/content/products";
 import { isoDay, printedDay } from "@/lib/content-date";
-import { learnToday } from "@/lib/learn-today";
 
 /* The nav and the footer read the pathname. */
 const pathname = vi.hoisted(() => ({ current: "/learn/glossary" }));
@@ -25,7 +24,7 @@ import GlossaryTermPage, {
   dynamicParams,
   generateMetadata,
   generateStaticParams,
-} from "@/app/learn/glossary/[slug]/page";
+} from "@/app/(classic)/learn/glossary/[slug]/page";
 
 /**
  * The glossary terms, every one in the index, in the Learn articles' design: the metadata and the share card, the
@@ -41,6 +40,9 @@ import GlossaryTermPage, {
 afterEach(() => {
   vi.restoreAllMocks();
 });
+
+/** The latest calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the future". */
+const today = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
 
 const text = (el: Element | null): string => (el?.textContent ?? "").replace(/[\s ]+/g, " ").trim();
 
@@ -123,7 +125,6 @@ describe("the glossary index", () => {
   });
 
   it("dates every term by real ISO days, published on or before today, and updated no earlier", () => {
-    const today = learnToday();
     for (const term of glossaryTerms) {
       for (const day of [term.published, term.updated]) {
         expect(day, term.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -185,7 +186,7 @@ describe("the glossary index", () => {
         true,
       );
       expect(term.sections.length, term.slug).toBeGreaterThanOrEqual(1);
-      /* No upper limit: a term grows to what its plan needs (owner, 2 Nov 2026, D234). */
+      /* No upper limit: a term grows to what its plan needs. */
       expect(
         term.sections.map((section) => section.id),
         term.slug,
@@ -233,11 +234,10 @@ describe.each(glossaryTerms.map((term) => term.slug))("/learn/glossary/%s", (slu
       url: route,
       title: `${term.title} | Zoorik`,
       description: term.meta,
-      images: [termCard(term)],
+      images: [pageCards[route]],
     });
-    expect(termCard(term)).toBe(pageCards[route]);
     /* A redrawn card keeps the term's name and adds its new words: platforms cache cards by URL. */
-    expect(termCard(term).url).toMatch(
+    expect(pageCards[route]!.url).toMatch(
       new RegExp(`^/og/pages/glossary-${slug}(-[a-z0-9-]+)?\\.png$`),
     );
   });

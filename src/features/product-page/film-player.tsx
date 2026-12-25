@@ -77,9 +77,9 @@ const CAPTIONS_OFF = [
 export interface FilmPlayerProps {
   readonly url: string;
   readonly poster: string;
-  /** The poster link's name ("Watch the 2-minute Coral film on YouTube (opens in a new tab)"). */
+  /** The poster link's name ("Watch the 2-minute Amoeba film on YouTube (opens in a new tab)"). */
   readonly posterLabel: string;
-  /** The player's title, for a screen reader ("Coral: the 2-minute film, on YouTube"). */
+  /** The player's title, for a screen reader ("Amoeba: the 2-minute film, on YouTube"). */
   readonly playerTitle: string;
   /** The button over a muted film ("Turn on sound"). */
   readonly soundLabel: string;

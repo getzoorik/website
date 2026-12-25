@@ -27,24 +27,21 @@ import {
   type NavMenu,
   type NavMenuKey,
   type NavProductLink,
-  type NavState,
 } from "@/config/site";
-import { products, type ProductId } from "@/content/products";
+import { products } from "@/content/products";
 import { useNavSolid } from "@/hooks/use-nav-solid";
 import { offSiteProps } from "@/lib/links";
 
 /**
  * The top bar, its one menu and its mobile drawer.
  *
- * The bar: Coral · Amoeba · Assessment · Docs ▾ · Login · Book a demo (owner,
- * 23 Oct 2026: "Docs is the only menu"). Assessment is a plain link to the
- * assessment, which switches product on its own page. Docs is a small white
- * card under the bar with one row per product, a row to the whole hub, then
- * the Learn and Open source rows. Product guide and FAQ left the bar: Docs
- * leads to them, through the hub. From 1000px down the links and the menu give
- * way to the toggle, and the drawer lists the same things: the two product
- * links, Assessment, the Docs group with the products as chips ("All", "Zoorik
- * Learn" and "Open source" after them), then Login.
+ * The bar: Coral · Amoeba · Assessment · Docs ▾ · Login · Book a demo.
+ * Assessment and Login are plain links. Docs is a small white card under the
+ * bar with one row per product, a row to the whole hub, then the Learn and Open
+ * source rows. From 1000px down the links and the menu give way to the toggle,
+ * and the drawer lists the same things: the two product links, Assessment, the
+ * Docs group with the products as chips ("All", "Zoorik Learn" and "Open
+ * source" after them), then Login.
  *
  * ─── WHY THIS IS A CLIENT COMPONENT AND THE REST OF THE PAGE IS NOT ─────────
  * Only the menus and the drawer hold state. Everything else on this site renders
@@ -52,22 +49,17 @@ import { offSiteProps } from "@/lib/links";
  * component rather than markup inside the page.
  *
  * ─── EVERY PAGE KNOWS ITS PLACE AT BUILD ───────────────────────────────────
- * What is current — a bar link, the menu's `.is-cur`, a row inside the menu, a
- * drawer chip — comes from the pathname (`navState` in the site config). The
- * pathname is known when the page is prerendered, so the HTML already carries
- * the right marks and every route stays static. Assessment names no product,
- * so on /assessment it is this very page whichever product the switch is on.
- * A menu button never takes `aria-current`: it is not a page.
+ * What is current — a product's link, the menu's `.is-cur` — comes from the
+ * pathname (`navState` in the site config). The pathname is known when the page
+ * is prerendered, so the HTML already carries the right marks and every route
+ * stays static. A menu button never takes `aria-current`: it is not a page.
  *
- * ─── ONE PLAIN LINK, AND ONE WORD AND CHEVRON ──────────────────────────────
- * Assessment is one link, to `/assessment`, drawn as Login is (`.nav-opt`).
+ * ─── ONE WORD AND CHEVRON ──────────────────────────────────────────────────
  * Docs is a word and a chevron: the word a link to `/docs#coral`
  * (`menuLabelHref`), the chevron a button of its own that opens the menu
  * ("Docs menu" to a screen reader). One control could not do both: a button
  * that navigated would leave a keyboard no way into the menu, and a link that
- * opened a menu would leave a touch reader no way to the page. The word takes
- * `aria-current` only when it leads to this very page (its path whatever its
- * hash: `isPage`); `.is-cur` marks the menu the page is in.
+ * opened a menu would leave a touch reader no way to the page.
  *
  * ─── THE MENUS ARE DISCLOSURES, NOT `role="menu"` ──────────────────────────
  * A button and a list of links. A click, Enter or
@@ -76,10 +68,8 @@ import { offSiteProps } from "@/lib/links";
  * word included, opens it and leaving closes it 180ms later; a click in the
  * 400ms after a hover-open does not close what the reader is about to use.
  * Escape closes an open menu wherever focus is, and from inside it hands focus
- * back to its button (the mock's script heard Escape only inside the menu, which
- * left a hover-opened card over the page with no key to put it away); focus
- * leaving it, a click outside it, a click on one of its rows or its word (either
- * can be the page you are on) and a resize all close it. There are no arrow
+ * back to its button; focus leaving it, a click outside it, a click on one of
+ * its rows or its word and a resize all close it. There are no arrow
  * keys and no roving tabindex: Tab goes word, chevron, then the rows when the
  * menu is open, and Tab past the last row closes the menu on its way to the
  * next item in the bar. Opening a menu never moves focus.
@@ -99,7 +89,7 @@ import { offSiteProps } from "@/lib/links";
  *
  * ─── ONE ENTRY LEAVES THE SITE ─────────────────────────────────────────────
  * Book a demo is the calendar, so it alone opens in a new tab and says so to a
- * screen reader. In the bar it carries no arrow, as the mock draws it.
+ * screen reader. In the bar it carries no arrow.
  *
  * ─── FOCUS IS NEVER HIDDEN UNDER THE BAR ───────────────────────────────────
  * The bar is fixed, so Shift+Tab back up a page could park the focused control
@@ -122,15 +112,10 @@ const HOVER_GRACE_MS = 400;
 /** The least room a menu keeps from the viewport's right edge. */
 const EDGE = 16;
 
-/** The menus the bar draws: Docs alone. The guide and FAQ rows are the documents' switch's. */
+/** The menus the bar draws: Docs alone. */
 const barMenus = navMenus.filter((menu) => menu.dropdown);
 
 const ddId = (key: NavMenuKey) => `nvm-${key}`;
-
-/** Whether a word's address is the page itself: the same path, whatever its hash (`/docs#coral` on /docs). */
-function isPage(href: string, pathname: string): boolean {
-  return href.replace(/#.*$/, "") === pathname.replace(/(.)\/$/, "$1");
-}
 
 /** The chevron after a menu's word. */
 function Chevron(): React.JSX.Element {
@@ -144,11 +129,12 @@ function Chevron(): React.JSX.Element {
 /** One of the two product links ahead of the menus, in the bar or in the drawer. */
 function NavEntry({
   link,
-  state,
+  current,
   onFollow,
 }: {
   link: NavProductLink;
-  state: NavState;
+  /** Whether the page is the product's own. */
+  current: boolean;
   onFollow?: () => void;
 }) {
   return (
@@ -156,7 +142,7 @@ function NavEntry({
       className="nav-prod"
       href={link.href}
       onClick={onFollow}
-      aria-current={state.current === link.key ? "page" : undefined}
+      aria-current={current ? "page" : undefined}
       translate="no"
     >
       <ProductMark product={link.product} />
@@ -164,10 +150,6 @@ function NavEntry({
     </a>
   );
 }
-
-/** Whether a menu row, its Learn row, or its foot row (`product` undefined), is the page itself. */
-const isHere = (state: NavState, menu: NavMenuKey, product?: ProductId | "learn" | "open") =>
-  state.here?.menu === menu && state.here.product === product;
 
 /** The Learn row's open book: the site's own line icon, in
  *  the accent, in the 20px slot the product marks take. */
@@ -209,16 +191,11 @@ function CodeIcon(): React.JSX.Element {
 
 /** The rows of one menu: a product mark, its name and its line; then the foot
  *  row; then, in Docs, the Learn row under its own hairline and the Open source row under it. */
-function MenuRows({ menu, state }: { menu: NavMenu; state: NavState }) {
+function MenuRows({ menu }: { menu: NavMenu }) {
   return (
     <>
       {menu.rows.map((row) => (
-        <a
-          className="nv-item"
-          key={row.product}
-          href={row.href}
-          aria-current={isHere(state, menu.key, row.product) ? "page" : undefined}
-        >
+        <a className="nv-item" key={row.product} href={row.href}>
           <ProductMark product={row.product} className="nv-mk" />
           <span>
             <b>
@@ -229,11 +206,7 @@ function MenuRows({ menu, state }: { menu: NavMenu; state: NavState }) {
         </a>
       ))}
       {menu.all ? (
-        <a
-          className="nv-item nv-foot"
-          href={menu.all.href}
-          aria-current={isHere(state, menu.key) ? "page" : undefined}
-        >
+        <a className="nv-item nv-foot" href={menu.all.href}>
           <span>
             <b>{menu.all.label}</b>
           </span>
@@ -252,11 +225,7 @@ function MenuRows({ menu, state }: { menu: NavMenu; state: NavState }) {
         </a>
       ) : null}
       {menu.learn ? (
-        <a
-          className="nv-item nv-learn"
-          href={menu.learn.href}
-          aria-current={isHere(state, menu.key, "learn") ? "page" : undefined}
-        >
+        <a className="nv-item nv-learn" href={menu.learn.href}>
           <BookIcon />
           <span>
             <b>
@@ -267,11 +236,7 @@ function MenuRows({ menu, state }: { menu: NavMenu; state: NavState }) {
         </a>
       ) : null}
       {menu.open ? (
-        <a
-          className="nv-item nv-learn"
-          href={menu.open.href}
-          aria-current={isHere(state, menu.key, "open") ? "page" : undefined}
-        >
+        <a className="nv-item nv-learn" href={menu.open.href}>
           <CodeIcon />
           <span>
             <b>{menu.open.label}</b>
@@ -300,10 +265,8 @@ export function SiteNav() {
   const hoverOpened = useRef<NavMenuKey | null>(null);
   const graceTimer = useRef(0);
   /* `usePathname` can be null outside the app router (a unit test rendering the
-     bar on its own); treat that as the home page. */
-  const pathname = usePathname() ?? "/";
-  const home = pathname === "/";
-  const state = navState(pathname);
+     bar on its own); that marks nothing. */
+  const { current } = navState(usePathname() ?? "/");
   /* The bar grounds itself once the hero is behind us. Without it the white
      wordmark and white links carry on over every white section below. */
   const solid = useNavSolid();
@@ -321,9 +284,8 @@ export function SiteNav() {
   };
 
   /* A menu never runs off the right edge: measured once it is shown, and shifted
-     left by exactly its overflow. It is in use (measured, 23 Oct 2026, the mock's
-     own script doing the same): the Docs card is 355px wide, so it is shifted at
-     every bar width up to 1440 (53px at 1001, 30px at 1200, 14px at 1440) and
+     left by exactly its overflow. The Docs card is 355px wide, so it is shifted
+     at every bar width up to 1440 (53px at 1001, 30px at 1200, 14px at 1440) and
      fits at 1920. */
   useLayoutEffect(() => {
     if (!menu) return;
@@ -439,9 +401,8 @@ export function SiteNav() {
       if (menuRef.current === key) return;
       show(key);
       hoverOpened.current = key;
-      /* Each hover-open gets its own 400ms. The mock leaves the last one's timer
-         running, so one that fires late can end the next hover's window early:
-         hover, leave and come back inside 400ms, click, and the menu closes. */
+      /* Each hover-open gets its own 400ms: the last one's timer, left running,
+         would end this one's early. */
       window.clearTimeout(graceTimer.current);
       graceTimer.current = window.setTimeout(() => {
         if (hoverOpened.current === key) hoverOpened.current = null;
@@ -460,14 +421,11 @@ export function SiteNav() {
     onBlur: (e: ReactFocusEvent<HTMLDivElement>) => {
       if (e.relatedTarget instanceof Node && !e.currentTarget.contains(e.relatedTarget)) shut(key);
     },
-    /* A row closes its menu too, the page's own row included, where following
-       it goes nowhere new. Focus stays where the browser puts it. */
+    /* A row closes its menu too. Focus stays where the browser puts it. */
     onMenuClick: (e: ReactMouseEvent<HTMLDivElement>) => {
       if (e.target instanceof Element && e.target.closest("a")) shut(key);
     },
-    /* So does the word, which a hover has usually opened the menu under: on
-       /docs, Docs' word is an in-page jump to `#coral`, and the menu would
-       otherwise stay over the section it lands on. */
+    /* So does the word, which a hover has usually opened the menu under. */
     onLabelClick: () => shut(key),
   });
 
@@ -476,12 +434,9 @@ export function SiteNav() {
   return (
     <nav ref={barRef} className={solid ? "nav solid" : "nav"} aria-label="Main">
       <div className="wrap nav-in">
-        <a
-          className="brand"
-          href={home ? "#top" : "/"}
-          aria-label={home ? `${site.name}, back to top` : `${site.name} home`}
-        >
-          {/* The lockup draws the name in outlines (brand 2.0); the link reads it from its label,
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load: each part of the site has its own styles */}
+        <a className="brand" href="/" aria-label={`${site.name} home`}>
+          {/* The lockup draws the name in outlines; the link reads it from its label,
               and the hidden span keeps it as text for anything that reads the markup. */}
           <BrandLogo />
           <span className="sr-only" translate="no">
@@ -490,18 +445,13 @@ export function SiteNav() {
         </a>
         <div className="nav-links">
           {navLinks.map((link) => (
-            <NavEntry key={link.key} link={link} state={state} />
+            <NavEntry key={link.key} link={link} current={current === link.key} />
           ))}
-          <a
-            className="nav-opt"
-            href={navAssessment.href}
-            aria-current={state.current === navAssessment.key ? "page" : undefined}
-          >
+          <a className="nav-opt" href={navAssessment.href}>
             {navAssessment.label}
           </a>
           {barMenus.map((item) => {
-            const cur = state.current === item.key;
-            const href = menuLabelHref(item);
+            const cur = current === item.key;
             const on = menu === item.key;
             const h = menuHandlers(item.key);
             return (
@@ -519,8 +469,7 @@ export function SiteNav() {
                 {/* The word, a link; then the chevron, the menu's button. */}
                 <a
                   className={cur ? "nv-lbl is-cur" : "nv-lbl"}
-                  href={href}
-                  aria-current={isPage(href, pathname) ? "page" : undefined}
+                  href={menuLabelHref(item)}
                   onClick={h.onLabelClick}
                 >
                   {item.label}
@@ -538,16 +487,12 @@ export function SiteNav() {
                 {/* Rendered closed, `hidden`, so the prerendered page carries
                     every row for crawlers and no open card. */}
                 <div className="nv-menu" id={ddId(item.key)} hidden={!on} onClick={h.onMenuClick}>
-                  <MenuRows menu={item} state={state} />
+                  <MenuRows menu={item} />
                 </div>
               </div>
             );
           })}
-          <a
-            className="nav-opt"
-            href={navLogin.href}
-            aria-current={state.current === navLogin.key ? "page" : undefined}
-          >
+          <a className="nav-opt" href={navLogin.href}>
             {navLogin.label}
           </a>
           <a className="btn btn-solid" href={primaryCta.href} {...offSiteProps(primaryCta.href)}>
@@ -579,17 +524,18 @@ export function SiteNav() {
       </div>
       {/* 🔴 THE SPACE IS THE CLASS. `nav-drop${"open"}` concatenates to
           `nav-dropopen`, which matches nothing — the drawer silently never
-          opens, and it shipped that way once. Two class names, joined. */}
+          opens. Two class names, joined. */}
       <div ref={dropRef} className={open ? "nav-drop open" : "nav-drop"} id={dropId}>
         <div className="wrap">
           {navLinks.map((link) => (
-            <NavEntry key={link.key} link={link} state={state} onFollow={closeDrawer} />
+            <NavEntry
+              key={link.key}
+              link={link}
+              current={current === link.key}
+              onFollow={closeDrawer}
+            />
           ))}
-          <a
-            href={navAssessment.href}
-            aria-current={state.current === navAssessment.key ? "page" : undefined}
-            onClick={closeDrawer}
-          >
+          <a href={navAssessment.href} onClick={closeDrawer}>
             {navAssessment.label}
           </a>
           {barMenus.map((item) => (
@@ -598,52 +544,30 @@ export function SiteNav() {
               <p className="nd-h">{item.label}</p>
               <div className="nd-row">
                 {item.rows.map((row) => (
-                  <a
-                    key={row.product}
-                    href={row.href}
-                    aria-current={isHere(state, item.key, row.product) ? "page" : undefined}
-                    translate="no"
-                    onClick={closeDrawer}
-                  >
+                  <a key={row.product} href={row.href} translate="no" onClick={closeDrawer}>
                     <ProductMark product={row.product} />
                     {products[row.product].name}
                   </a>
                 ))}
                 {item.all ? (
-                  <a
-                    href={item.all.href}
-                    aria-current={isHere(state, item.key) ? "page" : undefined}
-                    onClick={closeDrawer}
-                  >
+                  <a href={item.all.href} onClick={closeDrawer}>
                     {item.all.chip}
                   </a>
                 ) : null}
                 {item.learn ? (
-                  <a
-                    href={item.learn.href}
-                    aria-current={isHere(state, item.key, "learn") ? "page" : undefined}
-                    onClick={closeDrawer}
-                  >
+                  <a href={item.learn.href} onClick={closeDrawer}>
                     <NamedText text={item.learn.label} name={site.name} />
                   </a>
                 ) : null}
                 {item.open ? (
-                  <a
-                    href={item.open.href}
-                    aria-current={isHere(state, item.key, "open") ? "page" : undefined}
-                    onClick={closeDrawer}
-                  >
+                  <a href={item.open.href} onClick={closeDrawer}>
                     {item.open.label}
                   </a>
                 ) : null}
               </div>
             </div>
           ))}
-          <a
-            href={navLogin.href}
-            aria-current={state.current === navLogin.key ? "page" : undefined}
-            onClick={closeDrawer}
-          >
+          <a href={navLogin.href} onClick={closeDrawer}>
             {navLogin.label}
           </a>
         </div>

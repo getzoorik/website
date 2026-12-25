@@ -1,36 +1,32 @@
 import { Fragment, type ReactNode } from "react";
 
 import { titleLink } from "@/content/learn/published";
-import { ArrowGlyph, ChevronGlyph } from "@/features/documents/document-glyphs";
+import { ChevronGlyph } from "@/features/documents/document-glyphs";
 import { DocumentFolds } from "@/features/documents/document-folds";
 import { FaqChips, type FaqChip } from "@/features/documents/faq-chips";
 
 /**
- * The numbered rows in groups: the FAQ's layout, shared by the guides, /terms,
- * /security and the /learn hub, and by the Learn articles and the case study
- * in /security's frame. One frame for all of them, drawn as the mocks draw it:
+ * The rows in groups: the FAQ's layout, shared by the guide, the Learn articles, the glossary terms, the case study,
+ * the calculator and the topic and versus pages:
  *
  *   .sec.doc-body > .wrap > nav.fq-chips (below 981px), article.doc-main.fq-main(.gd-main):
- *     div.fq-upd(.gd-top): what stays open over the groups (the Updated line, a summary, a short version)
+ *     div.fq-upd: what stays open over the groups (the Updated line, a summary, a short answer)
  *     section.fq-sec#<group> > h2, .fq-sec-b > the lede, the callouts, .fq-list > the rows, the Related line
- *     then what closes the column (the FAQ's download line, /learn's line in div.fq-upd.gd-foot)
+ *     then what closes the column (the FAQ's ask line, an article's foot)
  *
  * From 981px each group's name stands sticky in the left column beside its
  * rows, and what stays open sits over the rows' column; below that the name
  * sits above its rows, and the row of group names stays under the bar.
  *
- * An article (`frame="article"`: the Learn articles and the case study) is
- * read through, so a group holds its section's
- * text, open, instead of rows: the column is `.ar-frame`, and the open block,
- * each section's text and the closing block are `.doc-prose`. There is no "On
+ * An article (`frame="article"`) is read through, so a group holds its section's
+ * text, open, instead of rows: the column is `.ar-frame`, and the open block, each section's text and the closing block are `.doc-prose`. There is no "On
  * this page" list: the names in the left column, and the chips on a phone, are
  * the page's contents.
  *
  * A row is a closed `<details>` (`DocRow`): its numeral ("01", hidden from
  * screen readers), its h3 and a chevron, then its body. The numbers run on
  * across the groups. A link to a row, or an address that names it, opens it
- * (`DocumentFolds`); with scripting off every row is a working disclosure. On
- * /learn a row is one link instead (`LinkRow`).
+ * (`DocumentFolds`); with scripting off every row is a working disclosure.
  *
  * Server components; the chips and the fold script are the client islands.
  */
@@ -45,12 +41,11 @@ export interface DocRowsGroup {
   readonly lede?: ReactNode;
   /** Callouts that stay open over the rows. */
   readonly callouts?: ReactNode;
-  /** The rows: `DocRow`s, or `LinkRow`s. */
+  /** The rows: `DocRow`s, or `UnnumberedRow`s. */
   readonly rows?: ReactNode;
   /**
-   * The rows are /pricing's, the FAQ's with no number column (`UnnumberedRow`s: the works-with pages' Questions, in
-   * the article frame): the section takes `.pr-faq`, and its column holds rows, so it is the rows' `fq-sec-b`, never
-   * prose. The two rules that drop the numeral's column are the page's own sheet (works-with.css), not this frame's.
+   * The rows have no number column (`UnnumberedRow`s, in the article frame): the section takes `.pr-faq`, and its
+   * column holds rows, so it is the rows' `fq-sec-b`, never prose.
    */
   readonly unnumbered?: boolean;
   /** An article's section: its text, open, in place of rows. */
@@ -63,16 +58,11 @@ export interface DocRowsProps {
   readonly groups: readonly DocRowsGroup[];
   /** What stays open over the groups. */
   readonly top?: ReactNode;
-  /**
-   * The rows' frame (/terms, /security, /learn) rather than the FAQ's: the
-   * column takes `gd-main` and the open block `gd-top`, which keeps 56px over the
-   * first group. The guides take `gd-main` alone (`guide`). An article reads
-   * through (`article`): `.ar-frame`, every block of text `.doc-prose`.
-   */
-  readonly frame?: "faq" | "guide" | "rows" | "article";
-  /** After the last group, inside the column: the FAQ's download line. */
+  /** The guide's frame adds `gd-main` to the FAQ's; an article's is `.ar-frame`, every block of text `.doc-prose`. */
+  readonly frame?: "faq" | "guide" | "article";
+  /** After the last group, inside the column: the FAQ's ask line. */
   readonly end?: ReactNode;
-  /** The closing block, in `div.fq-upd.gd-foot`: /learn's line to Medium; an article's help box and sources. */
+  /** An article's closing block, in `div.fq-upd.ar-foot`: its help box and sources. */
   readonly foot?: ReactNode;
   /**
    * The row of names on a phone, where it is not the groups': a Topic page's first frame names the sections after it
@@ -86,26 +76,14 @@ export interface DocRowsProps {
   readonly folds?: boolean;
 }
 
-/** The column's classes, its open block's and its closing block's, by frame. */
+/** The column's classes, its open block's and its sections', by frame. */
 const FRAME = {
-  faq: { main: "doc-main fq-main", top: "fq-upd", body: "fq-sec-b", foot: "fq-upd gd-foot" },
-  guide: {
-    main: "doc-main fq-main gd-main",
-    top: "fq-upd",
-    body: "fq-sec-b",
-    foot: "fq-upd gd-foot",
-  },
-  rows: {
-    main: "doc-main fq-main gd-main",
-    top: "fq-upd gd-top",
-    body: "fq-sec-b",
-    foot: "fq-upd gd-foot",
-  },
+  faq: { main: "doc-main fq-main", top: "fq-upd", body: "fq-sec-b" },
+  guide: { main: "doc-main fq-main gd-main", top: "fq-upd", body: "fq-sec-b" },
   article: {
     main: "doc-main fq-main ar-frame",
     top: "fq-upd doc-prose",
     body: "fq-sec-b doc-prose",
-    foot: "fq-upd ar-foot doc-prose",
   },
 } as const;
 
@@ -143,7 +121,7 @@ export function DocRows({
             </section>
           ))}
           {end}
-          {foot ? <div className={classes.foot}>{foot}</div> : null}
+          {foot ? <div className="fq-upd ar-foot doc-prose">{foot}</div> : null}
         </article>
       </div>
       {folds ? <DocumentFolds /> : null}
@@ -160,7 +138,7 @@ export interface DocRowProps {
   readonly n: number;
   readonly title: ReactNode;
   /**
-   * A row that opens onto a document's prose (the guides, /terms, /security):
+   * A row that opens onto a document's prose (the guide's):
    * `.gd-row`, its body `.doc-prose`. An FAQ question is neither.
    */
   readonly prose?: boolean;
@@ -191,10 +169,8 @@ export interface UnnumberedRowProps {
 }
 
 /**
- * One row with no numeral, closed: /pricing's question rows, which the per-cloud
- * and works-with pages draw too. Its h3 and a chevron, then the answer as
- * prose. Its section takes `.pr-faq`, whose two rules drop the numeral's column
- * (the page's own sheet: cloud-page.css, works-with.css).
+ * One question row with no numeral, closed: its h3 and a chevron, then the answer as
+ * prose. Its section takes `.pr-faq`, whose rules drop the numeral's column.
  */
 export function UnnumberedRow({ id, title, children }: UnnumberedRowProps): React.JSX.Element {
   return (
@@ -205,39 +181,6 @@ export function UnnumberedRow({ id, title, children }: UnnumberedRowProps): Reac
       </summary>
       <div className="fq-body doc-prose">{children}</div>
     </details>
-  );
-}
-
-export interface LinkRowProps {
-  readonly href: string;
-  readonly n: number;
-  readonly title: ReactNode;
-  /** The muted line under the title. */
-  readonly line: ReactNode;
-  /** Between the line and the date: anything a row adds. */
-  readonly extra?: ReactNode;
-  /** "Updated 9 October 2026". */
-  readonly updated: ReactNode;
-}
-
-/**
- * One row that is one link (/learn): the FAQ row's grid and
- * type, the title, its line and its date, and an arrow where the chevron goes.
- */
-export function LinkRow({ href, n, title, line, extra, updated }: LinkRowProps): React.JSX.Element {
-  return (
-    <a className="ln-row" href={href}>
-      <span className="fq-n" aria-hidden="true">
-        {numeral(n)}
-      </span>
-      <span className="ln-rt">
-        <h3>{title}</h3>
-        <span className="ln-rl">{line}</span>
-        {extra}
-        <span className="ln-ru">{updated}</span>
-      </span>
-      <ArrowGlyph className="ln-go" weight={2.2} />
-    </a>
   );
 }
 

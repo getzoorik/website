@@ -61,7 +61,7 @@ const TYPES: Readonly<Record<Cloud, readonly (readonly [DiskType, string])[]>> =
   ],
 };
 
-/** The draft's messages, in its order: a size that is not whole, each type's range, then the used space. */
+/** The messages, in their order: a size that is not whole, each type's range, then the used space. */
 const [WHOLE, AZURE_RANGE, GP3_RANGE, GP2_RANGE, USED] = diskCalculator.messages as unknown as [
   string,
   string,
@@ -153,9 +153,7 @@ export function DiskCalculator(): React.JSX.Element {
           id="region"
           label={ui.region}
           value={region}
-          groups={[
-            { options: regionsOf(cloud).map((each) => [each, regionNames[each]!] as const) },
-          ]}
+          options={regionsOf(cloud).map((each) => [each, regionNames[each]!] as const)}
           onChange={setRegion}
         />
         <CalcSwitch

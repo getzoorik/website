@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-/* The footer reads the pathname for its one home-aware link, the wordmark. */
-const pathname = vi.hoisted(() => ({ current: "/" }));
+/* The footer reads the pathname for "Ask about Zoorik on". */
+const pathname = vi.hoisted(() => ({ current: "/amoeba" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
 import { amoebaDocs } from "@/config/site";
@@ -12,17 +12,14 @@ import { FooterSection } from "@/features/footer/footer-section";
 
 /**
  * The footer: what it claims,
- * where each link goes, and the one thing that differs between pages.
+ * where each link goes, and the one thing that differs between pages: the
+ * question it asks.
  *
  * Every check here is something a screenshot would pass: a mark drifting back
  * into the badge, Privacy sliding out of last place, a column link opening a
- * new tab without saying so, the canvas coming back.
+ * new tab without saying so.
  */
-beforeEach(() => {
-  pathname.current = "/";
-});
-
-const footerOf = (path = "/") => {
+const footerOf = (path = "/amoeba") => {
   pathname.current = path;
   return render(<FooterSection />).container;
 };
@@ -75,21 +72,19 @@ describe("the footer's brand column", () => {
     expect(market.firstElementChild).toHaveTextContent("Available in");
     const buttons = [...market.querySelectorAll<HTMLAnchorElement>("a.mkt-b")];
     expect(buttons.map((a) => [text(a), a.getAttribute("href")])).toEqual([
-      [
-        "AWS Marketplace (opens in a new tab)",
-        "https://aws.amazon.com/marketplace/seller-profile?id=seller-mtaavozrqchlk",
-      ],
+      ["AWS Marketplace", "/marketplaces"],
       [
         "Microsoft Marketplace (opens in a new tab)",
         "https://marketplace.microsoft.com/en-us/partners/04f64eb0-8878-4f14-9578-bc5d104737e7/overview",
       ],
     ]);
+    expect(buttons[0]).not.toHaveAttribute("target");
+    expect(buttons[1]).toHaveAttribute("target", "_blank");
+    expect(buttons[1]).toHaveAttribute("rel", "noopener noreferrer");
+    expect(buttons[1]!.lastElementChild).toHaveClass("ext");
     for (const a of buttons) {
-      expect(a).toHaveAttribute("target", "_blank");
-      expect(a).toHaveAttribute("rel", "noopener noreferrer");
       expect(a.firstElementChild).toHaveClass("mkt-mk");
       expect(a.firstElementChild).toHaveAttribute("aria-hidden", "true");
-      expect(a.lastElementChild).toHaveClass("ext");
     }
     expect(
       [...market.querySelectorAll(".mkt-mk")].map((svg) => svg.getAttribute("data-mark")),
@@ -102,7 +97,7 @@ describe("the footer's brand column", () => {
     expect(brand.querySelector(".foot-co")).toBeNull();
   });
 
-  it("asks about Zoorik on four assistants, each opening a new tab with home's question typed in", () => {
+  it("asks about Zoorik on four assistants, each opening a new tab with the page's question typed in", () => {
     const ask = footerOf().querySelector(".foot-brand > div.mkt-btns.foot-ask")!;
     expect(ask.firstElementChild).toHaveClass("mkt-on");
     expect(text(ask.firstElementChild)).toBe("Ask about Zoorik on");
@@ -120,26 +115,24 @@ describe("the footer's brand column", () => {
       expect(a.firstElementChild).toHaveClass("mkt-mk", "mkt-ai");
       expect(a.firstElementChild).toHaveAttribute("aria-hidden", "true");
       expect(a.lastElementChild).toHaveClass("ext");
-      expect(decodeURIComponent(a.getAttribute("href")!.split("?q=")[1]!)).toBe(askHome);
+      expect(decodeURIComponent(a.getAttribute("href")!.split("?q=")[1]!)).toBe(
+        "What is Amoeba by Zoorik (https://zoorik.com/amoeba), and how does it reduce block storage cost on Azure and AWS?",
+      );
     }
   });
 
-  it("asks each page's own question: the product pages by name, any other page by its title and address", () => {
+  it("asks each page's own question: /amoeba by name, any other page by its title and address", () => {
     const question = (path: string) =>
       decodeURIComponent(
         footerOf(path).querySelector(".foot-ask a")!.getAttribute("href")!.split("?q=")[1]!,
       );
-    expect(question("/coral")).toBe(
-      "What is Coral by Zoorik (https://zoorik.com/coral), and how does it reduce Kubernetes cost on AKS and EKS?",
-    );
     expect(question("/amoeba")).toBe(
       "What is Amoeba by Zoorik (https://zoorik.com/amoeba), and how does it reduce block storage cost on Azure and AWS?",
     );
-    const title = pageTitles["/careers"]!.replace(" | Zoorik", "");
-    expect(question("/careers")).toBe(
-      `Summarize "${title}" from Zoorik (https://zoorik.com/careers), and how Zoorik helps reduce cloud cost.`,
+    const title = pageTitles["/status"]!.replace(" | Zoorik", "");
+    expect(question("/status")).toBe(
+      `Summarize "${title}" from Zoorik (https://zoorik.com/status), and how Zoorik helps reduce cloud cost.`,
     );
-    /* A page with no printed title (the 404, /login) asks home's question. */
     expect(question("/no-such-page")).toBe(askHome);
   });
 
@@ -154,20 +147,10 @@ describe("the footer's brand column", () => {
     );
   });
 
-  it("has no per-product tags, no technology chips and no canvas any more", () => {
-    const footer = footerOf();
-    expect(footer.querySelector(".foot-built, .foot-clouds, .fcloud")).toBeNull();
-    expect(footer.querySelector("canvas")).toBeNull();
-  });
-
-  it("goes back to the top at home, and home from any other page", () => {
-    const home = footerOf().querySelector(".brand")!;
-    expect(home).toHaveAttribute("href", "#top");
-    expect(home.hasAttribute("aria-label")).toBe(false);
-
-    const away = footerOf("/coral").querySelector(".brand")!;
-    expect(away).toHaveAttribute("href", "/");
-    expect(away).toHaveAttribute("aria-label", "Zoorik home");
+  it("sends the wordmark home, and says so", () => {
+    const brand = footerOf().querySelector(".brand")!;
+    expect(brand).toHaveAttribute("href", "/");
+    expect(brand).toHaveAttribute("aria-label", "Zoorik home");
   });
 });
 
@@ -242,7 +225,7 @@ describe("the footer's install line", () => {
 });
 
 describe("the footer's columns", () => {
-  const columns = (path = "/") =>
+  const columns = (path?: string) =>
     [...footerOf(path).querySelectorAll(".foot-col")].map((col) => ({
       heading: [col.firstElementChild!.tagName, col.firstElementChild!.textContent],
       links: [...col.querySelectorAll<HTMLAnchorElement>(":scope > a")].map((a) => [
@@ -251,7 +234,7 @@ describe("the footer's columns", () => {
       ]),
     }));
 
-  it("are Products, Resources and Company, each titled by a paragraph, with the mock's links in its order", () => {
+  it("are Products, Resources and Company, each titled by a paragraph, with its links in order", () => {
     expect(columns()).toEqual([
       {
         heading: ["P", "Products"],
@@ -265,7 +248,7 @@ describe("the footer's columns", () => {
           ["Assessment", "/assessment"],
           ["Pricing", "/pricing"],
           ["Marketplaces", "/marketplaces"],
-          /* Works with, under Products in its column (owner, 30 Oct 2026). */
+          /* Works with, under Products in its column. */
           ["Cluster Autoscaler", "/coral-works-with-cluster-autoscaler"],
           ["Karpenter", "/coral-works-with-karpenter"],
           ["AKS node auto provisioning", "/coral-works-with-aks-node-auto-provisioning"],
@@ -340,8 +323,8 @@ describe("the footer's columns", () => {
 
   it("are the same on every page: the plain assessment, and each product's guide and FAQ", () => {
     /* No `?p=` from a product's pages. */
-    for (const path of ["/coral", "/amoeba", "/amoeba-guide", "/docs", "/learn", "/privacy"]) {
-      expect(columns(path), path).toEqual(columns("/"));
+    for (const path of ["/amoeba-guide", "/status", "/value-lab", "/learn/glossary"]) {
+      expect(columns(path), path).toEqual(columns("/amoeba"));
     }
   });
 
@@ -378,7 +361,7 @@ describe("the footer's columns", () => {
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
     ]);
-    /* The legal name and city at the bar's left end, © and the wordmark at its right (owner, 23 Oct 2026). */
+    /* The legal name and city at the bar's left end, © and the wordmark at its right. */
     const bar = footerOf().querySelector(".foot-bar")!;
     expect(bar.children).toHaveLength(2);
     const [legalName, copyright] = [...bar.children];
@@ -438,7 +421,7 @@ describe("the footer's columns", () => {
     expect(footer.querySelectorAll(".foot-col .ext")).toHaveLength(away.length);
   });
 
-  it("lead only to pages at the site's root, nothing nested (owner, 29 Oct 2026)", () => {
+  it("lead only to pages at the site's root, nothing nested", () => {
     const own = columns()
       .flatMap((column) => column.links.map(([, href]) => href!))
       .filter((href) => href.startsWith("/"));

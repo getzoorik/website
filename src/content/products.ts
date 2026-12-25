@@ -1,19 +1,15 @@
 /**
  * The two products, as the site names them.
  *
- * ─── ONE PLACE, BECAUSE THE WORDING IS A RULE ──────────────────────────────
  * Each product has a name and one exact descriptor, and the same two appear in
- * the header's Docs menu, the Docs hub, on `/login` and on `/assessment`:
+ * the header's Docs menu and on the guides and the FAQs:
  *
  *   Coral is "Kubernetes optimization on AKS and EKS".
  *   Amoeba is "Block storage optimization on Azure and AWS".
  *
- * The site says "optimization" for both, without "cost" (2 Nov 2026): "Kubernetes
- * cost optimization" is the pillar page's search, and "Block storage optimization"
- * carries "storage optimization". Only the legal pages keep "rebalances" and
- * "rightsizes", word for word. Kept in each
- * section's own content file they would be copies of a sentence that may not
- * drift by a word, so they are here and every surface reads them.
+ * The site says "optimization" for both, without "cost": "Kubernetes cost
+ * optimization" is the pillar page's search. The words are here so that every
+ * surface reads one sentence.
  */
 
 export type ProductId = "amoeba" | "coral";
@@ -30,8 +26,6 @@ export interface Product {
   readonly category: string;
   /** What the product works on, in a word or two: the product switch's line under each name. */
   readonly kind: string;
-  /** The product's section on the home page. */
-  readonly anchor: string;
 }
 
 export const products: Readonly<Record<ProductId, Product>> = {
@@ -41,7 +35,6 @@ export const products: Readonly<Record<ProductId, Product>> = {
     descriptor: "Block storage optimization on Azure\u00a0and\u00a0AWS",
     category: "Block storage optimization",
     kind: "Block storage",
-    anchor: "#amoeba",
   },
   coral: {
     id: "coral",
@@ -49,15 +42,8 @@ export const products: Readonly<Record<ProductId, Product>> = {
     descriptor: "Kubernetes optimization on AKS\u00a0and\u00a0EKS",
     category: "Kubernetes optimization",
     kind: "Kubernetes",
-    anchor: "#coral",
   },
 };
-
-/** Coral leads everywhere the two are listed. */
-export const productOrder: readonly ProductId[] = ["coral", "amoeba"];
-
-/** The line that follows a product's name in its section tag. */
-export const productTagSuffix = "by Zoorik";
 
 /**
  * What a product runs on, and the mark each chip carries.
@@ -65,13 +51,12 @@ export const productTagSuffix = "by Zoorik";
  * A platform is a claim, so the list is closed: a chip cannot be added by typing
  * a new label into a content file without also saying which mark it draws.
  */
-export type Platform = "azure" | "aws" | "aks" | "eks" | "windows" | "linux";
+export type Platform = "azure" | "aws" | "aks" | "windows" | "linux";
 
 export const platformLabel: Readonly<Record<Platform, string>> = {
   azure: "Azure",
   aws: "AWS",
   aks: "AKS",
-  eks: "EKS",
   windows: "Windows",
   linux: "Linux",
 };

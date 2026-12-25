@@ -3,21 +3,18 @@ import type { ProductId } from "@/content/products";
 
 /**
  * The market data: every fact the comparison pages print about the tools in the market, and about Coral and Amoeba
- * beside them: the tiles of Cloud cost optimization tools, the versus pages and the two alternatives pages.
+ * beside them, on the versus pages and the two alternatives pages.
  *
  * ─── WHERE IT COMES FROM ─────────────────────────────────────────────────────────────────────────────────────────
- * Generated from the mocks' data, checked on the day `marketChecked` names: each tool's name, owner, line, how it
- * acts and clouds from its company's own pages. The record of that check holds every claim's source and the reasoning
- * behind it; the pricing rows' sources are read from it (the mocks' data prints the pricing text without them). Carried
- * here is only what the pages print: the check's notes, each tool's status and reasons stay in the data and the
- * record, the clouds are the two a row names (Azure, then AWS; the site names no other cloud, 2 Nov 2026), and the
- * seven versus pages held back have no rows here. A throwaway script rewrites the three arrays
- * below from the data and the record, and Coral's own lines keep the site's verb.
+ * Generated from the record of a check, made on the day `marketChecked` names: each tool's name, owner, line, how it
+ * acts and clouds from its company's own pages, with the pages behind each. Carried here is what the pages print, and
+ * the FinOps platforms, which no page prints: the tests read them as names no other page may print. The clouds are the
+ * two a row names (Azure, then AWS), and Coral's own lines keep the site's verb.
  *
  * ─── THE ONLY PLACE COMPETITORS ARE NAMED ────────────────────────────────────────────────────────────────────────
  * Names only, no logos, as plain strings in arrays. The code that prints them never spells one, and
- * `src/features/learn/market-names.test.ts` fails if a name turns up anywhere else in src/ but `learn-compare.ts` and
- * the comparison pages' own tests. Whoever re-checks the market changes this file from that check's record and moves
+ * `src/features/learn/market-names.test.ts` fails if a name turns up anywhere else in src/ but `learn-compare.ts`, the
+ * page of the library itself and the comparison pages' own tests. Whoever re-checks the market changes this file from that check's record and moves
  * `marketChecked` to that day, in the same PR.
  */
 
@@ -48,7 +45,7 @@ export interface MarketTool {
   readonly name: string;
   /** Its owner, as checked (who bought it, and when, where that happened). */
   readonly company: string;
-  /** The kind of tool within its group, the market map's sub-heading. */
+  /** The kind of tool within its group. */
   readonly subgroup: string;
   readonly line: string;
   readonly acts: MarketActs;
@@ -74,7 +71,6 @@ export interface MarketOurs {
 /** A group of the market: a kind of tool, our product where we have one, and its tools in order. */
 export interface MarketGroup {
   readonly id: string;
-  readonly label: string;
   readonly ours?: MarketOurs;
   readonly tools: readonly MarketTool[];
 }
@@ -82,7 +78,6 @@ export interface MarketGroup {
 export const marketGroups: readonly MarketGroup[] = [
   {
     id: "k8s",
-    label: "Kubernetes optimization",
     ours: {
       product: "coral",
       name: "Coral by Zoorik",
@@ -397,7 +392,6 @@ export const marketGroups: readonly MarketGroup[] = [
   },
   {
     id: "storage",
-    label: "Block storage optimization",
     ours: {
       product: "amoeba",
       name: "Amoeba by Zoorik",
@@ -592,7 +586,6 @@ export const marketGroups: readonly MarketGroup[] = [
   },
   {
     id: "finops",
-    label: "FinOps platforms",
     tools: [
       {
         name: "IBM Kubecost",
@@ -842,55 +835,10 @@ export const marketGroups: readonly MarketGroup[] = [
         url: "https://www.xosphere.io",
         sources: ["https://www.xosphere.io"],
       },
-      {
-        name: "OpenCost",
-        company: "open source (CNCF incubating; created by Kubecost, now IBM Kubecost)",
-        subgroup: "Open source",
-        line: "Open-source cost monitor that allocates Kubernetes and cloud costs by namespace, workload and asset.",
-        acts: "reports",
-        clouds: ["Azure", "AWS"],
-        url: "https://www.opencost.io",
-        sources: [
-          "https://www.opencost.io",
-          "https://github.com/opencost/opencost",
-          "https://learn.microsoft.com/en-us/azure/aks/cost-analysis",
-        ],
-      },
-      {
-        name: "Cloud Custodian",
-        company: "open source (CNCF incubating)",
-        subgroup: "Open source",
-        line: "Open-source YAML rules engine that filters cloud resources and acts on them: stop, retype, tag or delete.",
-        acts: "changes infrastructure",
-        clouds: ["Azure", "AWS"],
-        url: "https://cloudcustodian.io",
-        sources: [
-          "https://cloudcustodian.io",
-          "https://cloudcustodian.io/docs/aws/resources/ebs.html",
-          "https://cloudcustodian.io/docs/azure/resources/disk.html",
-          "https://github.com/cloud-custodian/cloud-custodian",
-        ],
-      },
-      {
-        name: "Infracost",
-        company: "Infracost Inc.",
-        subgroup: "Open source",
-        line: "Shows cost estimates and FinOps policy checks for infrastructure-as-code changes before deployment, in terminals, editors and pull requests.",
-        acts: "recommends",
-        clouds: ["Azure", "AWS"],
-        url: "https://www.infracost.io",
-        sources: [
-          "https://www.infracost.io",
-          "https://www.infracost.io/pricing/",
-          "https://github.com/infracost/infracost",
-          "https://github.com/infracost/cli",
-        ],
-      },
     ],
   },
   {
     id: "native",
-    label: "Cloud providers’ own tools",
     tools: [
       {
         name: "Azure Advisor",
@@ -904,48 +852,6 @@ export const marketGroups: readonly MarketGroup[] = [
           "https://azure.microsoft.com/en-us/products/advisor/",
           "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview",
           "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
-        ],
-      },
-      {
-        name: "Microsoft Cost Management",
-        company: "Microsoft",
-        subgroup: "Azure",
-        line: "Free suite of FinOps tools to analyze, allocate, budget and alert on Microsoft Cloud costs, including Advisor recommendations.",
-        acts: "reports",
-        clouds: ["Azure"],
-        url: "https://azure.microsoft.com/en-us/products/cost-management/",
-        sources: [
-          "https://azure.microsoft.com/en-us/products/cost-management/",
-          "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management",
-          "https://azure.microsoft.com/updates?id=crossclouddeprecation",
-        ],
-      },
-      {
-        name: "AKS cost analysis",
-        company: "Microsoft",
-        subgroup: "Azure",
-        line: "AKS add-on, built on OpenCost, that shows cluster cost by namespace and Azure asset in Cost Management.",
-        acts: "reports",
-        clouds: ["Azure"],
-        url: "https://learn.microsoft.com/en-us/azure/aks/cost-analysis",
-        sources: [
-          "https://learn.microsoft.com/en-us/azure/aks/cost-analysis",
-          "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
-        ],
-      },
-      {
-        name: "AKS node auto provisioning (NAP)",
-        company: "Microsoft",
-        subgroup: "Azure",
-        line: "AKS feature, based on Karpenter, that provisions VM sizes for pending pods and removes or replaces underutilized nodes.",
-        acts: "changes infrastructure",
-        clouds: ["Azure"],
-        url: "https://learn.microsoft.com/en-us/azure/aks/node-auto-provisioning",
-        sources: [
-          "https://learn.microsoft.com/en-us/azure/aks/node-auto-provisioning",
-          "https://learn.microsoft.com/en-us/azure/aks/node-auto-provisioning-disruption",
-          "https://learn.microsoft.com/en-us/azure/aks/intro-aks-automatic",
-          "https://github.com/Azure/karpenter-provider-azure",
         ],
       },
       {
@@ -964,226 +870,6 @@ export const marketGroups: readonly MarketGroup[] = [
           "https://aws.amazon.com/compute-optimizer/pricing/",
           "https://aws.amazon.com/blogs/aws-cloud-financial-management/introducing-automated-amazon-ebs-volume-optimization-in-aws-compute-optimizer",
         ],
-      },
-      {
-        name: "AWS Cost Explorer",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "AWS tool for viewing, analyzing and forecasting cost and usage, with Reserved Instance purchase recommendations.",
-        acts: "reports",
-        clouds: ["AWS"],
-        url: "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
-        sources: [
-          "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
-          "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
-        ],
-      },
-      {
-        name: "AWS Trusted Advisor",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "AWS checks across cost, performance, resilience, security, operational excellence and service limits that recommend best-practice fixes.",
-        acts: "recommends",
-        clouds: ["AWS"],
-        url: "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
-        sources: [
-          "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
-          "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
-          "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
-        ],
-      },
-      {
-        name: "AWS Cost Optimization Hub",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "AWS Billing and Cost Management feature that consolidates rightsizing, idle, Savings Plans and Reserved Instance recommendations across accounts.",
-        acts: "recommends",
-        clouds: ["AWS"],
-        url: "https://aws.amazon.com/aws-cost-management/cost-optimization-hub/",
-        sources: [
-          "https://aws.amazon.com/aws-cost-management/cost-optimization-hub/",
-          "https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html",
-          "https://aws.amazon.com/about-aws/whats-new/2025/05/cost-optimization-hub-savings-plans-reservations-preferences",
-        ],
-      },
-      {
-        name: "Amazon EKS Auto Mode",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "EKS option where AWS manages compute autoscaling (Karpenter-based), node upgrades, networking, block storage and load balancing.",
-        acts: "changes infrastructure",
-        clouds: ["AWS"],
-        url: "https://aws.amazon.com/eks/auto-mode/",
-        sources: [
-          "https://aws.amazon.com/eks/auto-mode/",
-          "https://docs.aws.amazon.com/eks/latest/userguide/automode.html",
-          "https://docs.aws.amazon.com/eks/latest/userguide/auto-cost-control.html",
-          "https://aws.amazon.com/eks/pricing/",
-        ],
-      },
-    ],
-  },
-];
-
-/** A kind of tool on Cloud cost optimization tools: its chip's and its tiles' `data-k`. */
-export type ToolKind = "k8s" | "storage" | "finops" | "cloud";
-
-/** A tool Cloud cost optimization tools shows, by its name in `marketGroups`. */
-export interface ShownTool {
-  readonly name: string;
-  /** Its tile's line: the same facts as its checked line, in fewer words. The full line is the tile's title. */
-  readonly short: string;
-}
-
-/** One kind of tool on Cloud cost optimization tools: its name, the market group its tools are in, and its tiles. */
-export interface ShownGroup {
-  readonly kind: ToolKind;
-  /** On its chip, and over its tiles where it has no `heading`. */
-  readonly label: string;
-  /** Over its tiles, where the chip's short name is not clear enough on its own. */
-  readonly heading?: string;
-  /** The group of `marketGroups` its tools are read from. */
-  readonly group: string;
-  /** Coral or Amoeba, first, with its tile's line. */
-  readonly ours?: { readonly product: ProductId; readonly short: string };
-  readonly tools: readonly ShownTool[];
-}
-
-/**
- * The tools Cloud cost optimization tools shows: only those whose job is to reduce the bill, by acting or by
- * recommending. No dashboard that only reports, no general operations platform, no single feature or API, no tool
- * twice. Each is read from `marketGroups` by its name, so its owner, line, how it acts, clouds and page are the ones
- * checked on `marketChecked`.
- */
-export const shownGroups: readonly ShownGroup[] = [
-  {
-    kind: "k8s",
-    label: "Kubernetes",
-    group: "k8s",
-    /* Coral rebalances: the verb leads, as in its full line. */
-    ours: { product: "coral", short: "Rebalances workloads onto fewer, cheaper machines." },
-    tools: [
-      {
-        name: "Cast AI",
-        short: "Automates rightsizing, node autoscaling, Spot use and bin-packing.",
-      },
-      {
-        name: "ScaleOps",
-        short: "Self-hosted; rightsizes pods in real time and manages replicas and nodes.",
-      },
-      {
-        name: "PerfectScale by DoiT",
-        short: "Applies pod sizing automatically and tunes Karpenter settings.",
-      },
-      {
-        name: "Kubex",
-        short: "Sizes pods at admission, tunes HPAs and recommends node types.",
-      },
-      {
-        name: "StormForge by CloudBolt",
-        short: "Machine-learning rightsizing of container requests and limits.",
-      },
-      {
-        name: "Spot Ocean",
-        short: "Bin-packs pods and mixes Spot, reserved and on-demand capacity.",
-      },
-      {
-        name: "Karpenter",
-        short: "Launches right-fit nodes and consolidates onto fewer or cheaper ones.",
-      },
-      {
-        name: "Kubernetes Cluster Autoscaler",
-        short: "Adds nodes for pending pods and removes underused ones.",
-      },
-      {
-        name: "Vertical Pod Autoscaler (VPA)",
-        short: "Recommends pod CPU and memory requests and can apply them.",
-      },
-    ],
-  },
-  {
-    kind: "storage",
-    label: "Block storage",
-    group: "storage",
-    ours: {
-      product: "amoeba",
-      short: "Rightsizes Azure managed disks and Amazon EBS without any downtime.",
-    },
-    tools: [
-      {
-        name: "Lucidity Disk AutoScaler (with Lumen)",
-        short: "Grows and shrinks live cloud disks with an agent.",
-      },
-      {
-        name: "Datafy EBS AutoScaler (and EBS Sensor)",
-        short: "Grows and shrinks Amazon EBS volumes on EC2 and EKS.",
-      },
-      {
-        name: "Zesty Disk",
-        short: "Grows or shrinks an EC2 filesystem by adding and removing EBS volumes.",
-      },
-      {
-        name: "Sedai (Amazon EBS and Azure Managed Disks optimization)",
-        short: "Picks EBS types and Azure disk tiers from usage; flags unattached disks.",
-      },
-    ],
-  },
-  {
-    kind: "finops",
-    label: "FinOps",
-    group: "finops",
-    tools: [
-      {
-        name: "IBM Kubecost",
-        short: "Kubernetes cost allocation with rightsizing advice and automation.",
-      },
-      {
-        name: "Vantage",
-        short: "Allocates costs, recommends savings and can buy Savings Plans.",
-      },
-      {
-        name: "ProsperOps",
-        short: "Manages commitment discounts autonomously on AWS and Azure.",
-      },
-      {
-        name: "nOps",
-        short: "Buys and manages Reserved Instances and Savings Plans automatically.",
-      },
-      {
-        name: "Xosphere IQ",
-        short: "Autonomous Spot orchestration on AWS.",
-      },
-      {
-        name: "Cloud Custodian",
-        short: "Open-source rules that stop, retype, tag or delete cloud resources.",
-      },
-    ],
-  },
-  {
-    kind: "cloud",
-    label: "Cloud providers",
-    heading: "AWS and Azure’s own tools",
-    group: "native",
-    tools: [
-      {
-        name: "Azure Advisor",
-        short: "Free Azure service that recommends cost and other improvements.",
-      },
-      {
-        name: "AKS node auto provisioning (NAP)",
-        short: "Provisions VM sizes for pending pods and removes underused nodes.",
-      },
-      {
-        name: "AWS Compute Optimizer",
-        short: "Recommends rightsizing and flags idle resources.",
-      },
-      {
-        name: "AWS Cost Optimization Hub",
-        short: "Gathers rightsizing, idle and commitment advice across accounts.",
-      },
-      {
-        name: "Amazon EKS Auto Mode",
-        short: "AWS manages compute autoscaling for EKS, on Karpenter.",
       },
     ],
   },
@@ -1409,7 +1095,7 @@ export const versusFacts: readonly VersusFacts[] = [
   /*
    * The two clouds' own tools (1 Nov 2026), checked that day on their own pages: word for word from their drafts'
    * tables (docs/website-seo/new-pages-2026-11-01/<slug>/page.md, every cell in its ledger.md), with the quotes curled
-   * and a day kept with its figure as their mocks print them. Coral's pricing cell is the owner's line (D226), the one
+   * and a day kept with its figure as their mocks print them. Coral's pricing cell is the owner's line, the one
    * /pricing prints, on both.
    */
   {

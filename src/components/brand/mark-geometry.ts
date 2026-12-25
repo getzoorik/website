@@ -9,11 +9,10 @@
  * the box the 2.0 mark had (16.302 16.302 479.397 479.397). Beside it "zoorik" in Fira
  * Sans Regular, as outlines: the mark 1.3× the word's first drawing, 70 units
  * from the z, the letters 4.5% of an em closer than the font sets them. Drawn
- * by the lockup (`BrandLogo`), the mark alone (`BrandMark`) and the tab icons.
+ * by the lockup (`BrandLogo`) and the tab icons.
  *
  * ─── THE 2.0 MARK ──────────────────────────────────────────────────────────
- * Still drawn by the heroes' turning mark, /careers, the value labs, the
- * install cards and /brand-assets. Fifteen squares round a solid core of
+ * Drawn by the heroes' turning mark and the value labs. Fifteen squares round a solid core of
  * radius 104 on the 512 canvas: ten on the outer ring at radius 210, of side
  * 42, or 50 for the five whose spoke has no inner square ("lone squares"), and
  * five of side 34 on the inner ring at radius 144.46. One colour throughout.
@@ -82,9 +81,6 @@ export const LOCKUP = {
     viewBox: "16.302 16.302 479.397 479.397",
   },
 } as const;
-
-/** The mark alone, in the same box the lockup gives it (the free assessment's card). */
-export const MARK_VIEWBOX = "16.302 16.302 479.397 479.397";
 
 /** "zoorik" in Fira Sans Regular, one path per glyph: its placement, then its outline. */
 export const WORDMARK: readonly (readonly [transform: string, d: string])[] = [

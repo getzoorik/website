@@ -1,34 +1,28 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 
-import { cleanup, render } from "@testing-library/react";
 import type { Metadata } from "next";
-import { createElement } from "react";
+import type { ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import sitemap from "@/app/sitemap";
 import { crunchbaseProfile, wikidataEntity } from "@/config/entity";
 import { storeProfiles } from "@/config/marketplaces";
 import { calendarUrl, contactEmail, learnPath, routes, site } from "@/config/site";
-import { about, cin, registeredOffice } from "@/content/about";
+import { cin, registeredOffice } from "@/content/about";
 import { amoebaPageContent } from "@/content/amoeba-page";
-import { caseStudy } from "@/content/case-studies";
-import { versusPages, versusRoute } from "@/content/learn-compare";
-import { coralPageContent } from "@/content/coral-page";
 import { authors } from "@/content/authors";
 import { socialProfiles } from "@/content/footer";
 import { glossaryPage, glossaryTerms, termName, termRoute } from "@/content/learn/glossary";
 import { articleAuthor, articleCard, articleRoute, learnArticles } from "@/content/learn/published";
 import { products } from "@/content/products";
+import { designPage, designPages, type DesignPath } from "@/design/pages";
 
-import {
-  authorJob,
-  brandLogo,
-  homeStructuredData,
-  organization,
-  pageStructuredData,
-  productStructuredData,
-} from "./structured-data";
+import { authorJob, brandLogo, organization, pageStructuredData } from "./structured-data";
 
+/* The drawings' outlines are made as their modules load, and jsdom has no canvas. */
+vi.hoisted(() => vi.stubGlobal("Path2D", class {}));
 const pathname = vi.hoisted(() => ({ current: "/" }));
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
@@ -48,8 +42,9 @@ const worksForOf = (author: { readonly role: string; readonly guest: boolean }) 
 const ofType = (graph: readonly Node[], type: string) =>
   graph.filter((node) => node["@type"] === type);
 
-const graph = homeStructuredData["@graph"] as readonly Node[];
-const [coral, amoeba] = ofType(graph, "SoftwareApplication");
+const graph = graphOf("/");
+const [zoorik] = ofType(graph, "SoftwareApplication");
+const [amoeba] = ofType(graphOf(routes.amoeba), "SoftwareApplication");
 
 /** The sitemap's pages: every indexed page, by path. */
 const listed = sitemap().map((entry) => ({
@@ -60,132 +55,33 @@ const listed = sitemap().map((entry) => ({
 
 interface PageModule {
   readonly metadata?: Metadata;
-  readonly default: () => React.JSX.Element;
+  readonly generateMetadata?: (props: object) => Promise<Metadata>;
+  readonly default: (props: object) => ReactNode | Promise<ReactNode>;
 }
 
-/**
- * A versus page is one dynamic route (`/compare/[slug]`, its slugs data): its module, resolved for one slug, so it
- * renders and titles itself as a static page's does.
- */
-function versusModule(slug: string): () => Promise<PageModule> {
-  return async () => {
-    const page = await import("@/app/cloud-cost-optimization-library/[slug]/page");
-    const params = Promise.resolve({ slug });
-    const [metadata, element] = await Promise.all([
-      page.generateMetadata({ params }),
-      page.default({ params }),
-    ]);
-    return { metadata, default: () => element };
+/** Every page.tsx under src/app, by its route: a group's folder, "(classic)", is no part of the address. */
+function pagesIn(folder: string, route = ""): (readonly [route: string, file: string])[] {
+  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory())
+      return pagesIn(path, entry.name.startsWith("(") ? route : `${route}/${entry.name}`);
+    return entry.name === "page.tsx" ? [[route || "/", path] as const] : [];
+  });
+}
+const pageFiles = new Map(pagesIn(join(process.cwd(), "src/app")));
+
+/** An indexed page's metadata, and its markup when asked: from its own file, or its dynamic route's for its slug. */
+async function pageAt(path: string) {
+  const cut = path.lastIndexOf("/") + 1;
+  const file = pageFiles.get(path) ?? pageFiles.get(`${path.slice(0, cut)}[slug]`);
+  if (!file) throw new Error(`no page for ${path}`);
+  const page = (await import(/* @vite-ignore */ file)) as PageModule;
+  const props = { params: Promise.resolve({ slug: path.slice(cut) }) };
+  return {
+    metadata: page.metadata ?? (await page.generateMetadata!(props)),
+    draw: async () => renderToStaticMarkup(await page.default(props)),
   };
 }
-
-/** A Learn article is one dynamic route (`/learn/[slug]`) too, the two at the site's root aside: its module, resolved
- *  for one slug. */
-function articleModule(slug: string): () => Promise<PageModule> {
-  return async () => {
-    const page = await import("@/app/learn/[slug]/page");
-    const params = Promise.resolve({ slug });
-    const [metadata, element] = await Promise.all([
-      page.generateMetadata({ params }),
-      page.default({ params }),
-    ]);
-    return { metadata, default: () => element };
-  };
-}
-
-/** A glossary term is one dynamic route (`/learn/glossary/[slug]`) too: its module, resolved for one slug. */
-function termModule(slug: string): () => Promise<PageModule> {
-  return async () => {
-    const page = await import("@/app/learn/glossary/[slug]/page");
-    const params = Promise.resolve({ slug });
-    const [metadata, element] = await Promise.all([
-      page.generateMetadata({ params }),
-      page.default({ params }),
-    ]);
-    return { metadata, default: () => element };
-  };
-}
-
-/** Each indexed page's module, by path. */
-const pageModules: Readonly<Record<string, () => Promise<PageModule>>> = {
-  "/": () => import("@/app/page"),
-  "/coral": () => import("@/app/coral/page"),
-  "/amoeba": () => import("@/app/amoeba/page"),
-  "/assessment": () => import("@/app/assessment/page"),
-  "/docs": () => import("@/app/docs/page"),
-  "/coral-guide": () => import("@/app/coral-guide/page"),
-  "/coral-faq": () => import("@/app/coral-faq/page"),
-  "/amoeba-guide": () => import("@/app/amoeba-guide/page"),
-  "/amoeba-faq": () => import("@/app/amoeba-faq/page"),
-  "/learn": () => import("@/app/learn/page"),
-  ...Object.fromEntries(
-    learnArticles
-      .filter((article) => article.route === undefined)
-      .map((article) => [articleRoute(article), articleModule(article.slug)]),
-  ),
-  /* The two Learn articles at the site's root (D230), each a page of its own. */
-  "/cloud-cost-optimization": () => import("@/app/cloud-cost-optimization/page"),
-  "/kubernetes-cost-optimization": () => import("@/app/kubernetes-cost-optimization/page"),
-  "/learn/glossary": () => import("@/app/learn/glossary/page"),
-  ...Object.fromEntries(glossaryTerms.map((term) => [termRoute(term), termModule(term.slug)])),
-  "/value-lab": () => import("@/app/value-lab/page"),
-  "/coral-value-lab": () => import("@/app/coral-value-lab/page"),
-  "/amoeba-value-lab": () => import("@/app/amoeba-value-lab/page"),
-  "/cloud-cost-optimization-research-papers": () =>
-    import("@/app/cloud-cost-optimization-research-papers/page"),
-  "/about": () => import("@/app/about/page"),
-  "/careers": () => import("@/app/careers/page"),
-  "/events": () => import("@/app/events/page"),
-  "/news": () => import("@/app/news/page"),
-  "/brand-assets": () => import("@/app/brand-assets/page"),
-  "/partners": () => import("@/app/partners/page"),
-  "/referrals": () => import("@/app/referrals/page"),
-  "/design-partners": () => import("@/app/design-partners/page"),
-  "/cloud-cost-optimization-library": () => import("@/app/cloud-cost-optimization-library/page"),
-  "/cloud-cost-optimization-library/coral-alternatives": () =>
-    import("@/app/cloud-cost-optimization-library/coral-alternatives/page"),
-  "/cloud-cost-optimization-library/amoeba-alternatives": () =>
-    import("@/app/cloud-cost-optimization-library/amoeba-alternatives/page"),
-  "/community": () => import("@/app/community/page"),
-  "/marketplaces": () => import("@/app/marketplaces/page"),
-  ...Object.fromEntries(versusPages.map((page) => [versusRoute(page), versusModule(page.slug)])),
-  "/privacy": () => import("@/app/privacy/page"),
-  "/terms": () => import("@/app/terms/page"),
-  "/security": () => import("@/app/security/page"),
-  "/trust": () => import("@/app/trust/page"),
-  "/contact": () => import("@/app/contact/page"),
-  "/pricing": () => import("@/app/pricing/page"),
-  "/status": () => import("@/app/status/page"),
-  "/eks-and-aks-pricing-calculator": () => import("@/app/eks-and-aks-pricing-calculator/page"),
-  "/ebs-and-azure-disk-pricing": () => import("@/app/ebs-and-azure-disk-pricing/page"),
-  "/open-source": () => import("@/app/open-source/page"),
-  "/docs/install-coral-with-helm": () => import("@/app/docs/install-coral-with-helm/page"),
-  "/docs/install-coral-with-terraform": () =>
-    import("@/app/docs/install-coral-with-terraform/page"),
-  "/docs/contributing": () => import("@/app/docs/contributing/page"),
-  "/coral-troubleshooting": () => import("@/app/coral-troubleshooting/page"),
-  "/amoeba-troubleshooting": () => import("@/app/amoeba-troubleshooting/page"),
-  "/azure-cost-optimization": () => import("@/app/azure-cost-optimization/page"),
-  "/aws-cost-optimization": () => import("@/app/aws-cost-optimization/page"),
-  "/aks-cost-optimization": () => import("@/app/aks-cost-optimization/page"),
-  "/eks-cost-optimization": () => import("@/app/eks-cost-optimization/page"),
-  "/azure-managed-disk-cost-optimization": () =>
-    import("@/app/azure-managed-disk-cost-optimization/page"),
-  "/ebs-cost-optimization": () => import("@/app/ebs-cost-optimization/page"),
-  "/coral-works-with-cluster-autoscaler": () =>
-    import("@/app/coral-works-with-cluster-autoscaler/page"),
-  "/coral-works-with-karpenter": () => import("@/app/coral-works-with-karpenter/page"),
-  "/coral-works-with-aks-node-auto-provisioning": () =>
-    import("@/app/coral-works-with-aks-node-auto-provisioning/page"),
-  "/coral-works-with-keda": () => import("@/app/coral-works-with-keda/page"),
-  "/coral-works-with-helm": () => import("@/app/coral-works-with-helm/page"),
-  "/coral-works-with-terraform": () => import("@/app/coral-works-with-terraform/page"),
-};
-const pageModule = (path: string): Promise<PageModule> => {
-  const load = pageModules[path];
-  if (!load) throw new Error(`no page module listed for ${path}`);
-  return load();
-};
 
 /** The `<title>` a page prints: its own through the template, an absolute one as is, or the home page's. */
 function printedTitle(metadata: Metadata | undefined): string {
@@ -198,17 +94,16 @@ function printedTitle(metadata: Metadata | undefined): string {
 const orgRef = { "@id": "https://zoorik.com/#organization" };
 
 describe("the home page's structured data", () => {
-  it("is the organisation, the site, the page, then one app per product in the page's order", () => {
+  it("is the organisation, the site, the page, then Zoorik as an app", () => {
     expect(graph.map((node) => node["@type"])).toEqual([
       "Organization",
       "WebSite",
       "WebPage",
       "SoftwareApplication",
-      "SoftwareApplication",
     ]);
   });
 
-  it("describes each product as its page does", () => {
+  it("describes Amoeba as its page does", () => {
     expect(amoeba.name).toBe(products.amoeba.name);
     expect(amoeba.description).toBe(amoebaPageContent.meta.appDescription);
     /* What "What is Amoeba?" says. */
@@ -231,36 +126,36 @@ describe("the home page's structured data", () => {
     expect(amoeba.applicationSubCategory).toBe("Block storage optimization");
     expect(amoeba.featureList).toEqual(["Monitoring", "Savings insights", "Rightsizing"]);
     expect(amoeba.operatingSystem).toBe("Windows, Linux");
-    expect(coral.name).toBe(products.coral.name);
-    expect(coral.description).toBe(coralPageContent.meta.appDescription);
-    expect(coral.description).toBe(
-      "Kubernetes cost optimization for AKS and EKS. Coral rebalances pod requests to real use and removes the nodes you don’t need.",
-    );
-    expect(coral.applicationSubCategory).toBe("Kubernetes optimization");
-    expect(coral.featureList).toEqual([
-      "Cost monitoring",
-      "Recommendations",
-      "Workload optimization",
-      "Node optimization",
-    ]);
-    expect(coral).not.toHaveProperty("operatingSystem");
   });
 
-  it("names each product with Zoorik's name, and points it at its guide", () => {
-    expect(coral.alternateName).toBe("Zoorik Coral");
+  it("describes Zoorik with the site's own sentence and its six parts", () => {
+    expect(zoorik.name).toBe("Zoorik");
+    expect(zoorik.description).toBe(site.description);
+    expect(zoorik.applicationSubCategory).toBe("Kubernetes cost optimization and security");
+    expect(zoorik.featureList).toEqual([
+      "Cost monitoring",
+      "Workload optimization",
+      "Node optimization",
+      "Vulnerability scanning and patching",
+      "Security hardening",
+      "Threat protection",
+    ]);
+    expect(zoorik).not.toHaveProperty("operatingSystem");
+  });
+
+  it("points each app at its guide, and names Amoeba with Zoorik's name too", () => {
+    expect(zoorik).not.toHaveProperty("alternateName");
     expect(amoeba.alternateName).toBe("Zoorik Amoeba");
-    expect(coral.softwareHelp).toMatchObject({ url: "https://zoorik.com/coral-guide" });
+    expect(zoorik.softwareHelp).toMatchObject({ url: "https://zoorik.com/coral-guide" });
     expect(amoeba.softwareHelp).toMatchObject({ url: "https://zoorik.com/amoeba-guide" });
   });
 
-  it("links only the pages that exist about each product: Coral's two listings and its G2 page, Amoeba's two listings", () => {
-    expect(coral.sameAs).toEqual([
-      "https://aws.amazon.com/marketplace/pp/prodview-kx44lqme4vwys",
+  it("links only the pages that exist about each app: Zoorik's listing and its G2 page, Amoeba's listing", () => {
+    expect(zoorik.sameAs).toEqual([
       "https://marketplace.microsoft.com/en-us/product/zoorik.coral",
       "https://www.g2.com/products/zoorik-coral/reviews",
     ]);
     expect(amoeba.sameAs).toEqual([
-      "https://aws.amazon.com/marketplace/pp/prodview-u52eig5hqarzy",
       "https://marketplace.microsoft.com/en-us/product/zoorik.amoeba",
     ]);
   });
@@ -268,18 +163,18 @@ describe("the home page's structured data", () => {
   it("points each product at its own page, published by the organisation", () => {
     expect(amoeba.url).toBe("https://zoorik.com/amoeba");
     expect(amoeba["@id"]).toBe("https://zoorik.com/amoeba#software");
-    expect(coral.url).toBe("https://zoorik.com/coral");
-    expect(coral["@id"]).toBe("https://zoorik.com/coral#software");
-    for (const app of [coral, amoeba]) expect(app.publisher).toEqual(orgRef);
+    expect(zoorik.url).toBe("https://zoorik.com/coral");
+    expect(zoorik["@id"]).toBe("https://zoorik.com/coral#software");
+    for (const app of [zoorik, amoeba]) expect(app.publisher).toEqual(orgRef);
   });
 
   it("names the real contact, profiles and logo, and no founder", () => {
     const org = graph[0];
     expect(org.legalName).toBe("Zoorik Private Limited");
     expect(org.knowsAbout).toEqual([
+      "Kubernetes cost optimization",
+      "Kubernetes security",
       "Cloud cost optimization",
-      "Kubernetes optimization",
-      "Block storage optimization",
     ]);
     expect(org.email).toBe(contactEmail);
     expect(org.contactPoint).toEqual({
@@ -291,7 +186,7 @@ describe("the home page's structured data", () => {
     /* The footer's profiles but the empty Bluesky and Substack, then Zoorik's page in each store,
        the Crunchbase profile and the Wikidata entry, then the PyPI user and the Terraform Registry
        namespace, then the other profiles, Hugging Face among them, then the directories. No empty
-       profile (O14). */
+       profile. */
     expect(org.sameAs).toEqual([
       "https://www.linkedin.com/company/zoorik",
       "https://www.youtube.com/@getzoorik",
@@ -346,19 +241,16 @@ describe("the home page's structured data", () => {
     expect(graph[1]!["@type"]).toBe("WebSite");
     expect(graph[1]).not.toHaveProperty("alternateName");
     expect(storeProfiles).toEqual([
-      "https://aws.amazon.com/marketplace/seller-profile?id=seller-mtaavozrqchlk",
       "https://marketplace.microsoft.com/en-us/partners/04f64eb0-8878-4f14-9578-bc5d104737e7/overview",
     ]);
     expect(crunchbaseProfile).toBe("https://www.crunchbase.com/organization/zoorik");
     expect(wikidataEntity).toBe("https://www.wikidata.org/wiki/Q141717592");
-    expect(org.description).toBe(
-      "Zoorik is a cloud cost optimization company. Coral reduces Kubernetes cost on AKS and EKS, and Amoeba reduces block storage cost on Azure and AWS, without any downtime.",
-    );
+    expect(org.description).toBe(site.description);
     expect(org.logo).toEqual({
       "@type": "ImageObject",
-      url: "https://zoorik.com/brand/zoorik-mark-navy-2048.png",
-      width: 2048,
-      height: 2048,
+      url: "https://zoorik.com/brand/zoorik-icon-charcoal-1024.png",
+      width: 1024,
+      height: 1024,
     });
     const png = readFileSync(`public${brandLogo.path}`);
     expect(png.readUInt32BE(16)).toBe(brandLogo.width);
@@ -393,7 +285,7 @@ describe("the home page's structured data", () => {
     expect(org).not.toHaveProperty("foundingDate");
   });
 
-  it("carries the registered office and the CIN /about prints, from the same constants", () => {
+  it("carries the registered office and the CIN /about prints", async () => {
     const org = graph[0];
     expect(org.address).toEqual({
       "@type": "PostalAddress",
@@ -405,64 +297,43 @@ describe("the home page's structured data", () => {
     });
     expect(org.identifier).toEqual({ "@type": "PropertyValue", propertyID: "CIN", value: cin });
 
-    const fact = (term: string) => about.company.facts.find((f) => f.term === term)?.value;
-    expect(fact("CIN")).toBe(cin);
-    expect(cin).toBe("U62011KA2026PTC228102");
-    /* The page's line is unchanged, and is the address's parts. */
-    expect(fact("Registered office")).toBe(
-      "Vaishnavi Signature, No. 78/9, Outer Ring Road, Bellandur, Bangalore South, Bangalore 560103, Karnataka, India",
-    );
-    expect(fact("Registered office")).toBe(
-      `${registeredOffice.street}, ${registeredOffice.locality} ${registeredOffice.postalCode}, ${registeredOffice.region}, ${registeredOffice.country.name}`,
+    /* /about prints the office as one line, made of the address's parts. */
+    const about = (await (await pageAt(routes.about)).draw()).replace(/<[^>]*>/g, "");
+    expect(about).toContain(cin);
+    expect(about).toContain(
+      `${registeredOffice.street}, ${registeredOffice.locality} ${registeredOffice.postalCode}, ${registeredOffice.region}, India`,
     );
   });
 
-  it("gives each product page the organisation, its page and that product's app", () => {
-    for (const product of ["coral", "amoeba"] as const) {
-      const data = productStructuredData(product)["@graph"] as readonly Node[];
-      expect(data[0]).toBe(organization);
-      expect(ofType(data, "SoftwareApplication")).toEqual([
-        graph.find((node) => node.name === products[product].name),
-      ]);
-    }
+  it("gives /coral the organisation, its page and the home page's app", () => {
+    const data = graphOf(routes.coral);
+    expect(data[0]).toBe(organization);
+    expect(ofType(data, "SoftwareApplication")).toEqual([zoorik]);
   });
 });
 
 describe("every indexed page's structured data", () => {
   it("renders on every page in the sitemap as one block that parses to the page's graph", async () => {
-    expect(listed).toHaveLength(59 + learnArticles.length + glossaryTerms.length);
     for (const { path } of listed) {
       pathname.current = path;
-      const { default: Page } = await pageModule(path);
-      const { container } = render(createElement(Page));
-      const blocks = container.querySelectorAll('script[type="application/ld+json"]');
-      /* /events adds its events' own block after the page's (`eventsStructuredData`, @/features/events). */
-      expect(blocks, path).toHaveLength(path === routes.events ? 2 : 1);
-      const data = JSON.parse(blocks[0]!.textContent!);
+      const html = await (await pageAt(path)).draw();
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)];
+      expect(blocks, path).toHaveLength(1);
+      const data = JSON.parse(blocks[0]![1]!);
       expect(data, path).toEqual(JSON.parse(JSON.stringify(pageStructuredData(path))));
-      if (path === routes.events) {
-        const events = JSON.parse(blocks[1]!.textContent!)["@graph"] as readonly Node[];
-        expect(events.length, path).toBeGreaterThan(0);
-        expect(
-          events.every((node) => node["@type"] === "Event"),
-          path,
-        ).toBe(true);
-      }
       /* An article's headline is the h1 its page prints. */
       const [article] = ofType(data["@graph"], "TechArticle");
       if (article) {
-        const h1 = container.querySelector("h1")!.textContent!.replace(/\s+/g, " ").trim();
-        expect(article.headline, path).toBe(h1);
+        const h1 = new DOMParser().parseFromString(html, "text/html").querySelector("h1")!;
+        expect(article.headline, path).toBe(h1.textContent!.replace(/\s+/g, " ").trim());
       }
-      cleanup();
     }
-    /* It renders every listed page, /events's 76 cards, /learn's hub and the glossary's 61 pages among them: past
-       vitest's 5s once the suite runs in parallel. */
+    /* It renders every listed page, the glossary's among them: past vitest's 5s once the suite runs in parallel. */
   }, 40_000);
 
   it("names each page by its printed title, description and address, and trails it from the home page", async () => {
     for (const { path, url } of listed) {
-      const { metadata } = await pageModule(path);
+      const { metadata } = await pageAt(path);
       const nodes = graphOf(path);
       expect(
         nodes.slice(0, 2).map((node) => node["@type"]),
@@ -499,12 +370,17 @@ describe("every indexed page's structured data", () => {
     }
   });
 
-  it("trails a guide or FAQ through Docs, an article through Learn, the study through Value Lab", () => {
+  it("trails a guide or FAQ through Docs, an article through Learn, a study through Value Lab", () => {
     const names = (path: string) =>
       (ofType(graphOf(path), "BreadcrumbList")[0]!.itemListElement as readonly Node[]).map(
         (step) => step.name,
       );
-    expect(names(routes.coralGuide)).toEqual(["Zoorik", "Docs", "Coral guide"]);
+    /* A page of the design under the pages its line names, each by its heading. */
+    for (const path of Object.keys(designPages) as DesignPath[]) {
+      const { heading, under } = designPage(path);
+      expect(names(path), path).toEqual([...(under ? names(under) : ["Zoorik"]), heading]);
+    }
+    expect(names(routes.coralGuide)).toEqual(["Zoorik", "Docs", "Product guide"]);
     expect(names(routes.amoebaFaq)).toEqual(["Zoorik", "Docs", "Amoeba FAQ"]);
     for (const article of learnArticles) {
       expect(names(articleRoute(article)), article.slug).toEqual(["Zoorik", "Learn", article.h1]);
@@ -514,39 +390,23 @@ describe("every indexed page's structured data", () => {
     for (const term of glossaryTerms) {
       expect(names(termRoute(term)), term.slug).toEqual(["Zoorik", "Learn", "Glossary", term.h1]);
     }
-    expect(names(routes.caseStudyCoralDevCluster)).toEqual([
-      "Zoorik",
-      "Value Lab",
-      "How we reduced our own AKS cluster’s machine cost by 58%",
-    ]);
     expect(names(routes.caseStudyAmoebaLabVms)).toEqual([
       "Zoorik",
       "Value Lab",
       "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
     ]);
-    /* The troubleshooting pages under Docs, each by its h1; the research papers under Zoorik alone. */
-    expect(names(routes.coralTroubleshooting)).toEqual(["Zoorik", "Docs", "Coral troubleshooting"]);
     expect(names(routes.amoebaTroubleshooting)).toEqual([
       "Zoorik",
       "Docs",
       "Amoeba troubleshooting",
     ]);
-    expect(names(routes.research)).toEqual(["Zoorik", "Cloud cost research papers"]);
-    /* The five pages of 30 Oct 2026: the calculators under Cloud cost optimization tools by their h1, the rest under
-       Zoorik alone. */
-    expect(names(routes.eksAndAksPricingCalculator)).toEqual([
-      "Zoorik",
-      "Cloud cost optimization tools",
-      "EKS and AKS pricing calculator",
-    ]);
+    /* The disk calculator under Cloud cost management tools, by its h1. */
     expect(names(routes.ebsAndAzureDiskPricing)).toEqual([
       "Zoorik",
-      "Cloud cost optimization tools",
+      "Cloud cost management tools",
       "EBS and Azure disk pricing calculator",
     ]);
-    /* The ten pages of 31 Oct 2026, each under its product's page by its h1. */
-    expect(names(routes.aksCostOptimization)).toEqual(["Zoorik", "Coral", "AKS cost optimization"]);
-    expect(names(routes.eksCostOptimization)).toEqual(["Zoorik", "Coral", "EKS cost optimization"]);
+    /* Amoeba on each cloud, under its product's page by its h1. */
     expect(names(routes.azureManagedDiskCostOptimization)).toEqual([
       "Zoorik",
       "Amoeba",
@@ -557,39 +417,10 @@ describe("every indexed page's structured data", () => {
       "Amoeba",
       "EBS cost optimization",
     ]);
-    expect(names(routes.coralWorksWithClusterAutoscaler)).toEqual([
-      "Zoorik",
-      "Coral",
-      "Coral works with Cluster Autoscaler",
-    ]);
-    expect(names(routes.coralWorksWithNodeAutoProvisioning)).toEqual([
-      "Zoorik",
-      "Coral",
-      "Coral works with AKS node auto provisioning",
-    ]);
-    expect(names(routes.coralWorksWithTerraform)).toEqual([
-      "Zoorik",
-      "Coral",
-      "Coral works with Terraform",
-    ]);
-    expect(names(routes.trust)).toEqual(["Zoorik", "Trust center"]);
-    expect(names(routes.contact)).toEqual(["Zoorik", "Contact"]);
-    expect(names(routes.pricing)).toEqual(["Zoorik", "Pricing"]);
     expect(names(routes.status)).toEqual(["Zoorik", "Status"]);
-    expect(names(routes.privacy)).toEqual(["Zoorik", "Privacy"]);
-    expect(names(routes.careers)).toEqual(["Zoorik", "Careers"]);
-    expect(names(routes.events)).toEqual(["Zoorik", "Events"]);
-    expect(names(routes.brandAssets)).toEqual(["Zoorik", "Brand assets"]);
-    expect(names(routes.partners)).toEqual(["Zoorik", "Partners"]);
-    expect(names(routes.referrals)).toEqual(["Zoorik", "Referrals"]);
-    expect(names(routes.designPartners)).toEqual(["Zoorik", "Design partners"]);
-    expect(names(routes.news)).toEqual(["Zoorik", "News"]);
-    expect(names(routes.cloudCostTools)).toEqual(["Zoorik", "Cloud cost optimization tools"]);
-    expect(names(routes.community)).toEqual(["Zoorik", "Community"]);
-    expect(names(routes.marketplaces)).toEqual(["Zoorik", "Marketplaces"]);
     expect(names(routes.compareCoralAlternatives)).toEqual([
       "Zoorik",
-      "Cloud cost optimization tools",
+      "Cloud cost management tools",
       "Kubernetes cost optimization tools",
     ]);
   });
@@ -619,13 +450,12 @@ describe("every indexed page's structured data", () => {
     expect(graphOf(routes.careers)[2]).toMatchObject({ "@type": "WebPage", about: orgRef });
     expect(graphOf(routes.careers)[2]).not.toHaveProperty("mainEntity");
     expect(graphOf(routes.careers).map((node) => node["@type"])).not.toContain("JobPosting");
-    /* The three company pages are about the organisation too. */
+    /* The company's other pages are about the organisation too. */
     for (const path of [
       routes.brandAssets,
       routes.partners,
       routes.referrals,
       routes.designPartners,
-      routes.pricing,
     ]) {
       expect(graphOf(path)[2], path).toMatchObject({ "@type": "WebPage", about: orgRef });
     }
@@ -635,10 +465,11 @@ describe("every indexed page's structured data", () => {
 
   it("points the product pages, guides, FAQs, articles and the study at their product", () => {
     const about = (path: string) => graphOf(path)[2]!.about;
-    for (const path of [routes.coral, routes.coralGuide, routes.coralFaq]) {
-      expect(about(path), path).toEqual({ "@id": "https://zoorik.com/coral#software" });
-    }
     for (const path of [
+      routes.coral,
+      routes.coralGuide,
+      routes.coralFaq,
+      routes.pricing,
       routes.caseStudyCoralDevCluster,
       routes.docsInstallHelm,
       routes.coralTroubleshooting,
@@ -700,13 +531,13 @@ describe("every indexed page's structured data", () => {
     }
   });
 
-  it("makes the articles and the study TechArticles: their dates, their author, with their page's card", async () => {
+  it("makes the articles and the studies TechArticles: their dates, their author, with their page's card", async () => {
     const articles = new Map<string, (typeof learnArticles)[number]>(
       learnArticles.map((article) => [articleRoute(article), article]),
     );
     const articlePaths = [
       ...articles.keys(),
-      routes.caseStudyCoralDevCluster,
+      ...Object.keys(designPages).filter((path) => designPage(path as DesignPath).article),
       routes.caseStudyAmoebaLabVms,
     ] as string[];
     for (const { path, url, lastModified } of listed) {
@@ -716,7 +547,7 @@ describe("every indexed page's structured data", () => {
         continue;
       }
       const [node] = found;
-      const { metadata } = await pageModule(path);
+      const { metadata } = await pageAt(path);
       const card = (metadata?.openGraph?.images as readonly { url: string }[])[0]!;
       expect(node, path).toMatchObject({
         "@id": `${url}#article`,
@@ -727,7 +558,17 @@ describe("every indexed page's structured data", () => {
       });
       expect(node!.about, path).toEqual(graphOf(path)[2]!.about);
       const article = articles.get(path);
-      if (!article) continue;
+      if (!article) {
+        /* An article of the design, as its line in the list dates and signs it. */
+        const line = path in designPages ? designPage(path as DesignPath) : undefined;
+        if (line)
+          expect(node, path).toMatchObject({
+            headline: line.heading,
+            datePublished: line.article!.published,
+            author: line.article!.author ? { name: authors[line.article!.author].name } : orgRef,
+          });
+        continue;
+      }
       /* Published and updated as the article's file dates it; its card is the one its page shows. */
       expect(node, path).toMatchObject({
         headline: article.h1,
@@ -750,10 +591,7 @@ describe("every indexed page's structured data", () => {
           : orgRef,
       );
     }
-    const [study] = ofType(graphOf(routes.caseStudyCoralDevCluster), "TechArticle");
-    /* Published on the day each study prints; modified on the day its content last changed (3 Nov 2026). */
-    expect(study).toMatchObject({ datePublished: "2026-10-12", dateModified: "2026-11-03" });
-    expect(caseStudy.band.date).toBe("12 October 2026");
+    /* Published on the day the study prints; modified on the day its content last changed. */
     const [amoeba] = ofType(graphOf(routes.caseStudyAmoebaLabVms), "TechArticle");
     expect(amoeba).toMatchObject({
       headline: "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
@@ -880,7 +718,7 @@ describe("every indexed page's structured data", () => {
   it("carries an app in full only on the home and product pages", () => {
     for (const { path } of listed) {
       const apps = ofType(graphOf(path), "SoftwareApplication").length;
-      expect(apps, path).toBe(path === "/" ? 2 : path === "/coral" || path === "/amoeba" ? 1 : 0);
+      expect(apps, path).toBe(["/", routes.coral, routes.amoeba].includes(path) ? 1 : 0);
     }
   });
 

@@ -1,8 +1,6 @@
 /**
- * The arrow a same-tab call to action ends on, as the mocks draw it:
- * "Estimate your saving →".
+ * The arrow a same-tab call to action ends on: "Estimate your saving →".
  *
- * Stroke 2.2, as every mock draws it; the older components drew theirs at 2.5.
  * Sized by the surface it sits in (16px in the site system's buttons), and it
  * moves 2px right on hover and 3px on keyboard focus by the buttons' own rules.
  * A link that leaves the site ends on `ExternalArrow` instead.

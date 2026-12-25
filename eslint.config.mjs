@@ -6,6 +6,16 @@ import prettier from "eslint-config-prettier";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // Every link of the design is a plain anchor. Each page is a full load: the pages of the design and those that keep
+  // the first one have style sheets of their own, and a move without a load would leave both on the page.
+  {
+    files: ["src/design/**", "src/app/(design)/**"],
+    rules: {
+      "@next/next/no-html-link-for-pages": "off",
+      // Pictures are finished files in the size they are shown; the Worker has no image service.
+      "@next/next/no-img-element": "off",
+    },
+  },
   // Turn off ESLint formatting rules that would fight Prettier (must be last).
   prettier,
   // Override default ignores of eslint-config-next.

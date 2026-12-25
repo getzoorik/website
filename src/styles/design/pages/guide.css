@@ -1,0 +1,4 @@
+/* a command inside a step */
+.guide-do{margin-top:16px}.guide-do>p{margin-top:14px}
+/* on a phone the lines of a command start at the left, so that a long word does not leave an empty line; a manifest keeps its lines and scrolls */
+.text>section>.guide-yaml{margin-block:26px}.guide-yaml .code pre{white-space:pre-wrap}@media (min-width:360px){.guide-yaml .code pre{white-space:pre}}

@@ -1,0 +1,5 @@
+.about-programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px var(--gap)}
+.about-programs img{display:block;height:86px;width:auto}.about-programs .is-nvidia{height:112.5px;margin:-13.2px 0 -13.3px -13.3px}
+.about-programs p{margin-top:16px;padding-right:20px;color:var(--soft);font-size:16px;line-height:1.56}
+.side-body>.about-legal{color:#6B7089;font-size:14px;line-height:1.55}
+@media (max-width:719px){.about-programs{grid-template-columns:minmax(0,1fr)}}

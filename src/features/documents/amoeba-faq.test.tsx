@@ -12,7 +12,7 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => "/amoeba-faq",
 }));
 
-import AmoebaFaqPage from "@/app/amoeba-faq/page";
+import AmoebaFaqPage from "@/app/(classic)/amoeba-faq/page";
 
 /**
  * `/amoeba-faq`: the ids shared links depend on, the first group "About
@@ -321,7 +321,7 @@ describe("the route", () => {
         ...(await original<typeof import("@/config/site")>()),
         amoebaDocs: true,
       }));
-      Published = (await import("@/app/amoeba-faq/page")).default;
+      Published = (await import("@/app/(classic)/amoeba-faq/page")).default;
     });
 
     beforeEach(() => {

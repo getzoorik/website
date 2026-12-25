@@ -7,7 +7,7 @@ import { named } from "@/features/legal/named";
 import { isOffSite, offSiteProps } from "@/lib/links";
 
 /**
- * One run of the open-source pages' text, as the mocks' `inline()` sets it: `code` (with the docs' break points),
+ * One run of a docs guide's text: `code` (with the docs' break points),
  * [text](href) (off-site in a new tab, with the arrow and the hint), **bold**, an address at zoorik.com as a mailto link,
  * the names kept out of translation, curly apostrophes and quotes, and a figure kept with its unit ("3&nbsp;working days"
  * stays as written: only days, hours, minutes and seconds, as `units()` does).

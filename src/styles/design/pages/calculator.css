@@ -1,0 +1,21 @@
+/* the calculator: the fields stand on the first four columns of the page, the result starts where the sections below start their content */
+.calculator{--pad:clamp(20px,3vw,48px);display:grid;gap:36px 44px}
+.calculator-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-content:start}.calculator-in .field{grid-column:1/-1;align-content:start}.calculator-in .field.is-half{grid-column:span 1}
+.calculator-pick{display:grid;grid-template-columns:1fr 1fr;height:48px;margin:0}.calculator-pick button{height:40px;padding:0 8px}
+.calculator-pick [aria-checked=true]{background:var(--act);color:#fff}
+@media (hover:hover){.calculator-pick [aria-checked=false]:hover{color:var(--act)}}
+.calculator-in input:read-only{background:var(--pale);color:var(--soft)}.calculator-in [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--act)}
+.calculator-out{min-width:0}.calculator p{margin-top:0}
+.calculator-sum b{display:block;overflow-wrap:anywhere;font:300 clamp(46px,5.2vw,84px)/1 var(--d);letter-spacing:-.03em;margin-left:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}.calculator-sum span{display:block;margin-top:10px;color:var(--soft)}
+.calculator .calculator-say{color:var(--ink);font-size:clamp(20px,1.6vw,24px);line-height:1.4;font-family:var(--d)}
+.calculator-bar{margin-top:26px}.calculator-bar p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;font-size:16px}.calculator-bar b{color:var(--ink);font-weight:600}.calculator-bar span{color:var(--soft);font-variant-numeric:tabular-nums}
+.calculator-bar i{display:block;height:14px;margin-top:9px;border-radius:3px;background:linear-gradient(90deg,#0375DA calc(var(--u)*100%),#FFC4AD 0)}.calculator-bar i[hidden]{display:none}
+.calculator .facts{margin-top:28px;border-bottom:0}.calculator .facts>div:last-child{border-bottom:0;padding-bottom:0}.calculator .facts dd{font-variant-numeric:tabular-nums}
+.calculator-kept{display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:2px;background:#FFC4AD}
+/* both price tables stand on the twelve columns: 2 1 1, three regions of 2, 1 1 */
+:is(#azure-prices,#aws-prices) :is(th,td){white-space:nowrap}
+@media (min-width:720px) and (max-width:1199px){:is(#azure-prices,#aws-prices) thead th{white-space:normal}:is(#azure-prices,#aws-prices) :is(th,td):not(:last-child){padding-right:18px}}
+/* on a phone the first price is in view, and the next one shows that the table goes on */
+@media (max-width:719px){.calculator-std{display:none}:is(#azure-prices,#aws-prices) :is(th,td){padding-right:16px}}
+@media (min-width:1200px){:is(#azure-prices,#aws-prices) .table{table-layout:fixed}:is(#azure-prices,#aws-prices) thead th{width:16.667%}:is(#azure-prices,#aws-prices) thead th:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(8)){width:8.333%}}
+@media (min-width:1024px){.calculator{grid-template-columns:minmax(340px,calc((100% + 2*var(--pad) + var(--gap))*4/12 - var(--pad) - 44px)) minmax(0,1fr)}}

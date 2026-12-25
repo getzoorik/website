@@ -1,7 +1,6 @@
 import { Fragment, type JSX } from "react";
 import { BrandLogo } from "@/components/brand/brand-mark";
 import { AwsMark, AzureMark } from "@/components/brand/cloud-marks";
-import { HomeAwareLink } from "@/components/layout/home-aware-link";
 import { ExternalArrow } from "@/components/primitives/external-arrow";
 import { InstallButtons } from "@/components/primitives/install-buttons";
 import { MarketplaceButtons } from "@/components/primitives/marketplace-buttons";
@@ -32,27 +31,15 @@ import { NEW_TAB_HINT, isOffSite, offSiteProps } from "@/lib/links";
  * line per product, the "Built for Azure and AWS" badge, "Available in" and the
  * two marketplaces as buttons, Install from, "Ask about Zoorik on" (page-aware,
  * `AskButtons`), then the social tiles); then Products, Resources and Company,
- * a `stacked` list drawn under the list before it, in its column; then the bar: the legal name and city at its left end, the copyright line at
- * its right.
+ * a `stacked` list drawn under the list before it, in its column; then the bar:
+ * the legal name and city at its left end, the copyright line at its right.
  *
- * The column titles are paragraphs (`p.foot-h`), not headings, as the mock
- * draws them: the page's outline is its own sections.
+ * The column titles are paragraphs (`p.foot-h`), not headings: the page's
+ * outline is its own sections.
  *
- * A SERVER COMPONENT. Nothing here holds state or reads the DOM — every link
- * is an anchor and every mark is static SVG, so there is no reason to ship this
- * to the browser. The one leaf that knows which page it is on is
- * `HomeAwareLink`: at home the wordmark goes back to the top, anywhere else it
- * is "Zoorik home". The pathname is known at build, so every page prerenders.
- *
- * ─── WHAT IT NO LONGER HAS ─────────────────────────────────────────────────
- * The turning helm behind the copy (a canvas with its own animation loop), the
- * three Built for tags and the two technology chips, the "Talk to us" column,
- * "How it works" and "Contact", and ". All rights reserved." All of them were
- * cut from the design; the canvas and its figure are deleted with them.
- *
- * ─── PLAIN ANCHORS, NO cn() ────────────────────────────────────────────────
- * This ships on every page, so it follows the rule for such components: `<a>`,
- * never `next/link`, and literal class names.
+ * A SERVER COMPONENT. Nothing here holds state or reads the DOM, so there is
+ * no reason to ship this to the browser. Plain anchors, never `next/link`, and
+ * literal class names, as on everything that ships on every page.
  */
 export function FooterSection(): JSX.Element {
   return (
@@ -60,12 +47,13 @@ export function FooterSection(): JSX.Element {
       <div className="wrap">
         <div className="foot-grid">
           <div className="foot-brand">
-            <HomeAwareLink className="brand" home="#top" away="/" awayLabel={`${site.name} home`}>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load: each part of the site has its own styles */}
+            <a className="brand" href="/" aria-label={`${site.name} home`}>
               <BrandLogo />
               <span className="sr-only" translate="no">
                 {site.name}
               </span>
-            </HomeAwareLink>
+            </a>
             <p>
               <span translate="no">{site.name}</span>
               {footerBrand.lead}
@@ -78,15 +66,12 @@ export function FooterSection(): JSX.Element {
               ))}
             </p>
 
-            {/* One claim, one paragraph. A `<p>` inside
-                `.foot-brand`, so it takes the brand line's 14px rather than the
-                hero badges' 12.5px: built as the mock renders it. Its Azure
-                gradients get their own ids, as the mock's do, so a
-                page that also draws the hero badge has no duplicate id. */}
+            {/* A `<p>` inside `.foot-brand`, so it takes the brand line's 14px. Its Azure gradients get their own
+                ids, so a page that draws another Azure mark has no duplicate id. */}
             <p className="az-badge foot-badge">
               <AzureMark idSuffix="footer" className="az-mark" />{" "}
-              <AwsMark crop="badge" className="az-mark az-aws" /> {builtFor.common.label}{" "}
-              <b>{builtFor.common.platforms}</b>
+              <AwsMark crop="badge" className="az-mark az-aws" /> {builtFor.label}{" "}
+              <b>{builtFor.platforms}</b>
             </p>
 
             <MarketplaceButtons className="foot-mb" idSuffix="footer" label={footerMarketplaces} />
@@ -155,7 +140,7 @@ function inColumns(lists: readonly FooterColumn[]): readonly (readonly FooterCol
  * calendar, the one link that leaves, opens a new tab and says so twice: the
  * hidden phrase inside the label's span, and the 12px arrow after it. A label
  * that opens on a product's name ("Coral guide") is one span, the name in it
- * kept out of translation, as the mock writes it.
+ * kept out of translation.
  */
 function FooterColumnLink({ link }: { link: FooterLink }): JSX.Element {
   if (isOffSite(link.href)) {

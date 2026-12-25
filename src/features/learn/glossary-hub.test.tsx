@@ -12,20 +12,22 @@ import {
 } from "@/content/learn/glossary";
 import { glossaryGroups } from "@/content/learn/glossary-term";
 import { isoDay } from "@/lib/content-date";
-import { learnToday } from "@/lib/learn-today";
 
 /* The nav and the footer read the pathname. */
 vi.mock("next/navigation", () => ({ usePathname: () => "/learn/glossary" }));
 
-import GlossaryRoute, { metadata } from "@/app/learn/glossary/page";
+import GlossaryRoute, { metadata } from "@/app/(classic)/learn/glossary/page";
 
 /**
- * `/learn/glossary`, the glossary's hub, in the Learn hub's own parts: the metadata and its card, the hero with its link
+ * `/learn/glossary`, the glossary's hub: the metadata and its card, the hero with its link
  * back to /learn, the three groups in the glossary's order, each term a tile with its h1 over its definition's first
  * sentence, A–Z by the term's name, and the closing row for both products. Every tile and count is read from the
- * glossary index. Its link from /learn is in `learn-hub.test.tsx`; its sitemap entry and structured data are in
+ * glossary index. Its sitemap entry and structured data are in
  * `src/app/sitemap.test.ts` and `src/config/structured-data.test.ts`.
  */
+
+/** The latest calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the future". */
+const today = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
 
 const text = (el: Element | null): string => (el?.textContent ?? "").replace(/[\s ]+/g, " ").trim();
 
@@ -51,7 +53,7 @@ describe("/learn/glossary's metadata", () => {
       "/og/pages/cloud-computing-terms-cloud-cost-glossary.png",
     );
     /* The sitemap's date for the hub: a printed day, not ahead of today. */
-    expect(isoDay(glossaryPage.updated) <= learnToday()).toBe(true);
+    expect(isoDay(glossaryPage.updated) <= today).toBe(true);
   });
 });
 

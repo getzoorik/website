@@ -50,43 +50,8 @@
       rgba(11,13,20,.30) 74%,rgba(11,13,20,.52) 100%)}
 }
 
-/* ---------- the home hero: the Gargantua film, one screen tall (owner, 23 Oct 2026) ----------
+/* ---------- the home hero: the Gargantua film, one screen tall ----------
    The mock's own rules (home-hero-option-M1f-gargantua.html: the site system's one-screen hero, then
    the option's MIN_CSS and GA_CSS), each scoped to `.hero-home`, as every sheet here loads on every
    page. The film is `HeroFilm`'s <video class="hero-film">: its box (the whole hero, cover, under the
    scrim at z-index -2) travels with the element, so only where its frame sits is set here. */
-/* the home hero fills the first screen on every device: at least one screen tall, its content
-   centred; svh so a phone's address bar never makes it jump; content taller than the screen just
-   grows it */
-.hero-home{display:grid;align-content:center;min-height:100vh;min-height:100svh}
-.hero-home > .hero-in{width:100%}
-.hero-home .hero-cta{margin-top:40px}
-/* the one quiet line, the stores' marks in front of their names. The links' colour and underline are
-   the site system's `.hero p a:not([class])`, as in the mock; this rule's colour loses to it. */
-.hero-home .hx-mkt{margin-top:28px;font-size:.875rem;line-height:1.6;color:rgba(250,247,243,.6)}
-.hero-home .hx-mkt a{color:#FAF7F3;white-space:nowrap;text-underline-offset:4px;text-decoration-color:rgba(250,247,243,.4)}
-.hero-home .hx-mkt a svg{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
-.hero-home .hx-mkt a svg.aws{width:20px;height:10px;vertical-align:-1px}
-@media (hover:hover){.hero-home .hx-mkt a:hover{text-decoration-color:currentColor}}
-/* the ground, the bar and the scrim take the clip's sky, #080014 */
-.hero.hero-home{background:#080014}
-/* the disk runs white-hot under the lower words, so the lower left takes a deeper, soft-edged shade;
-   the arc and the ring on the right keep their full light */
-.hero.hero-home::after{background:
-  radial-gradient(70% 60% at 14% 74%,rgba(8,0,20,.78) 0%,rgba(8,0,20,.55) 45%,rgba(8,0,20,0) 100%),
-  linear-gradient(90deg,rgba(8,0,20,.88) 0%,rgba(8,0,20,.84) 36%,rgba(8,0,20,.42) 52%,rgba(8,0,20,0) 64%),
-  linear-gradient(180deg,rgba(8,0,20,0) 0%,rgba(8,0,20,0) 80%,rgba(8,0,20,.45) 100%)}
-/* repo: the bar's 84px strip in the same sky, on the home page alone. The bar is the hero's sibling,
-   not its child, so the page is found by its hero (`:has`); the mock, one page, writes it bare. An
-   engine without `:has()` keeps the site's own strip, a grey #0B0D14 band over the sky. */
-:root:has(.hero-home) .nav:not(.solid)::before{background:linear-gradient(180deg,#080014 0,#080014 66px,rgba(8,0,20,.55) 74px,rgba(8,0,20,0) 84px)}
-/* the film a little bigger and a little left (owner, 24 Oct 2026: "Zoomed in"): drawn at 112%, grown from
-   the hero's bottom right corner, so the black hole moves left as it grows, and the frame sits at 80%.
-   The hero clips the overflow; no edge of the film comes into view. */
-.hero-home .hero-film{object-position:80% 50%;transform:scale(1.12);transform-origin:100% 100%}
-/* below 1080 the words run the full width: one shaped scrim, dark behind the words, lighter above and
-   below them, so the black hole still shows; the arc and the ring kept in view */
-@media(max-width:1080px){
-  .hero-home .hero-film{object-position:80% 50%}
-  .hero.hero-home::after{background:linear-gradient(180deg,#080014 0,#080014 84px,rgba(8,0,20,.30) 14%,rgba(8,0,20,.80) 25%,
-    rgba(8,0,20,.80) 82%,rgba(8,0,20,.30) 93%,rgba(8,0,20,.15) 100%)}}

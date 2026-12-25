@@ -1,30 +1,24 @@
 import { amoebaDocs, amoebaOnePager, learnPath, routes } from "@/config/site";
 import { assessContent } from "@/content/assess";
-import { elasticContent } from "@/content/elastic";
 import { howItWorksSteps } from "@/content/how-it-works";
-import { productFilms } from "@/content/product-films";
+import { amoebaFilm } from "@/content/product-films";
 import type { ProductPageContent, ReadMoreTile } from "@/content/product-page";
 
 /**
- * `/amoeba`: every string the page prints, in the mock's layout.
+ * `/amoeba`: every string the page prints.
  *
- * The product tour adds each row's line and the film (`product-films.ts`).
- * What Amoeba does is a heading, so it has no "?" (owner, 1 Nov 2026).
- *
- * The Runs on chips and the line under the How it works cards are read from
- * `elastic.ts`, and the cards from `how-it-works.ts`, rather than copied: a
- * second copy would be a second claim free to drift. The hero's line is this
- * page's own. Nothing here is a new figure.
+ * The How it works cards are read from `how-it-works.ts` and the film from
+ * `product-films.ts`. Nothing here is a new figure.
  *
  * Amoeba is "Block storage optimization" for Windows and Linux VMs on Azure
  * and AWS: the site's one name for what it does.
  */
 
 /**
- * 🔴 THE READ MORE ROW HOLDS ONLY WHAT IS PUBLISHED. The mock draws six tiles,
+ * 🔴 THE READ MORE ROW HOLDS ONLY WHAT IS PUBLISHED. It draws six tiles,
  * two by two: the guide and the FAQ (behind `amoebaDocs`), the one-pager
  * download (behind `amoebaOnePager`) and the /learn article, then the two cloud
- * pages (owner, 1 Nov 2026). A tile whose flag is off drops out.
+ * pages. A tile whose flag is off drops out.
  * The per-cloud pages (`/azure-managed-disk-cost-optimization`, `/ebs-cost-optimization`) open their row
  * on the same two tiles, behind the same flag.
  */
@@ -72,7 +66,7 @@ export const amoebaPageContent: ProductPageContent = {
   about: {
     title: "What is Amoeba?",
     paragraphs: [
-      /* "btrfs pool" links the Learn article on how one works (owner, 1 Nov 2026). */
+      /* "btrfs pool" links the Learn article on how one works. */
       [
         "Amoeba is a block storage optimization platform for VMs on Azure and AWS. Cloud disks only grow: an Azure managed disk or an Amazon Elastic Block Store (EBS) volume can be made larger, but not smaller. Amoeba moves a VM’s data disks onto one ",
         { a: "btrfs pool", href: learnPath("btrfs-multiple-disks") },
@@ -106,18 +100,18 @@ export const amoebaPageContent: ProductPageContent = {
   ],
   what: {
     heading: "What Amoeba does",
-    runsOn: elasticContent.runsOn,
+    runsOn: { label: "Runs on", platforms: ["azure", "aws", "windows", "linux"] },
   },
-  film: productFilms.amoeba,
+  film: amoebaFilm,
   how: {
-    /* The same heading as /coral's; the section keeps its id. */
     title: "How it works",
-    steps: howItWorksSteps.amoeba,
-    example: elasticContent.caption,
+    steps: howItWorksSteps,
+    /* Only what the figures are, since a longer note goes unread. */
+    example: "Example at Azure list price.",
   },
   readMore: {
     title: "Amoeba docs and guides",
-    allDocs: { label: "All docs", href: `${routes.docs}#amoeba` },
+    allDocs: { label: "All docs", href: routes.amoebaGuide },
     tiles: [
       ...(amoebaDocs ? amoebaGuideAndFaq : []),
       ...(amoebaOnePager
@@ -130,7 +124,7 @@ export const amoebaPageContent: ProductPageContent = {
         line: "Why it can’t, and what works",
         href: learnPath("shrink-azure-managed-disk"),
       },
-      /* Its two cloud pages (owner, 1 Nov 2026), each line what that page covers. */
+      /* Its two cloud pages, each line what that page covers. */
       {
         kind: "page",
         title: "Azure managed disk cost optimization",

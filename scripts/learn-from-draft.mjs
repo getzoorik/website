@@ -25,19 +25,18 @@
 // engineers.**", "**Note.**") is a callout. A drawn figure loses its "[ FIG n // … ]" line, and what is under it moves
 // up into its place. An article's cover is public/learn-covers/zoorik-learn-<slug>-1200x630.webp when there is one.
 //
-// A draft is front matter (title, meta, h1, deck, card, product, hub_group, type, route, and cover_alt where it has
-// one), then the short answer, the sections ("## " headings, an id after a heading as {#id}), and the foot: the help
+// A draft is front matter (title, meta, h1, deck, product, route, and cover_alt where it has one), then the short answer, the sections ("## " headings, an id after a heading as {#id}), and the foot: the help
 // box, the sources and the Related lines. A section holds paragraphs, "### " parts, lists (numbered ones may start
 // past 1, and an item may hold a paragraph or a code block), pipe tables, fenced code and [DIAGRAM: …] lines, each
 // drawn by its figure file in turn. Text may carry **bold**, `code`, [links](/path) and links to other sites; the
 // article gets curly quotes and a no-break space between a figure and its unit, as the page prints them.
 //
-// The article's day and author come from the calendar, its topic from the pillar's list of every article, and a
-// comparison's two sides from its h1; its share card is found by its address (`pageCards` in src/config/social.ts).
+// The article's day and author come from the calendar, and its topic from the pillar's list of every article; its share
+// card is found by its address (`pageCards` in src/config/social.ts).
 // An article already on the site keeps the days in its file: a later run keeps the day it was published and moves only
 // its `updated` day, to --day where one is given, so a re-run never re-dates a live article. Its address is
-// /learn/<slug>, unless its draft's `route` names another at the site's root (D230: /cloud-cost-optimization and
-// /kubernetes-cost-optimization), which the article then carries as its `route`. A draft's `cover_alt` is its cover's
+// /learn/<slug>, unless its draft's `route` names another at the site's root (/cloud-cost-optimization),
+// which the article then carries as its `route`. A draft's `cover_alt` is its cover's
 // alt text (`coverAlt`); a draft with none keeps the alt text its live file carries, as the 1 Nov alt lines (W31) come
 // from docs/website-seo/new-pages-2026-11-01/cover-alt.md, not from the drafts, so a re-run never drops one. The
 // pillar's list itself is not copied: the page draws it from the index. The output is formatted with the repo's
@@ -54,7 +53,7 @@
 // where its page lives now: a study's old /case-studies/<study> or /value-lab/<study> (which the article drafts still
 // write) to its own address at the site's root, a troubleshooting page under /docs to its product's troubleshooting
 // page, a product's guide or FAQ under the product to its own address at the root, and the eight pages that moved to
-// the address of their search (D230) to it (`MOVED`).
+// the address of their search to it (`MOVED`).
 //
 // A draft that is not on the calendar is refused.
 
@@ -75,17 +74,6 @@ const TERM_FIGURES = join(FIGURES, "glossary");
 /** The cloud cost pillar, whose last section lists every article: the page draws that list from the index. */
 const PILLAR = "how-to-reduce-cloud-costs";
 const EVERY_SECTION = "every-learn-article-by-subject";
-
-/** Where a comparison's h1 reads badly as its two sides, or names no "vs", the sides its card shows. */
-const VERSUS = {
-  "kubernetes-allocatable-vs-capacity": ["Allocatable", "Capacity"],
-  "aks-vs-eks-cost": ["AKS", "EKS"],
-  "azure-disk-lrs-vs-zrs": ["LRS", "ZRS"],
-  "combine-ebs-volumes": ["LVM · RAID 0", "btrfs pool"],
-  "cordon-vs-drain": ["Cordon", "Drain"],
-  "pod-affinity-vs-node-affinity": ["Pod affinity", "Node affinity"],
-  "premium-ssd-vs-standard-ssd-azure": ["Premium SSD", "Standard SSD"],
-};
 
 // ─── the command line ────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -167,7 +155,7 @@ const MOVED = new Map([
   ["/coral/faq", "/coral-faq"],
   ["/amoeba/guide", "/amoeba-guide"],
   ["/amoeba/faq", "/amoeba-faq"],
-  /* D230 (owner, 1 Nov 2026): eight pages at the address of their search. */
+  /* Eight pages at the address of their search. */
   ["/learn/how-to-reduce-cloud-costs", "/cloud-cost-optimization"],
   ["/learn/reduce-kubernetes-cost", "/kubernetes-cost-optimization"],
   ["/disk-cost-calculator", "/ebs-and-azure-disk-pricing"],
@@ -563,21 +551,9 @@ function topics() {
   return map;
 }
 
-/** A comparison's two sides: its h1 before the colon, split at "vs" (the sides before the last joined by " · "). */
-function versusOf(slug, h1) {
-  if (VERSUS[slug]) return VERSUS[slug];
-  const parts = h1
-    .split(":")[0]
-    .split(/\s+vs\.?\s+/i)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (parts.length < 2) throw new Error(`${slug}: a comparison whose h1 names no two sides`);
-  return [parts.slice(0, -1).join(" · "), parts.at(-1)];
-}
-
 /**
  * The articles whose draft names an address other than /learn/<slug> (`route`), by that address: a page at the site's
- * root (D230). A link to it, in the pillar's list or a Related line, leads to that article.
+ * root. A link to it, in the pillar's list or a Related line, leads to that article.
  */
 const ROUTED = glossary
   ? null
@@ -681,13 +657,8 @@ function convert(slug) {
     meta: curly(meta.meta),
     h1,
     deck: typo(meta.deck),
-    /* The hub card's line takes curly quotes only: no card line holds a figure and its unit, and the unit rule would
-       hold the "2" of "gp2" to the word after it. */
-    card: curly(meta.card),
     product,
-    hub: meta.hub_group,
     topic,
-    ...(meta.type === "versus" ? { versus: versusOf(slug, meta.h1) } : {}),
     published: live.published ?? goLive ?? day.date,
     updated: goLive ?? live.updated ?? day.date,
     author: day.author,
@@ -853,7 +824,7 @@ function convertTerm(slug) {
       };
     });
 
-  /* An article's address: /learn/<slug>, or one of the two at the site's root (D230). */
+  /* An article's address: /learn/<slug>, or one of the two at the site's root. */
   const next = /^\*\*Read next:\*\* \[([^\]]+)\]\((\/(?:learn\/)?[a-z0-9-]+)\)\s*$/.exec(foot[0]);
   if (!next)
     throw new Error(`${slug}: "**Read next:** [Title](/learn/<slug> or its address)": ${foot[0]}`);

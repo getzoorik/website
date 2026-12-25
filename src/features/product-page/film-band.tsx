@@ -10,14 +10,12 @@ import { FilmPlayer } from "@/features/product-page/film-player";
 
 /**
  * The film band (`section.pf-film#film`): after What is <product>?, in the
- * logo's navy, as home's case study band, with no glow. The h2, the film's
- * poster with one play button, the chapters, each opening the film at its
- * second, and one quiet line: the film on YouTube at its length, then the
- * channel (owner, 23 Oct 2026: the length pill came off the poster, and its
- * link moved to this line).
+ * logo's navy, with no glow. The h2, the film's poster with one play button,
+ * the chapters, each opening the film at its second, and one quiet line: the
+ * film on YouTube at its length, then the channel.
  *
  * 🔴 ONLY ONCE THE FILM IS ON YOUTUBE. With the film's `url` null this draws
- * nothing (`product-films.ts`): the films are too large for the site to serve,
+ * nothing (`product-films.ts`): the film is too large for the site to serve,
  * so until the upload there is nothing to open.
  *
  * The film plays on the page (`FilmPlayer`, the one client part: by itself on

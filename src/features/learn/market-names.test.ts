@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { cleanup, render } from "@testing-library/react";
-import { createElement, type ComponentType } from "react";
+import { createElement, type ComponentType, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { glossaryPath, learnPath } from "@/config/site";
@@ -17,10 +17,13 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => pathname.current,
 }));
 
+/* The pages of the design draw on canvases, which jsdom has not. */
+vi.hoisted(() => vi.stubGlobal("Path2D", class {}));
+
 /**
- * Competitors are named in one place: the market data (`src/content/learn-market.ts`), plus the
- * versus pages' titles in `src/content/learn-compare.ts`, and the pages that print them, Cloud cost optimization tools
- * and the comparison pages under it, read them from there. Every other file in src/ (pages, components, code
+ * Competitors are named in one place: the market data (`src/content/learn-market.ts`), plus the versus pages' titles in
+ * `src/content/learn-compare.ts`, and the comparison pages read them from there; the library's own page,
+ * /cloud-cost-optimization-library, spells its own. Every other file in src/ (pages, components, code
  * identifiers, file and folder names, CSS, comments, other tests) stays name-free, and so does every other page. This
  * reads every competitor's name from the data and looks for it everywhere else.
  *
@@ -36,10 +39,9 @@ vi.mock("next/navigation", async (original) => ({
 const ALLOWED = [
   "src/content/learn-market.ts",
   "src/content/learn-compare.ts",
-  /* The tests of the features that draw the pages that name them, which read the names from the data: Learn's (the
-     market rows, the versus and alternatives pages, this file among them) and Cloud cost optimization tools'. */
+  "src/app/(design)/(pages)/cloud-cost-optimization-library/page.tsx",
+  /* The tests of the pages that name them: the market rows, the versus and alternatives pages, this file among them. */
   /^src\/features\/learn\/.+\.test\.tsx?$/,
-  /^src\/features\/cloud-cost-tools\/.+\.test\.tsx?$/,
 ];
 
 /* An owner of three letters or fewer is looked for only through its products' names, with and without it: on its own
@@ -145,7 +147,7 @@ describe("competitors' names", () => {
     expect(names).toEqual(expect.arrayContaining(competingFacts.map((facts) => facts.name)));
   });
 
-  it("appear in no file in src/ but the market data, the versus pages' titles and the naming pages' tests", () => {
+  it("appear in no file in src/ but the market data, the versus pages' titles, the library's page and the naming pages' tests", () => {
     const paths = files("src");
     expect(paths.length).toBeGreaterThan(200);
     const matchers = names.map(matcher);
@@ -197,7 +199,8 @@ describe("competitors' names", () => {
 
   /** What a rendered page prints, each text node apart (one element's text never runs into the next one's), and the
    *  words its attributes say for the ear or on hover. */
-  const printed = (root: Element): string => {
+  const printed = (page: ReactElement): string => {
+    const root = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html").body;
     const out: string[] = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode())
@@ -208,38 +211,37 @@ describe("competitors' names", () => {
   };
 
   /* It renders every page of the site, so it has the time `structured-data.test.ts` allows its own pass over them. */
-  it("are printed by Cloud cost optimization tools and the pages under it only: every other page renders none", async () => {
-    /* Every page of the site, by its file; Cloud cost optimization tools and the comparison pages (the versus pages
-       and the alternatives pages, under it) are the ones allowed to name competitors. */
-    const hubPage = "src/app/cloud-cost-optimization-library/page.tsx";
+  it("are printed by the library's page and the pages under it only: every other page renders none", async () => {
+    /* Every page of the site, by its file; the library's page and the comparison pages (the versus pages and the
+       alternatives pages, under it) are the ones allowed to name competitors. */
+    const library = "/cloud-cost-optimization-library";
+    const hubPage = `src/app/(design)/(pages)${library}/page.tsx`;
     const pages = files("src/app").filter((path) => path.endsWith("/page.tsx"));
     expect(pages.length).toBeGreaterThan(30);
     expect(pages).toContain(hubPage);
-    const others = pages.filter(
-      (path) => !path.startsWith("src/app/cloud-cost-optimization-library/") && path !== hubPage,
-    );
+    const others = pages.filter((path) => !path.includes(`${library}/`));
     expect(pages.length - others.length).toBe(4);
-    expect(others).toContain("src/app/learn/page.tsx");
+    expect(others).toContain("src/app/(design)/(pages)/learn/page.tsx");
     const load = async (path: string) =>
       ((await import(/* @vite-ignore */ join(process.cwd(), path))) as { default: ComponentType })
         .default;
     const matchers = names.map((name) => [name, found(name)] as const);
     const offenders: string[] = [];
     /* Each page, at its address; the two dynamic routes among them, /learn/[slug] once per article it serves (the
-       two at the site's root are pages of their own) and /learn/glossary/[slug] once per term. */
-    const article = "src/app/learn/[slug]/page.tsx";
-    const term = "src/app/learn/glossary/[slug]/page.tsx";
+       one at the site's root is a page of its own) and /learn/glossary/[slug] once per term. */
+    const article = "src/app/(classic)/learn/[slug]/page.tsx";
+    const term = "src/app/(classic)/learn/glossary/[slug]/page.tsx";
     expect(others).toContain(article);
     expect(others).toContain(term);
-    const drawn: [string, () => Promise<React.ReactElement>][] = [
+    const drawn: [string, () => Promise<ReactElement>][] = [
       ...others
         .filter((path) => path !== article && path !== term)
         .map(
           (path) =>
             [
-              path.slice("src/app".length).replace(/\/?page\.tsx$/, "") || "/",
+              path.slice("src/app".length).replace(/\/\([^/]+\)|\/page\.tsx$/g, "") || "/",
               async () => createElement(await load(path)),
-            ] as [string, () => Promise<React.ReactElement>],
+            ] as [string, () => Promise<ReactElement>],
         ),
       ...learnArticles
         .filter((entry) => entry.route === undefined)
@@ -248,35 +250,36 @@ describe("competitors' names", () => {
             [
               learnPath(entry.slug),
               async () => {
-                const page = (await import("@/app/learn/[slug]/page")).default;
+                const page = (await import("@/app/(classic)/learn/[slug]/page")).default;
                 return page({ params: Promise.resolve({ slug: entry.slug }) });
               },
-            ] as [string, () => Promise<React.ReactElement>],
+            ] as [string, () => Promise<ReactElement>],
         ),
       ...glossaryTerms.map(
         (entry) =>
           [
             glossaryPath(entry.slug),
             async () => {
-              const page = (await import("@/app/learn/glossary/[slug]/page")).default;
+              const page = (await import("@/app/(classic)/learn/glossary/[slug]/page")).default;
               return page({ params: Promise.resolve({ slug: entry.slug }) });
             },
-          ] as [string, () => Promise<React.ReactElement>],
+          ] as [string, () => Promise<ReactElement>],
       ),
     ];
     for (const [route, draw] of drawn) {
       pathname.current = route;
-      const shown = printed(render(await draw()).container);
+      const shown = printed(await draw());
       for (const [name, pattern] of matchers)
         if (pattern.test(shown)) offenders.push(`${pathname.current}  ${name}`);
-      cleanup();
     }
     expect(offenders).toEqual([]);
-    /* And the hub names them: the check would see a name on a page. */
-    pathname.current = "/cloud-cost-optimization-library";
-    const hub = printed(render(createElement(await load(hubPage))).container);
-    expect(competingFacts.every((facts) => found(facts.name).test(hub))).toBe(true);
-    cleanup();
+    /* And the alternatives pages name them: the check would see a name on a page. */
+    let shown = "";
+    for (const page of ["coral-alternatives", "amoeba-alternatives"]) {
+      pathname.current = `${library}/${page}`;
+      shown += printed(createElement(await load(`src/app/(classic)${library}/${page}/page.tsx`)));
+    }
+    expect(competingFacts.every((facts) => found(facts.name).test(shown))).toBe(true);
   }, 40_000);
 
   it("look for a short owner through its products, with and without it", () => {

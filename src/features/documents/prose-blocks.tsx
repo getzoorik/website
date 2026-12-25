@@ -24,7 +24,7 @@ import { isOffSite, offSiteProps } from "@/lib/links";
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 /** A draft's line, each link to a Learn page that is not published yet left as its words. */
-export const liveLinks = (text: string): string =>
+const liveLinks = (text: string): string =>
   text.replace(LINK, (link, words: string, href: string) => (isLiveHref(href) ? link : words));
 
 /** A line of prose: the draft's markup, its live links only. */

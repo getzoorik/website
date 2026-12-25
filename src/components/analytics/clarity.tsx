@@ -1,6 +1,5 @@
 import type { JSX } from "react";
 
-import { clarityEvents } from "@/components/analytics/clarity-events";
 import { calendarUrl, contactEmail, site } from "@/config/site";
 
 /** The Clarity project for zoorik.com, created from Bing Webmaster Tools. Not a secret: every page carries it. */
@@ -32,8 +31,8 @@ export const CLARITY_HOST = new URL(site.url).hostname;
  * one click listener of ours names a click on a link to the calendar
  * (`book_demo_clicked`) or to founders@ (`email_clicked`): the name only. It
  * lives here, not in a component, so it costs no JavaScript chunk, and it
- * starts when Clarity does. The third event, a copied assessment command, is
- * named by the copy button itself, once the copy has worked (`clarityEvent`).
+ * starts when Clarity does. A demo is booked on Cal.com, which the page cannot
+ * see: what is named is the click on a link to the calendar.
  */
 export const claritySnippet =
   `if(location.hostname===${JSON.stringify(CLARITY_HOST)}){window.addEventListener("load",function(){` +
@@ -45,8 +44,8 @@ export const claritySnippet =
   `document.addEventListener("click",function(e){` +
   `var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;` +
   `var h=a.getAttribute("href"),` +
-  `n=h.indexOf(${JSON.stringify(calendarUrl)})===0?${JSON.stringify(clarityEvents.bookDemoClicked)}:` +
-  `h===${JSON.stringify(`mailto:${contactEmail}`)}?${JSON.stringify(clarityEvents.emailClicked)}:"";` +
+  `n=h.indexOf(${JSON.stringify(calendarUrl)})===0?"book_demo_clicked":` +
+  `h===${JSON.stringify(`mailto:${contactEmail}`)}?"email_clicked":"";` +
   `if(n)window.clarity("event",n);},true);};` +
   `"requestIdleCallback" in window?window.requestIdleCallback(go):window.setTimeout(go,1);});}`;
 

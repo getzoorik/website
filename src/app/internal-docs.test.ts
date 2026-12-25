@@ -5,7 +5,6 @@ import { unstable_getResponseFromNextConfig } from "next/experimental/testing/se
 import { describe, expect, it } from "vitest";
 
 import { amoebaFaqSections } from "@/content/amoeba-faq";
-import { coralFaqSections } from "@/content/coral-faq";
 import { documents } from "@/content/documents";
 
 import nextConfig from "../../next.config";
@@ -76,10 +75,7 @@ describe("the internal Technical FAQ", () => {
   );
 
   it("gives no FAQ answer a second, technical layer", () => {
-    const questions = [
-      ...coralFaqSections.flatMap((section) => section.questions),
-      ...amoebaFaqSections.flatMap((section) => section.questions),
-    ];
+    const questions = amoebaFaqSections.flatMap((section) => section.questions);
     for (const question of questions) {
       expect(Object.keys(question).sort(), question.id).toEqual(["id", "question", "short"]);
     }

@@ -1,40 +1,25 @@
 import type { JSX } from "react";
 
-import type { AskAssistant, FooterSocialPlatform } from "@/content/footer";
+import type { AskAssistant, footerSocialLinks } from "@/content/footer";
 
-/** LinkedIn's "in": the footer's tile, and the white "in" of /careers's LinkedIn lockup. */
-export const LINKEDIN_PATH =
-  "M4.98 3.5a2.5 2.5 0 1 1-.02 5.001A2.5 2.5 0 0 1 4.98 3.5zM3.06 9.75h3.84V21H3.06V9.75zm6.24 0h3.68v1.54h.05c.51-.94 1.77-1.93 3.64-1.93 3.89 0 4.61 2.5 4.61 5.74V21h-3.84v-5.13c0-1.22-.02-2.8-1.74-2.8-1.75 0-2.01 1.33-2.01 2.71V21H9.3V9.75z";
+/** A platform the social row has a tile for. */
+type Platform = (typeof footerSocialLinks)[number]["platform"];
 
 /**
- * The social glyphs, inline and verbatim from the mock: LinkedIn, YouTube, X,
- * Reddit, Medium and GitHub, then Bluesky and Substack (Simple Icons, CC0, as
- * the mock draws them).
+ * The social glyphs. Bluesky and Substack are Simple Icons' (CC0).
  *
- * The marks in the "Built for" badge are NOT here: Azure and AWS are drawn on
- * other surfaces too, so they live in `@/components/brand/cloud-marks` where
- * every surface reads one copy.
+ * Inline SVG rather than <img>: each glyph paints in `currentColor`, so it
+ * follows the ink `.soc` gives its tile (muted, then `--text` on hover), and
+ * none of them costs a request. Every one is `aria-hidden`; the link around it
+ * carries the name.
  *
- * Inline SVG rather than <img>, for the mock's two reasons: each glyph paints
- * in `currentColor`, so it follows the ink `.soc` gives its tile (muted, then
- * `--text` on hover), and none of them costs a request. Drawn in the page's own
- * ink rather than as brand-coloured logos: no platform's colour is a Zoorik
- * palette entry. Every one is `aria-hidden`; the link around it carries the
- * name.
- *
- * Keyed by platform, a Record rather than a switch, so a new
- * `FooterSocialPlatform` is a compile error here instead of a tile that
- * silently renders empty.
+ * Keyed by platform, a Record rather than a switch, so a new tile is a compile
+ * error here instead of one that silently renders empty.
  */
-const socialMarks: Record<FooterSocialPlatform, JSX.Element> = {
+const socialMarks: Record<Platform, JSX.Element> = {
   linkedin: (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={LINKEDIN_PATH} />
-    </svg>
-  ),
-  youtube: (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.58A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.58a3 3 0 0 0 2.11-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" />
+      <path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5.001A2.5 2.5 0 0 1 4.98 3.5zM3.06 9.75h3.84V21H3.06V9.75zm6.24 0h3.68v1.54h.05c.51-.94 1.77-1.93 3.64-1.93 3.89 0 4.61 2.5 4.61 5.74V21h-3.84v-5.13c0-1.22-.02-2.8-1.74-2.8-1.75 0-2.01 1.33-2.01 2.71V21H9.3V9.75z" />
     </svg>
   ),
   x: (
@@ -44,7 +29,7 @@ const socialMarks: Record<FooterSocialPlatform, JSX.Element> = {
   ),
   /* 🔴 THE EYES AND THE MOUTH ARE CUT OUT BY PAINT, NOT BY A HOLE. They are
      drawn over the head in `--surface`, the tile's own ground, through an
-     inline style as the mock writes it: a `fill` attribute cannot take a
+     inline style: a `fill` attribute cannot take a
      custom property, so `fill="var(--surface)"` would paint them black. */
   reddit: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -95,12 +80,12 @@ const socialMarks: Record<FooterSocialPlatform, JSX.Element> = {
   ),
 };
 
-export function SocialMark({ platform }: { platform: FooterSocialPlatform }): JSX.Element {
+export function SocialMark({ platform }: { platform: Platform }): JSX.Element {
   return socialMarks[platform];
 }
 
 /**
- * The AI assistants' marks for "Ask about Zoorik on" (owner, 23 Oct 2026): ChatGPT, Claude, Perplexity and Grok, each
+ * The AI assistants' marks for "Ask about Zoorik on": ChatGPT, Claude, Perplexity and Grok, each
  * one path in `currentColor`. From LobeHub Icons (`@lobehub/icons-static-svg` 1.98.0, MIT, Copyright (c) LobeHub,
  * https://github.com/lobehub/lobe-icons); the marks themselves are their owners' trademarks, used only to link to each
  * assistant. Keyed by assistant, as the social marks are.

@@ -13,19 +13,15 @@ import { sectionSlug } from "@/features/open-source/os-guide-page";
 import type { ReferenceTable } from "./reference-tables";
 
 /**
- * A calculator's page, in the tools hub's family (the two calculators at /eks-and-aks-pricing-calculator and
- * /ebs-and-azure-disk-pricing):
+ * The calculator's page (/ebs-and-azure-disk-pricing):
  *
  *   hero          the title and one line
  *   calculator    its paragraph, the form and its result side by side (stacked below 900px), then the prices'
  *                 sources with their day
- *   the frame     Worked example, How the calculator works, Sources (with the reference tables, closed) and Related
- *                 reading, each section's name beside its text: the guides' article frame
- *   closing row   one line on what the page was and where the reader's own figure is, then the site's row for the
- *                 calculator's product
+ *   the frame     each section's name beside its text; Sources carries the reference tables, closed
+ *   closing row   one line on the product, then the site's row for it
  *
- * The calculator itself is the one client island (`NodeCalculator`, `DiskCalculator`); everything else is fixed at
- * build. A month is 730 hours.
+ * The calculator itself is the one client island (`DiskCalculator`); everything else is fixed at build.
  */
 
 function Blocks({ blocks }: { readonly blocks: readonly CalculatorBlock[] }): ReactNode {
@@ -47,11 +43,11 @@ function Blocks({ blocks }: { readonly blocks: readonly CalculatorBlock[] }): Re
   });
 }
 
-/** A reference table: the docs' table, its widths the mock's, stacked on a phone with each cell labelled. */
+/** A reference table: the docs' table, stacked on a phone with each cell labelled. */
 function Table({ table }: { readonly table: ReferenceTable }): React.JSX.Element {
   return (
     <>
-      {table.heading ? <h3>{richText(table.heading)}</h3> : null}
+      <h3>{richText(table.heading)}</h3>
       <h4>{richText(table.title)}</h4>
       <table className="doc-tbl nw-tbl" role="table">
         <colgroup>
@@ -80,7 +76,6 @@ function Table({ table }: { readonly table: ReferenceTable }): React.JSX.Element
           ))}
         </tbody>
       </table>
-      {table.note ? <p>{richText(table.note)}</p> : null}
     </>
   );
 }
@@ -93,9 +88,9 @@ export function CalculatorPage({
   children,
 }: {
   readonly copy: CalculatorCopy;
-  /** The closing row's product: Coral for nodes, Amoeba for disks. */
+  /** The closing row's product. */
   readonly product: ProductId;
-  /** The reference tables' fold, before its day: "List prices and reserves". */
+  /** The reference tables' fold, before its day: "List prices". */
   readonly tablesLabel: string;
   readonly tables: readonly ReferenceTable[];
   /** The calculator: the form and its result. */
@@ -109,9 +104,9 @@ export function CalculatorPage({
     >
       <section className="sec" id="calculator" aria-labelledby="calculator-h">
         <div className="wrap">
-          {/* The section's h2, for the outline only: the node result's h3s would otherwise follow the h1. */}
+          {/* The section's h2, for the outline only. */}
           <h2 className="sr-only" id="calculator-h">
-            {copy.heading ?? "Calculator"}
+            Calculator
           </h2>
           <div className="calc-intro">
             {copy.intro.map((line) => (

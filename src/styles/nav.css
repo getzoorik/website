@@ -62,7 +62,7 @@
 :root{--nav-h:88px}
 @media(max-width:760px){:root{--nav-h:80px}}
 /* anchored sections must clear the fixed bar */
-section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
+section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:var(--s5)}
 /* repo: gap 0, as the mock sets it: the lockup is one drawing, mark and word together */
 .brand{display:inline-flex;align-items:center;gap:0;font-size:1.34rem;font-weight:600;letter-spacing:-.045em;color:var(--brand);line-height:1}
@@ -92,7 +92,7 @@ section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
    repo: the shorthand names its keyframes: the build's minifier reads a nameless shorthand as `animation:none`. */
 @keyframes zsR{to{transform:rotate(calc(360deg / 7))}}
 @media (prefers-reduced-motion:no-preference){
-  .brand-logo .zs-r,.zl-mark .zs-r{transform-box:view-box;transform-origin:256px 256px;animation:zsR 11.2s linear infinite}
+  .brand-logo .zs-r{transform-box:view-box;transform-origin:256px 256px;animation:zsR 11.2s linear infinite}
 }
 .nav-links{display:flex;gap:clamp(15px,2.35vw,32px);align-items:center}
 .nav-links a:not(.btn){font-size:.97rem;font-weight:450;color:var(--muted);white-space:nowrap;
@@ -123,7 +123,6 @@ section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
   transition:background var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease),transform var(--d-fast) var(--spring)}
 .btn-solid{background:var(--accent);color:#fff}
 .btn-light{background:rgba(255,255,255,.94);color:var(--text)}
-.btn-wire{border-color:rgba(255,255,255,.34);color:#fff}
 /* A LIFT IS A POINTER STATE AND IS NOW SAID SO. Ungated, every one of these
    sticks to the last-tapped control on a touch device until something else is
    tapped, so the page ships a button that is permanently 2px high. The press
@@ -132,5 +131,4 @@ section[id],header[id],.alias{scroll-margin-top:calc(var(--nav-h) + 8px)}
 @media (hover:hover){
   .btn-solid:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 86%,#000)}
   .btn-light:hover{background:#fff;transform:translateY(-2px)}
-  .btn-wire:hover{border-color:#fff;transform:translateY(-2px)}
 }

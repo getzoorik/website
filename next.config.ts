@@ -126,7 +126,7 @@ const nextConfig: NextConfig = {
     ]);
     const moved = [
       { source: "/resources", destination: "/docs", permanent: true },
-      /* The case studies' hub is Value Lab, and each study is at the site's root (owner, 29 Oct 2026): the old
+      /* The case studies' hub is Value Lab, and each study is at the site's root: the old
          addresses, the hub's and each study's, go straight there, never through a second redirect. The Coral study was
          the only one ever under /case-studies. */
       { source: "/case-studies", destination: "/value-lab", statusCode: 301 },
@@ -212,7 +212,7 @@ const nextConfig: NextConfig = {
         destination: "/learn/kubernetes-autoscaling",
         statusCode: 301,
       },
-      /* Two Learn articles at the address of their search (owner, 1 Nov 2026), each old address one hop from the new:
+      /* Two Learn articles at the address of their search, each old address one hop from the new:
          HPA vs VPA vs Cluster Autoscaler is Kubernetes autoscaling, and Azure disk cost optimization is Azure disk
          reservations. */
       {
@@ -225,7 +225,7 @@ const nextConfig: NextConfig = {
         destination: "/learn/azure-disk-reservations",
         statusCode: 301,
       },
-      /* Eight pages at the address of their search (D230, owner, 1 Nov 2026), each old address one hop from the new,
+      /* Eight pages at the address of their search, each old address one hop from the new,
          kept at least a year. The two pillar articles leave /learn for the site's root: these rules run before the
          /learn/[slug] route, which no longer serves them. */
       {

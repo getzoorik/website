@@ -12,30 +12,28 @@ import { FilmBand } from "@/features/product-page/film-band";
 import { ProductAbout } from "@/features/product-page/product-about";
 import { productPageStructuredData } from "@/features/product-page/product-page-meta";
 import { ProductHero } from "@/features/product-page/product-hero";
-import { InstallYourWay } from "@/features/product-page/install-your-way";
 import { ReadMore } from "@/features/product-page/read-more";
 
 /**
- * A product page: `/coral` and `/amoeba` are this template with two contents.
+ * The product page: `/amoeba`.
  *
  * ─── THE ORDER ─────────────────────────────────────────────────────────────
- * Hero (one screen over the data grid film, so the bar reads bone over it, as
- * on home) → What is <product>?, beside What <product> does → the film band,
- * once the film is on YouTube → How it works, the page's one band → Install
- * your way (Coral) → Read more → the closing row. Two white sections in a row
- * share one gap: the site system's `.sec + .sec` rule takes the top padding off
- * the second, so they sit one rhythm apart, not two.
+ * Hero (one screen over the data grid film, so the bar reads bone over it) →
+ * What is <product>?, beside What <product> does → the film band, once the
+ * film is on YouTube → How it works, the page's one band → Read more → the
+ * closing row. Two white sections in a row share one gap: the site system's
+ * `.sec + .sec` rule takes the top padding off the second, so they sit one
+ * rhythm apart, not two.
  *
  * ─── REUSED, NOT COPIED ────────────────────────────────────────────────────
- * The bar, the hero's film, the step cards, the doc tile's glyphs, the closing
- * row and the footer are the site's own components. Only the layout around
- * them, the hero's words, the offering rows and their drawings, the film band
- * and the install cards are this page's. Where the 23 Oct pass restyles a
- * shared part on these pages alone (the cards without outlines, the closing
- * row's navy card), product-tour.css scopes it to the page's hero.
+ * The bar, the step cards, the doc tile's glyphs, the closing row and the
+ * footer are the site's own components. Only the layout around them, the
+ * hero, the offering rows and their drawings and the film band are this
+ * page's. Where this page restyles a shared part (the cards without outlines,
+ * the closing row's navy card), product-tour.css scopes it to the page's hero.
  *
  * ─── STATIC ────────────────────────────────────────────────────────────────
- * A server component with no request data, so each page is prerendered at
+ * A server component with no request data, so the page is prerendered at
  * build. The few islands (the bar, the reveals, the rows taking turns) hydrate
  * on top.
  */
@@ -77,8 +75,6 @@ export function ProductPage({ content }: { content: ProductPageContent }): React
         <ProductAbout content={content} />
         <FilmBand product={content.product} film={content.film} />
         <ProductHow content={content} />
-        {/* Coral's install channels; Amoeba is neither open source nor on Helm. */}
-        {content.product === "coral" ? <InstallYourWay /> : null}
         <ReadMore content={content} />
         <AssessSection product={content.product} />
       </main>

@@ -5,43 +5,32 @@ import type { ProductFilm } from "@/content/product-films";
 import type { Platform, ProductId } from "@/content/products";
 
 /**
- * The shape both product pages share: `/coral` and `/amoeba`.
- *
- * One template, two contents. The page reads the same way for both products, so
- * its words are data and each product's live in its own file (`coral-page.ts`,
- * `amoeba-page.ts`), verbatim from the mocks. What another page already says
- * about a product (what it runs on, its own line, its How it
- * works cards and the line under them, its one-pager's file) is not copied
- * here: each page file points at that content, so the two surfaces cannot drift
- * apart.
+ * The shape of `/amoeba`'s words, which live in `amoeba-page.ts`.
  *
  * ─── THE ORDER ─────────────────────────────────────────────────────────────
  * Hero (one screen over the data grid film: the product's mark and name, its
  * name for search, its own line, one button and the stores that
  * list it) → What is <product>?, beside What <product> does → the film band,
  * once the film is on YouTube → How it works (the page's one band) → Read more
- * → the closing row (the noise cut, the details left to each product's guide
- * and FAQ).
+ * → the closing row.
  */
 
 /** The words the template itself prints around a product's name. */
 export const productPageWords = {
-  /** "Coral is available in AWS Marketplace and Microsoft Marketplace": after the name. */
+  /** "Amoeba is available in AWS Marketplace and Microsoft Marketplace": after the name. */
   available: " is available in",
 } as const;
 
 /**
- * Each offering's 88×52 drawing under What <product> does, verbatim from the
- * mock (`product_sections.py`): Coral's cost line, requests against use, a pod
- * fitted to its use and a node emptied and removed; Amoeba's used space per
+ * Each offering's 88×52 drawing under What <product> does: used space per
  * disk, the cost with its saved part, and a pool losing a disk.
  */
-export type OfferingDrawing = "cost" | "requests" | "fit" | "drain" | "disks" | "saving" | "pool";
+export type OfferingDrawing = "disks" | "saving" | "pool";
 
 /**
  * One offering: a row under "What <product> does", its drawing, its title and
  * one line under it (the same lines as the GitHub org page). The row's id is
- * an address: a link to `/coral#node-optimization` lands on it and holds it.
+ * an address: a link to `/amoeba#savings-insights` lands on it and holds it.
  */
 export interface Offering {
   /** The row's id. */
@@ -87,8 +76,7 @@ export interface ProductPageContent {
   readonly hero: {
     /** The h1: the product's search term, and nothing else. */
     readonly title: string;
-    /** The line under the h1, the page's own (Coral, owner 2 Nov 2026; Amoeba,
-     *  the home page's line for it until 2 Nov 2026). */
+    /** The line under the h1. */
     readonly line: string;
     /** One button, same tab, to this product's assessment. */
     readonly cta: { readonly label: string; readonly href: string };
@@ -98,18 +86,17 @@ export interface ProductPageContent {
   readonly about: {
     readonly title: string;
     /** The first is the lead; the rest stay in the page, folded. Each is an article's run of text, so it can link a
-     *  page on words already in it (owner, 1 Nov 2026). */
+     *  page on words already in it. */
     readonly paragraphs: readonly [ArticleText, ...ArticleText[]];
-    /** The opener's words: "More about Coral". */
+    /** The opener's words: "More about Amoeba". */
     readonly more: string;
   };
   /** The rows under What <product> does, top to bottom. */
   readonly offerings: readonly Offering[];
   readonly what: {
-    /** The h2 over the rows, as the tour mock prints it: the title and a "?"
-     *  (the mock appends it; not a typo to fix here). */
+    /** The h2 over the rows. */
     readonly heading: string;
-    /** The "Runs on" chips under the rows, as on the home page's blocks. */
+    /** The "Runs on" chips under the rows. */
     readonly runsOn: { readonly label: string; readonly platforms: readonly Platform[] };
   };
   /** The product's 2-minute film: the band after What is <product>?, drawn
@@ -118,7 +105,7 @@ export interface ProductPageContent {
   readonly how: {
     readonly title: string;
     readonly steps: readonly Step[];
-    /** Under the cards: what their figures are (`workedExample`, savings.ts). */
+    /** Under the cards: what their figures are . */
     readonly example: string;
   };
   readonly readMore: {

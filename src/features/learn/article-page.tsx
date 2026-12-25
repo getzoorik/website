@@ -19,12 +19,11 @@ import {
   type LearnFigure,
   type LearnSvgFigure,
 } from "@/content/learn/article";
-import { learnPillars } from "@/content/learn";
 import {
   articleAuthor,
   articleRoute,
   isLiveHref,
-  learnArticles,
+  listedArticles,
   titleLink,
 } from "@/content/learn/published";
 import { products } from "@/content/products";
@@ -267,14 +266,19 @@ function SvgFigure({
 const headingId = (heading: string): string =>
   (heading.toLowerCase().match(/[a-z0-9]+/g) ?? []).join("-");
 
-const pillarSlugs = new Set(learnPillars.map((entry) => entry.pillar));
+/** Each subject's pillar: the article that opens it. */
+const pillarSlugs: ReadonlySet<string> = new Set([
+  "how-to-reduce-cloud-costs",
+  "reduce-kubernetes-cost",
+  "azure-disk-reservations",
+]);
 
 /**
  * Every published article but this one, under the heading of its topic, in the topics' order: a subject's pillar
  * first, then A–Z by h1. A heading with no article is left out.
  */
 function EveryArticle({ slug }: { readonly slug: string }): React.JSX.Element {
-  const listed = learnArticles.filter((article) => article.slug !== slug);
+  const listed = listedArticles.filter((article) => article.slug !== slug);
   return (
     <>
       {learnTopics.map((topic) => {

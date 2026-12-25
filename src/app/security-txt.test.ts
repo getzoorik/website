@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { contactEmail, routes, site } from "@/config/site";
-import { securityGroups } from "@/content/security";
 
 /**
  * `/.well-known/security.txt` (RFC 9116): a static file, so the
@@ -21,8 +20,8 @@ describe("security.txt", () => {
   });
 
   it("points its policy at a section /security really has", () => {
-    const ids = securityGroups.flatMap((group) => group.rows.map((row) => row.id));
-    expect(ids).toContain("report");
+    const page = readFileSync("src/app/(design)/(pages)/security/page.tsx", "utf8");
+    expect(page).toContain('id="report"');
   });
 
   it("expires within a year, as RFC 9116 asks", () => {

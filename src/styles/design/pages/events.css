@@ -1,0 +1,7 @@
+.events-next{--p:clamp(20px,3vw,48px);display:grid;grid-template-columns:calc((100% + 2*var(--p) + var(--gap))/3 - var(--p) - var(--gap)) minmax(0,1fr);column-gap:var(--gap)}
+.card .events-day{margin:0;color:var(--ink);font:400 clamp(23px,1.9vw,31px)/1.14 var(--d);letter-spacing:-.016em}.events-next .more{margin-top:18px}
+.events-pick{padding-top:clamp(56px,5.6vw,92px);padding-left:calc(var(--m) + (100% - 2*var(--m) + var(--gap))/3)}.events-pick .names{margin:0}
+.events-pick~.side>.wrap{padding-top:24px}.events-pick~.side>.wrap::before{display:none}
+.events-pick~.side:not([hidden])~.side>.wrap{padding-top:clamp(60px,6.2vw,104px)}.events-pick~.side:not([hidden])~.side>.wrap::before{display:block}
+@media (max-width:1023px){.events-pick{padding-left:var(--m)}.events-pick~.side>.wrap{padding-top:44px}}
+@media (max-width:719px){.events-next{display:block}.events-next h2{margin-top:6px}}
