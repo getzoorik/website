@@ -87,7 +87,7 @@ describe("sitemap.xml", () => {
       "/privacy": "2026-11-06",
       "/terms": "2026-11-02",
       /* A page that prints no day: the day its content last changed. */
-      "/amoeba": "2026-11-03",
+      "/amoeba": "2026-12-26",
       "/azure-cost-optimization": "2026-11-03",
       "/aws-cost-optimization": "2026-11-03",
       "/azure-managed-disk-cost-optimization": "2026-11-03",

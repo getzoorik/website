@@ -252,19 +252,16 @@ export const azureManagedDiskCostOptimizationPage: CloudPageContent = {
       /* /amoeba's guide and FAQ tiles, behind its flag: drawn only while both are published. */
       ...(amoebaDocs ? amoebaGuideAndFaq : []),
       {
-        kind: "page",
         title: "Azure disk reservations: are they worth it?",
         line: "When a reservation pays, and what to do first",
         href: learnPath("azure-disk-reservations"),
       },
       {
-        kind: "page",
         title: "Shrinking an Azure managed disk",
         line: "Why it can’t, and what works",
         href: learnPath("shrink-azure-managed-disk"),
       },
       {
-        kind: "page",
         title: "Azure disk pricing",
         line: "What a managed disk costs a month, at list price",
         href: routes.ebsAndAzureDiskPricing,
@@ -383,19 +380,16 @@ export const ebsCostOptimizationPage: CloudPageContent = {
       /* /amoeba's guide and FAQ tiles, behind its flag: drawn only while both are published. */
       ...(amoebaDocs ? amoebaGuideAndFaq : []),
       {
-        kind: "page",
         title: "How to check EBS volume usage",
         line: "Used space against the size you pay for",
         href: learnPath("check-ebs-volume-usage"),
       },
       {
-        kind: "page",
         title: "What is gp3 in AWS?",
         line: "The volume type Amoeba’s pool uses",
         href: glossaryPath("ebs-gp3"),
       },
       {
-        kind: "page",
         title: "Amazon EBS pricing",
         line: "What an EBS volume costs a month, at list price",
         href: routes.ebsAndAzureDiskPricing,

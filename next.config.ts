@@ -39,7 +39,7 @@ const REDIRECT_HOSTS = [
 /**
  * The Docs hub's old address, and the PDFs that were served under it.
  *
- * zoorik.com once served the hub at `/resources` and three PDFs beside it,
+ * zoorik.com once served the hub at `/resources` and its PDFs beside it,
  * before the relaunch moved them to `/docs` and `/docs/*.pdf`. Those
  * addresses may already be in a search index, a bookmark or an e-mail, so each
  * one 308s to where its content lives now. The hash rides along on its own: a
@@ -49,13 +49,9 @@ const REDIRECT_HOSTS = [
  * 🔴 BY NAME, NEVER A PATTERN. A `/resources/:file` rule would also send the
  * internal FAQ's old address, which once answered 200, to a `/docs/` URL;
  * it must answer 404 where it was (src/app/internal-docs.test.ts). Only the
- * three files the site still publishes move.
+ * files the site still publishes move, and the one-pager has rules of its own.
  */
-const MOVED_DOCUMENTS = [
-  "coral-product-guide.pdf",
-  "coral-faq.pdf",
-  "coral-one-pager.pdf",
-] as const;
+const MOVED_DOCUMENTS = ["coral-product-guide.pdf", "coral-faq.pdf"] as const;
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -261,6 +257,19 @@ const nextConfig: NextConfig = {
         destination: `/docs/${file}`,
         permanent: true,
       })),
+      /* There is one one-pager, Zoorik's: the Coral one's two addresses lead to it, never through a second redirect,
+         and the Amoeba one's to its product page. */
+      {
+        source: "/resources/coral-one-pager.pdf",
+        destination: "/docs/zoorik-one-pager.pdf",
+        permanent: true,
+      },
+      {
+        source: "/docs/coral-one-pager.pdf",
+        destination: "/docs/zoorik-one-pager.pdf",
+        permanent: true,
+      },
+      { source: "/docs/amoeba-one-pager.pdf", destination: "/amoeba", permanent: true },
     ];
     return [...hosts, ...moved];
   },

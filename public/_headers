@@ -42,20 +42,17 @@
   Cache-Control: public, max-age=2592000
 
 # Each PDF names the page that is its web version, so search engines index the page, not the file.
+/docs/zoorik-one-pager.pdf
+  Link: <https://zoorik.com/>; rel="canonical"
+
 /docs/coral-product-guide.pdf
   Link: <https://zoorik.com/coral-guide>; rel="canonical"
 
 /docs/coral-faq.pdf
   Link: <https://zoorik.com/coral-faq>; rel="canonical"
 
-/docs/coral-one-pager.pdf
-  Link: <https://zoorik.com/coral>; rel="canonical"
-
 /docs/amoeba-product-guide.pdf
   Link: <https://zoorik.com/amoeba-guide>; rel="canonical"
-
-/docs/amoeba-one-pager.pdf
-  Link: <https://zoorik.com/amoeba>; rel="canonical"
 
 /docs/coral-case-study-dev-cluster.pdf
   Link: <https://zoorik.com/coral-value-lab>; rel="canonical"

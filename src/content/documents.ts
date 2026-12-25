@@ -1,21 +1,20 @@
-import { amoebaOnePager, routes } from "@/config/site";
+import { routes } from "@/config/site";
 
 /**
  * The PDFs the site serves, each written down once: where it is served, the page that is its web version, and the
  * name a download's accessible name uses. `public/_headers` gives each one its canonical Link header.
  *
- * A held document (`amoebaOnePager`) has no file in `public/docs/`, and no page offers it.
+ * A held document (`released: false`) has no file in `public/docs/`, and no page offers it.
  *
  * No figure is typed here: pages, size and paper are read from each file at build
  * (`src/features/documents/document-facts.ts`).
  */
 
 export type DocumentId =
+  | "one-pager"
   | "coral-guide"
   | "coral-faq"
-  | "coral-one-pager"
   | "amoeba-guide"
-  | "amoeba-one-pager"
   | "coral-case-study"
   | "assessment-example"
   | "coral-dpa";
@@ -39,6 +38,12 @@ export interface PublishedDocument {
  * (`src/app/internal-docs.test.ts`). Neither is the full security overview: /trust is its public summary.
  */
 export const documents: Readonly<Record<DocumentId, PublishedDocument>> = {
+  "one-pager": {
+    pdf: "/docs/zoorik-one-pager.pdf",
+    canonical: "/",
+    released: true,
+    spokenName: "the Zoorik one-pager",
+  },
   "coral-guide": {
     pdf: "/docs/coral-product-guide.pdf",
     canonical: routes.coralGuide,
@@ -51,23 +56,11 @@ export const documents: Readonly<Record<DocumentId, PublishedDocument>> = {
     released: true,
     spokenName: "the Coral FAQ",
   },
-  "coral-one-pager": {
-    pdf: "/docs/coral-one-pager.pdf",
-    canonical: routes.coral,
-    released: true,
-    spokenName: "the Coral one-pager",
-  },
   "amoeba-guide": {
     pdf: "/docs/amoeba-product-guide.pdf",
     canonical: routes.amoebaGuide,
     released: true,
     spokenName: "the Amoeba product guide",
-  },
-  "amoeba-one-pager": {
-    pdf: "/docs/amoeba-one-pager.pdf",
-    canonical: routes.amoeba,
-    released: amoebaOnePager,
-    spokenName: "the Amoeba one-pager",
   },
   "coral-case-study": {
     pdf: "/docs/coral-case-study-dev-cluster.pdf",

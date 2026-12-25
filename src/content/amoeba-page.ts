@@ -1,4 +1,4 @@
-import { amoebaDocs, amoebaOnePager, learnPath, routes } from "@/config/site";
+import { amoebaDocs, learnPath, routes } from "@/config/site";
 import { assessContent } from "@/content/assess";
 import { howItWorksSteps } from "@/content/how-it-works";
 import { amoebaFilm } from "@/content/product-films";
@@ -16,21 +16,18 @@ import type { ProductPageContent, ReadMoreTile } from "@/content/product-page";
 
 /**
  * 🔴 THE READ MORE ROW HOLDS ONLY WHAT IS PUBLISHED. It draws six tiles,
- * two by two: the guide and the FAQ (behind `amoebaDocs`), the one-pager
- * download (behind `amoebaOnePager`) and the /learn article, then the two cloud
- * pages. A tile whose flag is off drops out.
+ * two by two: the guide, the FAQ and the troubleshooting (behind `amoebaDocs`)
+ * and the /learn article, then the two cloud pages.
  * The per-cloud pages (`/azure-managed-disk-cost-optimization`, `/ebs-cost-optimization`) open their row
  * on the same two tiles, behind the same flag.
  */
 export const amoebaGuideAndFaq: readonly ReadMoreTile[] = [
   {
-    kind: "page",
     title: "Product guide",
     line: "Onboard, what changes, staying in control",
     href: routes.amoebaGuide,
   },
   {
-    kind: "page",
     title: "FAQ",
     line: "Data safety, downtime, requirements and costs",
     href: routes.amoebaFaq,
@@ -42,7 +39,7 @@ export const amoebaGuideAndFaq: readonly ReadMoreTile[] = [
  * `lastmod` only: the page does not print it. Whoever changes /amoeba's content
  * moves this to that day in the same PR; never the build's date.
  */
-export const amoebaPageLastUpdated = "3 November 2026";
+export const amoebaPageLastUpdated = "26 December 2026";
 
 export const amoebaPageContent: ProductPageContent = {
   product: "amoeba",
@@ -113,26 +110,29 @@ export const amoebaPageContent: ProductPageContent = {
     title: "Amoeba docs and guides",
     allDocs: { label: "All docs", href: routes.amoebaGuide },
     tiles: [
-      ...(amoebaDocs ? amoebaGuideAndFaq : []),
-      ...(amoebaOnePager
-        ? [{ kind: "download", title: "One-pager", document: "amoeba-one-pager" } as const]
+      ...(amoebaDocs
+        ? [
+            ...amoebaGuideAndFaq,
+            {
+              title: "Troubleshooting",
+              line: "When a VM is missing or its disks aren’t rightsized yet",
+              href: routes.amoebaTroubleshooting,
+            },
+          ]
         : []),
       /* Its /learn article. */
       {
-        kind: "page",
         title: "Shrinking an Azure managed disk",
         line: "Why it can’t, and what works",
         href: learnPath("shrink-azure-managed-disk"),
       },
       /* Its two cloud pages, each line what that page covers. */
       {
-        kind: "page",
         title: "Azure managed disk cost optimization",
         line: "Data disks on Windows and Linux VMs in Azure",
         href: routes.azureManagedDiskCostOptimization,
       },
       {
-        kind: "page",
         title: "EBS cost optimization",
         line: "Data volumes on Windows and Linux EC2 instances",
         href: routes.ebsCostOptimization,

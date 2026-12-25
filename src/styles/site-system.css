@@ -169,8 +169,7 @@ main p a:not([class]):hover,main li a:not([class]):hover,main dd a:not([class]):
 .dt-l{display:block;margin-top:2px;font-size:var(--fs-small);line-height:1.45;color:var(--muted)}
 .dt-go{width:16px;height:16px;display:block;margin-top:2px;color:var(--muted);transition:transform var(--d-fast) var(--ease),color var(--d-fast) var(--ease)}
 .dt:has(.dt-a:hover){border-color:var(--card-hover)}
-@media (hover:hover){.dt-a:hover .dt-t{color:var(--accent)}.dt-a:hover .dt-go{color:var(--accent);transform:translateX(2px)}
-  .dt-a:hover .dt-go.is-down{transform:translateY(2px)}}
+@media (hover:hover){.dt-a:hover .dt-t{color:var(--accent)}.dt-a:hover .dt-go{color:var(--accent);transform:translateX(2px)}}
 .dt-a:focus-visible .dt-t{color:var(--accent)}
 
 /* ── the closing row: find your number, then talk to the builders ── */
