@@ -54,11 +54,24 @@ describe("the Docs hub's old address", () => {
   });
 
   it("308s each PDF that moved to its new address, file for file", async () => {
-    for (const file of ["coral-product-guide.pdf", "coral-faq.pdf", "coral-one-pager.pdf"]) {
+    for (const file of ["coral-product-guide.pdf", "coral-faq.pdf"]) {
       const pdf = await respond(`https://zoorik.com/resources/${file}`);
       expect(pdf.status, file).toBe(308);
       expect(getRedirectUrl(pdf)).toBe(`https://zoorik.com/docs/${file}`);
     }
+  });
+
+  it("308s the old one-pagers in one step: the Coral one's addresses to Zoorik's, the Amoeba one's to its page", async () => {
+    for (const [from, to] of [
+      ["/resources/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
+      ["/docs/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
+      ["/docs/amoeba-one-pager.pdf", "/amoeba"],
+    ]) {
+      const old = await respond(`https://zoorik.com${from}`);
+      expect(old.status, from).toBe(308);
+      expect(getRedirectUrl(old), from).toBe(`https://zoorik.com${to}`);
+    }
+    expect((await respond("https://zoorik.com/docs/zoorik-one-pager.pdf")).status).toBe(200);
   });
 
   it("moves nothing else under /resources: an address that never moved is not sent to /docs", async () => {

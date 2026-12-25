@@ -163,16 +163,6 @@ const isGlossaryTermPath = (pathname: string): boolean =>
 export const amoebaDocs: boolean = true;
 
 /**
- * Whether the Amoeba one-pager is a public download.
- *
- * When this is false the PDF is not in `public/docs/`, and `/amoeba`'s Read more
- * row does not offer it. Publishing it is this line, the file copied to
- * `public/docs/amoeba-one-pager.pdf` and its canonical rule in
- * `public/_headers`; the documents' tests fail until all three are done.
- */
-export const amoebaOnePager: boolean = true;
-
-/**
  * Pages of the first design whose in-page links KEEP the hash, the mocks that
  * carry `data-keep-hash`: the guides, the FAQ, the study, the install and
  * troubleshooting pages and the two Topic pages. On a long document a reader
@@ -302,7 +292,7 @@ export const navLogin: NavLink = { key: "login", label: "Login", href: routes.lo
 
 /* The Docs rows' line. The guide and FAQ rows carry each product's own line,
    from `products.ts`. */
-const DOCS_LINE = "Guide, FAQ and one-pager";
+const DOCS_LINE = "Guide and FAQ";
 
 /* Coral first in every row set, as everywhere on the site: the menu's word
    lands on its first row (`menuLabelHref`). */
@@ -339,7 +329,7 @@ export const navMenus: readonly NavMenu[] = [
     dropdown: true,
     rows: [
       { product: "coral", href: routes.docs, line: DOCS_LINE },
-      ...(amoebaDocs || amoebaOnePager
+      ...(amoebaDocs
         ? [{ product: "amoeba", href: routes.amoebaGuide, line: DOCS_LINE } as const]
         : []),
     ],

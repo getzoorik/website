@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const pathname = vi.hoisted(() => ({ current: "/amoeba" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
-import { amoebaDocs, amoebaOnePager, learnPath, menuLabelHref, navMenus } from "@/config/site";
+import { amoebaDocs, learnPath, menuLabelHref, navMenus } from "@/config/site";
 import { learnArticles } from "@/content/learn/published";
 
 import { SiteNav } from "./site-nav";
@@ -113,7 +113,7 @@ describe("the bar", () => {
     for (const path of ["/amoeba", "/amoeba-guide", "/amoeba-faq"]) {
       const { container, unmount } = renderNav(path);
       const nav = container.querySelector("nav")!;
-      /* No link, button or drawer label of their name: Docs' rows say "Guide, FAQ and one-pager". */
+      /* No link, button or drawer label of their name: Docs' rows say "Guide and FAQ". */
       const names = [...nav.querySelectorAll("a, button, .nd-h")].map(
         (el) => el.getAttribute("aria-label") ?? text(el),
       );
@@ -276,10 +276,8 @@ describe("the menus' rows", () => {
     /* No Amoeba row while all of Amoeba's documents are held: the hub has no
        `#amoeba` group for it to land on. */
     expect(rows(card("Docs"))).toEqual([
-      ["Coral", "Guide, FAQ and one-pager", "/docs"],
-      ...(amoebaDocs || amoebaOnePager
-        ? [["Amoeba", "Guide, FAQ and one-pager", "/amoeba-guide"]]
-        : []),
+      ["Coral", "Guide and FAQ", "/docs"],
+      ...(amoebaDocs ? [["Amoeba", "Guide and FAQ", "/amoeba-guide"]] : []),
       ["All docs", "", "/docs"],
       ["Zoorik Learn", "Kubernetes, block storage and cloud cost guides", "/learn"],
       ["Open source", "What you can read, run and contribute to", "/open-source"],
@@ -315,26 +313,16 @@ describe("the menus' rows", () => {
         text(grp.querySelector(".nd-h")),
         [...grp.querySelectorAll(".nd-row a")].map((a) => a.textContent),
       ]);
-      expect(groups).toEqual([
-        [
-          "Docs",
-          [
-            ...(amoebaOnePager ? ["Coral", "Amoeba"] : ["Coral"]),
-            "All",
-            "Zoorik Learn",
-            "Open source",
-          ],
-        ],
-      ]);
+      expect(groups).toEqual([["Docs", ["Coral", "All", "Zoorik Learn", "Open source"]]]);
     },
   );
 
   it("leads to the Amoeba guide while any Amoeba document is released", () => {
     /* The Docs menu's Amoeba row and drawer chip follow the hub: there is an
-       `#amoeba` group to land on exactly when one of the two holds is lifted. */
+       `#amoeba` group to land on exactly when the hold is lifted. */
     const docs = navMenus.find((menu) => menu.key === "docs")!;
     expect(docs.rows.map((row) => row.href)).toEqual(
-      amoebaDocs || amoebaOnePager ? ["/docs", "/amoeba-guide"] : ["/docs"],
+      amoebaDocs ? ["/docs", "/amoeba-guide"] : ["/docs"],
     );
   });
 
@@ -716,7 +704,7 @@ describe("the drawer", () => {
       "Amoeba",
       "Assessment",
       /* A group like the menu's. */
-      amoebaDocs || amoebaOnePager
+      amoebaDocs
         ? "Docs: Coral, Amoeba, All, Zoorik Learn, Open source"
         : "Docs: Coral, All, Zoorik Learn, Open source",
       "Login",

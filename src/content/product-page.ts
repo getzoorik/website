@@ -1,4 +1,3 @@
-import type { DocumentId } from "@/content/documents";
 import type { Step } from "@/content/how-it-works";
 import type { ArticleText } from "@/content/learn/article";
 import type { ProductFilm } from "@/content/product-films";
@@ -42,25 +41,13 @@ export interface Offering {
   readonly line: string;
 }
 
-/**
- * A tile in the Read more row: a page (the guide, the FAQ) with an arrow, or a
- * download (the one-pager) that prints its file's facts, measured at build,
- * where a page prints its line.
- */
-export type ReadMoreTile =
-  | {
-      readonly kind: "page";
-      /** A product's name in it is kept out of translation. */
-      readonly title: string;
-      readonly line: string;
-      readonly href: string;
-    }
-  | {
-      readonly kind: "download";
-      readonly title: string;
-      /** The published file; its path, its facts and its spoken name come from `documents.ts`. */
-      readonly document: DocumentId;
-    };
+/** A tile in the Read more row: a page (the guide, the FAQ), with an arrow. */
+export interface ReadMoreTile {
+  /** A product's name in it is kept out of translation. */
+  readonly title: string;
+  readonly line: string;
+  readonly href: string;
+}
 
 export interface ProductPageContent {
   readonly product: ProductId;

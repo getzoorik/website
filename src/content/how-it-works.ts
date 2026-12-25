@@ -1,7 +1,7 @@
 /**
  * How it works — the words on Amoeba's three cards.
  *
- * The figures are a worked example, the one-pager's, at Azure list price, and the
+ * The figures are a worked example at Azure list price, and the
  * marks beside them are drawn to those exact proportions: four 512 GiB disks holding
  * 1,000 GiB, moved onto one 1,208 GiB pool, and $292.88 a month becoming $97.00,
  * which is 66.88% removed. The page states no sizing rule: the pool is "sized to

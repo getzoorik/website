@@ -4,16 +4,14 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { amoebaDocs, amoebaOnePager, calendarUrl, routes } from "@/config/site";
+import { amoebaDocs, calendarUrl, routes } from "@/config/site";
 import { amoebaPageContent } from "@/content/amoeba-page";
-import { documents } from "@/content/documents";
 import { findArticle, learnSlugOf } from "@/content/learn/published";
 import { socialProfiles } from "@/content/footer";
 import { howItWorksSteps } from "@/content/how-it-works";
 import type { ArticleText } from "@/content/learn/article";
-import type { ProductPageContent, ReadMoreTile } from "@/content/product-page";
+import type { ProductPageContent } from "@/content/product-page";
 import { amoebaFilm, youtubeChannel } from "@/content/product-films";
-import { documentFacts } from "@/features/documents/document-facts";
 
 import { ProductPage } from "./product-page";
 import { productPageStructuredData } from "./product-page-meta";
@@ -73,7 +71,7 @@ describe("the product page", () => {
     );
     /* What it does sits beside What is it?, so it is no section of its own; the
        film band comes after them (below). Read more always has the product's
-       /learn article, and its guide, FAQ and one-pager once they are published. */
+       /learn article, and its guide, FAQ and troubleshooting once they are published. */
     expect(ids).toEqual(["top", "about-amoeba", "film", "how", "read-amoeba", "assess"]);
     expect(page.querySelector("main > header")).toHaveClass("hero", "pp-hero", "pp-min");
     expect([...page.querySelectorAll("main .sec-band")].map((el) => el.id)).toEqual(["how"]);
@@ -556,8 +554,7 @@ describe("the film", () => {
 
 /** The Learn tile: the one before the two cloud pages, a page tile to a published article. */
 const learnTile = () => {
-  const tile = content.readMore.tiles.at(-3) as Extract<ReadMoreTile, { kind: "page" }>;
-  expect(tile.kind).toBe("page");
+  const tile = content.readMore.tiles.at(-3)!;
   expect(findArticle(learnSlugOf(tile.href) ?? "")?.slug, tile.href).toBeDefined();
   return tile;
 };
@@ -578,24 +575,15 @@ describe("the Amoeba page", () => {
     ).toEqual(["https://marketplace.microsoft.com/en-us/product/zoorik.amoeba"]);
   });
 
-  it.runIf(!amoebaDocs && !amoebaOnePager)(
-    "adds no Read more row while its guide, FAQ and one-pager are held",
-    () => {
-      const page = renderPage();
-      expect(page.querySelector("#read-amoeba")).toBeNull();
-      expect(page.querySelector(".dt")).toBeNull();
-      /* Nothing the page itself prints leads to a held route, file or hub group. */
-      const held = [routes.amoebaGuide, routes.amoebaFaq];
-      for (const a of page.querySelectorAll("main a[href]")) {
-        const href = a.getAttribute("href")!;
-        expect(held, href).not.toContain(href);
-        expect(href).not.toMatch(/amoeba-one-pager/);
-      }
-    },
-  );
+  it.runIf(!amoebaDocs)("leads to no guide, FAQ or troubleshooting while they are held", () => {
+    const held = [routes.amoebaGuide, routes.amoebaFaq, routes.amoebaTroubleshooting];
+    for (const a of renderPage().querySelectorAll("main a[href]")) {
+      expect(held).not.toContain(a.getAttribute("href"));
+    }
+  });
 
   it.runIf(amoebaDocs)(
-    "reads more in its guide and FAQ, and the one-pager, once they are published",
+    "reads more in its guide, FAQ and troubleshooting, once they are published",
     () => {
       const page = renderPage();
       const article = learnTile();
@@ -609,7 +597,7 @@ describe("the Amoeba page", () => {
       ).toEqual([
         ["Product guide", routes.amoebaGuide],
         ["FAQ", routes.amoebaFaq],
-        ...(amoebaOnePager ? [["One-pager", "/docs/amoeba-one-pager.pdf"]] : []),
+        ["Troubleshooting", routes.amoebaTroubleshooting],
         [article.title, article.href],
         ["Azure managed disk cost optimization", routes.azureManagedDiskCostOptimization],
         ["EBS cost optimization", routes.ebsCostOptimization],
@@ -626,28 +614,11 @@ describe("the Amoeba page", () => {
     },
   );
 
-  it.runIf(amoebaOnePager)("prints the one-pager's measured facts, never a typed size", () => {
-    const page = renderPage();
-    const section = page.querySelector("section#read-amoeba")!;
+  it("draws the Read more row two by two, with no reveal and no download", () => {
+    const section = renderPage().querySelector("section#read-amoeba")!;
     expect(section.querySelector(".dt-grid")).toHaveClass("dt-2x2");
-    /* Reference, not a reveal. */
     expect(section.querySelector(".rise")).toBeNull();
-    const [pdf, ...others] = [...section.querySelectorAll("a[download]")];
-    expect(others).toEqual([]);
-    const facts = documentFacts("amoeba-one-pager");
-    const kb = Math.round(facts.bytes / 1000);
-    expect(pdf).toHaveAttribute("href", documents["amoeba-one-pager"].pdf);
-    expect(pdf).not.toHaveAttribute("target");
-    /* A no-break space inside each figure. */
-    expect(pdf!.querySelector(".dt-l")!.textContent).toBe(`1\u00a0page · ${kb}\u00a0KB`);
-    expect(pdf).toHaveAttribute(
-      "aria-label",
-      `Download the Amoeba one-pager, PDF, 1 page, ${kb} KB, ${facts.paper}`,
-    );
-    expect(pdf!.querySelector(".dt-go")).toHaveClass("is-down");
-    for (const tile of section.querySelectorAll("a.dt-a:not([download])")) {
-      expect(tile.querySelector(".dt-go")).not.toHaveClass("is-down");
-    }
+    expect(section.querySelector("a[download]")).toBeNull();
   });
 
   it("links btrfs pool to the article on how one works", () => {
