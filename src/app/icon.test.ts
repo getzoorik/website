@@ -19,14 +19,19 @@ describe("the tab icon", () => {
     expect(svg).toContain('aria-label="Zoorik"');
   });
 
-  it("is a charcoal tile with the logo's sign on it", () => {
-    /* The ground is part of the icon: a tab supplies none of its own, and a transparent mark would read
-       differently on a light tab strip and on a dark one. */
-    expect(svg).toContain('<rect width="176" height="176" rx="38" fill="#111717"/>');
-    /* The sign's two parts, the orange one and the blue one, each in its own gradient. */
+  it("is the logo's sign alone, with nothing behind it", () => {
+    expect(svg).not.toContain("<rect");
+    /* The two bands and the line of light on each, every one in its own gradient. */
     const parts = [...svg.matchAll(/<path fill="url\(#([^)]+)\)"/g)].map(([, id]) => id);
-    expect(parts).toHaveLength(2);
-    for (const id of parts) expect(svg).toContain(`<radialGradient id="${id}"`);
+    expect(parts).toHaveLength(4);
+    for (const id of parts) expect(svg).toMatch(new RegExp(`Gradient id="${id}"`));
+  });
+
+  it("takes the logo's colours for a dark ground in a dark browser", () => {
+    const dark = svg.match(/@media \(prefers-color-scheme:dark\)\{(.*?)\}<\/style>/)?.[1] ?? "";
+    /* Where the blue and the orange band end on a light tab they are almost black. */
+    expect(dark).toContain("#113162");
+    expect(dark).toContain("#27110A");
   });
 
   it("ships an apple-touch-icon at the size iOS asks for", () => {
