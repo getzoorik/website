@@ -1329,7 +1329,17 @@ export default function GuidePage(): React.JSX.Element {
               days.
             </li>
             <li>The data Zoorik has already received, which we delete within 30 days.</li>
+            <li id="network-policies-stay">
+              The network policies that Threat protection wrote from your apps’ traffic, if it was
+              on. Put them back in Zoorik before you disconnect or remove the add-on, or delete them
+              afterwards:
+            </li>
           </ul>
+          <Code
+            text={
+              "$ kubectl delete networkpolicy -A \\\n    -l app.kubernetes.io/part-of=zoorik-agent"
+            }
+          />
         </Section>
       </Doc>
       <HelpLine />
