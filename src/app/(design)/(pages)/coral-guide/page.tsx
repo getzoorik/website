@@ -1332,12 +1332,12 @@ export default function GuidePage(): React.JSX.Element {
             <li id="network-policies-stay">
               The network policies that Threat protection wrote from your apps’ traffic, if it was
               on. Put them back in Zoorik before you disconnect or remove the add-on, or delete them
-              afterwards:
+              afterwards, on that cluster only:
             </li>
           </ul>
           <Code
             text={
-              "$ kubectl delete networkpolicy -A \\\n    -l app.kubernetes.io/part-of=zoorik-agent"
+              "$ kubectl delete networkpolicy --context <name> -A \\\n    -l app.kubernetes.io/part-of=zoorik-agent"
             }
           />
         </Section>
