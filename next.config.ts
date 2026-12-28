@@ -53,37 +53,6 @@ const REDIRECT_HOSTS = [
  */
 const MOVED_DOCUMENTS = ["coral-product-guide.pdf", "coral-faq.pdf"] as const;
 
-/**
- * The pages the site no longer serves, and the older addresses that led to them: each goes to the home page in one
- * hop. The comparison pages' older addresses are listed by name, ahead of the `:slug` rules below that move the
- * others.
- */
-const GONE = [
-  "/amoeba",
-  "/amoeba/guide",
-  "/amoeba/faq",
-  "/amoeba-guide",
-  "/amoeba-faq",
-  "/amoeba-troubleshooting",
-  "/docs/amoeba-not-showing-my-vm",
-  "/docs/amoeba-not-rightsizing-disks",
-  "/docs/amoeba-product-guide.pdf",
-  "/docs/amoeba-one-pager.pdf",
-  "/amoeba-value-lab",
-  "/value-lab/amoeba-lab-vms",
-  "/ebs-cost-optimization",
-  "/amoeba-for-aws",
-  "/azure-managed-disk-cost-optimization",
-  "/amoeba-for-azure",
-  ...["amoeba-alternatives", "amoeba-vs-zesty-disk"].flatMap((slug) => [
-    `/cloud-cost-optimization-library/${slug}`,
-    `/cloud-cost-optimization-tools/${slug}`,
-    `/compare/${slug}`,
-    `/learn/compare/${slug}`,
-    `/learn/${slug}`,
-  ]),
-] as const;
-
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -151,7 +120,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ]);
-    const gone = GONE.map((source) => ({ source, destination: "/", statusCode: 301 }));
     const moved = [
       { source: "/resources", destination: "/docs", permanent: true },
       /* The case studies' hub is Value Lab, and each study is at the site's root: the old
@@ -276,7 +244,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-    return [...hosts, ...gone, ...moved];
+    return [...hosts, ...moved];
   },
 };
 
