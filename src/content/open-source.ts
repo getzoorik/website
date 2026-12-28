@@ -478,7 +478,7 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
           },
           {
             kind: "p",
-            text: "`disks.py` needs an Azure subscription or an AWS account. A small Linux VM with one data disk is enough. On AWS, make it a Nitro instance that Systems Manager manages. The repository’s [contributing guide](https://github.com/getzoorik/assessment/blob/main/CONTRIBUTING.md) lists the checks CI runs.",
+            text: "The repository’s [contributing guide](https://github.com/getzoorik/assessment/blob/main/CONTRIBUTING.md) lists the checks CI runs.",
           },
           { kind: "h3", text: "kubernetes-scenarios" },
           {

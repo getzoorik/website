@@ -24,7 +24,7 @@ These terms are the agreement between Zoorik and the organisation that uses our 
 - **zoorik.com** and our other websites.
 - **The Zoorik service**, which rebalances Kubernetes clusters on Azure and AWS: its console, its agent and its node daemon.
 - **zoorikctl**, our command-line tool.
-- **The free assessment scripts** at zoorik.com/assess/k8s and zoorik.com/assess/disks.
+- **The free assessment script** at zoorik.com/assess/k8s.
 
 Together we call these "our products".
 

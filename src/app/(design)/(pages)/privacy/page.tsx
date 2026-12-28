@@ -98,7 +98,7 @@ export default function PrivacyPage(): React.JSX.Element {
               <code>
                 npx <span className="one">-y</span> zoorik assess
               </code>
-              , and the older scripts at zoorik.com/assess/k8s and zoorik.com/assess/disks.
+              , and the older script at zoorik.com/assess/k8s.
             </li>
             <li>
               <b>Email</b> you send us, <b>calls</b> you book with us, and{" "}
@@ -633,8 +633,8 @@ export default function PrivacyPage(): React.JSX.Element {
                 npx <span className="one">-y</span> zoorik assess
               </code>
               . npm and PyPI, which serve it, see your IP address and your tool’s user agent. The
-              older links zoorik.com/assess/k8s and zoorik.com/assess/disks redirect to the public
-              scripts on GitHub; when you fetch one, Cloudflare and GitHub see the same.
+              older link zoorik.com/assess/k8s redirects to the public script on GitHub; when you
+              fetch it, Cloudflare and GitHub see the same.
             </li>
             <li>
               It runs on your machine or in your Cloud Shell, with your own signed-in{" "}
@@ -652,15 +652,10 @@ export default function PrivacyPage(): React.JSX.Element {
               If you email the report to us, it contains the names of your clusters, node pools,
               namespaces and workloads, with machine sizes and counts, CPU and memory requests and
               peak use, and prices, and, where you have them, the names of your Azure subscriptions
-              or AWS accounts and your VMs, with their sizes, disk sizes, used space and prices. Its{" "}
+              or AWS accounts and your VMs, with their sizes, disk sizes and prices. Its{" "}
               <code>--anonymize</code> option replaces namespace and workload names with hashes, and{" "}
               <code>--anonymize-clusters</code> also replaces cluster names. Node-pool names are
               kept.
-            </li>
-            <li>
-              If you allow it, the assessment runs one read-only command inside your Linux VMs
-              through Azure Run Command or AWS Systems Manager Run Command. Your cloud keeps a
-              record of it in your own account; we do not receive it.
             </li>
           </ul>
         </Section>

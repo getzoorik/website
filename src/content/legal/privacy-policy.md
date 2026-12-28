@@ -26,7 +26,7 @@ Zoorik makes one product, also called Zoorik, which rebalances Kubernetes cluste
 - **Zoorik**: the service and its console, currently at dev.zoorik.com/coral.
 - **The Zoorik agent** and its node daemon, which you install in your own clusters.
 - **zoorikctl**, our command-line tool, downloaded through get.zoorik.com, and **our Helm chart and Terraform modules**, which you can use instead of zoorikctl to install the Zoorik agent and create its cloud identity.
-- **The free assessment**: the `zoorik` package on npm and PyPI, which you run with `npx -y zoorik assess`, and the older scripts at zoorik.com/assess/k8s and zoorik.com/assess/disks.
+- **The free assessment**: the `zoorik` package on npm and PyPI, which you run with `npx -y zoorik assess`, and the older script at zoorik.com/assess/k8s.
 - **Email** you send us, **calls** you book with us, and **leads and subscriptions** that reach us from Microsoft Marketplace and AWS Marketplace.
 
 **What other companies do for themselves.** When you sign in with Microsoft or Google, book a call through Cal.com, download from GitHub, or visit zoorik.com while Microsoft Clarity and Google Analytics record the visit, those companies also use your data for their own purposes, under their own privacy policies. This policy covers what reaches Zoorik and what those companies do for us (section 7). It does not cover sites we only link to, such as LinkedIn, X, Reddit, Medium, our YouTube channel, and the AI assistants our footer opens with a question about the page (ChatGPT, Claude, Perplexity and Grok).
@@ -138,11 +138,10 @@ We use this to deliver the site, protect it from bots, see how fast it is and ho
 
 ### 4.7 The free assessment
 
-- You run it with `npx -y zoorik assess`. npm and PyPI, which serve it, see your IP address and your tool's user agent. The older links zoorik.com/assess/k8s and zoorik.com/assess/disks redirect to the public scripts on GitHub; when you fetch one, Cloudflare and GitHub see the same.
+- You run it with `npx -y zoorik assess`. npm and PyPI, which serve it, see your IP address and your tool's user agent. The older link zoorik.com/assess/k8s redirects to the public script on GitHub; when you fetch it, Cloudflare and GitHub see the same.
 - It runs on your machine or in your Cloud Shell, with your own signed-in `az`, `aws` and `kubectl` tools. It never contacts Zoorik. Its only other network call fetches public prices from Microsoft (prices.azure.com); AWS prices come through your own `aws` tool.
 - It writes one PDF report on your machine and uploads nothing. The npx command keeps a private Python environment in `~/.cache/zoorik`, which it updates from PyPI each time you run it, and the assessment switches off the Azure CLI's own usage telemetry for the `az` commands it runs.
-- If you email the report to us, it contains the names of your clusters, node pools, namespaces and workloads, with machine sizes and counts, CPU and memory requests and peak use, and prices, and, where you have them, the names of your Azure subscriptions or AWS accounts and your VMs, with their sizes, disk sizes, used space and prices. Its `--anonymize` option replaces namespace and workload names with hashes, and `--anonymize-clusters` also replaces cluster names. Node-pool names are kept.
-- If you allow it, the assessment runs one read-only command inside your Linux VMs through Azure Run Command or AWS Systems Manager Run Command. Your cloud keeps a record of it in your own account; we do not receive it.
+- If you email the report to us, it contains the names of your clusters, node pools, namespaces and workloads, with machine sizes and counts, CPU and memory requests and peak use, and prices, and, where you have them, the names of your Azure subscriptions or AWS accounts and your VMs, with their sizes, disk sizes and prices. Its `--anonymize` option replaces namespace and workload names with hashes, and `--anonymize-clusters` also replaces cluster names. Node-pool names are kept.
 
 ## 5. What we do not collect
 

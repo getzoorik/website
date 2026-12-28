@@ -79,8 +79,7 @@ export default function TermsPage(): React.JSX.Element {
               <b>zoorikctl</b>, our command-line tool.
             </li>
             <li>
-              <b>The free assessment scripts</b> at zoorik.com/assess/k8s and
-              zoorik.com/assess/disks.
+              <b>The free assessment script</b> at zoorik.com/assess/k8s.
             </li>
           </ul>
           <p>Together we call these “our products”.</p>
