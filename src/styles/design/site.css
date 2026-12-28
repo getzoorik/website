@@ -243,7 +243,7 @@
 .chapters .is-on{color:var(--ink)}
 .chapters .is-on::after{content:"";position:absolute;inset:32px 0 auto;height:1.5px;background:var(--warm)}
 @media (hover:hover){.chapters button:hover{color:var(--ink)}}
-html:not(.js) .screen video{background:url(/design/film/overview.jpg) 50%/cover}   /* the cover for readers without scripts */
+html:not(.js) .screen video{background:url(/design/film/thumbnail.jpg) 50%/cover}   /* the cover for readers without scripts */
 html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.duo-tree){display:none}
 /* neither file came: a way on, over the cover */
 .screen-else{display:none}.screen[data-film=failed] .screen-play{display:none}.screen[data-film=failed] .screen-else{display:grid;place-content:center;justify-items:center;gap:18px;background:rgba(14,19,19,.84);color:#fff}
