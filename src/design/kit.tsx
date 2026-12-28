@@ -833,8 +833,8 @@ export function Film({ lazy }: { lazy?: boolean }): JSX.Element {
         <source src={filmFiles.h264} type="video/mp4" />
       </video>
       <img
-        src="/design/film/overview.jpg"
-        srcSet="/design/film/overview-small.jpg 1280w, /design/film/overview.jpg 2560w, /design/film/overview-large.jpg 3840w"
+        src="/design/film/thumbnail.jpg"
+        srcSet="/design/film/thumbnail-small.jpg 1280w, /design/film/thumbnail.jpg 2560w, /design/film/thumbnail-large.jpg 3840w"
         sizes="(min-width: 1600px) 1440px, 92vw"
         width={2560}
         height={1440}
