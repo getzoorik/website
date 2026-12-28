@@ -215,4 +215,11 @@ describe("the sign-in and the sign-up", () => {
       for (const href of ways) expect(new URL(href).origin).toBe("https://app.zoorik.com");
     },
   );
+
+  it.each(signIns)("%s is sent with an empty, hidden message for its script", (path) => {
+    const say = documents.get(path)!.querySelectorAll("p.sign-say");
+    expect(say).toHaveLength(1);
+    expect(say[0].hasAttribute("hidden")).toBe(true);
+    expect(say[0].textContent).toBe("");
+  });
 });

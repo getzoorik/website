@@ -27,6 +27,11 @@
 @keyframes run{from{background-position:-82% 0}to{background-position:182% 0}}
 .go[aria-disabled=true]{opacity:.5;pointer-events:none}
 /* a message: its first sentence in ink, the rest in grey, both on the edge of the column; the dot hangs in the margin */
+.sign-say{margin-top:14px;font-size:17px;line-height:26px;color:var(--soft)}
+.sign-say.is-told{position:relative}
+.sign-say.is-told::before{content:"";position:absolute;left:-18px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--dot,#0375DA)}
+.sign-say.is-warm{--dot:#EE4B20}
+.sign-say b{display:block;font-weight:600;color:var(--ink)}
 [hidden]{display:none!important}
 
 @media (max-width:1199px){.sign{--go:52px}.go,.sign-acts .btn{font-size:16px}}
@@ -35,7 +40,7 @@
   .sign{--wide:min(464px,100%);--pic:clamp(168px,calc(60svh - 218px),420px);grid-template-columns:100%;grid-template-rows:1fr var(--pic)}
   .sign-in{min-height:0;grid-template-rows:minmax(0,1fr) auto auto;padding:calc(var(--bar) + 16px) var(--m) clamp(34px,6.6svh,64px)}
   .sign::before{background-size:cover;background-position:50% 100%}.sign-show{grid-area:2/1}
-  .sign-head{padding:0 0 26px}.sign-small{padding-top:18px}.sign-new{margin-top:12px}
+  .sign-head{padding:0 0 26px}.sign-say.is-told::before{left:-14px;width:7px;height:7px}.sign-say{margin-top:10px;font-size:16px;line-height:24px}.sign-small{padding-top:18px}.sign-new{margin-top:12px}
   .sign-foot{left:var(--m);right:var(--m);bottom:calc(var(--pic)*-1 + 16px);width:auto;color:#AEB8B6}.sign-foot nav{gap:20px}.sign-foot a{padding:12px 0;margin:-12px 0}
 }
 @media (max-width:899px) and (max-height:700px){.sign{--go:48px}.sign-in{padding-top:calc(var(--bar) + 6px);padding-bottom:26px}.sign-small{padding-top:14px}.sign-new{margin-top:8px}}
