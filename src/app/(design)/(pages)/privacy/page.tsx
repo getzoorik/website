@@ -22,7 +22,7 @@ export default function PrivacyPage(): React.JSX.Element {
       <Doc
         intro={
           <>
-            <p>Effective 28 December 2026 · Version&nbsp;1.7</p>
+            <p>Effective 29 December 2026 · Version&nbsp;1.8</p>
             <p>
               This policy explains what personal data Zoorik collects, why, who we share it with,
               where we keep it, how long we keep it, and how you can see, correct or delete it.
@@ -480,10 +480,11 @@ export default function PrivacyPage(): React.JSX.Element {
             </li>
           </ul>
           <p>
-            <b>Microsoft Clarity.</b> Every page of zoorik.com, this one included, loads Microsoft
-            Clarity once the page has finished loading. Clarity records how the page is used, so
-            that we can see what helps visitors and what gets in their way. While you are on a page,
-            it sends Microsoft:
+            <b>Microsoft Clarity.</b> Every page of zoorik.com except the two sign-in pages
+            (zoorik.com/login and zoorik.com/signup), this one included, loads Microsoft Clarity
+            once the page has finished loading. Clarity records how the page is used, so that we can
+            see what helps visitors and what gets in their way. While you are on a page, it sends
+            Microsoft:
           </p>
           <ul>
             <li>your clicks, taps, scrolling and mouse movements, and the size of your window;</li>
@@ -520,10 +521,11 @@ export default function PrivacyPage(): React.JSX.Element {
             , or block scripts from clarity.ms.
           </p>
           <p>
-            <b>Google Analytics.</b> Every page of zoorik.com, this one included, loads Google
-            Analytics, through Google Tag Manager, once the page has finished loading. It counts
-            visits and shows us which pages people read and how they found them. While you are on a
-            page, it sends Google:
+            <b>Google Analytics.</b> Every page of zoorik.com except the two sign-in pages
+            (zoorik.com/login and zoorik.com/signup), this one included, loads Google Analytics,
+            through Google Tag Manager, once the page has finished loading. It counts visits and
+            shows us which pages people read and how they found them. While you are on a page, it
+            sends Google:
           </p>
           <ul>
             <li>
