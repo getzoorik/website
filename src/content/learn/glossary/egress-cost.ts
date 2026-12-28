@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Egress vs ingress: meaning and cost",
   card: "Egress is data leaving a network, such as your users’ downloads, and ingress is data entering it, such as uploads.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

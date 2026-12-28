@@ -56,8 +56,7 @@ export default function AssessmentPage(): React.JSX.Element {
               value: (
                 <>
                   <code>az aks command invoke</code>, only for a private AKS cluster or one limited
-                  to authorized IP ranges. One command inside each VM that reads its disk use, only
-                  after you answer&nbsp;y.
+                  to authorized IP ranges.
                 </>
               ),
             },
@@ -94,12 +93,11 @@ export default function AssessmentPage(): React.JSX.Element {
                     <li>
                       Azure: Reader on the subscriptions, and on each cluster the Azure Kubernetes
                       Service Cluster User Role and the right to list its nodes and pods. Run
-                      Command for a private or IP-limited cluster, and for the read inside VMs.
+                      Command for a private or IP-limited cluster.
                     </li>
                     <li>
                       AWS: read-only access to EKS, EC2, load balancers, CloudWatch, prices and cost
                       data, and on each EKS cluster an access entry with AmazonEKSAdminViewPolicy.
-                      Systems Manager Run Command for the read inside VMs.
                     </li>
                   </ul>
                 </Blocks>

@@ -1,5 +1,5 @@
-/* Zoorik marketing: the documents section, `/docs`, `/coral-guide`, `/coral-faq` and
- * `/amoeba-guide` and `/amoeba-faq`, and the reading layout `/privacy` shares with them.
+/* Zoorik marketing: the documents section's reading layout, which the pages of the first design
+ * share: the Learn articles, the glossary, the comparisons, the install guides and Value Lab.
  *
  * Ported from the mocks' `doc-pages` block (identical in every document mock), rule for rule,
  * in its order. Imported from globals.css after the site system and the header's menus, where
@@ -43,71 +43,27 @@
    measure holds whatever the import order */
 .doc-hero .hero-in h1{max-width:20ch;font-size:clamp(2.5rem,1.5rem + 2.8vw,3.5rem);font-weight:600;line-height:1.06;letter-spacing:-.035em}
 .doc-deck{margin-top:16px;max-width:44rem;font-size:1.125rem;line-height:1.6;color:rgba(255,255,255,.78);text-wrap:pretty}
-/* the product switch (guides, FAQs): the product is set here, so no title repeats it */
-.as-switch{display:inline-flex;align-items:center;gap:2px;margin-top:16px;padding:3px;border:1px solid rgba(255,255,255,.16);
-  border-radius:var(--r-card);background:rgba(255,255,255,.04)}
-.as-switch a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-ctl);font-size:.9375rem;font-weight:500;
-  color:rgba(255,255,255,.74);-webkit-tap-highlight-color:transparent;transition:background-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease)}
-.as-switch svg{width:17px;height:17px;flex:none}
-.as-switch a[aria-current="page"]{background:#fff;color:var(--text)}
-@media (hover:hover){.as-switch a:not([aria-current]):hover{color:#fff;background:rgba(255,255,255,.08)}}
-.as-switch a:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
-.as-switch + .doc-deck{margin-top:16px}
-/* the switch with each product's category (the product guides and the FAQs), and the small line above it
-   that says to choose */
-.ax-pick{margin-top:20px;font-size:.8125rem;font-weight:500;letter-spacing:.01em;line-height:1.4;color:rgba(255,255,255,.62)}
-.ax-pick + .as-switch{margin-top:8px}
-.ax-switch a small{font-size:.8125rem;font-weight:400;color:rgba(255,255,255,.58)}
-.ax-switch a[aria-current="page"] small{color:var(--muted)}
-@media(max-width:560px){.ax-switch{display:grid;grid-template-columns:1fr 1fr;width:100%}.ax-switch a{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
-  .ax-switch a svg{grid-row:span 2}.ax-switch a small{grid-column:2;margin-top:-2px}}
 .doc-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,4vw,64px);align-items:end}
 @media (max-width:980px){
   .doc-hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .doc-hero-grid > .dl{max-width:480px}
 }
 
-/* the download block: one bordered block, one row per file (its frosted ground is the site
+/* the box beside a hero's text (Value Lab's "Saved so far"; its frosted ground is the site
    system's `.hero .dl`) */
 .dl{border:1px solid rgba(255,255,255,.16);border-radius:var(--r-card);overflow:hidden}
-.dl-r{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;color:#fff;
-  -webkit-tap-highlight-color:transparent;transition:background-color var(--d-fast) var(--ease)}
-.dl-r + .dl-r{border-top:1px solid rgba(255,255,255,.1)}
-.dl-r svg{width:18px;height:18px;color:rgba(255,255,255,.72)}
-.dl-t{font-size:.9375rem;font-weight:500;line-height:1.35}
-.dl-f{font-size:.8125rem;font-weight:500;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dl-r:focus-visible{outline:2px solid var(--accent-dark);outline-offset:-2px;border-radius:var(--r-card)}
-@media (hover:hover){a.dl-r:hover{background:rgba(255,255,255,.05)}}
 
 /* ── the reading layout: a rail, then one column; one left edge with the hero ── */
 .doc-body{padding-bottom:clamp(56px,6vw,88px)}
 .doc-main{min-width:0;max-width:var(--doc-col)}
 
-/* the summary: what the guide says first, as terms and their text */
-.doc-sum{margin:0 0 64px;border-top:1px solid var(--line)}
-.doc-sum > div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
-.doc-sum dt{font-size:.9375rem;font-weight:600;line-height:1.55;letter-spacing:-.006em}
-.doc-sum dd{margin:0;font-size:.9375rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
-.doc-sum dd p + p{margin-top:8px}
-.doc-sum dd b{font-weight:600;color:var(--text)}
-/* on a phone each term runs into its text, so the first section starts within the first screen and a half */
-@media (max-width:640px){
-  .doc-sum{margin-bottom:24px}
-  .doc-sum > div{display:block;padding:10px 0}
-  /* the hero and the folded contents close up a little, so the first section starts on the first screen */
-  .doc-hero-grid{gap:20px}
-  .dl-r{padding-block:12px}
-  .as-switch a{padding-block:6px}
-  .doc-sum dt,.doc-sum dd{font-size:.875rem;line-height:1.55}
-  .doc-sum dt,.doc-sum dd,.doc-sum dd > p:first-child{display:inline}
-  .doc-sum dt{margin-right:.3em;color:var(--text)}
-  .doc-sum dd > p + p{display:block}
-}
+/* on a phone the hero closes up a little, so the first section starts on the first screen */
+@media (max-width:640px){.doc-hero-grid{gap:20px}}
 
 /* links in running text (`.pp-short`: the privacy policy's short version, above its prose) */
-.doc-sum a,.doc-prose a,.fq-body a,.doc-call a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);
+.doc-prose a,.fq-body a,.doc-call a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);
   text-underline-offset:3px;transition:text-decoration-color var(--d-fast) var(--ease)}
-@media (hover:hover){.doc-sum a:hover,.doc-prose a:hover,.fq-body a:hover,.doc-call a:hover{text-decoration-color:var(--accent)}}
+@media (hover:hover){.doc-prose a:hover,.fq-body a:hover,.doc-call a:hover{text-decoration-color:var(--accent)}}
 .doc-main [id][tabindex="-1"]:focus{outline:none}
 
 /* ── prose: one measure, one rhythm ── */
@@ -121,13 +77,13 @@
 .doc-prose p{margin-top:16px}
 .doc-prose p,.doc-prose li,.fq-body li,.fq-body p{text-wrap:pretty}
 .doc-prose b,.doc-prose strong,.fq-body b{font-weight:600}
-.doc-prose code,.fq-body code,.doc-call code,.doc-sum code{padding:.1em .38em;border:1px solid var(--line-soft);border-radius:var(--r-ctl);background:var(--surface-2);
+.doc-prose code,.fq-body code,.doc-call code{padding:.1em .38em;border:1px solid var(--line-soft);border-radius:var(--r-ctl);background:var(--surface-2);
   font-family:var(--code);font-size:.85em;overflow-wrap:anywhere;font-variant-numeric:normal}
 .doc-main code .nb{white-space:nowrap}
 /* bullets: one 5px dot, the only marker */
-.doc-prose ul,.fq-a,.doc-call ul{list-style:none;margin:16px 0 0;padding:0 0 0 18px}
-.doc-prose ul > li,.fq-a > li,.doc-call ul > li{position:relative;margin-top:8px}
-.doc-prose ul > li::before,.fq-a > li::before,.doc-call ul > li::before{content:"";position:absolute;left:-18px;top:.7em;
+.doc-prose ul,.doc-call ul{list-style:none;margin:16px 0 0;padding:0 0 0 18px}
+.doc-prose ul > li,.doc-call ul > li{position:relative;margin-top:8px}
+.doc-prose ul > li::before,.doc-call ul > li::before{content:"";position:absolute;left:-18px;top:.7em;
   width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--muted) 60%,transparent)}
 .doc-prose ol:not(.doc-steps){margin-top:16px;padding-left:1.4em;list-style:decimal;margin-bottom:1em}
 .doc-prose ol:not(.doc-steps) > li{margin-top:8px;padding-left:.2em}
@@ -231,18 +187,11 @@
 .fq-sec-b > .doc-call{margin-top:0}
 .fq-list{border-top:1px solid var(--line)}
 .doc-call + .fq-list{margin-top:20px}
-.fq-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
-  font-size:.875rem;color:var(--muted)}
-.fq-ask a{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text);transition:color var(--d-fast) var(--ease)}
-.fq-ask a svg{width:14px;height:14px;flex:none;color:var(--accent)}
-.fq-ask{column-gap:8px}
-@media (hover:hover){.fq-ask a:hover{color:var(--accent)}}
 @media (min-width:981px){
   .fq-sec{display:grid;grid-template-columns:var(--doc-rail) minmax(0,var(--doc-col));gap:0 64px;align-items:start}
   .fq-sec h2{position:sticky;top:var(--doc-top);padding-right:8px}
   .fq-sec h2 + .fq-sec-b{margin-top:0}
   .fq-sec + .fq-sec{margin-top:64px}
-  .fq-ask{max-width:var(--doc-col);margin-left:calc(var(--doc-rail) + 64px)}
   .fq-upd{max-width:var(--doc-col);margin-left:calc(var(--doc-rail) + 64px)}
 }
 @media (max-width:980px){
@@ -269,23 +218,13 @@
 .fq-chev{width:16px;height:16px;margin-top:calc((1.0625rem * 1.5 - 16px) / 2);color:var(--muted);transition:transform var(--d-fast) var(--ease)}
 .fq[open] > summary .fq-chev{transform:rotate(180deg);color:var(--text)}
 .fq-body{padding:0 0 24px 32px;font-size:1rem;line-height:1.65}
-.fq-a{margin-top:0}
-.fq-a > li:first-child{margin-top:0}
 
 
 /* ── the Docs hub: one group per product, doc tiles with their PDFs ──
    The tiles themselves (.dt*) are the site system's; the group h2 shares the document h2's rule above. */
 
-/* ── placeholders: a fact the sources don't give yet (the Amoeba guide and FAQ). "To come: " is the placeholder's own
-   text, at 500 (`.ph-k`), and each one carries data-nosnippet, so a search result never quotes it ── */
-.ph{padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-style:normal;text-decoration:none}
-.ph-k{font-weight:500}
-.hero .ph{border:0;background:none;color:rgba(255,255,255,.62)}
-/* guarded like the well's own rules: `:where()` adds no specificity, so it ties as in the mock */
-.as-well:where(.doc-well) .ph{color:rgba(255,255,255,.66)}
-
 @media (prefers-reduced-motion:reduce){
-  .dl-r,.fq > summary h3,.fq-chev,:where(.doc-well) .as-copy,.os-sw button,.as-switch a,.fq-chips a,.fq-ask a{transition:none}
+  .fq > summary h3,.fq-chev,:where(.doc-well) .as-copy,.os-sw button,.fq-chips a{transition:none}
 }
 @media print{
   .fq-chips,.fq-chev{display:none}

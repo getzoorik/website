@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is FinOps?",
   card: "FinOps, or cloud FinOps, is a practice where finance, engineering and business teams share ownership of cloud cost.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -128,10 +127,6 @@ export const term: GlossaryTerm = {
               " rebalances CPU and memory ",
               { a: "requests", href: "/learn/glossary/kubernetes-resource-requests" },
               " on AKS and EKS to match real use, so the same pods fit on fewer nodes.",
-            ],
-            [
-              { a: "Amoeba", href: "/amoeba" },
-              " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously.",
             ],
             ["The ", { a: "free assessment", href: "/assessment" }, " estimates your own saving."],
           ],

@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "Check EBS volume usage with df, lsblk or the CloudWatch agent, and compare it with the size you pay for. CloudWatch’s EBS metrics show only I/O.",
   h1: "How to check EBS volume usage",
   deck: "Find the space you pay for and don’t use, volume by volume, on Linux and Windows.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-10-23",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "swapnil",
   cover: "/learn-covers/zoorik-learn-check-ebs-volume-usage-1200x630.webp",
   coverAlt:
@@ -461,64 +460,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-measures-and-rightsizes-ebs-volumes",
-      title: "How Amoeba rightsizes EBS",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " optimizes block storage: Azure managed disks and Amazon EBS. On each instance you onboard, its agent installs through AWS Systems Manager Run Command and reports each mount’s size and use.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It moves a running EC2 instance’s EBS data volumes onto one btrfs pool of gp3\u00a0volumes, sized to your data with room to grow. It never touches the root volume.",
-        },
-        {
-          kind: "p",
-          text: "The move copies your data while your services run. Then each mount switches to the pool at the same path, with a short restart of the services that use it. You pay for both sets of volumes only while the move runs, then for each old volume’s snapshot, kept for 7\u00a0days.",
-        },
-        {
-          kind: "p",
-          text: "Then Amoeba rightsizes the pool without any downtime. It grows the pool before it fills, and shrinks it one volume at a time when your data goes down and stays down.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba works on Windows and Linux instances, with these requirements:",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "On AWS:" },
-              " the instance must be running, managed by Systems Manager with its SSM agent connected, and a Nitro type that exposes EBS as NVMe. It needs at least one EBS data volume and a few free attachment slots for the pool.",
-            ],
-            [
-              { b: "On Linux:" },
-              " it needs a recent kernel with btrfs, and every service that keeps a data mount open must run under systemd.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " covers what Amoeba does on AWS.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     { publisher: "AWS", title: "“Amazon EBS pricing”", url: "https://aws.amazon.com/ebs/pricing/" },
     {
@@ -572,11 +514,6 @@ export const article: Article = {
       title: "AWS Compute Optimizer for EBS",
       where: "Learn",
       href: "/learn/compute-optimizer-ebs",
-    },
-    {
-      title: "What does the agent send to Zoorik?",
-      where: "Amoeba FAQ",
-      href: "/amoeba-faq#what-does-the-agent-send-to",
     },
   ],
 };

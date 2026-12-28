@@ -217,15 +217,12 @@ const bylineOf = (article: Article): string => {
 };
 
 /** The product the closing row offers: the help box's, else the article's own. */
-const closingProduct = (article: Article) =>
-  article.help?.product ?? (article.product === "both" ? null : article.product);
+const closingProduct = (article: Article) => article.help?.product ?? article.product ?? null;
 
 /** Where each page a Related tile links to keeps its anchors. */
 const ANCHOR_SOURCES: Record<string, string> = {
   "/coral-faq": "src/app/(design)/(pages)/coral-faq/page.tsx",
   "/coral-guide": "src/app/(design)/(pages)/coral-guide/page.tsx",
-  "/amoeba-faq": "src/content/amoeba-faq.ts",
-  "/amoeba-guide": "src/content/amoeba-guide.ts",
 };
 
 describe("/learn/[slug]", () => {
@@ -450,9 +447,7 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const foot = container.querySelector(".ar-frame > .fq-upd.ar-foot");
       const sources = article.sources ?? [];
       /* An article that ends on its own product's section carries the help box's links there, and no box. */
-      const helpNames = article.help?.product
-        ? [products[article.help.product].name]
-        : ["Coral", "Amoeba"];
+      const helpNames = [products[article.help?.product ?? "coral"].name];
       const lastTitle = article.sections.at(-1)!.title;
       const inLast = Boolean(article.help && helpNames.some((name) => lastTitle.includes(name)));
       const lastSection = container.querySelector(`#${article.sections.at(-1)!.id}`)!;
@@ -475,7 +470,7 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const help = prose.querySelector(":scope > aside.doc-call.doc-help");
       if (box) {
         expect(text(help!.querySelector(".doc-call-t"))).toBe(
-          box.product ? `How ${products[box.product].name} helps` : "How Coral and Amoeba help",
+          box.product ? `How ${products[box.product].name} helps` : "How Zoorik helps",
         );
         expect([...help!.querySelectorAll("a.alink")].map((a) => a.getAttribute("href"))).toEqual(
           box.links.map((link) => link.href),
@@ -635,7 +630,7 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const product = closingProduct(article);
       expect(row.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
       expect(text(row.querySelector("#contact p"))).toBe(
-        `Thirty minutes with the people who build ${product ? products[product].name : "Coral and Amoeba"}.`,
+        `Thirty minutes with the people who build ${product ? products[product].name : "Zoorik"}.`,
       );
     });
 
@@ -643,14 +638,14 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const container = await main(slug);
       expect(container.innerHTML).not.toMatch(/\[OWNER|ph-chip|To come/);
       const prose = container.querySelector(".ar-frame")!;
-      /* Every Coral and Amoeba in running text sits in a translate="no" span; the help box's title is plain text. */
+      /* Every Coral and Zoorik in running text sits in a translate="no" span; the help box's title is plain text. */
       const loose = [...prose.querySelectorAll("p, li, td, th, h2, h3")].filter((el) => {
         if (el.matches(".doc-call-t")) return false;
         const own = [...el.childNodes]
           .filter((node) => node.nodeType === Node.TEXT_NODE)
           .map((node) => node.textContent)
           .join("");
-        return /\b(Coral|Amoeba|Zoorik)\b/.test(own);
+        return /\b(Coral|Zoorik)\b/.test(own);
       });
       expect(loose.map(text)).toEqual([]);
     });

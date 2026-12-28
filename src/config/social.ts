@@ -66,21 +66,6 @@ const CARDS: readonly {
   readonly paths: readonly `/${string}`[];
 }[] = [
   {
-    file: "block-storage-optimization-amoeba",
-    words: "Block storage optimization",
-    paths: ["/amoeba"],
-  },
-  {
-    file: "azure-managed-disk-cost-optimization",
-    words: "Azure managed disk cost optimization with Amoeba",
-    paths: [routes.azureManagedDiskCostOptimization],
-  },
-  {
-    file: "ebs-cost-optimization",
-    words: "EBS cost optimization with Amoeba",
-    paths: [routes.ebsCostOptimization],
-  },
-  {
     file: "azure-cost-optimization",
     words: "Azure cost optimization: how to reduce Azure costs",
     paths: [routes.azureCostOptimization],
@@ -90,8 +75,6 @@ const CARDS: readonly {
     words: "AWS cost optimization: how to reduce AWS costs",
     paths: [routes.awsCostOptimization],
   },
-  { file: "amoeba-guide", words: "Amoeba product guide", paths: [routes.amoebaGuide] },
-  { file: "amoeba-faq", words: "Amoeba FAQ", paths: [routes.amoebaFaq] },
   {
     file: "docs-install-coral-with-helm",
     words: "Install Coral with Helm",
@@ -108,11 +91,6 @@ const CARDS: readonly {
     paths: ["/docs/contributing"],
   },
   {
-    file: "amoeba-troubleshooting",
-    words: "Amoeba troubleshooting",
-    paths: [routes.amoebaTroubleshooting],
-  },
-  {
     file: "kubernetes-cost-tools",
     words: "Kubernetes cost tools compared",
     paths: comparisonsOf("coral"),
@@ -121,26 +99,10 @@ const CARDS: readonly {
   versusCard("coral-vs-azure-advisor"),
   versusCard("coral-vs-aws-compute-optimizer"),
   {
-    file: "block-storage-tools",
-    words: "Block storage tools compared",
-    paths: comparisonsOf("amoeba"),
-  },
-  {
-    file: "value-lab-at-list-prices",
-    words: "What Coral and Amoeba reduced, every figure at list prices",
-    paths: ["/value-lab"],
-  },
-  {
-    file: "value-lab-amoeba-lab-vms",
-    words: "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
-    paths: [routes.caseStudyAmoebaLabVms],
-  },
-  {
     file: "amazon-ebs-pricing-and-azure-disk-cost-calculator",
     words: "Amazon EBS pricing and Azure disk cost calculator",
     paths: [routes.ebsAndAzureDiskPricing],
   },
-  { file: "status", words: "Coral and Amoeba status", paths: [routes.status] },
   {
     file: "learn-azure-disk-reservations",
     words: "Azure disk reservations: are they worth it?",
@@ -871,18 +833,23 @@ const CARDS: readonly {
 
 const sentence = (words: string): string => (/[.?!]$/.test(words) ? words : `${words}.`);
 
-/** Every page's own card, by its address. Platforms cache a card by its URL, so a redrawn one gets a new file name. */
+/** A page of the design's card: it says the page's own heading. */
+const designCard = ({ card, heading }: { readonly card: string; readonly heading: string }) =>
+  shareImage(`/og/pages/zoorik-${card}.jpg`, `Zoorik. ${sentence(heading)}`);
+
+/**
+ * Every page's own card, by its address. Platforms cache a card by its URL, so a redrawn one gets a new file name.
+ * /status has none and shows the brand card.
+ */
 export const pageCards: Readonly<Record<string, ShareImage>> = Object.fromEntries([
   ...CARDS.flatMap(({ file, words, paths }) =>
     paths.map(
       (path) => [path, shareImage(`/og/pages/${file}.png`, `Zoorik. ${sentence(words)}`)] as const,
     ),
   ),
-  /* The pages of the design: each card says the page's own heading. */
-  ...Object.entries(designPages).map(
-    ([path, { card, heading }]) =>
-      [path, shareImage(`/og/pages/zoorik-${card}.jpg`, `Zoorik. ${sentence(heading)}`)] as const,
-  ),
+  ...Object.entries(designPages).map(([path, page]) => [path, designCard(page)] as const),
+  /* Value Lab holds one study, the one on our own cluster, and shows its card. */
+  [routes.valueLab, designCard(designPages[routes.caseStudyCoralDevCluster])] as const,
 ]);
 
 /** A page's card: its own; else, for a glossary term, the glossary's; for a Learn article, the /learn card; else the

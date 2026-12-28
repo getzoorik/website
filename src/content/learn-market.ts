@@ -2,8 +2,8 @@ import { routes } from "@/config/site";
 import type { ProductId } from "@/content/products";
 
 /**
- * The market data: every fact the comparison pages print about the tools in the market, and about Coral and Amoeba
- * beside them, on the versus pages and the two alternatives pages.
+ * The market data: every fact the comparison pages print about the tools in the market, and about Coral beside them,
+ * on the versus pages and the alternatives page.
  *
  * ─── WHERE IT COMES FROM ─────────────────────────────────────────────────────────────────────────────────────────
  * Generated from the record of a check, made on the day `marketChecked` names: each tool's name, owner, line, how it
@@ -56,7 +56,7 @@ export interface MarketTool {
   readonly sources: readonly string[];
 }
 
-/** Coral or Amoeba, first in its group, on navy. */
+/** Coral, first in its group, on navy. */
 export interface MarketOurs {
   readonly product: ProductId;
   readonly name: string;
@@ -82,7 +82,6 @@ export const marketGroups: readonly MarketGroup[] = [
       product: "coral",
       name: "Coral by Zoorik",
       company: "Zoorik",
-      /* Coral rebalances; rightsizing is Amoeba's verb. */
       line: "Rebalances workloads, removes spare nodes and moves work onto cheaper ones on AKS and EKS, without any downtime.",
       acts: "changes infrastructure",
       clouds: ["Azure", "AWS"],
@@ -387,200 +386,6 @@ export const marketGroups: readonly MarketGroup[] = [
         clouds: ["Azure", "AWS"],
         url: "https://github.com/kubernetes-sigs/descheduler",
         sources: ["https://github.com/kubernetes-sigs/descheduler"],
-      },
-    ],
-  },
-  {
-    id: "storage",
-    ours: {
-      product: "amoeba",
-      name: "Amoeba by Zoorik",
-      company: "Zoorik",
-      line: "Rightsizes block storage on Azure managed disks and Amazon EBS, autonomously and without any downtime.",
-      acts: "changes infrastructure",
-      clouds: ["Azure", "AWS"],
-      href: routes.amoeba,
-    },
-    tools: [
-      {
-        name: "Lucidity Disk AutoScaler (with Lumen)",
-        company: "Lucidity (independent)",
-        subgroup: "Disk autoscaling",
-        line: "Agent-based autoscaler that grows and shrinks live cloud disks; Lumen finds idle and mis-tiered disks agentlessly.",
-        acts: "changes infrastructure",
-        clouds: ["Azure", "AWS"],
-        url: "https://www.lucidity.cloud/product/autoscaler",
-        sources: [
-          "https://www.lucidity.cloud",
-          "https://www.lucidity.cloud/product/autoscaler",
-          "https://www.lucidity.cloud/product/lumen",
-          "https://www.lucidity.cloud/newsroom/autoscaler-kubernetes-support/",
-          "https://docs.lucidity.cloud/docs/lucidity-autoscaler.md",
-          "https://docs.lucidity.cloud/docs/disk-onboarding.md",
-          "https://docs.lucidity.cloud/docs/user-guides-azure-os-compatibility-matrix.md",
-          "https://docs.lucidity.cloud/docs/user-guides-aws-os-compatibility-matrix.md",
-          "https://docs.lucidity.cloud/docs/user-guides-terraform-integration-guide-azure.md",
-          "https://aws.amazon.com/marketplace/pp/prodview-whdvld7o4apog",
-          "https://marketplace.microsoft.com/en-us/marketplace/apps/lucidity-autoscaler.lucidity-autoscaler",
-        ],
-      },
-      {
-        name: "Datafy EBS AutoScaler (and EBS Sensor)",
-        company: "Datafy Inc. (independent)",
-        subgroup: "Disk autoscaling",
-        line: "Grows and shrinks Amazon EBS volumes on EC2 and EKS automatically; free read-only Sensor reports usage.",
-        acts: "changes infrastructure",
-        clouds: ["AWS"],
-        url: "https://datafy.io/datafy-auto-scaler/",
-        sources: [
-          "https://datafy.io",
-          "https://datafy.io/datafy-auto-scaler/",
-          "https://datafy.io/faqs/",
-          "https://docs.datafy.io/set-up-and-installation/supported-infrastructure.md",
-          "https://docs.datafy.io/how-it-works/how-autoscaler-works.md",
-          "https://docs.datafy.io/set-up-and-installation/datafy-installation/installation",
-          "https://docs.datafy.io/set-up-and-installation/iac-reconciliation.md",
-          "https://trust.datafy.io/",
-          "https://aws.amazon.com/marketplace/pp/prodview-v4f5dz42gavce",
-          "https://aws.amazon.com/marketplace/pp/prodview-zpkaubiu2w52s",
-        ],
-      },
-      {
-        name: "Zesty Disk",
-        company: "Zesty (independent)",
-        subgroup: "Disk autoscaling",
-        line: "Builds an EC2 filesystem from several EBS volumes, adding and removing volumes to grow or shrink capacity.",
-        acts: "changes infrastructure",
-        clouds: ["AWS"],
-        url: "https://docs.zesty.co/docs/zesty-disk",
-        sources: [
-          "https://docs.zesty.co/docs/zesty-disk.md",
-          "https://docs.zesty.co/docs/how-zesty-disk-works.md",
-          "https://docs.zesty.co/docs/system-requirements.md",
-          "https://docs.zesty.co/docs/install-the-zesty-disk-agent.md",
-          "https://docs.zesty.co/docs/zesty-disk-release-notes-cumulative.md",
-          "https://docs.zesty.co/docs/how-do-we-manage-zesty-disk-as-code-with-terraform.md",
-          "https://aws.amazon.com/marketplace/pp/prodview-vlfhlckav3nnu",
-        ],
-      },
-      {
-        name: "Zesty PV autoscaling",
-        company: "Zesty (independent)",
-        subgroup: "Kubernetes volume autoscaling",
-        line: "Extends and shrinks Kubernetes persistent volumes on Amazon EKS automatically, using the EBS CSI driver.",
-        acts: "changes infrastructure",
-        clouds: ["AWS"],
-        url: "https://zesty.co/platform/pv-autoscaling/",
-        sources: [
-          "https://zesty.co/platform/pv-autoscaling/",
-          "https://docs.zesty.co/docs/storage-optimization.md",
-          "https://docs.zesty.co/docs/faq-pvs-autoscaling.md",
-          "https://docs.zesty.co/docs/deploy-storage-autoscaling.md",
-          "https://docs.zesty.co/docs/system-requirements-pvs-autoscaling.md",
-        ],
-      },
-      {
-        name: "Sedai (Amazon EBS and Azure Managed Disks optimization)",
-        company: "Sedai Inc. (independent)",
-        subgroup: "Disk tier and cleanup automation",
-        line: "Selects EBS volume types and Azure disk performance tiers from usage data, and flags unattached disks for cleanup.",
-        acts: "mixed",
-        clouds: ["Azure", "AWS"],
-        url: "https://sedai.io/platform/amazon-ebs-optimization",
-        sources: [
-          "https://sedai.io/platform/amazon-ebs-optimization",
-          "https://sedai.io/platform/azure-managed-disks-optimization",
-          "https://docs.sedai.io/get-started/platform/optimization/aws/storage",
-        ],
-      },
-      {
-        name: "Amazon EBS Elastic Volumes",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "Amazon EBS feature that increases a volume's size or changes its type, IOPS and throughput; size cannot decrease.",
-        acts: "changes infrastructure",
-        clouds: ["AWS"],
-        url: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html",
-        sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"],
-      },
-      {
-        name: "AWS Compute Optimizer (EBS recommendations and automation rules)",
-        company: "Amazon Web Services",
-        subgroup: "AWS",
-        line: "Recommends EBS type, size and performance; automation rules upgrade older volume types and snapshot and delete unattached volumes.",
-        acts: "mixed",
-        clouds: ["AWS"],
-        url: "https://aws.amazon.com/compute-optimizer/",
-        sources: [
-          "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ebs-recommendations.html",
-          "https://aws.amazon.com/blogs/aws-cloud-financial-management/introducing-automated-amazon-ebs-volume-optimization-in-aws-compute-optimizer/",
-          "https://docs.aws.amazon.com/compute-optimizer/latest/ug/automation-rec.md",
-        ],
-      },
-      {
-        name: "Azure managed disks (native options: live expand, performance tiers, Premium SSD v2, Elastic SAN)",
-        company: "Microsoft",
-        subgroup: "Azure",
-        line: "Native options: grow data disks live, change Premium SSD performance tiers, tune Premium SSD v2; no shrink.",
-        acts: "changes infrastructure",
-        clouds: ["Azure"],
-        url: "https://learn.microsoft.com/en-us/azure/virtual-machines/faq-for-disks",
-        sources: [
-          "https://learn.microsoft.com/en-us/azure/virtual-machines/faq-for-disks",
-          "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-change-performance",
-          "https://learn.microsoft.com/en-us/azure/aks/use-premium-v2-disks",
-          "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
-        ],
-      },
-      {
-        name: "Azure Advisor (disk cost recommendations)",
-        company: "Microsoft",
-        subgroup: "Azure",
-        line: "Disk cost recommendations: review unattached disks, move busy Standard HDDs to capped Standard SSD, consider disk reservations.",
-        acts: "recommends",
-        clouds: ["Azure"],
-        url: "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
-        sources: [
-          "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
-        ],
-      },
-      {
-        name: "NetApp Cloud Volumes ONTAP",
-        company: "NetApp",
-        subgroup: "Storage layer with efficiency features",
-        line: "Software-only storage appliance running ONTAP in the cloud; deduplication, compression, thin provisioning and cloning reduce storage costs.",
-        acts: "changes infrastructure",
-        clouds: ["Azure", "AWS"],
-        url: "https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-overview-cvo.html",
-        sources: [
-          "https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-overview-cvo.html",
-          "https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/index.html",
-        ],
-      },
-      {
-        name: "pvc-autoresizer",
-        company: "open source (TopoLVM project, Apache-2.0)",
-        subgroup: "Open source",
-        line: "Kubernetes controller that grows PersistentVolumeClaims when free space or inodes run low; grow only.",
-        acts: "changes infrastructure",
-        clouds: [],
-        url: "https://github.com/topolvm/pvc-autoresizer",
-        sources: ["https://github.com/topolvm/pvc-autoresizer"],
-      },
-      {
-        name: "Kubernetes VolumeAttributesClass",
-        company: "open source (Kubernetes, CNCF)",
-        subgroup: "Open source",
-        line: "Kubernetes API that changes a live volume's performance class, such as IOPS, throughput or type; not size.",
-        acts: "changes infrastructure",
-        clouds: ["Azure", "AWS"],
-        url: "https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/",
-        sources: [
-          "https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/",
-          "https://kubernetes.io/blog/2025/09/08/kubernetes-v1-34-volume-attributes-class/",
-          "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/docs/modify-volume.md",
-          "https://learn.microsoft.com/en-us/azure/aks/use-premium-v2-disks",
-        ],
       },
     ],
   },
@@ -1099,135 +904,6 @@ export const versusFacts: readonly VersusFacts[] = [
    * /pricing prints, on both.
    */
   {
-    slug: "amoeba-vs-zesty-disk",
-    tool: "Zesty Disk",
-    name: "Zesty Disk",
-    company: "Zesty, an independent company",
-    line: "Builds an EC2 filesystem from several EBS volumes, adding and removing volumes to grow or shrink capacity.",
-    rows: [
-      {
-        label: "Grows and shrinks block storage",
-        ours: {
-          mark: "yes",
-          note: "pools a VM's data disks and grows and shrinks the pool",
-          sources: [],
-        },
-        theirs: {
-          mark: "yes",
-          note: "grows and shrinks EBS filesystems on EC2, on AWS only. It runs on Linux (Btrfs or OpenZFS) and Windows Server 2016 to 2025, where it removes only the last-added volume",
-          sources: [
-            "https://docs.zesty.co/docs/system-requirements.md",
-            "https://docs.zesty.co/docs/how-zesty-disk-works",
-          ],
-        },
-      },
-      {
-        label: "Azure managed disks",
-        ours: { mark: "yes", note: "Azure managed disks on VMs", sources: [] },
-        theirs: {
-          mark: "no",
-          note: "not among the clouds its pages name",
-          sources: ["https://docs.zesty.co/docs/zesty-disk"],
-        },
-      },
-      {
-        label: "Amazon EBS",
-        ours: { mark: "yes", note: "EBS data volumes on EC2", sources: [] },
-        theirs: { mark: "yes", note: "", sources: ["https://docs.zesty.co/docs/zesty-disk"] },
-      },
-      {
-        label: "Resizes without downtime",
-        ours: {
-          mark: "yes",
-          note: "grows and shrinks the pool while it stays mounted; the services on each data mount restart once, at the move onto the pool",
-          sources: [],
-        },
-        theirs: {
-          mark: "yes",
-          note: "moves data at runtime without a restart; some agent installs on RHEL or Rocky need one instance restart",
-          sources: [
-            "https://docs.zesty.co/docs/how-zesty-disk-works",
-            "https://docs.zesty.co/docs/install-the-zesty-disk-agent.md",
-          ],
-        },
-      },
-      {
-        label: "Self-hosted or air-gapped option",
-        ours: {
-          mark: "no",
-          note: "the agent runs on your VM; the control plane is SaaS on Microsoft Azure, Central India",
-          sources: [],
-        },
-        theirs: {
-          mark: "unknown",
-          note: "its AWS listings are SaaS, its security page says it is hosted in Amazon data centers, and no self-hosted option is mentioned",
-          sources: ["https://zesty.co/security-overview/"],
-        },
-      },
-      {
-        label: "Installs with Helm or Terraform",
-        ours: {
-          mark: "no",
-          note: "an agent on each VM, installed through Azure Run Command or AWS Systems Manager",
-          sources: [],
-        },
-        theirs: {
-          mark: "yes",
-          note: "Zesty Disk can be managed with Terraform",
-          sources: [
-            "https://docs.zesty.co/docs/how-do-we-manage-zesty-disk-as-code-with-terraform.md",
-          ],
-        },
-      },
-      {
-        label: "On AWS Marketplace",
-        ours: { mark: "yes", note: "Amoeba on AWS Marketplace", sources: [] },
-        theirs: {
-          mark: "yes",
-          note: "Zesty Platform and Zesty Disk listings",
-          sources: [
-            "https://aws.amazon.com/marketplace/pp/prodview-xqekqy2ylmwyo",
-            "https://aws.amazon.com/marketplace/pp/prodview-vlfhlckav3nnu",
-          ],
-        },
-      },
-      {
-        label: "On Microsoft Marketplace",
-        ours: { mark: "yes", note: "Amoeba on Microsoft Marketplace", sources: [] },
-        theirs: {
-          mark: "no",
-          note: "no publisher whose name starts with Zesty in Microsoft’s public Marketplace catalog, 19 Oct",
-          sources: ["https://marketplace.microsoft.com"],
-        },
-      },
-      {
-        label: "Free tier or trial",
-        ours: {
-          mark: "partly",
-          note: "a free block storage cost assessment; the product in early access, by demo",
-          sources: [],
-        },
-        theirs: {
-          mark: "unknown",
-          note: "its pricing page and AWS listings show no trial or free tier; it offers a free cost efficiency calculator and an ROI projection",
-          sources: ["https://zesty.co/pricing"],
-        },
-      },
-    ],
-    pricing: {
-      label: "Published pricing",
-      ours: "Priced per GB it manages; the price and terms come with your order",
-      theirs:
-        "Pricing page: “Usage-based pricing” and “Pricing based on actual usage and realized savings”, with no figures. PV autoscaling page: “a base fee plus a fee per storage managed by Zesty”, charged on capacity after optimization. AWS Marketplace: Zesty Platform at $5,000.00 a month on a 1-month contract, overage $1.00 per unit. Zesty Disk: a $0.00 12-month contract plus usage at $0.025 per GB up to 300,000 GB, $0.015 up to 1,000,000 GB and $0.01 above.",
-      sources: [
-        "https://zesty.co/pricing",
-        "https://zesty.co/platform/pv-autoscaling/",
-        "https://aws.amazon.com/marketplace/pp/prodview-xqekqy2ylmwyo",
-        "https://aws.amazon.com/marketplace/pp/prodview-vlfhlckav3nnu",
-      ],
-    },
-  },
-  {
     slug: "coral-vs-azure-advisor",
     tool: "Azure Advisor",
     name: "Azure Advisor",
@@ -1301,21 +977,6 @@ export const versusFacts: readonly VersusFacts[] = [
         theirs: {
           mark: "yes",
           note: "recommends them from your recent usage",
-          sources: [
-            "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
-          ],
-        },
-      },
-      {
-        label: "Block storage",
-        ours: {
-          mark: "yes",
-          note: "through Amoeba, which rightsizes the data disks of Azure and AWS VMs",
-          sources: [],
-        },
-        theirs: {
-          mark: "partly",
-          note: "flags unattached disks and suggests disk reservations. None of its cost recommendations makes a disk in use smaller",
           sources: [
             "https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations",
           ],
@@ -1510,19 +1171,6 @@ export const versusFacts: readonly VersusFacts[] = [
         },
       },
       {
-        label: "Block storage (EBS)",
-        ours: {
-          mark: "yes",
-          note: "through Amoeba, which rightsizes Azure managed disks and Amazon EBS on VMs",
-          sources: [],
-        },
-        theirs: {
-          mark: "yes",
-          note: "recommends EBS volume configurations, with up to three options each",
-          sources: ["https://aws.amazon.com/compute-optimizer/faqs/"],
-        },
-      },
-      {
         label: "Azure Kubernetes Service (AKS)",
         ours: { mark: "yes", note: "AKS and EKS", sources: [] },
         theirs: {
@@ -1595,41 +1243,6 @@ export const alternativesFacts: readonly AlternativesFacts[] = [
       {
         q: "What leaves your cluster?",
         a: "Ask which cluster data it sends to the vendor, or whether it runs self-hosted, as ScaleOps does. Then check how it installs: with Helm, Terraform or an agent.",
-      },
-    ],
-  },
-  {
-    product: "amoeba",
-    tools: [
-      "Lucidity Disk AutoScaler (with Lumen)",
-      "Datafy EBS AutoScaler (and EBS Sensor)",
-      "Zesty Disk",
-      "Zesty PV autoscaling",
-      "Sedai (Amazon EBS and Azure Managed Disks optimization)",
-      "Amazon EBS Elastic Volumes",
-      "AWS Compute Optimizer (EBS recommendations and automation rules)",
-      "Azure managed disks (native options: live expand, performance tiers, Premium SSD v2, Elastic SAN)",
-      "Azure Advisor (disk cost recommendations)",
-      "NetApp Cloud Volumes ONTAP",
-      "pvc-autoresizer",
-      "Kubernetes VolumeAttributesClass",
-    ],
-    questions: [
-      {
-        q: "Does it shrink, or only grow?",
-        a: "A native Amazon EBS volume or Azure managed disk can only grow. Lucidity, Datafy, Zesty Disk and Amoeba also shrink. Zesty Disk and Amoeba shrink by removing disks from a filesystem or a pool.",
-      },
-      {
-        q: "Is there downtime?",
-        a: "Amoeba grows and shrinks its pool without any downtime. The services on each data mount restart once, at the move onto the pool. Some Zesty Disk agent installs on RHEL or Rocky need one instance restart.",
-      },
-      {
-        q: "Which disks and clouds?",
-        a: "Datafy, Zesty Disk and Zesty PV autoscaling work on AWS only. Lucidity, Sedai, NetApp Cloud Volumes ONTAP and Amoeba run on Azure and AWS. For Kubernetes volumes, pvc-autoresizer grows them and VolumeAttributesClass changes their performance.",
-      },
-      {
-        q: "What runs on your VMs?",
-        a: "Lucidity, Zesty Disk and Amoeba run an agent on each VM. Zesty Disk and Amoeba also change the filesystem under your data. NetApp Cloud Volumes ONTAP is a software storage appliance.",
       },
     ],
   },

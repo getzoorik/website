@@ -159,8 +159,7 @@ export interface ArticleRelated {
 }
 
 /**
- * "How Coral helps" (or Amoeba), or "How Coral and Amoeba help" when it names no one product: the product, one
- * paragraph and its links.
+ * "How Coral helps", or "How Zoorik helps" when it names no product: the product, one paragraph and its links.
  */
 export interface ArticleHelp {
   readonly product?: ProductId;
@@ -206,8 +205,8 @@ export interface Article {
   readonly h1: string;
   /** The line under the h1. */
   readonly deck: string;
-  /** The product the article is about, or both. */
-  readonly product: ProductId | "both";
+  /** The product the article is about; none for an article that names no product. */
+  readonly product?: ProductId;
   /** The heading it sits under in the pillar's list of every article. */
   readonly topic: LearnTopic;
   /** The day it was published, as an ISO day: the byline and the structured data. */
@@ -229,7 +228,7 @@ export interface Article {
   /** An essay's opening before its first heading, under the byline in place of the short answer. */
   readonly lead?: readonly ArticleBlock[];
   readonly sections: readonly ArticleSection[];
-  /** "How Coral helps", or Amoeba. An essay has none. */
+  /** "How Coral helps". An essay has none, and neither has an article that names no product. */
   readonly help?: ArticleHelp;
   /**
    * Its inline code breaks only after a dot or a slash, and never inside a short hyphenated name, as the guides set

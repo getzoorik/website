@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Azure disk reservations cover only Premium SSD, P30 to P80, for one year. How the discount works, when it pays off, and what to fix before you buy.",
   h1: "Azure disk reservations: are they worth it?",
   deck: "What a reservation covers, how its discount works, and what to fix before you buy one.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sheldon",
   cover: "/learn-covers/zoorik-learn-azure-disk-reservations-1200x630.webp",
   coverAlt: "Azure disk reservations: disks charged in full become one pool sized to data",
@@ -325,48 +324,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-rightsizes-data-disks-to-the",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "A reservation discounts a fixed disk size. ",
-            { a: "Amoeba", href: "/amoeba" },
-            " keeps block storage sized to your data as the data changes.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It works on the data disks of running VMs: Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs. It never touches the OS disk or root volume.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba moves a VM’s data disks onto one pool sized to your data. It grows the pool before it fills, and shrinks it one disk at a time when your data goes down and stays down. On Azure the pool uses Premium SSD v2 where the VM’s region and zone offer it, and Premium SSD otherwise.",
-        },
-        {
-          kind: "p",
-          text: [
-            "After the move, it snapshots and deletes the old disks, so don’t reserve disks you plan to move. ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",
@@ -424,11 +382,6 @@ export const article: Article = {
       title: "Azure snapshot pricing: incremental vs full",
       where: "Learn",
       href: "/learn/azure-disk-snapshot-cost",
-    },
-    {
-      title: "Azure managed disk cost optimization",
-      where: "Amoeba",
-      href: "/azure-managed-disk-cost-optimization",
     },
   ],
 };

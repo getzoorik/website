@@ -43,15 +43,7 @@ describe("/status", () => {
       "Rebalancing",
       "Live migration",
     ]);
-    expect(rows("amoeba").map(([name]) => name)).toEqual([
-      "Console",
-      "Monitoring",
-      "Savings insights",
-      "Rightsizing",
-    ]);
-    expect(new Set([...rows("coral"), ...rows("amoeba")].map(([, state]) => state))).toEqual(
-      new Set(["Operational"]),
-    );
+    expect(new Set(rows("coral").map(([, state]) => state))).toEqual(new Set(["Operational"]));
   });
 
   it("gives a way to report a problem", () => {

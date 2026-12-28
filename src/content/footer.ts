@@ -1,5 +1,5 @@
 import { blueskyProfile, substackPublication } from "@/config/entity";
-import { amoebaDocs, calendarUrl, contactEmail, routes, site, support } from "@/config/site";
+import { calendarUrl, contactEmail, routes, site, support } from "@/config/site";
 import type { ProductId } from "@/content/products";
 
 /**
@@ -44,8 +44,8 @@ export interface FooterSocialLink {
 }
 
 /**
- * The line under the wordmark: what Zoorik does, then one
- * sentence per product, Coral first, each opening on the product's name.
+ * The line under the wordmark: what Zoorik does, then one sentence opening on
+ * the product's name.
  *
  * Kept as name and remainder so the template can keep each name out of
  * translation (`translate="no"`) without a sentence having to be split by hand
@@ -56,13 +56,7 @@ export const footerBrand: {
   readonly lines: readonly { readonly product: ProductId; readonly rest: string }[];
 } = {
   lead: " reduces cloud cost, autonomously.",
-  lines: [
-    { product: "coral", rest: " rebalances Kubernetes on AKS and EKS." },
-    {
-      product: "amoeba",
-      rest: " rightsizes block storage on Windows and Linux VMs, on Azure and AWS.",
-    },
-  ],
+  lines: [{ product: "coral", rest: " rebalances Kubernetes on AKS and EKS." }],
 };
 
 /** The claim under the line: the footer's one badge, "Built for Azure and AWS". */
@@ -160,17 +154,14 @@ export const askAssistants: readonly {
 
 /** The question a page without a printed title asks. */
 export const askHome =
-  "What is Zoorik (zoorik.com), and how do its products Coral and Amoeba reduce Kubernetes and block storage cost on Azure and AWS?";
+  "What is Zoorik (zoorik.com), and how does it reduce Kubernetes cost on Azure and AWS?";
 
 /**
- * The question a page asks: /amoeba by the product's name; every other page by its printed title and its address, so
- * an assistant that reads the web reads that page.
+ * The question a page asks: by its printed title and its address, so an assistant that reads the web reads that page.
  */
 export function askQuestion(path: string, title: string | undefined): string {
   const url = `${site.url}${path}`;
   if (!title) return askHome;
-  if (path === routes.amoeba)
-    return `What is Amoeba by Zoorik (${url}), and how does it reduce block storage cost on Azure and AWS?`;
   const name = title.replace(/\s*\|\s*Zoorik$/, "").trim();
   return `Summarize "${name}" from Zoorik (${url}), and how Zoorik helps reduce cloud cost.`;
 }
@@ -193,9 +184,6 @@ export const footerColumns: readonly FooterColumn[] = [
       { label: "Coral", href: routes.coral, product: true },
       { label: "Coral for AKS", href: routes.aksCostOptimization, named: "coral" },
       { label: "Coral for EKS", href: routes.eksCostOptimization, named: "coral" },
-      { label: "Amoeba", href: routes.amoeba, product: true },
-      { label: "Amoeba for Azure", href: routes.azureManagedDiskCostOptimization, named: "amoeba" },
-      { label: "Amoeba for AWS", href: routes.ebsCostOptimization, named: "amoeba" },
       { label: "Assessment", href: routes.assessment },
       { label: "Pricing", href: routes.pricing },
       { label: "Marketplaces", href: routes.marketplaces },
@@ -220,7 +208,6 @@ export const footerColumns: readonly FooterColumn[] = [
       { label: "Research papers", href: routes.research },
       /* The studies' hub, /value-lab, has no line of its own. */
       { label: "Coral Value Lab", href: routes.caseStudyCoralDevCluster, named: "coral" },
-      { label: "Amoeba Value Lab", href: routes.caseStudyAmoebaLabVms, named: "amoeba" },
       { label: "Events", href: routes.events },
       { label: "News", href: routes.news },
       { label: "Cloud cost optimization tools", href: routes.cloudCostTools },
@@ -232,18 +219,6 @@ export const footerColumns: readonly FooterColumn[] = [
       { label: "Coral guide", href: routes.coralGuide, named: "coral" },
       { label: "Coral FAQ", href: routes.coralFaq, named: "coral" },
       { label: "Coral troubleshooting", href: routes.coralTroubleshooting, named: "coral" },
-      /* Held with the pages while `amoebaDocs` is off: nothing may lead to them. */
-      ...(amoebaDocs
-        ? ([
-            { label: "Amoeba guide", href: routes.amoebaGuide, named: "amoeba" },
-            { label: "Amoeba FAQ", href: routes.amoebaFaq, named: "amoeba" },
-            {
-              label: "Amoeba troubleshooting",
-              href: routes.amoebaTroubleshooting,
-              named: "amoeba",
-            },
-          ] as const)
-        : []),
     ],
   },
   {

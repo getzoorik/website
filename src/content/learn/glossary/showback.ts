@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is showback in FinOps?",
   card: "Showback is a report that splits your cloud cost by team, application or cost center.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -91,10 +90,6 @@ export const term: GlossaryTerm = {
             [
               { a: "Coral", href: "/coral" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, so the same pods fit on fewer nodes.",
-            ],
-            [
-              { a: "Amoeba", href: "/amoeba" },
-              " moves a virtual machine’s data disks onto one btrfs pool sized to your data, then rightsizes it.",
             ],
             [
               "Our library lists ",

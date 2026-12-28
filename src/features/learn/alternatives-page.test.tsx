@@ -25,14 +25,13 @@ vi.mock("next/navigation", async (original) => ({
 }));
 
 import * as coralRoute from "@/app/(classic)/cloud-cost-optimization-library/coral-alternatives/page";
-import * as amoebaRoute from "@/app/(classic)/cloud-cost-optimization-library/amoeba-alternatives/page";
 
 import { marketTool } from "./market-rows";
 
 /**
- * The two alternatives pages: the hero with the checked day, four questions, then the options, our
+ * The alternatives page: the hero with the checked day, four questions, then the options, our
  * product first, every tool from the market data in the page's order, linked to its own page, and the one live versus
- * page per product against a listed tool linked from its tool; then the page's own sections and questions, in the
+ * page against a listed tool linked from its tool; then the page's own sections and questions, in the
  * Learn frame (2 Nov 2026). Names are read from the data, never typed here.
  */
 
@@ -42,16 +41,14 @@ const modules: Readonly<
   Record<string, { readonly metadata: Metadata; readonly default: () => React.JSX.Element }>
 > = {
   [routes.compareCoralAlternatives]: coralRoute,
-  [routes.compareAmoebaAlternatives]: amoebaRoute,
 };
 
 describe("the alternatives pages", () => {
-  it("are one per product, Coral first", () => {
+  it("are one, Coral's", () => {
     expect(alternativesPages.map((entry) => [entry.route, entry.product])).toEqual([
       ["/cloud-cost-optimization-library/coral-alternatives", "coral"],
-      ["/cloud-cost-optimization-library/amoeba-alternatives", "amoeba"],
     ]);
-    expect(alternativesFacts.map((facts) => facts.product)).toEqual(["coral", "amoeba"]);
+    expect(alternativesFacts.map((facts) => facts.product)).toEqual(["coral"]);
   });
 });
 
@@ -77,11 +74,7 @@ describe.each(alternativesPages.map((entry) => [entry.route, entry] as const))(
         images: [pageCards[route]],
       });
       expect(routeModule.metadata.openGraph).toMatchObject({
-        images: [
-          {
-            url: `/og/pages/${entry.product === "coral" ? "kubernetes-cost-tools" : "block-storage-tools"}.png`,
-          },
-        ],
+        images: [{ url: "/og/pages/kubernetes-cost-tools.png" }],
       });
     });
 

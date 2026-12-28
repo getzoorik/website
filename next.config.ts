@@ -53,6 +53,37 @@ const REDIRECT_HOSTS = [
  */
 const MOVED_DOCUMENTS = ["coral-product-guide.pdf", "coral-faq.pdf"] as const;
 
+/**
+ * The pages the site no longer serves, and the older addresses that led to them: each goes to the home page in one
+ * hop. The comparison pages' older addresses are listed by name, ahead of the `:slug` rules below that move the
+ * others.
+ */
+const GONE = [
+  "/amoeba",
+  "/amoeba/guide",
+  "/amoeba/faq",
+  "/amoeba-guide",
+  "/amoeba-faq",
+  "/amoeba-troubleshooting",
+  "/docs/amoeba-not-showing-my-vm",
+  "/docs/amoeba-not-rightsizing-disks",
+  "/docs/amoeba-product-guide.pdf",
+  "/docs/amoeba-one-pager.pdf",
+  "/amoeba-value-lab",
+  "/value-lab/amoeba-lab-vms",
+  "/ebs-cost-optimization",
+  "/amoeba-for-aws",
+  "/azure-managed-disk-cost-optimization",
+  "/amoeba-for-azure",
+  ...["amoeba-alternatives", "amoeba-vs-zesty-disk"].flatMap((slug) => [
+    `/cloud-cost-optimization-library/${slug}`,
+    `/cloud-cost-optimization-tools/${slug}`,
+    `/compare/${slug}`,
+    `/learn/compare/${slug}`,
+    `/learn/${slug}`,
+  ]),
+] as const;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -120,6 +151,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ]);
+    const gone = GONE.map((source) => ({ source, destination: "/", statusCode: 301 }));
     const moved = [
       { source: "/resources", destination: "/docs", permanent: true },
       /* The case studies' hub is Value Lab, and each study is at the site's root: the old
@@ -132,9 +164,7 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/value-lab/coral-dev-cluster", destination: "/coral-value-lab", statusCode: 301 },
-      { source: "/value-lab/amoeba-lab-vms", destination: "/amoeba-value-lab", statusCode: 301 },
-      /* The four troubleshooting pages under /docs are two now, one per product at the site's root: each old page
-         goes to its product's. */
+      /* The troubleshooting pages under /docs are one now, at the site's root. */
       {
         source: "/docs/coral-not-connecting-to-cluster",
         destination: "/coral-troubleshooting",
@@ -145,21 +175,9 @@ const nextConfig: NextConfig = {
         destination: "/coral-troubleshooting",
         statusCode: 301,
       },
-      {
-        source: "/docs/amoeba-not-showing-my-vm",
-        destination: "/amoeba-troubleshooting",
-        statusCode: 301,
-      },
-      {
-        source: "/docs/amoeba-not-rightsizing-disks",
-        destination: "/amoeba-troubleshooting",
-        statusCode: 301,
-      },
-      /* Each product's guide and FAQ, at the site's root since 29 Oct 2026. */
+      /* The guide and the FAQ, at the site's root since 29 Oct 2026. */
       { source: "/coral/guide", destination: "/coral-guide", statusCode: 301 },
       { source: "/coral/faq", destination: "/coral-faq", statusCode: 301 },
-      { source: "/amoeba/guide", destination: "/amoeba-guide", statusCode: 301 },
-      { source: "/amoeba/faq", destination: "/amoeba-faq", statusCode: 301 },
       /* The research papers' first address. */
       {
         source: "/research-cloud-cost-optimization",
@@ -196,11 +214,6 @@ const nextConfig: NextConfig = {
         destination: "/cloud-cost-optimization-library/coral-alternatives",
         statusCode: 301,
       },
-      {
-        source: "/learn/amoeba-alternatives",
-        destination: "/cloud-cost-optimization-library/amoeba-alternatives",
-        statusCode: 301,
-      },
       /* The comparison of Coral and the native autoscalers is replaced by Kubernetes autoscaling, at its own address
          since 1 Nov 2026: straight there, never through the article's old address. */
       {
@@ -221,7 +234,7 @@ const nextConfig: NextConfig = {
         destination: "/learn/azure-disk-reservations",
         statusCode: 301,
       },
-      /* Eight pages at the address of their search, each old address one hop from the new,
+      /* Six pages at the address of their search, each old address one hop from the new,
          kept at least a year. The two pillar articles leave /learn for the site's root: these rules run before the
          /learn/[slug] route, which no longer serves them. */
       {
@@ -246,19 +259,12 @@ const nextConfig: NextConfig = {
       },
       { source: "/coral-for-aks", destination: "/aks-cost-optimization", statusCode: 301 },
       { source: "/coral-for-eks", destination: "/eks-cost-optimization", statusCode: 301 },
-      { source: "/amoeba-for-aws", destination: "/ebs-cost-optimization", statusCode: 301 },
-      {
-        source: "/amoeba-for-azure",
-        destination: "/azure-managed-disk-cost-optimization",
-        statusCode: 301,
-      },
       ...MOVED_DOCUMENTS.map((file) => ({
         source: `/resources/${file}`,
         destination: `/docs/${file}`,
         permanent: true,
       })),
-      /* There is one one-pager, Zoorik's: the Coral one's two addresses lead to it, never through a second redirect,
-         and the Amoeba one's to its product page. */
+      /* There is one one-pager, Zoorik's: the Coral one's two addresses lead to it, never through a second redirect. */
       {
         source: "/resources/coral-one-pager.pdf",
         destination: "/docs/zoorik-one-pager.pdf",
@@ -269,9 +275,8 @@ const nextConfig: NextConfig = {
         destination: "/docs/zoorik-one-pager.pdf",
         permanent: true,
       },
-      { source: "/docs/amoeba-one-pager.pdf", destination: "/amoeba", permanent: true },
     ];
-    return [...hosts, ...moved];
+    return [...hosts, ...gone, ...moved];
   },
 };
 

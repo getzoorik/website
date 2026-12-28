@@ -22,7 +22,7 @@
 /* /security: the summary's title is a paragraph, the list a summary dl */
 #summary{scroll-margin-top:var(--doc-top)}
 
-/* guide-rows: the Amoeba guide in the FAQ's layout: a section's lede over its rows; a row opens onto the guide's own
+/* the guide frame (`frame="guide"`), the FAQ's layout: a section's lede over its rows; a row opens onto its own
    text, tables and steps */
 .gd-lede{margin:0 0 20px;font-size:1rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
 .gd-row .fq-body > :first-child{margin-top:0}

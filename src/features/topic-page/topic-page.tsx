@@ -20,9 +20,9 @@ import { sectionSlug } from "@/features/open-source/os-guide-page";
  * ─── THE ORDER ─────────────────────────────────────────────────────────────
  * Hero (the cloud pages' ground: the glow, the turning mark and the racks photo; the cloud as the eyebrow, the h1,
  * the short answer as the line and Estimate your saving, with no chips) → the Learn frame (each section's name beside
- * its text from 981px; on a phone the row of names, which names the band and the questions too) → Where Coral and
- * Amoeba fit (the page's one band: the two product cards, then the lines under them) → the questions in the frame
- * again → Read more → the closing row, naming both products.
+ * its text from 981px; on a phone the row of names, which names the band and the questions too) → Where Zoorik fits
+ * (the page's one band: the product card, then the lines under it) → the questions in the frame again → Read more →
+ * the closing row.
  *
  * ─── REUSED, NOT COPIED ────────────────────────────────────────────────────
  * The bar, the turning mark, the photo, the frame and its chips, the docs table, the question rows and their folds,
@@ -36,7 +36,7 @@ import { sectionSlug } from "@/features/open-source/os-guide-page";
  */
 
 /** The ids of the band and the questions, which the first frame's chips name too. */
-const BAND = "coral-and-amoeba";
+const BAND = "zoorik";
 const QUESTIONS = "questions";
 
 /** The hero: the ground, the eyebrow over the h1, the line, one button. */
@@ -60,7 +60,7 @@ function TopicHero({ content }: { readonly content: TopicContent }): React.JSX.E
   );
 }
 
-/** Where Coral and Amoeba fit (`#coral-and-amoeba`, the band): the lead, the two cards, then the lines under them. */
+/** Where Zoorik fits (`#zoorik`, the band): the lead, the product card, then the lines under it. */
 function TopicProducts({ content }: { readonly content: TopicContent }): React.JSX.Element {
   const { title, lead, cards, notes } = content.products;
   return (

@@ -360,7 +360,7 @@ describe.each(glossaryTerms.map((term) => term.slug))("/learn/glossary/%s", (slu
     const container = await main(slug);
     const foot = container.querySelector(".ar-frame > .fq-upd.ar-foot.doc-prose:last-child")!;
     expect(container.querySelector(".doc-help, aside.doc-call:not(.ar-call)")).toBeNull();
-    expect(text(container)).not.toMatch(/How (Coral|Amoeba) helps/);
+    expect(text(container)).not.toMatch(/How (Coral|Zoorik) helps/);
     const next = foot.querySelector(":scope > p.gl-next:first-child")!;
     /* The draft's words, linked once the article is published and plain text until then. */
     expect(text(next)).toBe(`Read next: ${words(term.next.title)}`);
@@ -398,10 +398,10 @@ describe.each(glossaryTerms.map((term) => term.slug))("/learn/glossary/%s", (slu
 
   it("ends on the closing row for its product", async () => {
     const row = (await main(slug)).querySelector("section#assess")!;
-    const product = term.product === "both" ? null : term.product;
+    const product = term.product ?? null;
     expect(row.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
     expect(text(row.querySelector("#contact p"))).toBe(
-      `Thirty minutes with the people who build ${product ? products[product].name : "Coral and Amoeba"}.`,
+      `Thirty minutes with the people who build ${product ? products[product].name : "Zoorik"}.`,
     );
   });
 
@@ -414,7 +414,7 @@ describe.each(glossaryTerms.map((term) => term.slug))("/learn/glossary/%s", (slu
           .filter((node) => node.nodeType === Node.TEXT_NODE)
           .map((node) => node.textContent)
           .join("");
-        return /\b(Coral|Amoeba|Zoorik)\b/.test(own);
+        return /\b(Coral|Zoorik)\b/.test(own);
       },
     );
     expect(loose.map(text)).toEqual([]);

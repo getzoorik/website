@@ -22,15 +22,13 @@ describe("the market data", () => {
     expect(marketChecked).toBe("19 October 2026");
   });
 
-  it("holds the four groups, ours first in its own", () => {
+  it("holds the three groups, ours first in its own", () => {
     expect(marketGroups.map((group) => [group.id, group.tools.length])).toEqual([
       ["k8s", 22],
-      ["storage", 12],
       ["finops", 20],
       ["native", 2],
     ]);
     expect(marketOurs("coral")).toMatchObject({ name: "Coral by Zoorik", href: "/coral" });
-    expect(marketOurs("amoeba")).toMatchObject({ name: "Amoeba by Zoorik", href: "/amoeba" });
   });
 
   it("gives every tool its own page and the pages it was checked against, and prints no other cloud", () => {
@@ -85,9 +83,8 @@ describe("the market data", () => {
     }
   });
 
-  it("says Coral rebalances, never that it right-sizes: that is Amoeba's verb", () => {
+  it("says Coral rebalances, never that it right-sizes", () => {
     expect(marketOurs("coral").line).not.toMatch(/right-?siz/i);
     expect(marketOurs("coral").line).toMatch(/^Rebalances workloads,/);
-    expect(marketOurs("amoeba").line).toMatch(/^Rightsizes block storage/);
   });
 });

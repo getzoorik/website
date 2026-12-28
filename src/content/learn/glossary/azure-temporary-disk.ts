@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is the Azure temp drive?",
   card: "The Azure temp drive, or temporary disk, is short-term storage that comes with most Azure virtual machines (VMs).",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -76,13 +75,6 @@ export const term: GlossaryTerm = {
               { a: "check used vs provisioned space", href: "/learn/azure-vm-disk-usage" },
               ".",
             ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. It works on managed data disks only, never the OS disk or the temp drive.",
           ],
         },
       ],

@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is Azure MACC?",
   card: "Azure MACC, the Microsoft Azure Consumption Commitment, is a contract to spend a set amount on Azure over a set period.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

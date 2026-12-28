@@ -4,7 +4,6 @@ import { join, relative } from "node:path";
 import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
 import { describe, expect, it } from "vitest";
 
-import { amoebaFaqSections } from "@/content/amoeba-faq";
 import { documents } from "@/content/documents";
 
 import nextConfig from "../../next.config";
@@ -73,11 +72,4 @@ describe("the internal Technical FAQ", () => {
       expect(rules.filter((rule) => banned.test(`${rule.source} ${rule.destination}`))).toEqual([]);
     },
   );
-
-  it("gives no FAQ answer a second, technical layer", () => {
-    const questions = amoebaFaqSections.flatMap((section) => section.questions);
-    for (const question of questions) {
-      expect(Object.keys(question).sort(), question.id).toEqual(["id", "question", "short"]);
-    }
-  });
 });

@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Resize an Azure data disk while the VM runs: which disks qualify, az disk update, the Linux rescan, growpart, xfs_growfs and the OS disk limits.",
   h1: "Expand an Azure disk without downtime",
   deck: "The Azure and Linux steps for a data disk, the cases that need downtime, and why the cost stays.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-azure-disk-expand-without-downtime-1200x630.webp",
   coverAlt: "The data disk grows while the VM keeps running, but the OS disk does not",
@@ -366,47 +365,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-expands-a-pool-as-it",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS, for Windows and Linux VMs. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It grows the pool before it fills, and sooner when data arrives fast, while the pool stays mounted. You run no rescan, growpart or filesystem step.",
-        },
-        {
-          kind: "p",
-          text: "When your data goes down and stays down, Amoeba shrinks the pool one disk at a time. So you pay for close to what you use.",
-        },
-        {
-          kind: "p",
-          text: [
-            "Amoeba rightsizes the pool without any downtime. The one move onto the pool gives the services that use the VM’s data mounts a short restart. ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

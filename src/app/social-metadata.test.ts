@@ -16,7 +16,6 @@ const { metadata: layout } = await import("./layout");
 const pages = {
   "/": (await import("./(design)/(home)/page")).metadata,
   "/login": (await import("./(design)/login/page")).metadata,
-  "/amoeba": (await import("./(classic)/amoeba/page")).metadata,
   "/coral": (await import("./(design)/(pages)/coral/page")).metadata,
 };
 
@@ -54,19 +53,13 @@ describe("social cards", () => {
     expect(home.description).toBe(pages["/"].description);
   });
 
-  it("cards each product page with its full title and its description", () => {
-    const amoeba = pages["/amoeba"].openGraph as Record<string, unknown>;
+  it("cards the product page with its full title and its description", () => {
     const coral = pages["/coral"].openGraph as Record<string, unknown>;
-    expect(amoeba.title).toBe("Amoeba: Block storage optimization | Zoorik");
-    expect(amoeba.description).toBe(
-      "Amoeba rightsizes Azure managed disks and Amazon EBS volumes on Windows and Linux VMs to your data, autonomously and without any downtime.",
-    );
     expect(coral.title).toBe("How Zoorik works: Kubernetes optimization | Zoorik");
     expect(coral.description).toBe(
       "Connect an AKS or EKS cluster once. From then on Zoorik reduces its cost and keeps it secure, autonomously without downtime.",
     );
     /* No page of its own: the X card is the layout's, filled from openGraph. */
-    expect(pages["/amoeba"]).not.toHaveProperty("twitter");
     expect(pages["/coral"]).not.toHaveProperty("twitter");
   });
 
@@ -85,11 +78,12 @@ describe("social cards", () => {
     }
   });
 
-  it("gives every page in the sitemap its own card but the home page, which shows the brand card", async () => {
+  it("gives every page in the sitemap its own card but the home page and /status, which show the brand card", async () => {
     const { default: sitemap } = await import("./sitemap");
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
-    expect(paths.filter((path) => path !== "/" && !pageCards[path])).toEqual([]);
+    expect(paths.filter((path) => !pageCards[path])).toEqual(["/", "/status"]);
     expect(cardFor("/")).toBe(socialImage);
+    expect(cardFor("/status")).toBe(socialImage);
     /* An article drawn no card of its own yet shows the /learn card. */
     expect(cardFor("/learn/no-card-yet")).toBe(pageCards["/learn"]);
     for (const [path, card] of Object.entries(pageCards)) {
@@ -107,7 +101,6 @@ describe("social cards", () => {
     const cardOf: Record<keyof typeof pages, unknown> = {
       "/": socialImage,
       "/login": socialImage,
-      "/amoeba": pageCards["/amoeba"],
       "/coral": pageCards["/coral"],
     };
     expect((layout.openGraph as Record<string, unknown>).images).toEqual([socialImage]);

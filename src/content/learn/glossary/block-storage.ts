@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is block storage?",
   card: "Block storage, also called block-level or block data storage, is storage a server uses as a disk.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -120,11 +119,6 @@ export const term: GlossaryTerm = {
               { a: "rightsizing", href: "/learn/glossary/rightsizing" },
               ", reduces that cost.",
             ],
-            [
-              { a: "Amoeba", href: "/amoeba" },
-              " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it without any downtime. It never touches the OS disk or root volume.",
-            ],
-            "It works on Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs.",
           ],
         },
       ],

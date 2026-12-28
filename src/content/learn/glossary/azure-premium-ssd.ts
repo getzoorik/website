@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is Azure Premium SSD?",
   card: "Azure Premium SSD is a solid-state drive (SSD) type of Azure managed disk for production apps that need high performance and low latency.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -109,13 +108,6 @@ export const term: GlossaryTerm = {
             "Our ",
             { a: "Azure disk pricing calculator", href: "/ebs-and-azure-disk-pricing" },
             " gives a Premium SSD’s monthly list price.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it. On Azure, the pool is Premium SSD v2 where offered, and Premium SSD otherwise.",
           ],
         },
       ],

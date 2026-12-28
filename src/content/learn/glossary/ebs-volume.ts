@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is AWS EBS (Elastic Block Store)?",
   card: "Amazon Elastic Block Store (EBS) is the AWS block storage service for EC2 instances.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -131,15 +130,6 @@ export const term: GlossaryTerm = {
               { a: "check EBS volume usage", href: "/learn/check-ebs-volume-usage" },
               " inside the instance.",
             ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. It works on EBS data volumes on Windows and Linux VMs, never the root volume. See ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            ".",
           ],
         },
       ],

@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is effective savings rate (ESR)?",
   card: "Effective savings rate (ESR) is the percentage of your list cost that discounts saved.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

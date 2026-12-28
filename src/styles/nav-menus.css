@@ -2,8 +2,8 @@
  *
  * Ported VERBATIM from the mocks' header block (`nav-kit`), byte-identical in every mock that
  * carries the site's header, plus the Learn row and the current row's darker line. Values are
- * copied, never reinterpreted. Every rule here is in the 23 Oct 2026 mocks of /, /coral and
- * /amoeba, the two blocks at the foot included, which the site wrote first and the mocks took back.
+ * copied, never reinterpreted. Every rule here is in the 23 Oct 2026 mocks of / and /coral, the
+ * two blocks at the foot included, which the site wrote first and the mocks took back.
  *
  * That is the version with the two header fixes:
  *  - `.nv-btn` has no colour transition, so the menu labels flip ink with the bar in one
@@ -11,7 +11,7 @@
  *  - `.nv-menu` sets `--z-focus:var(--accent)`, so a focused row in the white menu takes the
  *    accent ring even while the bar is over the dark hero (#8095F9 on white is 2.8:1).
  *
- * The bar is Coral · Amoeba · Assessment · Docs ▾ · Login · Book a demo since 23 Oct 2026
+ * The bar is Coral · Assessment · Docs ▾ · Login · Book a demo
  * (owner: "Docs is the only menu"); Assessment is a plain link drawn as Login is (`.nav-opt`).
  * The port's own comments are the mock's, so its heading still names the four menus of 5 Oct,
  * "eight items plus three chevrons" the bar before that, and the rules the mock keeps for a
@@ -114,8 +114,7 @@
    otherwise strip from the last chip; it ties `.nav-drop .nd-row a[aria-current="page"]`
    (0,3,1) and comes later. So the LAST chip in a row, when it is the page you are on, keeps the
    wash but loses its accent border and ink. With the Docs group the drawer's one row, that is
-   /open-source's "Open source" (it was /docs's "All" and the Amoeba guide's and FAQ's
-   "Amoeba" when the guide and FAQ had rows of their own). The rule is one look for every current chip: an --accent
+   /open-source's "Open source". The rule is one look for every current chip: an --accent
    border, an --accent-wash ground and --accent text. One more class settles the tie that way,
    wherever the chip sits. It is a mock defect. */
 .nav-drop .nd-row a[aria-current="page"]:last-child{border-color:var(--accent);color:var(--accent)}

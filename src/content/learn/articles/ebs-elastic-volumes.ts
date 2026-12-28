@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "EBS Elastic Volumes change a volume’s size, type, IOPS and throughput while it’s in use. The modify-volume steps, timing, the four-a-day limit and cost.",
   h1: "EBS Elastic Volumes",
   deck: "Steps with the AWS CLI, how long a change takes, and what it costs.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-ebs-elastic-volumes-1200x630.webp",
   coverAlt: "EBS Elastic Volumes: change a volume’s size, type and IOPS, but size can only grow",
@@ -379,70 +378,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-works-with-volumes-that-only",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " optimizes block storage on Azure and AWS. A single EBS volume only grows, so Amoeba puts the data on a pool of volumes it can grow and shrink. It rightsizes that pool without any downtime as your data changes.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves an instance’s EBS data volumes onto one btrfs pool of gp3\u00a0volumes, sized to your data with room to grow. Each data mount keeps its path. The root volume is never touched.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "Growing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. It enlarges the pool’s volumes or adds new ones while the pool stays mounted.",
-            ],
-            [
-              { b: "Shrinking." },
-              " When your data goes down and stays down, it shrinks the pool one volume at a time. So you pay for close to what you use.",
-            ],
-            [
-              { b: "The old volumes." },
-              " Once the switch is checked, Amoeba snapshots and deletes each old volume. It keeps each snapshot for 7\u00a0days, then deletes it too.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: "You pay for both sets of volumes only while the move runs, and then for the snapshots while they’re kept.",
-        },
-        { kind: "h3", id: "what-an-instance-needs", title: "What an instance needs" },
-        {
-          kind: "p",
-          text: "Amoeba works on Windows and Linux instances. On AWS, the instance must be managed by AWS Systems Manager, and be a Nitro type that exposes EBS as NVMe. It also needs a few free attachment slots for the pool.",
-        },
-        {
-          kind: "p",
-          text: [
-            "On Linux, the instance needs a recent kernel with btrfs. Every service that keeps a data mount open must run under systemd. ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " shows Amoeba on AWS end to end.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "AWS",

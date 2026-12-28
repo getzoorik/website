@@ -53,7 +53,7 @@ export function GlossaryPage({ term }: { readonly term: GlossaryTerm }): React.J
         ),
         className: "gl-hero",
       }}
-      product={term.product === "both" ? undefined : term.product}
+      product={term.product}
     >
       <DocRows
         frame="article"

@@ -140,10 +140,10 @@ const allowed = (path: string) =>
 
 describe("competitors' names", () => {
   it("are read from the market data", () => {
-    expect(competitors.length).toBeGreaterThan(40);
-    expect(names.length).toBeGreaterThan(40);
-    /* The two the live versus pages against a competitor print among them. */
-    expect(competingFacts).toHaveLength(2);
+    expect(competitors.length).toBeGreaterThan(30);
+    expect(names.length).toBeGreaterThan(30);
+    /* The one the live versus page against a competitor prints among them. */
+    expect(competingFacts).toHaveLength(1);
     expect(names).toEqual(expect.arrayContaining(competingFacts.map((facts) => facts.name)));
   });
 
@@ -220,7 +220,7 @@ describe("competitors' names", () => {
     expect(pages.length).toBeGreaterThan(30);
     expect(pages).toContain(hubPage);
     const others = pages.filter((path) => !path.includes(`${library}/`));
-    expect(pages.length - others.length).toBe(4);
+    expect(pages.length - others.length).toBe(3);
     expect(others).toContain("src/app/(design)/(pages)/learn/page.tsx");
     const load = async (path: string) =>
       ((await import(/* @vite-ignore */ join(process.cwd(), path))) as { default: ComponentType })
@@ -273,9 +273,9 @@ describe("competitors' names", () => {
         if (pattern.test(shown)) offenders.push(`${pathname.current}  ${name}`);
     }
     expect(offenders).toEqual([]);
-    /* And the alternatives pages name them: the check would see a name on a page. */
+    /* And the alternatives page names them: the check would see a name on a page. */
     let shown = "";
-    for (const page of ["coral-alternatives", "amoeba-alternatives"]) {
+    for (const page of ["coral-alternatives"]) {
       pathname.current = `${library}/${page}`;
       shown += printed(createElement(await load(`src/app/(classic)${library}/${page}/page.tsx`)));
     }

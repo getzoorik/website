@@ -10,7 +10,7 @@ import { OsGuidePage } from "@/features/open-source/os-guide-page";
 import "@/styles/article.css";
 import "@/styles/open-source.css";
 
-/** `/docs/contributing`: a guide in the article frame, closing on both products, as its repositories serve both. */
+/** `/docs/contributing`: a guide in the article frame, closing on Zoorik rather than one product (`about={null}`). */
 export const metadata: Metadata = documentMetadata(
   routes.docsContributing,
   openSourceGuides.contributing.meta,

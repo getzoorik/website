@@ -145,25 +145,18 @@ const MOVED = new Map([
   ["/case-studies", "/value-lab"],
   ["/case-studies/coral-dev-cluster", "/coral-value-lab"],
   ["/value-lab/coral-dev-cluster", "/coral-value-lab"],
-  ["/value-lab/amoeba-lab-vms", "/amoeba-value-lab"],
   ["/docs/coral-not-connecting-to-cluster", "/coral-troubleshooting"],
   ["/docs/coral-not-removing-nodes", "/coral-troubleshooting"],
-  ["/docs/amoeba-not-showing-my-vm", "/amoeba-troubleshooting"],
-  ["/docs/amoeba-not-rightsizing-disks", "/amoeba-troubleshooting"],
   ["/research-cloud-cost-optimization", "/cloud-cost-optimization-research-papers"],
   ["/coral/guide", "/coral-guide"],
   ["/coral/faq", "/coral-faq"],
-  ["/amoeba/guide", "/amoeba-guide"],
-  ["/amoeba/faq", "/amoeba-faq"],
-  /* Eight pages at the address of their search. */
+  /* Six pages at the address of their search. */
   ["/learn/how-to-reduce-cloud-costs", "/cloud-cost-optimization"],
   ["/learn/reduce-kubernetes-cost", "/kubernetes-cost-optimization"],
   ["/disk-cost-calculator", "/ebs-and-azure-disk-pricing"],
   ["/node-cost-calculator", "/eks-and-aks-pricing-calculator"],
   ["/coral-for-aks", "/aks-cost-optimization"],
   ["/coral-for-eks", "/eks-cost-optimization"],
-  ["/amoeba-for-aws", "/ebs-cost-optimization"],
-  ["/amoeba-for-azure", "/azure-managed-disk-cost-optimization"],
 ]);
 
 /** A link's address as the site serves it (`MOVED`). */
@@ -490,18 +483,20 @@ function front(text) {
   return { meta, body: text.slice(end + 5) };
 }
 
+/** A draft's product: Coral, or none for a draft that names "Both" (written when the site had two products). */
+function productOf(slug, name) {
+  if (name === "Coral") return { product: "coral" };
+  if (name === "Both") return {};
+  throw new Error(`${slug}: product "${name}"`);
+}
+
 /** Where a Related tile's page lives, as its tile says under its title. */
 function where(href) {
   const path = href.split("#")[0].split("?")[0];
   if (path.startsWith("/learn/") || ROUTED.has(path)) return "Learn";
-  if (path === "/coral-value-lab" || path === "/amoeba-value-lab") return "Case study";
-  if (
-    path.startsWith("/docs/") ||
-    path === "/coral-troubleshooting" ||
-    path === "/amoeba-troubleshooting"
-  )
-    return "Docs";
-  const m = /^\/(coral|amoeba)(-(guide|faq))?$/.exec(path);
+  if (path === "/coral-value-lab") return "Case study";
+  if (path.startsWith("/docs/") || path === "/coral-troubleshooting") return "Docs";
+  const m = /^\/(coral)(-(guide|faq))?$/.exec(path);
   if (m) {
     const name = m[1][0].toUpperCase() + m[1].slice(1);
     if (m[3] === "guide") return `${name} product guide`;
@@ -611,8 +606,8 @@ function convert(slug) {
     return { id, title: words(heading.replace(/\s*\{#[^}]*\}\s*$/, "")), blocks };
   });
 
-  const helpProduct = /How (Coral|Amoeba) helps/.exec(foot[0])?.[1];
-  if (!helpProduct) throw new Error(`${slug}: the help box names no product`);
+  const helpProduct = /How (Coral|Zoorik) helps/.exec(foot[0])?.[1];
+  if (!helpProduct) throw new Error(`${slug}: the help box names neither Coral nor Zoorik`);
   let i = 1;
   while (blank(foot[i])) i += 1;
   const helpText = foot[i].trim();
@@ -643,8 +638,7 @@ function convert(slug) {
   if (!calendar.authors[day.author]) throw new Error(`${slug}: no author "${day.author}"`);
   const topic = TOPICS.get(slug);
   if (!topic) throw new Error(`${slug}: not in the pillar's list of every article`);
-  const product = { Coral: "coral", Amoeba: "amoeba", Both: "both" }[meta.product];
-  if (!product) throw new Error(`${slug}: product "${meta.product}"`);
+  const product = productOf(slug, meta.product);
   const cover = `/learn-covers/zoorik-learn-${slug}-1200x630.webp`;
   const h1 = typo(meta.h1);
   const live = daysOf(ARTICLES, slug);
@@ -657,7 +651,7 @@ function convert(slug) {
     meta: curly(meta.meta),
     h1,
     deck: typo(meta.deck),
-    product,
+    ...product,
     topic,
     published: live.published ?? goLive ?? day.date,
     updated: goLive ?? live.updated ?? day.date,
@@ -667,7 +661,11 @@ function convert(slug) {
       : {}),
     short: inline(short),
     sections: drawn,
-    help: { product: helpProduct.toLowerCase(), text: inline(helpText), links },
+    help: {
+      ...(helpProduct === "Coral" ? { product: "coral" } : {}),
+      text: inline(helpText),
+      links,
+    },
     sources,
     related,
   };
@@ -772,8 +770,7 @@ function convertTerm(slug) {
   if (!meta.title.endsWith(" | Zoorik")) throw new Error(`${slug}: its title ends " | Zoorik"`);
   const title = meta.title.slice(0, -" | Zoorik".length);
   if (title !== meta.h1) throw new Error(`${slug}: its title is its h1 and " | Zoorik"`);
-  const product = { Coral: "coral", Amoeba: "amoeba", Both: "both" }[meta.product];
-  if (!product) throw new Error(`${slug}: product "${meta.product}"`);
+  const product = productOf(slug, meta.product);
   if (Array.isArray(meta.owner_flags) && meta.owner_flags.length > 0)
     throw new Error(`${slug}: owner flags are open: ${meta.owner_flags.join("; ")}`);
 
@@ -861,7 +858,7 @@ function convertTerm(slug) {
     h1: typo(meta.h1),
     card,
     group: meta.group,
-    product,
+    ...product,
     published: daysOf(TERMS, slug).published ?? goLive,
     updated: goLive,
     definition,

@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "io2 vs gp3 on AWS: what io2 Block Express adds (256,000 IOPS, sub-millisecond latency, Multi-Attach, 99.999% durability), what it costs, and when it pays.",
   h1: "io2 vs gp3: when io2 is worth it",
   deck: "What io2 Block Express adds over gp3, what each costs, and how to try io2 and switch back.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "swapna",
   cover: "/learn-covers/zoorik-learn-io2-vs-gp3-1200x630.webp",
   coverAlt:
@@ -382,71 +381,7 @@ export const article: Article = {
         { kind: "svg", figure: figure3 },
       ],
     },
-    {
-      id: "where-amoeba-fits",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: "On gp3 at its included performance, a data volume costs only the GB you provisioned. modify-volume can’t make a volume smaller, so space you once needed stays charged after the data shrinks.",
-        },
-        {
-          kind: "p",
-          text: [
-            "The ",
-            { a: "EBS pricing calculator", href: "/ebs-and-azure-disk-pricing" },
-            " shows what that empty space costs. ",
-            { a: "How to shrink an EBS volume", href: "/learn/shrink-ebs-volume" },
-            " gives the copy route to a smaller one.",
-          ],
-        },
-        {
-          kind: "h3",
-          id: "what-amoeba-does-on-aws",
-          title: "What Amoeba does",
-        },
-        {
-          kind: "p",
-          text: [
-            "On AWS, ",
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a running instance’s EBS data volumes onto one btrfs pool of gp3\u00a0volumes. It never touches the root volume, and it leaves Multi-Attach volumes out. ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " covers Amoeba on AWS in full.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "Rightsizing." },
-              " The pool is sized to your data, with room to grow. Amoeba grows it before it fills, and shrinks it one volume at a time when your data goes down and stays down.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-            ],
-            [
-              { b: "The old volumes." },
-              " Once the switch is checked, Amoeba snapshots each old volume, deletes the volume, and keeps the snapshot for 7 days before deleting it too. You pay for both sets of volumes only while the move runs, then for the snapshots while they’re kept.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: "The pool is gp3, so data moved off io2 gives up what io2 adds. Leave out any instance whose io2\u00a0volumes pass checks 2 to 4 above.",
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "AWS",

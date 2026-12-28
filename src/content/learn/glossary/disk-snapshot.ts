@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is a snapshot in AWS and Azure?",
   card: "A disk snapshot in AWS is an Amazon EBS snapshot: a point-in-time copy of one volume.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -76,13 +75,6 @@ export const term: GlossaryTerm = {
           text: [
             { a: "Azure snapshot pricing", href: "/learn/azure-disk-snapshot-cost" },
             " compares incremental and full snapshots.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. Once the switch to the pool is checked, it snapshots each old disk, then deletes the disk. It keeps each snapshot for 7\u00a0days, and you pay for it until then.",
           ],
         },
       ],

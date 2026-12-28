@@ -33,7 +33,6 @@
    later one wins, so a sheet that moves in this list changes pages with nothing in the diff to say so. */
 @import "../../styles/products.css";
 @import "../../styles/assess.css";
-@import "../../styles/product-page.css";
 
 /* The main sheet, split by concern. */
 @import "../../styles/tokens.css";
@@ -41,14 +40,12 @@
 @import "../../styles/nav.css";
 @import "../../styles/hero.css";
 @import "../../styles/elastic.css";
-@import "../../styles/how-it-works.css";
 @import "../../styles/footer.css";
 @import "../../styles/motion.css";
 
-/* The site system, then the header's menus and the product page's tour. */
+/* The site system, then the header's menus. */
 @import "../../styles/site-system.css";
 @import "../../styles/nav-menus.css";
-@import "../../styles/product-tour.css";
 
 /* The pages' own blocks: the documents, the numbered rows, then the reading pass. */
 @import "../../styles/documents.css";

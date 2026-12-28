@@ -28,7 +28,7 @@ import {
  * The two Topic pages, `/azure-cost-optimization` and `/aws-cost-optimization`: one template, two contents
  * (`topic-pages.ts`, rewritten 2 Nov 2026), drawn as their mocks draw them. What is checked is what the content and
  * the mocks ask of each page as a whole: the title and description, the card, the hero, the Learn frame and its chips, every
- * section's blocks, the band of Coral and Amoeba cards, the questions, Read more and the closing row; that every link
+ * section's blocks, the band with the product's card, the questions, Read more and the closing row; that every link
  * lands, a Learn page not published yet set as its words; the cross-links to the library's versus pages; and that the
  * page keeps the site's words and names no competitor.
  */
@@ -67,8 +67,8 @@ interface Case {
   readonly sections: readonly string[];
   /** Each question's id, as the mock writes it. */
   readonly questions: readonly string[];
-  /** The cards' links, Coral's then Amoeba's. */
-  readonly cardLinks: readonly [string, string];
+  /** The card's link. */
+  readonly cardLinks: readonly [string];
   /** The versus page the page links on the cloud's own tool's name. */
   readonly versus: string;
 }
@@ -99,7 +99,7 @@ const cases: readonly (readonly [string, Case])[] = [
         "what-is-azure-cost-management",
         "does-zoorik-replace-microsoft-cost-management-or",
       ],
-      cardLinks: [routes.aksCostOptimization, routes.azureManagedDiskCostOptimization],
+      cardLinks: [routes.aksCostOptimization],
       versus: `${comparePath}/coral-vs-azure-advisor`,
     },
   ],
@@ -123,7 +123,7 @@ const cases: readonly (readonly [string, Case])[] = [
         "savings-plan-or-spot",
         "does-zoorik-replace-cost-explorer-or-aws",
       ],
-      cardLinks: [routes.eksCostOptimization, routes.ebsCostOptimization],
+      cardLinks: [routes.eksCostOptimization],
       versus: `${comparePath}/coral-vs-aws-compute-optimizer`,
     },
   ],
@@ -135,12 +135,12 @@ function renderPage(path: string, { Page }: Case): HTMLElement {
 }
 
 describe("the two Topic pages", () => {
-  it("are Azure's then AWS's, each dated the day it was built", () => {
+  it("are Azure's then AWS's, each dated the day it last changed", () => {
     expect(topicPages.map((page) => page.path)).toEqual([
       routes.azureCostOptimization,
       routes.awsCostOptimization,
     ]);
-    expect(topicPages.map((page) => page.lastUpdated)).toEqual(Array(2).fill("3 November 2026"));
+    expect(topicPages.map((page) => page.lastUpdated)).toEqual(Array(2).fill("28 December 2026"));
     /* Built in the article frame: the header marks nothing, and an in-page link keeps its address, as the mocks'
        `data-keep-hash` asks. */
     for (const page of topicPages) {
@@ -218,7 +218,7 @@ describe.each(cases)("%s", (path, c) => {
     expect(line).toHaveClass("hero-sub");
     expect(text(line!)).toBe(plain(content.hero.line));
     expect(cta).toHaveClass("hero-cta");
-    /* One button, same tab, to the assessment with no product preset: the page names both. */
+    /* One button, same tab, to the assessment with no product preset. */
     expect(
       [...hero.querySelectorAll("a")].map((a) => [text(a), a.getAttribute("href"), a.target]),
     ).toEqual([["Estimate your saving", "/assessment", ""]]);
@@ -240,15 +240,13 @@ describe.each(cases)("%s", (path, c) => {
     expect(order).toEqual([
       "top",
       `[${c.sections.join(" ")}]`,
-      "coral-and-amoeba",
+      "zoorik",
       "[questions]",
       "read-more",
       "assess",
     ]);
     expect(content.sections.map((section) => section.id)).toEqual(c.sections);
-    expect([...main.querySelectorAll(".sec-band")].map((el) => el.id)).toEqual([
-      "coral-and-amoeba",
-    ]);
+    expect([...main.querySelectorAll(".sec-band")].map((el) => el.id)).toEqual(["zoorik"]);
     expect(
       [...main.querySelectorAll("h2")].map((h2) => [
         h2.closest("section[id], header[id]")!.id,
@@ -256,7 +254,7 @@ describe.each(cases)("%s", (path, c) => {
       ]),
     ).toEqual([
       ...content.sections.map((section) => [section.id, plain(section.title)]),
-      ["coral-and-amoeba", plain(content.products.title)],
+      ["zoorik", plain(content.products.title)],
       ["questions", plain(content.questions.title)],
       ["read-more", content.readMore.title],
     ]);
@@ -276,7 +274,7 @@ describe.each(cases)("%s", (path, c) => {
       [...rows[0]!.querySelectorAll("a")].map((a) => [a.getAttribute("href"), text(a)]),
     ).toEqual([
       ...content.sections.map((section) => [`#${section.id}`, plain(section.title)]),
-      ["#coral-and-amoeba", plain(content.products.title)],
+      ["#zoorik", plain(content.products.title)],
       ["#questions", plain(content.questions.title)],
     ]);
     /* Both frames are the article frame. */
@@ -337,18 +335,16 @@ describe.each(cases)("%s", (path, c) => {
     }
   });
 
-  it("fits Coral and Amoeba in the one band: two cards, each to its page on this cloud, then the lines under them", () => {
-    const band = renderPage(path, c).querySelector("section.sec.sec-band#coral-and-amoeba")!;
-    expect(band).toHaveAttribute("aria-labelledby", "coral-and-amoeba-h");
-    expect(text(band.querySelector(".sec-head > h2#coral-and-amoeba-h"))).toBe(
-      plain(content.products.title),
-    );
+  it("fits Zoorik in the one band: the product's card to its page on this cloud, then the lines under it", () => {
+    const band = renderPage(path, c).querySelector("section.sec.sec-band#zoorik")!;
+    expect(band).toHaveAttribute("aria-labelledby", "zoorik-h");
+    expect(text(band.querySelector(".sec-head > h2#zoorik-h"))).toBe(plain(content.products.title));
     expect(text(band.querySelector(".sec-head > p"))).toBe(plain(content.products.lead));
     const cards = [...band.querySelectorAll(".tp-prods > article.pl")];
-    expect(cards).toHaveLength(2);
+    expect(cards).toHaveLength(1);
     cards.forEach((card, index) => {
       const data = content.products.cards[index]!;
-      expect(data.product).toBe(index === 0 ? "coral" : "amoeba");
+      expect(data.product).toBe("coral");
       expect(card.querySelector(".tp-ph > svg")).toHaveAttribute("aria-hidden", "true");
       expect(text(card.querySelector(".tp-ph > h3"))).toBe(plain(data.title));
       expect([...card.querySelectorAll(":scope > p")].map(text)).toEqual(
@@ -390,7 +386,7 @@ describe.each(cases)("%s", (path, c) => {
     }
   });
 
-  it("ends on Read more, six tiles, then the closing row naming both products", () => {
+  it("ends on Read more, six tiles, then the closing row naming Zoorik", () => {
     const page = renderPage(path, c);
     const read = page.querySelector("main > section.sec#read-more")!;
     expect(text(read.querySelector(".sec-hrow > h2#read-more-h"))).toBe("Read more");
@@ -412,7 +408,7 @@ describe.each(cases)("%s", (path, c) => {
     const assess = page.querySelector("section#assess")!;
     expect(assess.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
     expect(text(assess.querySelector(".as-cal p"))).toBe(
-      "Thirty minutes with the people who build Coral and Amoeba.",
+      "Thirty minutes with the people who build Zoorik.",
     );
   });
 
@@ -462,12 +458,10 @@ describe.each(cases)("%s", (path, c) => {
       ),
     );
     expect(all).not.toMatch(new RegExp(["disk", "storage"].join(" "), "i"));
-    /* Amoeba moves data without any downtime; its pool is a btrfs pool. */
-    expect(all).toContain("btrfs pool");
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (node.parentElement!.closest("nav.fq-chips")) continue;
-      if (/\b(Coral|Amoeba|Zoorik)\b/.test(node.textContent ?? ""))
+      if (/\b(Coral|Zoorik)\b/.test(node.textContent ?? ""))
         expect(node.parentElement!.closest('[translate="no"]'), node.textContent!).not.toBeNull();
     }
     /* The market's competitors: every tool but the clouds' own and the open-source ones, by its name before any
@@ -478,7 +472,7 @@ describe.each(cases)("%s", (path, c) => {
       .filter((tool) => !["Open source", "Azure", "AWS"].includes(tool.subgroup))
       .map((tool) => tool.name.split(" (")[0]!.split(" by ")[0]!.trim())
       .filter((name) => name.length > 3);
-    expect(competitors.length).toBeGreaterThan(40);
+    expect(competitors.length).toBeGreaterThan(30);
     const literal = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     expect(
       competitors.filter((name) =>

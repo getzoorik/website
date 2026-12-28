@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is Azure Hybrid Benefit?",
   card: "Azure Hybrid Benefit (AHB) is an Azure benefit that lets you use software licenses you already own on Azure.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

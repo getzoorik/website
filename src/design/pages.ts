@@ -343,18 +343,18 @@ export const designPages = {
   "/privacy": {
     title: "Privacy policy",
     description:
-      "How Zoorik collects, uses and protects personal data across zoorik.com, Coral and Amoeba.",
+      "How Zoorik collects, uses and protects personal data across zoorik.com and the Zoorik service.",
     heading: "Privacy policy",
     card: "privacy",
-    updated: "2026-11-06",
+    updated: "2026-12-28",
   },
   "/terms": {
     title: "Terms of use",
     description:
-      "The agreement between Zoorik and the organisations that use zoorik.com, Coral and Amoeba: accounts, data, fees, liability and Indian law.",
+      "The agreement between Zoorik and the organisations that use zoorik.com and the Zoorik service: accounts, data, fees, liability and Indian law.",
     heading: "Terms of use",
     card: "terms",
-    updated: "2026-11-02",
+    updated: "2026-12-28",
   },
 } as const satisfies Readonly<Record<string, DesignPage>>;
 

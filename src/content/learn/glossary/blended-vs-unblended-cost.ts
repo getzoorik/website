@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Blended vs unblended cost in AWS",
   card: "Blended and unblended cost are two ways AWS shows the same usage cost across the accounts in an organization.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

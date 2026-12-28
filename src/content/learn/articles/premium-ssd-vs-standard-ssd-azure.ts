@@ -7,10 +7,9 @@ export const article: Article = {
   meta: "Azure Premium SSD vs Standard SSD: East US prices by size, IOPS, transaction charges, when Standard SSD costs more, and which to choose.",
   h1: "Azure Premium SSD vs Standard SSD",
   deck: "Standard SSD costs about half as much per size, until a busy disk’s transaction charges catch up.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "udit",
   cover: "/learn-covers/zoorik-learn-premium-ssd-vs-standard-ssd-azure-1200x630.webp",
   coverAlt: "Premium SSD vs Standard SSD: Standard SSD for light I/O, Premium SSD for a busy disk",
@@ -331,63 +330,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "amoeba-rightsizes-a-pool-on-premium-ssd",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "A type switch keeps the size, and Azure can grow a managed disk but ",
-            { a: "can’t shrink it", href: "/learn/shrink-azure-managed-disk" },
-            ". ",
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. It works on running Windows and Linux VMs and never touches the OS disk.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time. Both happen without any downtime.",
-            ],
-          ],
-        },
-        { kind: "h3", id: "the-pools-disk-type", title: "The pool’s disk type" },
-        {
-          kind: "p",
-          text: "The pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. Its disks are locally redundant, so data on a ZRS disk loses its zone redundancy.",
-        },
-        {
-          kind: "p",
-          text: "Neither type has Standard SSD’s transaction charge. Both cost more per GiB than Standard SSD or Standard HDD in East US. So data moved off a Standard disk saves through the smaller size, not a cheaper rate.",
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

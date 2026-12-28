@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is disk throughput (I/O speed)?",
   card: "Disk throughput is the amount of data a disk reads and writes each second.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -66,13 +65,6 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: "gp3 and Premium SSD v2 let you set throughput independently of size. gp3 includes 125\u00a0MiB/s and Premium SSD v2 125\u00a0MB/s, and more costs extra.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. It gives the pool the IOPS and throughput the VM’s measured load needs.",
-          ],
         },
       ],
     },

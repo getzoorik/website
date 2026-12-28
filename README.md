@@ -45,7 +45,7 @@ npm run preview
 | `src/app/(design)/` | One folder per page in the site's design, with the words it prints; plus the home page and the two sign-in pages |
 | `src/design/` | What those pages are made of: `kit.tsx` (the pieces), `pages.ts` (every page's title, description and place), the header, the footer, the icons and the scripts |
 | `src/styles/design/` | Their styles |
-| `src/app/(classic)/` | The pages that keep the site's first design: the Learn articles, the glossary, Amoeba, comparisons and install guides |
+| `src/app/(classic)/` | The pages that keep the site's first design: the Learn articles, the glossary, comparisons and install guides |
 | `src/content/`, `src/features/`, `src/components/`, `src/styles/` | The words, sections, shared parts and styles of those pages |
 | `src/content/learn/articles/` | One file per Learn article, named by its slug; a new file is a new page at `/learn/<slug>` |
 | `src/config/` | Addresses, share cards and structured data for every page |
@@ -70,11 +70,11 @@ for it.
 
 ## Licence
 
-The code is licensed under the [Apache License 2.0](LICENSE). The Zoorik, Coral and Amoeba names
-and marks, and the site's content (its text, films, images and PDFs), are not covered by the
-licence; see [NOTICE](NOTICE).
+The code is licensed under the [Apache License 2.0](LICENSE). The Zoorik name and marks, and the
+site's content (its text, films, images and PDFs), are not covered by the licence; see
+[NOTICE](NOTICE).
 
 ---
 
 <p align="center"><sub><a href="https://zoorik.com">zoorik.com</a> · <a href="https://zoorik.com/docs">Docs</a> · <a href="https://zoorik.com/security">Security</a> · <a href="https://github.com/getzoorik">Zoorik on GitHub</a></sub></p>
-<p align="center"><sub>The Zoorik, Coral and Amoeba names and logos belong to Zoorik Private Limited.</sub></p>
+<p align="center"><sub>The Zoorik name and logo belong to Zoorik Private Limited.</sub></p>

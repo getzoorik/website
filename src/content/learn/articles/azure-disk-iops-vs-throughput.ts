@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "IOPS vs throughput on Azure disks: how disk and VM limits stack, which caps you first, and measuring IOPS with Azure Monitor and iostat.",
   h1: "Azure disk IOPS vs throughput",
   deck: "How the disk and VM limits stack, and how to see which one caps you.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "ajay",
   cover: "/learn-covers/zoorik-learn-azure-disk-iops-vs-throughput-1200x630.webp",
   coverAlt: "The VM limit and the disk limits both cap I/O, and the smaller limit wins",
@@ -313,61 +312,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-handles-disk-load-in-a",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " handles that last case. It rightsizes ",
-            { a: "block storage", href: "/learn/glossary/block-storage" },
-            " on Azure and AWS without any downtime. It moves the data disks of running Windows and Linux VMs onto one btrfs pool sized to your data.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "Disk type." },
-              " On Azure, the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. On AWS, it uses gp3.",
-            ],
-            [
-              { b: "Disk load." },
-              " Amoeba picks pool disks that carry the VM’s measured disk load, within the VM size’s own disk limits.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time, without any downtime. A shrink goes ahead only if the disks that stay can still carry the VM’s disk load.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

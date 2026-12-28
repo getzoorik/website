@@ -30,7 +30,7 @@ export function marketTool(name: string): MarketTool {
   throw new Error(`The market data holds no tool named "${name}".`);
 }
 
-/** Coral's or Amoeba's own row in its group; a product the market data does not place fails the build. */
+/** Coral's own row in its group; a product the market data does not place fails the build. */
 export function marketOurs(product: ProductId): MarketOurs {
   const ours = marketGroups.find((group) => group.ours?.product === product)?.ours;
   if (!ours) throw new Error(`The market data has no row for ${product}.`);
@@ -67,7 +67,7 @@ export function MarketHead(): React.JSX.Element {
   );
 }
 
-/** Coral or Amoeba, first and on navy, its name linking to its own page. */
+/** Coral, first and on navy, its name linking to its own page. */
 export function OursRow({ ours }: { readonly ours: MarketOurs }): React.JSX.Element {
   return (
     <li className="mk-row mk-ours">

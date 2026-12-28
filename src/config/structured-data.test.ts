@@ -11,12 +11,10 @@ import { crunchbaseProfile, wikidataEntity } from "@/config/entity";
 import { storeProfiles } from "@/config/marketplaces";
 import { calendarUrl, contactEmail, learnPath, routes, site } from "@/config/site";
 import { cin, registeredOffice } from "@/content/about";
-import { amoebaPageContent } from "@/content/amoeba-page";
 import { authors } from "@/content/authors";
 import { socialProfiles } from "@/content/footer";
 import { glossaryPage, glossaryTerms, termName, termRoute } from "@/content/learn/glossary";
 import { articleAuthor, articleCard, articleRoute, learnArticles } from "@/content/learn/published";
-import { products } from "@/content/products";
 import { designPage, designPages, type DesignPath } from "@/design/pages";
 
 import { authorJob, brandLogo, organization, pageStructuredData } from "./structured-data";
@@ -44,7 +42,6 @@ const ofType = (graph: readonly Node[], type: string) =>
 
 const graph = graphOf("/");
 const [zoorik] = ofType(graph, "SoftwareApplication");
-const [amoeba] = ofType(graphOf(routes.amoeba), "SoftwareApplication");
 
 /** The sitemap's pages: every indexed page, by path. */
 const listed = sitemap().map((entry) => ({
@@ -103,31 +100,6 @@ describe("the home page's structured data", () => {
     ]);
   });
 
-  it("describes Amoeba as its page does", () => {
-    expect(amoeba.name).toBe(products.amoeba.name);
-    expect(amoeba.description).toBe(amoebaPageContent.meta.appDescription);
-    /* What "What is Amoeba?" says. */
-    expect(amoeba.description).toBe(
-      "Block storage optimization for VMs on Azure and AWS. Amoeba moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. Then it grows and shrinks that pool as your data changes.",
-    );
-    /* The paragraph as its words: its one link, "btrfs pool", as the words it shows. */
-    const whatIs = [amoebaPageContent.about.paragraphs[0]]
-      .flat()
-      .map((piece) =>
-        typeof piece === "string"
-          ? piece
-          : "a" in piece && typeof piece.a === "string"
-            ? piece.a
-            : "",
-      )
-      .join("");
-    expect(whatIs).toContain("block storage optimization platform for VMs on Azure and AWS");
-    expect(whatIs).toContain(String(amoeba.description).split(". ")[1]!.replace(/\.$/, ""));
-    expect(amoeba.applicationSubCategory).toBe("Block storage optimization");
-    expect(amoeba.featureList).toEqual(["Monitoring", "Savings insights", "Rightsizing"]);
-    expect(amoeba.operatingSystem).toBe("Windows, Linux");
-  });
-
   it("describes Zoorik with the site's own sentence and its six parts", () => {
     expect(zoorik.name).toBe("Zoorik");
     expect(zoorik.description).toBe(site.description);
@@ -143,29 +115,29 @@ describe("the home page's structured data", () => {
     expect(zoorik).not.toHaveProperty("operatingSystem");
   });
 
-  it("points each app at its guide, and names Amoeba with Zoorik's name too", () => {
+  it("points the app at its guide", () => {
     expect(zoorik).not.toHaveProperty("alternateName");
-    expect(amoeba.alternateName).toBe("Zoorik Amoeba");
     expect(zoorik.softwareHelp).toMatchObject({ url: "https://zoorik.com/coral-guide" });
-    expect(amoeba.softwareHelp).toMatchObject({ url: "https://zoorik.com/amoeba-guide" });
   });
 
-  it("links only the pages that exist about each app: Zoorik's listing and its G2 page, Amoeba's listing", () => {
+  it("links only the pages that exist about the app: Zoorik's listing and its G2 page", () => {
     expect(zoorik.sameAs).toEqual([
       "https://marketplace.microsoft.com/en-us/product/zoorik.coral",
       "https://www.g2.com/products/zoorik-coral/reviews",
     ]);
-    expect(amoeba.sameAs).toEqual([
-      "https://marketplace.microsoft.com/en-us/product/zoorik.amoeba",
-    ]);
   });
 
-  it("points each product at its own page, published by the organisation", () => {
-    expect(amoeba.url).toBe("https://zoorik.com/amoeba");
-    expect(amoeba["@id"]).toBe("https://zoorik.com/amoeba#software");
+  it("points the product at its own page, published by the organisation", () => {
     expect(zoorik.url).toBe("https://zoorik.com/coral");
     expect(zoorik["@id"]).toBe("https://zoorik.com/coral#software");
-    for (const app of [zoorik, amoeba]) expect(app.publisher).toEqual(orgRef);
+    expect(zoorik.publisher).toEqual(orgRef);
+  });
+
+  it("describes no other app: there is one product", () => {
+    for (const { path } of listed) {
+      const apps = ofType(graphOf(path), "SoftwareApplication");
+      for (const app of apps) expect(app["@id"], path).toBe("https://zoorik.com/coral#software");
+    }
   });
 
   it("names the real contact, profiles and logo, and no founder", () => {
@@ -381,7 +353,6 @@ describe("every indexed page's structured data", () => {
       expect(names(path), path).toEqual([...(under ? names(under) : ["Zoorik"]), heading]);
     }
     expect(names(routes.coralGuide)).toEqual(["Zoorik", "Docs", "Product guide"]);
-    expect(names(routes.amoebaFaq)).toEqual(["Zoorik", "Docs", "Amoeba FAQ"]);
     for (const article of learnArticles) {
       expect(names(articleRoute(article)), article.slug).toEqual(["Zoorik", "Learn", article.h1]);
     }
@@ -390,32 +361,12 @@ describe("every indexed page's structured data", () => {
     for (const term of glossaryTerms) {
       expect(names(termRoute(term)), term.slug).toEqual(["Zoorik", "Learn", "Glossary", term.h1]);
     }
-    expect(names(routes.caseStudyAmoebaLabVms)).toEqual([
-      "Zoorik",
-      "Value Lab",
-      "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
-    ]);
-    expect(names(routes.amoebaTroubleshooting)).toEqual([
-      "Zoorik",
-      "Docs",
-      "Amoeba troubleshooting",
-    ]);
+    expect(names(routes.docsContributing)).toEqual(["Zoorik", "Docs", "How to contribute"]);
     /* The disk calculator under Cloud cost management tools, by its h1. */
     expect(names(routes.ebsAndAzureDiskPricing)).toEqual([
       "Zoorik",
       "Cloud cost management tools",
       "EBS and Azure disk pricing calculator",
-    ]);
-    /* Amoeba on each cloud, under its product's page by its h1. */
-    expect(names(routes.azureManagedDiskCostOptimization)).toEqual([
-      "Zoorik",
-      "Amoeba",
-      "Azure managed disk cost optimization",
-    ]);
-    expect(names(routes.ebsCostOptimization)).toEqual([
-      "Zoorik",
-      "Amoeba",
-      "EBS cost optimization",
     ]);
     expect(names(routes.status)).toEqual(["Zoorik", "Status"]);
     expect(names(routes.compareCoralAlternatives)).toEqual([
@@ -484,19 +435,8 @@ describe("every indexed page's structured data", () => {
     ]) {
       expect(about(path), path).toEqual({ "@id": "https://zoorik.com/coral#software" });
     }
-    for (const path of [
-      routes.amoeba,
-      routes.amoebaGuide,
-      routes.amoebaFaq,
-      routes.caseStudyAmoebaLabVms,
-      routes.amoebaTroubleshooting,
-      routes.azureManagedDiskCostOptimization,
-      routes.ebsCostOptimization,
-    ]) {
-      expect(about(path), path).toEqual({ "@id": "https://zoorik.com/amoeba#software" });
-    }
     /* An article is about its own topic, its h1 before the colon, and mentions the product it names (none when it
-       is about both). */
+       names none). */
     for (const article of learnArticles) {
       const node = graphOf(articleRoute(article))[2]!;
       expect(node.about, article.slug).toEqual({
@@ -504,17 +444,13 @@ describe("every indexed page's structured data", () => {
         name: article.h1.split(":")[0]!.trim(),
       });
       expect(node.mentions, article.slug).toEqual(
-        article.product === "both"
-          ? undefined
-          : { "@id": `https://zoorik.com/${article.product}#software` },
+        article.product ? { "@id": `https://zoorik.com/${article.product}#software` } : undefined,
       );
     }
     /* A glossary term too, by the product its page names. */
     for (const term of glossaryTerms) {
       expect(about(termRoute(term)), term.slug).toEqual(
-        term.product === "both"
-          ? undefined
-          : { "@id": `https://zoorik.com/${term.product}#software` },
+        term.product ? { "@id": `https://zoorik.com/${term.product}#software` } : undefined,
       );
     }
     for (const path of [
@@ -538,7 +474,6 @@ describe("every indexed page's structured data", () => {
     const articlePaths = [
       ...articles.keys(),
       ...Object.keys(designPages).filter((path) => designPage(path as DesignPath).article),
-      routes.caseStudyAmoebaLabVms,
     ] as string[];
     for (const { path, url, lastModified } of listed) {
       const found = ofType(graphOf(path), "TechArticle");
@@ -591,14 +526,6 @@ describe("every indexed page's structured data", () => {
           : orgRef,
       );
     }
-    /* Published on the day the study prints; modified on the day its content last changed. */
-    const [amoeba] = ofType(graphOf(routes.caseStudyAmoebaLabVms), "TechArticle");
-    expect(amoeba).toMatchObject({
-      headline: "How Amoeba rightsized our own lab VM’s btrfs pool by 25%",
-      datePublished: "2026-10-19",
-      dateModified: "2026-11-03",
-      image: "https://zoorik.com/og/pages/value-lab-amoeba-lab-vms.png",
-    });
     expect(orgRef).toEqual({ "@id": "https://zoorik.com/#organization" });
   });
 
@@ -718,7 +645,7 @@ describe("every indexed page's structured data", () => {
   it("carries an app in full only on the home and product pages", () => {
     for (const { path } of listed) {
       const apps = ofType(graphOf(path), "SoftwareApplication").length;
-      expect(apps, path).toBe(["/", routes.coral, routes.amoeba].includes(path) ? 1 : 0);
+      expect(apps, path).toBe(["/", routes.coral].includes(path) ? 1 : 0);
     }
   });
 

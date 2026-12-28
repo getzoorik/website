@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is AWS EDP?",
   card: "AWS EDP, the AWS Enterprise Discount Program, is a discount for a commitment to spend on AWS.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-11-02",
   updated: "2026-11-03",
   definition: [

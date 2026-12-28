@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "Thick vs thin provisioning",
   card: "Thin provisioning creates a volume that takes up space only as you write data.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -80,15 +79,6 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: "In Microsoft’s pricing example, a 1 TiB Standard SSD holds 120 GiB of data. You still pay for 1 TiB.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then ",
-            { a: "rightsizes", href: "/learn/glossary/rightsizing" },
-            " it autonomously. So you pay for close to what you use.",
-          ],
         },
       ],
     },

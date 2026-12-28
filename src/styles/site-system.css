@@ -64,8 +64,6 @@ h3{font-size:var(--fs-h3);font-weight:600;line-height:1.35;letter-spacing:-.015e
 .hero .hero-in{padding-top:var(--hero-top);padding-bottom:var(--hero-bot)}
 .hero-sub{margin-top:20px;max-width:46ch;font-size:var(--fs-deck);line-height:1.6;color:rgba(255,255,255,.78)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-chips{display:grid;gap:10px;margin-top:40px}
-.hero-chips .chips-l{width:auto}
 
 /* ── sections: one rhythm; at most one flat band per page ── */
 .sec{padding-block:clamp(40px,5.2vw,72px)}
@@ -76,34 +74,8 @@ h3{font-size:var(--fs-h3);font-weight:600;line-height:1.35;letter-spacing:-.015e
 .sec-hrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:40px}
 
 /* ── the card: white, one hairline, no shadow ── */
-.stepc,.pl,.as-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:none;padding:24px}
-@media(max-width:600px){.stepc,.pl,.as-card{padding:20px}}
-
-/* ── chips: 28px capsules; a row opens with a muted label ── */
-.chips{display:flex;align-items:flex-start;gap:8px 12px}
-.chips-l{flex:none;font-size:var(--fs-micro);font-weight:500;line-height:28px;color:var(--muted)}
-.chips-g{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);
-  border-radius:var(--r-pill);background:#fff;font-size:var(--fs-micro);font-weight:500;line-height:1;color:var(--text);white-space:nowrap}
-.chip svg{width:14px;height:14px;flex:none;display:block}
-.chip svg.aws{width:22px;height:12px}
-.chip svg.tux{color:var(--text)}
-.hero .chips-l{color:rgba(255,255,255,.6)}
-.hero .chip{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:rgba(255,255,255,.86)}
-.hero .chip svg.tux{color:#fff}
-/* a chip that is a link (home's Runs on rows, 1 Nov 2026): the same capsule; on hover its edge darkens and its name takes
-   the accent, as a doc tile does */
-a.chip{transition:border-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease)}
-@media (hover:hover){a.chip:hover{border-color:var(--card-hover);color:var(--accent)}}
-/* the site's chips are list items: a link chip sits inside its item, which lays it out as the row lays a chip, so the
-   item is the capsule's 28px and not its text's line box (the mock's chip row holds its chips directly) */
-.chips-g > li{display:flex}
-
-/* ── the feature list: a washed tick, a title and one muted line, between hairlines ── */
-.flist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.flist li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
-.flist h3{font-size:var(--fs-h3)}
-.flist p{margin-top:4px;max-width:52ch;color:var(--muted);text-wrap:pretty}
+.pl,.as-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:none;padding:24px}
+@media(max-width:600px){.pl,.as-card{padding:20px}}
 
 /* ── links ── */
 main p a:not([class]),main li a:not([class]),main dd a:not([class]){color:var(--accent);border-bottom:0;
@@ -138,20 +110,6 @@ main p a:not([class]):hover,main li a:not([class]):hover,main dd a:not([class]):
 .btn:active,.btn-ink:active,.cta-go:active{transform:none;scale:.98;transition-duration:var(--z-press)}
 .btn:focus-visible,.btn-ink:focus-visible,.cta-go:focus-visible{outline:2px solid var(--z-focus,var(--accent));outline-offset:2px}
 @media(max-width:360px){.btn-ink,.cta-go,.btn{padding:0 18px}}
-
-/* ── numbering: an accent mono numeral, no box ── */
-.stepn{flex:none;font-family:var(--code);font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--accent);font-variant-numeric:tabular-nums}
-.step-top{align-items:baseline;gap:12px}
-.stepc h3{font-size:var(--fs-h3);line-height:1.35}
-.hw-bank.b4{grid-template-columns:repeat(4,1fr);max-width:96px}
-.hw-bank.b4 .hw-col > b{height:48.83%}
-.step-top > div{min-width:0}
-.step-note{margin-top:2px;font-size:var(--fs-small);line-height:1.45;color:var(--muted)}
-.hw-bank{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr))}
-.hw-cols{min-width:0}
-@supports (grid-template-rows:subgrid){
-  .stepc{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
-}
 
 /* ── the promise cards: a drawing, its title, one line (the drawings are the by-design feature's) ── */
 .pl{display:flex;flex-direction:column}
@@ -230,14 +188,7 @@ footer.site-foot .foot-grid{flex:1 0 auto;align-content:start}
 .offer svg{width:18px;height:18px;flex:none;color:var(--accent-dark)}
 @media (hover:hover){.hero ul.offer li a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32);color:#fff}}
 .pp-hero .hero-cta{margin-top:32px}
-.flist li[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 @media(max-width:600px){.hero ul.offer li a{height:40px;padding:0 13px 0 11px}}
-.flist li.has-i{grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center}
-.flist-i{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-card);background:var(--accent-wash);color:var(--accent)}
-.flist-i svg{width:20px;height:20px;display:block}
-.flist li.has-i p{margin-top:2px}
-/* a row's detail line ("What Coral does" / "What Amoeba does"): smaller and muted under the row's line; the
-   icon then sits at the top of the row */
 @media (prefers-reduced-motion:reduce){.hero ul.offer li a{transition:none}}
 /* the turning mark in every hero, as on the sign-in panel: half of it at the hero's right edge,
    translucent, a soft glow behind it, one turn every 48s. Centred with negative margins, not a translate (rotate composes

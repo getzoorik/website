@@ -1,13 +1,13 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * The names a page translator must leave alone. "Coral" would become a colour
- * and "Amoeba" a dictionary word; the legal mocks mark every one
+ * The names a page translator must leave alone. "Coral" would become a colour;
+ * the legal mocks mark every one
  * `translate="no"`, in headings, lists and labels as much as in running text.
  * Matched whole and case-sensitively, so `zoorik.com` and `coral.zoorik.com`
  * are left as they are. Callers never pass inline code through it.
  */
-const NAMES = /\b(Zoorik|Coral|Amoeba|zoorikctl)\b/;
+const NAMES = /\b(Zoorik|Coral|zoorikctl)\b/;
 
 /** A plain string, its product names kept out of translation. */
 export function named(text: string): ReactNode {

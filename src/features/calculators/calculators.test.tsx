@@ -44,7 +44,7 @@ describe("the calculator's metadata", () => {
 
   it("dates it by the day its content last changed, its prices still those of 30 October", () => {
     expect(pricesRetrieved).toBe("30 October 2026");
-    expect(calculatorsLastUpdated).toBe("3 November 2026");
+    expect(calculatorsLastUpdated).toBe("28 December 2026");
   });
 
   it("opens on its h1 and first paragraph", () => {
@@ -158,10 +158,13 @@ describe("/ebs-and-azure-disk-pricing", () => {
     expect(hrefs.filter((href) => !live.has(href))).toEqual([]);
   });
 
-  it("ends on Amoeba's closing row, its line over the cards", () => {
+  it("ends on the site's closing row, which names Zoorik", () => {
     const row = render(<DiskPage />).container.querySelector("main > section#assess")!;
-    expect(text(row.querySelector("p.calc-close"))).toBe(diskCalculator.close);
+    expect(row.querySelector("p.calc-close")).toBeNull();
     expect(row.querySelector("a.btn-ink")).toHaveAttribute("href", "/assessment");
+    expect(text(row.querySelector("#contact p"))).toBe(
+      "Thirty minutes with the people who build Zoorik.",
+    );
   });
 });
 

@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is an Azure managed disk?",
   card: "An Azure managed disk is a block storage volume that Azure manages for a virtual machine (VM).",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -113,19 +112,7 @@ export const term: GlossaryTerm = {
           text: [
             "To reduce that cost, see ",
             { a: "how to shrink an Azure managed disk", href: "/learn/shrink-azure-managed-disk" },
-            " and ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
             ".",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. It works on Windows and Linux VMs, never on the OS disk.",
           ],
         },
         {

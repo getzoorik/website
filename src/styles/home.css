@@ -7,18 +7,11 @@
  *
  * Then the 23 Oct 2026 pass (home-hero-option-M1f-gargantua.html), VERBATIM from its builders: the
  * product sections' quiet labels (`make_options.py`, PRODUCT_CSS) and "without the risk" as four
- * drawings with motion (`why_visuals.py`, CSS). Every selector names `#coral`, `#amoeba`, `#why` or
- * a `wv-` class, which only this page draws.
- *
- * 🔴 `#amoeba{padding-top:0}` IS THE ONLY THING THAT CLOSES THE GAP. sections.css drops the
- * top padding of a white section that follows a white section, but its `+` never reaches
- * `#amoeba`: the `#elastic` alias div stands between the two sections. Without this line
- * the page grows by one section's padding between Coral and Amoeba.
+ * drawings with motion (`why_visuals.py`, CSS). Every selector names `#coral`, `#why` or a `wv-`
+ * class, which only this page draws.
  */
 /* ══ THE HOME PAGE'S OWN PASS ══ this page's alone; the generator leaves it out. */
 .hero-sub,.sec-head p,.pl p{text-wrap:pretty}
-/* two white sections in a row share one padding */
-#amoeba{padding-top:0}
 /* what we offer is drawn by the motion pass, with its own cards */
 /* the motion */
 @keyframes wvProv{0%,26%{transform:translateY(0)}48%,86%{transform:translateY(24px)}100%{transform:translateY(0)}}

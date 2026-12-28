@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "btrfs RAID 1 or single on multiple disks: usable space, the mkfs.btrfs command, adding or growing a disk while mounted, and reading usage.",
   h1: "btrfs on multiple disks: single or RAID 1",
   deck: "Disks can differ in size. Add or grow one while the filesystem stays mounted.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-10-27",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sourabh",
   cover: "/learn-covers/zoorik-learn-btrfs-multiple-disks-1200x630.webp",
   coverAlt:
@@ -454,59 +453,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-builds-a-btrfs-pool-on",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. It works on the data disks of running VMs: Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs. It never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves a VM’s data disks onto one btrfs pool, sized to your data with room to grow. On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. On AWS it uses ",
-              { a: "gp3", href: "/learn/glossary/ebs-gp3" },
-              ".",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The old disks." },
-              " Once the switch is checked, Amoeba snapshots each old disk and deletes it. It keeps each snapshot for 7\u00a0days, then deletes that too.",
-            ],
-            [
-              { b: "Cost during the move." },
-              " You pay for both sets of disks only while the move runs, then for the snapshots while they’re kept.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba grows the pool while it stays mounted, before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time. So you pay for close to what you use.",
-            ],
-            [
-              { b: "What the VM needs." },
-              " A few free disk slots for the pool. On Linux, a recent kernel with btrfs, and systemd running every service that keeps a data mount open.",
-            ],
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "btrfs documentation",

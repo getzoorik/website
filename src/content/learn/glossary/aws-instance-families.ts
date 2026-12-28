@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "EC2 instance types and families",
   card: "AWS instance families are sets of EC2 instance types that differ only in size.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

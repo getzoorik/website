@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Arrow } from "@/components/primitives/arrow";
 import type { CalculatorBlock, CalculatorCopy } from "@/content/calculators";
 import { pricesRetrieved } from "@/content/cloud-prices";
-import type { ProductId } from "@/content/products";
 import { DocRows } from "@/features/doc-rows/doc-rows";
 import { ChevronGlyph } from "@/features/documents/document-glyphs";
 import { DocumentPage } from "@/features/documents/document-page";
@@ -19,7 +18,7 @@ import type { ReferenceTable } from "./reference-tables";
  *   calculator    its paragraph, the form and its result side by side (stacked below 900px), then the prices'
  *                 sources with their day
  *   the frame     each section's name beside its text; Sources carries the reference tables, closed
- *   closing row   one line on the product, then the site's row for it
+ *   closing row   the site's own
  *
  * The calculator itself is the one client island (`DiskCalculator`); everything else is fixed at build.
  */
@@ -82,14 +81,11 @@ function Table({ table }: { readonly table: ReferenceTable }): React.JSX.Element
 
 export function CalculatorPage({
   copy,
-  product,
   tablesLabel,
   tables,
   children,
 }: {
   readonly copy: CalculatorCopy;
-  /** The closing row's product. */
-  readonly product: ProductId;
   /** The reference tables' fold, before its day: "List prices". */
   readonly tablesLabel: string;
   readonly tables: readonly ReferenceTable[];
@@ -97,11 +93,7 @@ export function CalculatorPage({
   readonly children: ReactNode;
 }): React.JSX.Element {
   return (
-    <DocumentPage
-      hero={{ title: richText(copy.hero.title), deck: richText(copy.hero.deck) }}
-      product={product}
-      assessmentLead={richText(copy.close)}
-    >
+    <DocumentPage hero={{ title: richText(copy.hero.title), deck: richText(copy.hero.deck) }}>
       <section className="sec" id="calculator" aria-labelledby="calculator-h">
         <div className="wrap">
           {/* The section's h2, for the outline only. */}

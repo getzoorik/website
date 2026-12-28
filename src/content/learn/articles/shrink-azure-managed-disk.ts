@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "Azure can’t shrink a managed disk in place. How to copy a data disk to a smaller one on Linux, what an OS disk needs, and what each route costs.",
   h1: "Can you shrink an Azure managed disk?",
   deck: "Deleting files doesn’t reduce the cost: Azure charges a managed disk for its size, not its data.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-shrink-azure-managed-disk-1200x630.webp",
   coverAlt:
@@ -321,69 +320,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-rightsizes-data-disks",
-      title: "How Amoeba rightsizes data disks",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " makes this copy for you, once, on the data disks of running Windows and Linux VMs. Then it rightsizes them without any downtime. It never touches the OS disk.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves the VM’s data disks onto one ",
-              { a: "btrfs pool", href: "/learn/btrfs-multiple-disks" },
-              " sized to your data, with room to grow. On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The old disks." },
-              " Once the switch is checked, Amoeba snapshots each old disk and deletes the disk. It keeps the snapshot for 7 days, then deletes it too.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time. So you pay for close to what you use.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "The trade-offs: you pay for both sets of disks only while the move runs, then for the snapshots while they’re kept. Data on ",
-            { a: "zone-redundant (ZRS) disks", href: "/learn/azure-disk-lrs-vs-zrs" },
-            " moves to a locally redundant pool and loses its zone redundancy.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers the move and what a VM needs.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",
@@ -428,16 +365,6 @@ export const article: Article = {
   ],
   related: [
     {
-      title: "Do my applications need changes?",
-      where: "Amoeba FAQ",
-      href: "/amoeba-faq#do-my-applications-need-changes",
-    },
-    {
-      title: "Can a shrink lose data?",
-      where: "Amoeba FAQ",
-      href: "/amoeba-faq#can-a-shrink-lose-data",
-    },
-    {
       title: "Azure disk reservations: are they worth it?",
       where: "Learn",
       href: "/learn/azure-disk-reservations",
@@ -446,6 +373,11 @@ export const article: Article = {
       title: "How to shrink an EBS volume",
       where: "Learn",
       href: "/learn/shrink-ebs-volume",
+    },
+    {
+      title: "Expand an Azure disk without downtime",
+      where: "Learn",
+      href: "/learn/azure-disk-expand-without-downtime",
     },
   ],
   relatedTitle: "More on resizing Azure disks",

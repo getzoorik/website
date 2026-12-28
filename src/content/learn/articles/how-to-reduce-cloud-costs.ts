@@ -10,10 +10,9 @@ export const article: Article = {
   meta: "Cloud cost optimization on Azure and AWS, in order: see the cost, fix the architecture, remove idle resources, reduce requests and disks, then commit.",
   h1: "Cloud cost optimization",
   deck: "How to reduce cloud costs on Azure and AWS, from tags to commitments.",
-  product: "both",
   topic: "Cloud cost",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "udit",
   cover: "/learn-covers/zoorik-learn-how-to-reduce-cloud-costs-1200x630.webp",
   coverAlt: "Reduce cloud costs in order: use less first, commit last",
@@ -324,12 +323,12 @@ export const article: Article = {
       ],
     },
     {
-      id: "where-coral-and-amoeba-fit",
-      title: "Where Coral and Amoeba fit",
+      id: "where-zoorik-fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
-          text: "Two of these steps, requests and disks, never finish, because usage keeps moving.",
+          text: "One of these steps, requests, never finishes, because usage keeps moving.",
         },
         { kind: "h3", id: "coral-for-kubernetes", title: "Coral for Kubernetes" },
         {
@@ -384,26 +383,10 @@ export const article: Article = {
             " show what Coral does on each cloud.",
           ],
         },
-        { kind: "h3", id: "amoeba-for-block-storage", title: "Amoeba for block storage" },
         {
           kind: "p",
           text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on ",
-            { a: "Azure managed disks", href: "/azure-managed-disk-cost-optimization" },
-            " and ",
-            { a: "Amazon EBS", href: "/ebs-cost-optimization" },
-            ", for Windows and Linux VMs. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Then it grows and shrinks the pool as your data changes, without any downtime, so you pay for close to what you use. Amoeba is in early access.",
-        },
-        {
-          kind: "p",
-          text: [
-            "To compare Coral and Amoeba with other tools, see ",
+            "To compare Zoorik with other tools, see ",
             { a: "cloud cost optimization tools", href: "/cloud-cost-optimization-library" },
             ".",
           ],
@@ -412,10 +395,9 @@ export const article: Article = {
     },
   ],
   help: {
-    text: "Coral rebalances Kubernetes on AKS and EKS, and Amoeba rightsizes block storage on Azure and AWS. We estimate 40–50% off AKS and EKS cost and 50–60% off block storage cost. They are estimated ranges, not a promise. The free assessment works out your own figure.",
+    text: "Zoorik rebalances Kubernetes on AKS and EKS. We estimate 40–50% off AKS and EKS cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
     links: [
       { label: "Kubernetes optimization with Coral", href: "/coral" },
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

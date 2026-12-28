@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "An Azure VM disk space alert needs free-space data from inside the VM. Set one up per mount with a PromQL metric alert or a KQL log search alert.",
   h1: "How to set up an Azure VM disk space alert",
   deck: "Azure’s host metrics can’t see free space, so collect it inside the VM and alert on each mount.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "rupeshankar",
   cover: "/learn-covers/zoorik-learn-azure-vm-disk-space-alert-1200x630.webp",
   coverAlt:
@@ -351,68 +350,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "when-amoeba-adds-space-on-its-own",
-      title: "How Amoeba adds space",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " by Zoorik optimizes block storage on Azure and AWS. It works on the data disks of running Windows and Linux VMs, and never touches the OS disk.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "Amoeba moves a VM’s data disks onto one ",
-            { a: "btrfs pool", href: "/learn/btrfs-multiple-disks" },
-            " sized to your data, with room to grow. It copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-          ],
-        },
-        { kind: "p", text: "After the move, Amoeba rightsizes the pool:" },
-        {
-          kind: "ul",
-          items: [
-            "It grows the pool before it fills, and sooner when data arrives fast. That covers the fill rate a fixed threshold can’t see.",
-            "It grows the pool’s disks or adds new ones while the pool stays mounted.",
-            "When your data goes down and stays down, it shrinks the pool one disk at a time.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "So you no longer size disks ahead for growth you expect, and you pay for close to what you use.",
-        },
-        {
-          kind: "p",
-          text: "Keep your alert as a backstop. Amoeba works on data disks only, so the OS disk still needs one. Amoeba also can’t grow a pool while its agent is disconnected, or after you remove Zoorik’s role.",
-        },
-        {
-          kind: "p",
-          text: "On a Linux VM, a logs-path alert can’t see the pool. The pool is btrfs, and VM insights reports data disks only on XFS and ext.",
-        },
-        {
-          kind: "p",
-          text: [
-            "For Amoeba on Azure in full, see ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            ".",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

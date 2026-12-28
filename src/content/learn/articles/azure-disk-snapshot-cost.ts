@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Azure snapshot pricing: a full snapshot is charged for all its data, an incremental one for changes only. October 2026 rates and how to estimate yours.",
   h1: "Azure snapshot pricing: incremental vs full",
   deck: "You pay per GB a month for the data each snapshot holds, apart from the disk’s own charge.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-10-28",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "pulkit",
   cover: "/learn-covers/zoorik-learn-azure-disk-snapshot-cost-1200x630.webp",
   coverAlt:
@@ -336,65 +335,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-uses-snapshots-when-it-moves",
-      title: "Amoeba’s safety snapshots",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves the data disks of running Windows and Linux VMs, on Azure and AWS, onto one btrfs pool sized to your data. Then it rightsizes the pool without any downtime.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The old disks." },
-              " Once the switch to the pool is checked, Amoeba takes a safety snapshot of each old disk. It deletes the disk once its snapshot is complete.",
-            ],
-            [
-              { b: "On Azure," },
-              " each safety snapshot is incremental, so it uses Standard HDD storage. On AWS it’s an EBS snapshot, which ",
-              { a: "the EBS snapshot guide", href: "/learn/ebs-snapshot-cost" },
-              " prices.",
-            ],
-            [
-              { b: "Cleanup." },
-              " Amoeba keeps each snapshot for 7\u00a0days, then deletes it. It deletes only the snapshots it created.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: "Your cloud provider charges you directly for these snapshots. You pay for both sets of disks only while the move runs, then for the snapshots while they’re kept.",
-        },
-        {
-          kind: "p",
-          text: "A disk that a shrink removes gets no snapshot. Amoeba first moves its data onto the pool’s other disks, then deletes the empty disk.",
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Why a managed disk can’t shrink in place",
-              href: "/learn/shrink-azure-managed-disk",
-            },
-            " explains why the old disks are replaced.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",
@@ -463,11 +404,6 @@ export const article: Article = {
       title: "How to find unattached disks in Azure",
       where: "Learn",
       href: "/learn/find-unattached-disks-azure",
-    },
-    {
-      title: "What Amoeba creates in your Azure subscription",
-      where: "Amoeba product guide",
-      href: "/amoeba-guide#in-your-azure-subscription",
     },
   ],
 };

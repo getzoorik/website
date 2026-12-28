@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Azure disk performance tiers give a Premium SSD more IOPS without more space. How to change a tier, what it costs, and when bursting costs less.",
   h1: "Azure disk performance tiers",
   deck: "Raise a Premium SSD’s IOPS for a busy period without growing it, and see when bursting costs less.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sheldon",
   cover: "/learn-covers/zoorik-learn-azure-disk-performance-tiers-1200x630.webp",
   coverAlt: "Azure disk performance tiers: the same size disk moves from P20 to P30 for more I/O",
@@ -404,63 +403,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-sizes-block-storage-to-your",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: "Premium SSD ties performance to size. So a disk grown for IOPS carries space its data doesn’t use, and you pay for that space every month.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. It works on running Windows and Linux VMs and never touches the OS disk.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time. So you pay for close to what you use.",
-            ],
-            [
-              { b: "Disk type." },
-              " On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise.",
-            ],
-            [
-              { b: "Performance." },
-              " Amoeba picks pool disks that carry the VM’s measured disk load. A shrink goes ahead only if the disks that stay can still carry it.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

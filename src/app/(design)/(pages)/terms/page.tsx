@@ -22,7 +22,7 @@ export default function TermsPage(): React.JSX.Element {
       <Doc
         intro={
           <>
-            <p>Effective 2 November 2026 · Version&nbsp;1.1</p>
+            <p>Effective 28 December 2026 · Version&nbsp;1.2</p>
             <p>
               These terms are the agreement between Zoorik and the organisation that uses our
               products. Read them with our <a href="/privacy">Privacy Policy</a> (
@@ -35,18 +35,14 @@ export default function TermsPage(): React.JSX.Element {
         <Section id="short-version" title="The short version">
           <ul>
             <li>
-              These terms cover zoorik.com, Coral, Amoeba, zoorikctl, our agents and the free
+              These terms cover zoorik.com, the Zoorik service, zoorikctl, our agents and the free
               assessment scripts.
             </li>
             <li>Our products are for businesses. You accept these terms for your organisation.</li>
             <li>
-              Coral and Amoeba make real changes in your clusters and cloud accounts. Some Coral
+              The Zoorik service makes real changes in your clusters and cloud accounts. Some of its
               settings are on as soon as a cluster connects. Check these settings, and keep your own
               backups.
-            </li>
-            <li>
-              Once the switch to the new disks is checked, Amoeba deletes your original disks, and
-              their snapshots 7 days after that.
             </li>
             <li>Your data stays yours. We use it only to run our products for you.</li>
             <li>
@@ -76,29 +72,24 @@ export default function TermsPage(): React.JSX.Element {
               <b>zoorik.com</b> and our other websites.
             </li>
             <li>
-              <b>Coral</b>, which rebalances Kubernetes clusters on Azure and AWS: its console, its
-              agent and its node daemon.
-            </li>
-            <li>
-              <b>Amoeba</b>, which rightsizes block storage on Azure: its console, its agent and its
-              set-up script.
+              <b>The Zoorik service</b>, which rebalances Kubernetes clusters on Azure and AWS: its
+              console, its agent and its node daemon.
             </li>
             <li>
               <b>zoorikctl</b>, our command-line tool.
             </li>
             <li>
-              <b>The free assessment scripts</b> at zoorik.com/assess/k8s and
-              zoorik.com/assess/disks.
+              <b>The free assessment script</b> at zoorik.com/assess/k8s.
             </li>
           </ul>
           <p>Together we call these “our products”.</p>
           <h3 id="accepting">3. Accepting these terms</h3>
           <ul>
             <li>
-              You accept these terms for your organisation when you accept them in Coral or Amoeba,
-              or when you first sign in to Coral, connect a cluster or connect Amoeba, whichever
-              comes first. By doing so you confirm that you are allowed to accept them for your
-              organisation. If you are not, do not use our products.
+              You accept these terms for your organisation when you accept them in the Zoorik
+              service, or when you first sign in to it or connect a cluster, whichever comes first.
+              By doing so you confirm that you are allowed to accept them for your organisation. If
+              you are not, do not use our products.
             </li>
             <li>
               Our products are for businesses, not for personal use. You must be at least 18 to use
@@ -116,28 +107,26 @@ export default function TermsPage(): React.JSX.Element {
           <h3 id="account">4. Your organisation’s account</h3>
           <ul>
             <li>
-              You sign in to Coral with Microsoft or Google. The first person to connect a cluster
-              becomes the Owner of the organisation. Anyone who later connects a cluster from an
-              Azure subscription or AWS account your organisation already holds joins it as a
-              Viewer, who can see everything but change nothing. To change someone’s role or remove
-              them, email <a href="mailto:founders@zoorik.com">founders@zoorik.com</a>.
+              You sign in to the Zoorik service with Microsoft or Google. The first person to
+              connect a cluster becomes the Owner of the organisation. Anyone who later connects a
+              cluster from an Azure subscription or AWS account your organisation already holds
+              joins it as a Viewer, who can see everything but change nothing. To change someone’s
+              role or remove them, email{" "}
+              <a href="mailto:founders@zoorik.com">founders@zoorik.com</a>.
             </li>
-            <li>Amoeba has one organisation for each Azure directory you connect.</li>
             <li>
-              Your organisation is responsible for everything done in its account. Keep your Coral
-              sign-in secure, and tell us at once if you think someone has misused your account.
+              Your organisation is responsible for everything done in its account. Keep your sign-in
+              secure, and tell us at once if you think someone has misused your account.
             </li>
           </ul>
           <h3 id="what-changes">5. What our products change, and your instructions</h3>
           <p>
-            Coral and Amoeba act in your clusters and cloud accounts. The settings you turn on or
+            The Zoorik service acts in your clusters and cloud accounts. The settings you turn on or
             leave on, and the choices you make in our products, are your instructions to us. We act
             on them, and we use the access you give us only to carry them out and to run our
             products for&nbsp;you.
           </p>
-          <p>
-            <b>Coral.</b> Depending on its settings, Coral:
-          </p>
+          <p>Depending on its settings, the Zoorik service:</p>
           <ul>
             <li>
               changes the CPU, memory and number of replicas of your workloads, and creates or takes
@@ -155,11 +144,12 @@ export default function TermsPage(): React.JSX.Element {
             <b>What is on when a cluster connects.</b> Workload optimization, Node optimization and
             the Evictor are all on, unless you switch Workload optimization or Node optimization off
             in the Connect dialog. You can switch the Evictor off only in Settings. With Node
-            optimization on, Coral drains and removes the nodes it finds surplus without asking
-            first. Switching Node optimization off does not stop the Evictor, which empties nodes in
-            any pool your cluster autoscaler or Karpenter manages. No workload’s CPU, memory or
-            replicas change until you turn on Automatically optimize, which is off at first.
-            Rebalancing runs only when someone in your organisation starts it or saves a schedule.
+            optimization on, the Zoorik service drains and removes the nodes it finds surplus
+            without asking first. Switching Node optimization off does not stop the Evictor, which
+            empties nodes in any pool your cluster autoscaler or Karpenter manages. No workload’s
+            CPU, memory or replicas change until you turn on Automatically optimize, which is off at
+            first. Rebalancing runs only when someone in your organisation starts it or saves a
+            schedule.
           </p>
           <Note
             text={
@@ -169,32 +159,12 @@ export default function TermsPage(): React.JSX.Element {
                 </p>
                 <p>
                   A rebalancing run moves pods only in ways that respect your PodDisruptionBudgets.
-                  If pods are still on a node 45 minutes later, Coral leaves that node in place and
-                  goes on with the rest of the&nbsp;run.
+                  If pods are still on a node 45 minutes later, the Zoorik service leaves that node
+                  in place and goes on with the rest of the&nbsp;run.
                 </p>
               </Blocks>
             }
           />
-          <p>
-            <b>Amoeba.</b> Choosing a VM in Amoeba is your instruction to us to:
-          </p>
-          <ul>
-            <li>install the Amoeba agent on it;</li>
-            <li>
-              copy its data disks onto a pool of new disks, inside the VM, then switch each disk
-              over, which briefly stops and restarts the services that use it;
-            </li>
-            <li>
-              once the switch is checked and each original disk’s snapshot has succeeded, delete the
-              original disks;
-            </li>
-            <li>delete those snapshots 7 days after that;</li>
-            <li>grow and shrink the pool, deleting pool disks it no longer needs.</li>
-          </ul>
-          <p>
-            A move only goes forward: Amoeba cannot move a VM back to its original disks. Once a
-            snapshot is deleted, the data on that original disk cannot be&nbsp;recovered.
-          </p>
           <p className="sub">
             <b>Your part.</b>
           </p>
@@ -211,8 +181,7 @@ export default function TermsPage(): React.JSX.Element {
           </ul>
           <p>
             <b>Your cloud bill.</b> Your cloud provider bills you for your resources, including the
-            nodes your cluster’s provisioner adds and the disks and snapshots Amoeba creates or
-            keeps. The savings our products show are estimates.
+            nodes your cluster’s provisioner adds. The savings our products show are estimates.
           </p>
           <h3 id="proper-use">6. Using our products properly</h3>
           <p>You must not:</p>
@@ -242,13 +211,13 @@ export default function TermsPage(): React.JSX.Element {
             </li>
             <li>
               You are responsible for having the right to give us your data, including any personal
-              data in your cluster or VM data.
+              data in your cluster data.
             </li>
             <li>If you send us feedback or ideas, we may use them freely, with no duty to you.</li>
           </ul>
           <h3 id="processing-for-you">8. When we process personal data for you</h3>
           <p>
-            When your cluster or VM data contains personal data, we process it for you (
+            When your cluster data contains personal data, we process it for you (
             <a href="/privacy#roles">Privacy Policy, section&nbsp;3</a>). For that data, we:
           </p>
           <ul>
@@ -297,7 +266,7 @@ export default function TermsPage(): React.JSX.Element {
             </li>
             <li>You may run the free assessment scripts to assess your own environments.</li>
             <li>Open-source parts of our products come under their own licences.</li>
-            <li>Zoorik, Coral and Amoeba, and their logos, are our trademarks.</li>
+            <li>Zoorik and its logo are our trademarks.</li>
           </ul>
         </Section>
         <Section id="terms-service" title="Fees and service">
@@ -327,18 +296,9 @@ export default function TermsPage(): React.JSX.Element {
           </p>
           <ul>
             <li>
-              <b>Coral:</b> <code>zoorikctl cluster disconnect</code> removes Coral from your
-              cluster and offers to remove the cloud identity it created. Running pods keep their
-              current resources, and a node provisioner that connecting turned on stays in your
-              cluster.
-            </li>
-            <li>
-              <b>Amoeba:</b> wait until no VM shows “Creating pool” in the Amoeba console. Then
-              remove the Zoorik Storage Operator role assignment, or remove Zoorik’s app from your
-              directory, and run <code>systemctl disable --now amoeba-agent</code> on each VM. Your
-              data stays on the <code>zoorik-amoeba-pool-…</code> disks, and nothing grows them once
-              Amoeba stops, so keep them and watch their free space. Snapshots Amoeba has not
-              deleted yet stay in your subscription until you delete them.
+              <code>zoorikctl cluster disconnect</code> removes the Zoorik service from your cluster
+              and offers to remove the cloud identity it created. Running pods keep their current
+              resources, and a node provisioner that connecting turned on stays in your cluster.
             </li>
             <li>
               Stopping does not delete the data we hold straight away. We delete it within 30 days
@@ -410,11 +370,10 @@ export default function TermsPage(): React.JSX.Element {
           <h3 id="changes">17. Changes to these terms</h3>
           <p>
             When we change these terms, we post the new version here and update the date at the top.
-            Before an important change takes effect, we will email Coral users at least 30 days
-            ahead. Amoeba keeps no contact details, so for Amoeba we will show a notice in the
-            Amoeba console at least 30 days ahead. A change the law requires may take effect sooner.
-            If you keep using our products after a change takes effect, the new terms apply. If you
-            do not agree, stop using&nbsp;them.
+            Before an important change takes effect, we will email the people who use the Zoorik
+            service at least 30 days ahead. A change the law requires may take effect sooner. If you
+            keep using our products after a change takes effect, the new terms apply. If you do not
+            agree, stop using&nbsp;them.
           </p>
           <h3 id="law-disputes">18. Law and disputes</h3>
           <ul>
@@ -443,9 +402,8 @@ export default function TermsPage(): React.JSX.Element {
               enforcing a term is not a waiver of it.
             </li>
             <li>
-              We send notices to the email address of your Coral organisation’s Owner. Amoeba keeps
-              no contact details, so for Amoeba we show notices in the Amoeba console. Send notices
-              to us at <a href="mailto:founders@zoorik.com">founders@zoorik.com</a>.
+              We send notices to the email address of your organisation’s Owner. Send notices to us
+              at <a href="mailto:founders@zoorik.com">founders@zoorik.com</a>.
             </li>
             <li>You must follow the export control and sanctions laws that apply to you.</li>
             <li>These terms are written in English, and the English version applies.</li>

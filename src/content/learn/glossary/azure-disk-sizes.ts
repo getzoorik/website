@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "Azure disk sizes",
   card: "Azure disk sizes are the fixed sizes of three types of Azure managed disk: Premium SSD, Standard SSD and Standard HDD.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -127,13 +126,6 @@ export const term: GlossaryTerm = {
               { a: "Azure disk reservations", href: "/learn/azure-disk-reservations" },
               " discount Premium SSD sizes P30 to P80 for a one-year term.",
             ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. On Azure, the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise.",
           ],
         },
       ],

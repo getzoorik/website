@@ -75,9 +75,8 @@ const checkedOf = (entry: VersusPage): string => entry.checked ?? "19 October 20
 /** Each page's rows with the pricing row: the two first pages' counts as they were, the newer pages' from their drafts. */
 const rowCounts: Readonly<Record<string, number>> = {
   "coral-vs-stormforge": 13,
-  "amoeba-vs-zesty-disk": 10,
-  "coral-vs-azure-advisor": 11,
-  "coral-vs-aws-compute-optimizer": 12,
+  "coral-vs-azure-advisor": 10,
+  "coral-vs-aws-compute-optimizer": 11,
 };
 
 afterEach(() => {
@@ -90,17 +89,12 @@ describe("the versus route", () => {
     expect(route.generateStaticParams()).toEqual(
       versusPages.map((entry) => ({ slug: entry.slug })),
     );
-    expect(versusPages.map((entry) => entry.product)).toEqual([
-      "coral",
-      "amoeba",
-      "coral",
-      "coral",
-    ]);
+    expect(versusPages.map((entry) => entry.product)).toEqual(["coral", "coral", "coral"]);
     expect(Object.keys(rowCounts)).toEqual(versusPages.map((entry) => entry.slug));
     for (const entry of versusPages)
       expect(versusRoute(entry)).toBe(`${comparePath}/${entry.slug}`);
-    /* No file or folder is named after a company: the one dynamic segment for the versus pages, and the two
-       alternatives pages. */
+    /* No file or folder is named after a company: the one dynamic segment for the versus pages, and the
+       alternatives page. */
     expect(readdirSync(`src/app/(classic)${comparePath}`).sort()).toEqual(
       [
         "[slug]",
@@ -117,7 +111,7 @@ describe("the versus route", () => {
         (entry) => [entry.route.replace(comparePath, "/learn"), entry.route] as const,
       ),
     ];
-    expect(old).toHaveLength(6);
+    expect(old).toHaveLength(4);
     for (const [from, to] of old) {
       const response = await unstable_getResponseFromNextConfig({
         url: `https://zoorik.com${from}`,
@@ -132,7 +126,7 @@ describe("the versus route", () => {
     expect(versusFacts.map((facts) => facts.slug)).toEqual(versusPages.map((entry) => entry.slug));
   });
 
-  it("answers any other slug with a 404, every tool in the market against either product included", async () => {
+  it("answers any other slug with a 404, every tool in the market against the product included", async () => {
     const live = new Set(versusPages.map((entry) => entry.slug));
     const slug = (name: string) =>
       name
@@ -148,10 +142,10 @@ describe("the versus route", () => {
           const head = tool.name.split(/ \(| by /)[0]!;
           return [tool.name, head, head.split(" ")[0]!].map(slug);
         })
-        .flatMap((tool) => [`coral-vs-${tool}`, `amoeba-vs-${tool}`])
+        .flatMap((tool) => [`coral-vs-${tool}`])
         .filter((candidate) => !live.has(candidate)),
     );
-    expect(candidates.size).toBeGreaterThan(100);
+    expect(candidates.size).toBeGreaterThan(50);
     candidates.add("nothing-here");
     for (const candidate of candidates) {
       await expect(route.default({ params: params(candidate) }), candidate).rejects.toThrow();
@@ -342,12 +336,12 @@ const questionIds: Readonly<Record<string, readonly string[]>> = {
 const blockTag = { p: "P", ul: "UL", ol: "OL", h3: "H3", table: "TABLE", links: "ASIDE" } as const;
 
 describe("the template's optional parts", () => {
-  it("are printed by the two pages of 1 Nov 2026 only, each checked and carded that day, changed on 3 Nov", () => {
+  it("are printed by the two pages of 1 Nov 2026 only, each checked and carded that day, changed on 28 Dec", () => {
     const newer = versusPages.filter((entry) => entry.sections);
     expect(newer.map((entry) => entry.slug)).toEqual(Object.keys(questionIds));
     for (const entry of newer) {
       expect(entry.checked, entry.slug).toBe("1 November 2026");
-      expect(entry.lastUpdated, entry.slug).toBe("3 November 2026");
+      expect(entry.lastUpdated, entry.slug).toBe("28 December 2026");
       expect(entry.card, entry.slug).toBe(true);
       expect([entry.short, entry.questions, entry.sources, entry.readMore]).not.toContain(
         undefined,
@@ -514,7 +508,7 @@ describe.each(
     const read = (await page(entry)).querySelector("main > section.sec#read-more")!;
     expect(read).toHaveAttribute("aria-labelledby", "read-more-h");
     expect(text(read.querySelector(".sec-hrow > h2#read-more-h"))).toBe(
-      entry.titles?.readMore ?? `${entry.product === "coral" ? "Coral" : "Amoeba"} docs and guides`,
+      entry.titles?.readMore ?? "Coral docs and guides",
     );
     const tiles = [...read.querySelectorAll(".dt-grid > article.dt")];
     const expected = readMore.map((tile) => {
@@ -575,7 +569,7 @@ describe.each(
     for (const part of parts) {
       const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        if (/\b(Coral|Amoeba|Zoorik)\b/.test(node.textContent ?? ""))
+        if (/\b(Coral|Zoorik)\b/.test(node.textContent ?? ""))
           expect(node.parentElement!.closest('[translate="no"]'), node.textContent!).not.toBeNull();
       }
     }

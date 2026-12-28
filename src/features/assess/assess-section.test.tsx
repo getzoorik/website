@@ -28,28 +28,28 @@ describe("the closing row's copy", () => {
     expect(row.querySelector(".cta-fine a")).toHaveAttribute("href", `mailto:${contactEmail}`);
   });
 
-  it("names Coral, then Amoeba, and opens the plain assessment where no product is set", () => {
+  it("names Zoorik and opens the plain assessment where no product is set", () => {
     const row = rowOf();
     expect(row.querySelector(".as-card .btn-ink")).toHaveAttribute("href", "/assessment");
     expect(text(row.querySelector(".as-cal p"))).toBe(
-      "Thirty minutes with the people who build Coral and Amoeba.",
+      "Thirty minutes with the people who build Zoorik.",
     );
     const names = [...row.querySelectorAll('.as-cal p [translate="no"]')].map(text);
-    expect(names).toEqual(["Coral", "Amoeba"]);
+    expect(names).toEqual(["Zoorik"]);
   });
 
-  it.each([
-    ["coral", "Coral"],
-    ["amoeba", "Amoeba"],
-  ] as const)("on a %s page opens the assessment and names only that product", (id, name) => {
-    const row = rowOf({ product: id });
-    expect(row.querySelector(".as-card .btn-ink")).toHaveAttribute("href", "/assessment");
-    expect(text(row.querySelector(".as-cal p"))).toBe(
-      `Thirty minutes with the people who build ${name}.`,
-    );
-    const names = [...row.querySelectorAll('.as-cal p [translate="no"]')].map(text);
-    expect(names).toEqual([name]);
-  });
+  it.each([["coral", "Coral"]] as const)(
+    "on a %s page opens the assessment and names only that product",
+    (id, name) => {
+      const row = rowOf({ product: id });
+      expect(row.querySelector(".as-card .btn-ink")).toHaveAttribute("href", "/assessment");
+      expect(text(row.querySelector(".as-cal p"))).toBe(
+        `Thirty minutes with the people who build ${name}.`,
+      );
+      const names = [...row.querySelectorAll('.as-cal p [translate="no"]')].map(text);
+      expect(names).toEqual([name]);
+    },
+  );
 
   it("carries none of the retired row's words", () => {
     expect(text(rowOf())).not.toMatch(
@@ -107,8 +107,8 @@ describe("the closing row's shape", () => {
 
   /* One render per case: the cards share their ids from page to page, and a
      second render in the same test would put two `#contact` in the document. */
-  it.each([{}, { product: "amoeba" }] as const)(
-    "rises on the product page and the cloud pages (%o): .rise on both cards, the dark one at data-i 1",
+  it.each([{}, { product: "coral" }] as const)(
+    "rises where it reveals (%o): .rise on both cards, the dark one at data-i 1",
     (props) => {
       const row = rowOf(props);
       expect(row.querySelectorAll(".rise")).toHaveLength(2);

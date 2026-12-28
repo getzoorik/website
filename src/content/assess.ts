@@ -1,5 +1,4 @@
 import { calendarUrl, contactEmail } from "@/config/site";
-import type { ProductId } from "@/content/products";
 
 /**
  * Copy for the row that closes the page: the free assessment on the left, the
@@ -22,16 +21,13 @@ export const assessContent = {
   },
   contact: {
     title: "Talk to the builders",
-    /** Split around the product names, so a page that belongs to one product
-     *  names only it: "…who build Amoeba." on `/amoeba` and its guide and FAQ,
-     *  "…who build Coral and Amoeba." on every page about both. The
-     *  names render with `translate="no"`. */
+    /** Split around the name, so a page that belongs to the product names it:
+     *  "…who build Coral." there, "…who build Zoorik." on every other page. The
+     *  name renders with `translate="no"`. */
     body: {
       before: "Thirty minutes with the people who build ",
       after: ".",
     },
-    /** Both products, in the order the sentence names them. */
-    both: ["coral", "amoeba"] as const satisfies readonly ProductId[],
     /** The calendar. Off-site, so it opens in a new tab, says so, and ends on
      *  the external arrow. The same "Book a demo" the bar carries. */
     cta: { label: "Book a demo", href: calendarUrl },

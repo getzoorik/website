@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is the FinOps maturity model?",
   card: "The FinOps maturity model rates your team’s progress in each FinOps capability as crawl, walk or run.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [
