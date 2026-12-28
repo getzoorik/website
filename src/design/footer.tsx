@@ -98,7 +98,7 @@ export function Footer({ current }: { current: string }): JSX.Element {
         </div>
         <div className="foot-bar">
           <p>Zoorik Private Limited · Bangalore, India</p>
-          <p>© 2026 Zoorik</p>
+          <p>© 2026 Zoorik™</p>
         </div>
       </div>
     </footer>
