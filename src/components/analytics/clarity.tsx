@@ -2,6 +2,8 @@ import type { JSX } from "react";
 
 import { calendarUrl, contactEmail, site } from "@/config/site";
 
+import { offSignInPages } from "./sign-in-pages";
+
 /** The Clarity project for zoorik.com, created from Bing Webmaster Tools. Not a secret: every page carries it. */
 export const CLARITY_PROJECT_ID = "yt6entshui";
 
@@ -9,7 +11,7 @@ export const CLARITY_PROJECT_ID = "yt6entshui";
 export const CLARITY_HOST = new URL(site.url).hostname;
 
 /**
- * Microsoft's install snippet, unchanged, inside two guards of ours.
+ * Microsoft's install snippet, unchanged, inside three guards of ours.
  *
  * 🔴 ONLY ON zoorik.com, DECIDED IN THE BROWSER. Every page is one prerendered
  * file, served byte for byte by `next start`, `opennextjs-cloudflare preview`, a
@@ -17,6 +19,10 @@ export const CLARITY_HOST = new URL(site.url).hostname;
  * without a second build; `location.hostname` can, so local runs, previews and
  * Lighthouse on localhost never reach the live project. The alias hosts never
  * get here: next.config.ts 308s them to zoorik.com first.
+ *
+ * 🔴 NEVER ON THE TWO SIGN-IN PAGES, DECIDED THE SAME WAY. Their address carries
+ * the console page the reader asked for, so on /login and /signup the snippet
+ * does nothing at all, its click listener included (sign-in-pages.ts).
  *
  * 🔴 NOT BEFORE THE PAGE HAS LOADED. Nothing of Clarity's is requested until
  * the window's `load` event and an idle moment after it, so its script never
@@ -35,7 +41,7 @@ export const CLARITY_HOST = new URL(site.url).hostname;
  * see: what is named is the click on a link to the calendar.
  */
 export const claritySnippet =
-  `if(location.hostname===${JSON.stringify(CLARITY_HOST)}){window.addEventListener("load",function(){` +
+  `if(location.hostname===${JSON.stringify(CLARITY_HOST)}&&${offSignInPages}){window.addEventListener("load",function(){` +
   `var go=function(){` +
   `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};` +
   `t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";` +

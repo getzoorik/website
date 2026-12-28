@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 28 December 2026 · **Version:** 1.7
+**Effective date:** 29 December 2026 · **Version:** 1.8
 
 This policy explains what personal data Zoorik collects, why, who we share it with, where we keep it, how long we keep it, and how you can see, correct or delete it. Where a point is technical, we say exactly what happens.
 
@@ -105,7 +105,7 @@ We use logs to run the service, keep it secure and fix problems. Legal basis: ou
 - Apart from Google Analytics (below), its own code sets no cookies and uses no browser storage. It serves its own fonts.
 - It has no advertising, no chat widget and no embedded maps. Its own code loads two analytics services, Microsoft Clarity and Google Analytics, and Cloudflare adds its Web Analytics as it serves each page (all below). No page of it loads anything from YouTube.
 
-**Microsoft Clarity.** Every page of zoorik.com, this one included, loads Microsoft Clarity once the page has finished loading. Clarity records how the page is used, so that we can see what helps visitors and what gets in their way. While you are on a page, it sends Microsoft:
+**Microsoft Clarity.** Every page of zoorik.com except the two sign-in pages (zoorik.com/login and zoorik.com/signup), this one included, loads Microsoft Clarity once the page has finished loading. Clarity records how the page is used, so that we can see what helps visitors and what gets in their way. While you are on a page, it sends Microsoft:
 - your clicks, taps, scrolling and mouse movements, and the size of your window;
 - when you copy the command on zoorik.com/assessment, click a link to book a demo, or click our email address: the name of that action, so that we can count how often each one happens and on which pages. It is only the name: not the command, and nothing you then do on Cal.com or in your email app;
 - the page's address, the page you came from, and what the page showed and how it changed, so that we can replay the visit and see heatmaps. Clarity hides what you type into a field, and the numbers and email addresses on the page, in your browser before anything is sent;
@@ -114,7 +114,7 @@ We use logs to run the service, keep it secure and fix problems. Legal basis: ou
 
 Microsoft receives your IP address with each upload and uses it to work out your country. On zoorik.com, Clarity sets no cookies and uses no browser storage, so it does not link one page you view to the next, or one visit to the next. Microsoft also uses this data for its own purposes, including Microsoft Advertising, as the Microsoft Privacy Statement describes (https://privacy.microsoft.com/privacystatement). To stop Clarity recording your visits, turn on Global Privacy Control in your browser, opt out of Microsoft at https://optout.aboutads.info, or block scripts from clarity.ms.
 
-**Google Analytics.** Every page of zoorik.com, this one included, loads Google Analytics, through Google Tag Manager, once the page has finished loading. It counts visits and shows us which pages people read and how they found them. While you are on a page, it sends Google:
+**Google Analytics.** Every page of zoorik.com except the two sign-in pages (zoorik.com/login and zoorik.com/signup), this one included, loads Google Analytics, through Google Tag Manager, once the page has finished loading. It counts visits and shows us which pages people read and how they found them. While you are on a page, it sends Google:
 - the page's address and title, the page you came from, and each new page you open on the site;
 - when you reach the end of a page (90% of the way down), click a link that leaves zoorik.com, download a file, or start using a cost calculator: that you did it, not what you enter. It can also report a film starting, how far it plays and its end;
 - your browser, operating system, device type, screen size and language.

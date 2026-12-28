@@ -51,8 +51,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${inter.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <body>
         {children}
-        {/* Every page, the sign-in and the 404 included. Each snippet does nothing
-            anywhere but zoorik.com, and nothing before the page has loaded. */}
+        {/* In every page, the sign-in and the 404 included. Each snippet does nothing
+            anywhere but zoorik.com, nothing on the two sign-in pages, and nothing
+            before the page has loaded. */}
         <Clarity />
         <GoogleTag />
       </body>

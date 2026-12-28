@@ -71,7 +71,7 @@ describe("sitemap.xml", () => {
       /* The home page and the pages of the design changed together; the two legal pages keep the day of their words. */
       "/": "2026-12-25",
       ...Object.fromEntries(Object.keys(designPages).map((path) => [path, "2026-12-25"])),
-      "/privacy": "2026-12-28",
+      "/privacy": "2026-12-29",
       "/terms": "2026-12-28",
       /* A page that prints no day: the day its content last changed. */
       "/azure-cost-optimization": "2026-12-28",

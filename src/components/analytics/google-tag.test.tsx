@@ -17,15 +17,22 @@ interface FakeWindow {
   addEventListener: (type: string, handler: () => void) => void;
 }
 
-/** Runs the snippet as a page served from `hostname` would. `load` fires only when the test says so. */
-function runOn(hostname: string): FakeWindow {
+/**
+ * Runs the snippet as the page at `pathname` (the home page unless the test names one), served from `hostname`, would.
+ * `load` fires only when the test says so.
+ */
+function runOn(hostname: string, { pathname = "/" } = {}): FakeWindow {
   const win: FakeWindow = {
     handlers: {},
     addEventListener(type, handler) {
       win.handlers[type] = handler;
     },
   };
-  new Function("location", "window", "document", googleTagSnippet)({ hostname }, win, document);
+  new Function("location", "window", "document", googleTagSnippet)(
+    { hostname, pathname },
+    win,
+    document,
+  );
   return win;
 }
 
@@ -105,6 +112,27 @@ describe("GoogleTag", () => {
     expect(NO_COOKIE_REGIONS).toHaveLength(32);
     expect(new Set(NO_COOKIE_REGIONS).size).toBe(32);
     expect(NO_COOKIE_REGIONS).toEqual(expect.arrayContaining(["DE", "FR", "GB", "CH", "NO"]));
+  });
+
+  it.each(["/privacy", "/assessment", "/learn/kubernetes-pod-right-sizing"])(
+    "still starts on %s",
+    (pathname) => {
+      const win = runOn("zoorik.com", { pathname });
+
+      win.handlers.load();
+
+      expect(tags().map((tag) => tag.src)).toEqual([TAG]);
+      expect(win.dataLayer).toHaveLength(3);
+    },
+  );
+
+  /* 🔴 The console sends readers to these two with the page they asked for in the address. */
+  it.each(["/login", "/login/", "/signup", "/signup/"])("does nothing on %s", (pathname) => {
+    const win = runOn("zoorik.com", { pathname });
+
+    expect(win.handlers).toEqual({});
+    expect(win.dataLayer).toBeUndefined();
+    expect(tags()).toHaveLength(0);
   });
 
   it.each(["localhost", "127.0.0.1", "www.zoorik.com", "zoorik-marketing.example.workers.dev"])(

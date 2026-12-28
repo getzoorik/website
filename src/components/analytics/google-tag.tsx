@@ -2,6 +2,8 @@ import type { JSX } from "react";
 
 import { site } from "@/config/site";
 
+import { offSignInPages } from "./sign-in-pages";
+
 /** The Tag Manager container for zoorik.com. Not a secret: every page carries it. */
 export const GTM_CONTAINER_ID = "GTM-MB7QLD5D";
 
@@ -28,13 +30,16 @@ const NO_COOKIES = {
 };
 
 /**
- * Google's install snippet, inside two guards of ours.
+ * Google's install snippet, inside three guards of ours.
  *
  * 🔴 ONLY ON zoorik.com, DECIDED IN THE BROWSER, for the reason clarity.tsx gives:
  * every page is one prerendered file, so `location.hostname` is what keeps local
  * runs, previews and Lighthouse on localhost out of the live stream.
  *
- * 🔴 ON EVERY PAGE'S LOAD. The window's `load` event starts it, so its 180 KB
+ * 🔴 NEVER ON THE TWO SIGN-IN PAGES, DECIDED THE SAME WAY: their address carries
+ * the console page the reader asked for (sign-in-pages.ts).
+ *
+ * 🔴 ON THE PAGE'S LOAD. The window's `load` event starts it, so its 180 KB
  * script never competes with the stylesheet, the hero image or hydration. The
  * cost is the reader who leaves before the page has loaded: they are not counted.
  * Pages opened inside the site are counted too: the container's own history
@@ -48,7 +53,7 @@ const NO_COOKIES = {
  * command; an array is ignored.
  */
 export const googleTagSnippet =
-  `if(location.hostname===${JSON.stringify(GOOGLE_TAG_HOST)}){window.addEventListener("load",function(){` +
+  `if(location.hostname===${JSON.stringify(GOOGLE_TAG_HOST)}&&${offSignInPages}){window.addEventListener("load",function(){` +
   `window.dataLayer=window.dataLayer||[];` +
   `function gtag(){window.dataLayer.push(arguments);}` +
   `gtag("consent","default",${JSON.stringify(NO_COOKIES)});` +
