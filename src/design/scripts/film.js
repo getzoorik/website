@@ -44,7 +44,7 @@ export function startFilm(bar) {
     const failed = () => {
       film.controls = false;
       const link = $(".screen-else a", box);
-      link.href = link.href.split("?")[0] + (want > 0 ? `?t=${want}` : "");
+      link.href = link.href.split("?")[0] + (want > 0 ? `?t=${Math.floor(want)}` : "");
       say("failed");
     };
     $$("source", film).at(-1).addEventListener("error", failed);

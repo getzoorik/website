@@ -827,18 +827,14 @@ export function Film({ lazy }: { lazy?: boolean }): JSX.Element {
         preload="none"
         width={1920}
         height={1080}
-        aria-label="The Zoorik film, two minutes"
+        aria-label="The Zoorik film, 3 minutes 39 seconds"
       >
-        <source
-          media="(min-width:1000px) and (min-resolution:1.3dppx),(min-width:2000px)"
-          src={filmFiles.large}
-          type="video/mp4"
-        />
-        <source src={filmFiles.small} type="video/mp4" />
+        <source src={filmFiles.hevc} type='video/mp4; codecs="hvc1.2.4.L153.B0,mp4a.40.2"' />
+        <source src={filmFiles.h264} type="video/mp4" />
       </video>
       <img
-        src="/design/film/cover.jpg"
-        srcSet="/design/film/cover-small.jpg 1280w, /design/film/cover.jpg 2560w, /design/film/cover-large.jpg 3840w"
+        src="/design/film/overview.jpg"
+        srcSet="/design/film/overview-small.jpg 1280w, /design/film/overview.jpg 2560w, /design/film/overview-large.jpg 3840w"
         sizes="(min-width: 1600px) 1440px, 92vw"
         width={2560}
         height={1440}

@@ -237,12 +237,13 @@
 .screen-play svg{width:calc(var(--s)*.4);height:calc(var(--s)*.4);fill:currentColor}
 @media (hover:hover){.screen-play:hover i{background:var(--act-on)}}
 .screen[data-film=paused] .screen-play{inset:50% auto auto 50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2)}
-.chapters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin-top:16px}
+.chapters{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:16px}
+@media (min-width:1340px){.chapters{justify-content:space-between;column-gap:16px}}   /* wide enough for one line, from edge to edge */
 .chapters button{position:relative;padding:6px 0;font-size:15px;line-height:20px;color:var(--soft);transition:color .2s}
 .chapters .is-on{color:var(--ink)}
 .chapters .is-on::after{content:"";position:absolute;inset:32px 0 auto;height:1.5px;background:var(--warm)}
 @media (hover:hover){.chapters button:hover{color:var(--ink)}}
-html:not(.js) .screen video{background:url(/design/film/cover.jpg) 50%/cover}   /* the cover for readers without scripts */
+html:not(.js) .screen video{background:url(/design/film/overview.jpg) 50%/cover}   /* the cover for readers without scripts */
 html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.duo-tree){display:none}
 /* neither file came: a way on, over the cover */
 .screen-else{display:none}.screen[data-film=failed] .screen-play{display:none}.screen[data-film=failed] .screen-else{display:grid;place-content:center;justify-items:center;gap:18px;background:rgba(14,19,19,.84);color:#fff}
@@ -345,7 +346,6 @@ html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.
   .sheet-cols{padding-top:52px}.nav{gap:20px}.bar-logo{margin-right:28px}.nav-i>button,.nav-a{font-size:15px}.bar-login{margin:0 20px}
 
   .duo-card{padding:24px var(--in) 20px}.duo-say .ticks{font-size:clamp(14px,1.919vw - 5.65px,16px)}.duo-say li{padding-left:25px;text-wrap:balance}.duo-more{font-size:15px}
-  .chapters{column-gap:10px}.chapters button{font-size:14px}
   .works-in{gap:12px 28px}.works ul{column-gap:18px}.works a{font-size:16px}
   .reads a{padding:22px}.reads h3{display:grid;align-content:end;min-height:2lh}
   .foot-brand{grid-column:1/-1;padding:0 0 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
@@ -372,7 +372,6 @@ html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.
   .drawer details p{padding:20px 0 5px;font-size:14px;line-height:20px;color:var(--soft)}.drawer summary+p{padding-top:4px}
   .drawer details a{display:block;padding:9px 0;font-weight:500;font-size:16.5px}
   .drawer details[open]{padding-bottom:12px;border-bottom:1px solid var(--line)}
-  .chapters{justify-content:flex-start;gap:4px 22px}.chapters button{font-size:15px}
   .duo-set ul:not(.ticks){grid-template-columns:minmax(0,1fr);gap:14px}
   .duo-tree i:not(:nth-child(1),:nth-child(5)){display:none}
   .duo-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;padding:24px 28px 20px}
@@ -400,7 +399,7 @@ html:not(.js) :is(.screen img,.screen-play,.chapters,.hold,.bar-menu,.duo-tabs,.
   #cost h2 em{display:block}
   .stage{padding:var(--m);margin-inline:calc(var(--m)*-1);border-radius:0}.stage .hold{right:var(--m);bottom:var(--m);color:#fff}   /* there the pause button stands in the dark window: the ground is too narrow for a thumb */
   .screen{margin-inline:calc(var(--m)*-1);border-radius:0}
-  .chapters{justify-content:flex-start;gap:2px 20px}
+  .chapters{gap:2px 20px}
   .cells{grid-template-columns:minmax(0,1fr);row-gap:36px}.cells p{padding-right:0}
   .reads{grid-template-columns:minmax(0,1fr);row-gap:16px}.reads h3{min-height:0}.reads a{min-height:0;aspect-ratio:350/360;padding:22px}.reads p{--rows:0}
   .foot-top{padding-top:56px}
