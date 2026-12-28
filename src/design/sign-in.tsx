@@ -31,6 +31,7 @@ export function SignIn({ up }: { up?: boolean }): JSX.Element {
         </a>
         <div className="sign-head">
           <h1>{up ? "Sign up for free" : "Sign in to Zoorik"}</h1>
+          <p className="sign-say" hidden />
         </div>
         <div className="sign-acts">
           <a className="go" href={signInWith.microsoft} data-name="Microsoft">

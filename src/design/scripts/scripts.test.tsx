@@ -3,11 +3,14 @@ import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import EventsPage from "@/app/(design)/(pages)/events/page";
+import LoginPage from "@/app/(design)/login/page";
 import { Code, Film, Questions } from "@/design/kit";
+import { signInWith } from "@/design/links";
 
 import { start as startEvents } from "./events";
 import { startFilm } from "./film";
 import { start as startPage } from "./page";
+import { start as startSignIn } from "./sign-in";
 
 /** The page as it is sent, before any script has run. */
 const show = (page: ReactElement): void => {
@@ -153,5 +156,130 @@ describe("the film", () => {
     $(".screen-play").click();
     $("video").dispatchEvent(new Event("pause"));
     expect(state()).toBe("waiting");
+  });
+});
+
+describe("the sign-in page", () => {
+  const markup = renderToStaticMarkup(<LoginPage />);
+  const sent = [signInWith.microsoft, signInWith.google];
+  /* jsdom cannot leave the page */
+  const stay = (event: Event) => event.preventDefault();
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    document.addEventListener("click", stay);
+  });
+  afterEach(() => {
+    document.removeEventListener("click", stay);
+    history.replaceState(null, "", "/");
+  });
+  const on = (query: string) => {
+    history.replaceState(null, "", `/login${query}`);
+    document.body.innerHTML = markup;
+    document.title = "Sign in | Zoorik";
+    startSignIn();
+  };
+  const say = () => $(".sign-say");
+  const told = () => ({
+    lead: say().querySelector("b")?.textContent,
+    words: say().textContent,
+    role: say().getAttribute("role"),
+    warm: say().classList.contains("is-warm"),
+    shown: !say().hidden && say().classList.contains("is-told"),
+  });
+  const hrefs = () => $$(".go").map((button) => button.getAttribute("href"));
+  const quiet = () => {
+    expect(say().hidden).toBe(true);
+    expect(say().textContent).toBe("");
+    expect(say().getAttribute("role")).toBeNull();
+    expect(say().className).toBe("sign-say");
+  };
+
+  it.each([
+    [
+      "?reason=timeout&returnTo=%2Fclusters%2Fc-1%2Fnodes",
+      "Your session timed out.",
+      "Your session timed out. Sign in to pick up where you left off.",
+      "status",
+    ],
+    ["?reason=signed-out", "You’re signed out.", "You’re signed out.", "status"],
+    [
+      "?returnTo=%2Fclusters%2Fabc%2Fworkloads%3Fns%3Dkube-system",
+      "Sign in to open that page.",
+      "Sign in to open that page.",
+      "status",
+    ],
+    [
+      "?error=unauthenticated",
+      "Sign-in didn’t complete.",
+      "Sign-in didn’t complete. Nothing changed — try again.",
+      "alert",
+    ],
+  ])("says why the reader is here for %s", (query, lead, words, role) => {
+    on(query);
+    expect(told()).toEqual({ lead, words, role, warm: role === "alert", shown: true });
+    expect(document.title).toBe(`${lead.slice(0, -1)} | Zoorik`);
+  });
+
+  it.each(["?error=anything", "?error=%3Cb%3Ex%3C%2Fb%3E", "?error=&reason=timeout"])(
+    "says only that sign-in did not complete for %s",
+    (query) => {
+      on(query);
+      expect(told().words).toBe("Sign-in didn’t complete. Nothing changed — try again.");
+      expect(say().querySelectorAll("*")).toHaveLength(1);
+    },
+  );
+
+  it.each(["", "?reason=later&returnTo=%2Fclusters%2Fabc", "?returnTo=%2F", "?face=failed"])(
+    "says nothing for %s",
+    (query) => {
+      on(query);
+      quiet();
+      expect(document.title).toBe("Sign in | Zoorik");
+    },
+  );
+
+  it("prints nothing from the address", () => {
+    for (const query of [
+      "?error=anything",
+      "?reason=nap%20time",
+      "?returnTo=%2Fclusters%2Fabc%2Fworkloads%3Fns%3Dkube-system",
+    ]) {
+      on(query);
+      for (const value of ["anything", "nap time", "workloads", "kube-system"])
+        expect(document.body.textContent).not.toContain(value);
+    }
+  });
+
+  it("brings the reader back to the page they asked for", () => {
+    on("?reason=timeout&returnTo=%2Fclusters%2Fabc%2Fworkloads%3Fns%3Dkube-system");
+    expect(hrefs()).toEqual(
+      sent.map((href) => `${href}&returnTo=%2Fclusters%2Fabc%2Fworkloads%3Fns%3Dkube-system`),
+    );
+    const longest = `/${"a".repeat(511)}`;
+    on(`?returnTo=${encodeURIComponent(longest)}`);
+    expect(hrefs()).toEqual(sent.map((href) => `${href}&returnTo=%2F${"a".repeat(511)}`));
+  });
+
+  it.each([
+    { name: "another site", target: "https://evil.example" },
+    { name: "a host without a scheme", target: "//evil.example" },
+    { name: "a backslash", target: "/\\evil.example" },
+    { name: "a colon in its first part", target: "/evil.example:8080@x" },
+    { name: "a space", target: "/a b" },
+    { name: "a tab", target: "/a\tb" },
+    { name: "513 characters", target: `/${"a".repeat(512)}` },
+  ])("never carries a page with $name", ({ target }) => {
+    on(`?returnTo=${encodeURIComponent(target)}`);
+    expect(hrefs()).toEqual(sent);
+    quiet();
+  });
+
+  it("hides the message when a button is pressed, and shows it again when the reader comes back", () => {
+    on("?reason=timeout");
+    $$(".go")[0].click();
+    quiet();
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    expect(told()).toMatchObject({ lead: "Your session timed out.", shown: true });
+    expect($$(".go").map((button) => button.hasAttribute("aria-busy"))).toEqual([false, false]);
   });
 });
