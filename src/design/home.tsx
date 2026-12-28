@@ -363,16 +363,18 @@ export function Security(): JSX.Element {
   );
 }
 
-/** The film's chapters: where each one starts, in seconds. */
+/** The film's chapters: where each one starts, in seconds. The files hold a full picture at each of these. */
 const chapters: readonly (readonly [number, string])[] = [
   [0, "Connect"],
-  [21, "Monitoring"],
-  [33, "Recommendations"],
-  [43, "Workload optimization"],
-  [54, "Node optimization"],
-  [72, "Live migration"],
-  [89, "Rebalancing"],
-  [109, "Results"],
+  [32.1, "Monitoring"],
+  [43.3, "Workload optimization"],
+  [71, "Node optimization"],
+  [83.25, "Rebalancing"],
+  [104.35, "Impact"],
+  [113.35, "Vulnerability patching"],
+  [140.9, "Security hardening"],
+  [159.8, "Threat protection"],
+  [177.6, "Settings"],
 ];
 
 export function Action(): JSX.Element {

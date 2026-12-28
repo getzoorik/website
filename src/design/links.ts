@@ -21,12 +21,13 @@ const signIn = "https://app.zoorik.com/coral/api/v1/auth/login?provider=";
 export const signInWith = { microsoft: `${signIn}microsoft`, google: `${signIn}google` } as const;
 
 /** The film is served from our media bucket, not from this repository. A new cut gets a new name. */
-const films = "https://media.zoorik.com/films";
+const film = "https://media.zoorik.com/films/zoorik-product-film-4k";
 export const filmFiles = {
-  large: `${films}/zoorik-film-4k.mp4`,
-  small: `${films}/zoorik-film.mp4`,
+  /** Ten bits, which keep the dark grounds smooth; a browser that cannot play it takes the next one. */
+  hevc: `${film}-hevc.mp4`,
+  h264: `${film}.mp4`,
   /** The same film with the same chapters, for a reader whom ours does not reach. */
-  youtube: "https://youtu.be/aHRnAWhbzlo",
+  youtube: "https://youtu.be/PtHa_PAyIPk",
 } as const;
 
 /** What Zoorik works with: the band of names, and the footer's list without the two clouds. */
