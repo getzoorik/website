@@ -2,10 +2,9 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 /* The footer reads the pathname for "Ask about Zoorik on". */
-const pathname = vi.hoisted(() => ({ current: "/amoeba" }));
+const pathname = vi.hoisted(() => ({ current: "/status" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
-import { amoebaDocs } from "@/config/site";
 import { pageTitles } from "@/config/structured-data";
 import { askHome } from "@/content/footer";
 import { FooterSection } from "@/features/footer/footer-section";
@@ -19,7 +18,7 @@ import { FooterSection } from "@/features/footer/footer-section";
  * into the badge, Privacy sliding out of last place, a column link opening a
  * new tab without saying so.
  */
-const footerOf = (path = "/amoeba") => {
+const footerOf = (path = "/status") => {
   pathname.current = path;
   return render(<FooterSection />).container;
 };
@@ -27,15 +26,14 @@ const footerOf = (path = "/amoeba") => {
 const text = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 
 describe("the footer's brand column", () => {
-  it("says what Zoorik and each product do, Coral first, each name kept out of translation", () => {
+  it("says what Zoorik and its product do, each name kept out of translation", () => {
     const line = footerOf().querySelector(".foot-brand > p:not(.az-badge)")!;
     expect(line.textContent).toBe(
-      "Zoorik reduces cloud cost, autonomously. Coral rebalances Kubernetes on AKS and EKS. Amoeba rightsizes block storage on Windows and Linux VMs, on Azure and AWS.",
+      "Zoorik reduces cloud cost, autonomously. Coral rebalances Kubernetes on AKS and EKS.",
     );
     expect([...line.querySelectorAll('[translate="no"]')].map((el) => el.textContent)).toEqual([
       "Zoorik",
       "Coral",
-      "Amoeba",
     ]);
   });
 
@@ -116,18 +114,18 @@ describe("the footer's brand column", () => {
       expect(a.firstElementChild).toHaveAttribute("aria-hidden", "true");
       expect(a.lastElementChild).toHaveClass("ext");
       expect(decodeURIComponent(a.getAttribute("href")!.split("?q=")[1]!)).toBe(
-        "What is Amoeba by Zoorik (https://zoorik.com/amoeba), and how does it reduce block storage cost on Azure and AWS?",
+        `Summarize "${pageTitles["/status"]!.replace(" | Zoorik", "")}" from Zoorik (https://zoorik.com/status), and how Zoorik helps reduce cloud cost.`,
       );
     }
   });
 
-  it("asks each page's own question: /amoeba by name, any other page by its title and address", () => {
+  it("asks each page's own question, by its title and address", () => {
     const question = (path: string) =>
       decodeURIComponent(
         footerOf(path).querySelector(".foot-ask a")!.getAttribute("href")!.split("?q=")[1]!,
       );
-    expect(question("/amoeba")).toBe(
-      "What is Amoeba by Zoorik (https://zoorik.com/amoeba), and how does it reduce block storage cost on Azure and AWS?",
+    expect(askHome).toBe(
+      "What is Zoorik (zoorik.com), and how does it reduce Kubernetes cost on Azure and AWS?",
     );
     const title = pageTitles["/status"]!.replace(" | Zoorik", "");
     expect(question("/status")).toBe(
@@ -242,9 +240,6 @@ describe("the footer's columns", () => {
           ["Coral", "/coral"],
           ["Coral for AKS", "/aks-cost-optimization"],
           ["Coral for EKS", "/eks-cost-optimization"],
-          ["Amoeba", "/amoeba"],
-          ["Amoeba for Azure", "/azure-managed-disk-cost-optimization"],
-          ["Amoeba for AWS", "/ebs-cost-optimization"],
           ["Assessment", "/assessment"],
           ["Pricing", "/pricing"],
           ["Marketplaces", "/marketplaces"],
@@ -263,7 +258,6 @@ describe("the footer's columns", () => {
           ["Learn", "/learn"],
           ["Research papers", "/cloud-cost-optimization-research-papers"],
           ["Coral Value Lab", "/coral-value-lab"],
-          ["Amoeba Value Lab", "/amoeba-value-lab"],
           ["Events", "/events"],
           ["News", "/news"],
           ["Cloud cost optimization tools", "/cloud-cost-optimization-library"],
@@ -275,13 +269,6 @@ describe("the footer's columns", () => {
           ["Coral guide", "/coral-guide"],
           ["Coral FAQ", "/coral-faq"],
           ["Coral troubleshooting", "/coral-troubleshooting"],
-          ...(amoebaDocs
-            ? [
-                ["Amoeba guide", "/amoeba-guide"],
-                ["Amoeba FAQ", "/amoeba-faq"],
-                ["Amoeba troubleshooting", "/amoeba-troubleshooting"],
-              ]
-            : []),
         ],
       },
       {
@@ -321,10 +308,10 @@ describe("the footer's columns", () => {
     }
   });
 
-  it("are the same on every page: the plain assessment, and each product's guide and FAQ", () => {
-    /* No `?p=` from a product's pages. */
-    for (const path of ["/amoeba-guide", "/status", "/value-lab", "/learn/glossary"]) {
-      expect(columns(path), path).toEqual(columns("/amoeba"));
+  it("are the same on every page: the plain assessment, and the guide and FAQ", () => {
+    /* No `?p=` from the product's pages. */
+    for (const path of ["/docs/contributing", "/value-lab", "/learn/glossary"]) {
+      expect(columns(path), path).toEqual(columns("/status"));
     }
   });
 
@@ -377,22 +364,17 @@ describe("the footer's columns", () => {
   it("keep the product names and the wordmark out of translation", () => {
     const footer = footerOf();
     const products = [...footer.querySelectorAll<HTMLAnchorElement>(".foot-col a[translate='no']")];
-    expect(products.map((a) => a.textContent)).toEqual(["Coral", "Amoeba"]);
+    expect(products.map((a) => a.textContent)).toEqual(["Coral"]);
     /* "Coral guide": the label is one span, the name in it untranslated. */
     const named = [...footer.querySelectorAll(".foot-col a > span > span[translate='no']")];
     expect(named.map((el) => el.textContent)).toEqual([
-      /* Each product on each cloud, then the two Value Lab studies, then each product's guide, FAQ and
-         troubleshooting. */
-      "Coral",
-      "Coral",
-      "Amoeba",
-      "Amoeba",
-      "Coral",
-      "Amoeba",
+      /* The product on each cloud, then the Value Lab study, then the guide, FAQ and troubleshooting. */
       "Coral",
       "Coral",
       "Coral",
-      ...(amoebaDocs ? ["Amoeba", "Amoeba", "Amoeba"] : []),
+      "Coral",
+      "Coral",
+      "Coral",
     ]);
     expect(footer.querySelector(".foot-bar [translate='no']")).toHaveTextContent("Zoorik");
     expect(footer.querySelector(".brand [translate='no']")).toHaveTextContent("Zoorik");

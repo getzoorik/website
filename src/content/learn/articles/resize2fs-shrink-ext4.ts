@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "resize2fs shrinks ext4 only while it’s unmounted. Run e2fsck -f, find the minimum with resize2fs -P, shrink the filesystem, then the LV or partition.",
   h1: "Shrink ext4 with resize2fs",
   deck: "ext4 grows while mounted, but a shrink needs it unmounted, so the services that use it stop.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "ravi",
   cover: "/learn-covers/zoorik-learn-resize2fs-shrink-ext4-1200x630.webp",
   coverAlt:
@@ -474,68 +473,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-avoids-the-offline-shrink",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes ",
-            { a: "block storage", href: "/learn/glossary/block-storage" },
-            " on Azure and AWS without any downtime. It works on the data disks of running Windows and Linux VMs: Azure managed disks and Amazon EBS volumes. It never touches the OS disk.",
-          ],
-        },
-        { kind: "p", text: "It takes the copy route once, then the btrfs route from there." },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to one btrfs pool, with a short restart of the services that use it. Each mount keeps its path. If the switch fails, Amoeba puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The old disks." },
-              " Once the switch is checked, Amoeba snapshots each old disk and deletes the disk. It keeps each snapshot for 7 days, then deletes it too.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time, without any downtime.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "You pay for both sets of disks only while the move runs, then for the snapshots while they’re kept. After that, you pay for close to what you use. The guide explains ",
-            { a: "what happens at the switch", href: "/amoeba-guide#at-the-switch" },
-            ".",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " and ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " show Amoeba on each cloud.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "man7.org",

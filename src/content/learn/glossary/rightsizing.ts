@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is right sizing in the cloud?",
   card: "Right sizing, or rightsizing, means matching a cloud resource’s size to its measured use.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -79,10 +78,6 @@ export const term: GlossaryTerm = {
         {
           kind: "ul",
           items: [
-            [
-              { a: "Amoeba", href: "/amoeba" },
-              " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes the pool autonomously. It works on Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs.",
-            ],
             [
               { a: "Coral", href: "/coral" },
               " rebalances CPU and memory requests on AKS and EKS to ",

@@ -4,11 +4,8 @@ import { act, fireEvent, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { amoebaDocs } from "@/config/site";
-import { documentFacts } from "@/features/documents/document-facts";
-
 /* The nav and the footer read the pathname. */
-const pathname = vi.hoisted(() => ({ current: "/amoeba-guide" }));
+const pathname = vi.hoisted(() => ({ current: "/docs/contributing" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
 import { DocRow } from "@/features/doc-rows/doc-rows";
@@ -25,7 +22,7 @@ import { OsCommandWell } from "@/features/open-source/os-command-well";
  */
 
 beforeEach(() => {
-  pathname.current = "/amoeba-guide";
+  pathname.current = "/docs/contributing";
 });
 
 afterEach(() => {
@@ -45,10 +42,9 @@ describe("the document hero", () => {
   const hero = () =>
     render(
       <DocumentHero
-        title="Product guide"
-        deck="How to connect a cluster."
-        productSwitch={{ menu: "guide", current: "amoeba" }}
-        downloads={[{ label: "PDF", document: "amoeba-guide" }]}
+        title="Value Lab"
+        deck="Case studies from our own cluster."
+        aside={<div className="dl">Saved so far</div>}
       />,
     ).container;
 
@@ -63,58 +59,25 @@ describe("the document hero", () => {
     expect(wrap).toHaveClass("wrap", "hero-in");
   });
 
-  it("reads h1, Choose a product and the product switch, then the deck, with no breadcrumb, date or second line", () => {
+  it("reads h1, then the deck, with no breadcrumb, date or second line, and its aside beside them", () => {
     const container = hero();
     const column = container.querySelector(".doc-hero-grid > div")!;
     expect([...column.children].map((el) => el.tagName + "." + el.className)).toEqual([
       "H1.",
-      "P.ax-pick",
-      "NAV.as-switch ax-switch",
       "P.doc-deck",
     ]);
-    /* The line names the switch. */
-    expect(column.querySelector("nav")).toHaveAttribute("aria-labelledby", "ax-pick");
-    expect(text(column.querySelector("#ax-pick"))).toBe("Choose a product");
-    expect(text(container.querySelector("h1"))).toBe("Product guide");
+    expect(column.nextElementSibling).toHaveClass("dl");
+    expect(text(container.querySelector("h1"))).toBe("Value Lab");
     expect(container.querySelector(".doc-crumb, .doc-date, .doc-q")).toBeNull();
   });
 
-  it("draws the switch as page links, Coral alone while the Amoeba documents are held", () => {
-    const nav = within(hero()).getByRole("navigation", { name: "Choose a product" });
-    const links = within(nav).getAllByRole("link");
-    expect(links.map((a) => [text(a), a.getAttribute("href")])).toEqual([
-      ["Coral Kubernetes", "/coral-guide"],
-      /* Amoeba's item appears the day `amoebaDocs` publishes its guide. */
-      ...(amoebaDocs ? [["Amoeba Block storage", "/amoeba-guide"]] : []),
-    ]);
-    expect(links[0]).not.toHaveAttribute("aria-current");
-    if (amoebaDocs) expect(links[1]).toHaveAttribute("aria-current", "page");
-    /* The name is kept out of translation; the category is translated. */
-    expect(links[0]!.querySelector('span[translate="no"]')).toHaveTextContent("Coral");
-    expect(links[0]!.querySelector("small")).toHaveTextContent("Kubernetes");
-    expect(links[0]!.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-  });
-
-  it("offers one download row, its facts read from the file", () => {
-    const facts = documentFacts("amoeba-guide");
-    const rows = hero().querySelectorAll(".dl > a.dl-r");
-    expect(rows).toHaveLength(1);
-    const row = rows[0]!;
-    expect(row).toHaveAttribute("href", "/docs/amoeba-product-guide.pdf");
-    expect(row).toHaveAttribute("download");
-    expect(row).toHaveAttribute("aria-label", `Download the Amoeba product guide, ${facts.spoken}`);
-    expect(text(row.querySelector(".dl-t"))).toBe("PDF");
-    expect(row.querySelector(".dl-f")!.textContent).toBe(facts.short);
-    expect(facts.spoken).toMatch(/^PDF, \d+ pages?, [\d.]+ (MB|KB), A4$/);
-  });
-
-  it("draws the title and deck alone on a page with no switch and no file", () => {
+  it("draws the title and deck alone on a page with no aside", () => {
     const { container } = render(<DocumentHero title="Docs" deck="Read online." />);
     expect([...container.querySelector(".hero-in")!.children].map((el) => el.tagName)).toEqual([
       "H1",
       "P",
     ]);
-    expect(container.querySelector(".as-switch, .dl, .doc-hero-grid")).toBeNull();
+    expect(container.querySelector(".dl, .doc-hero-grid")).toBeNull();
   });
 });
 
@@ -169,7 +132,7 @@ describe("the rows that open in place", () => {
   });
 
   it("opens the fold a link leads into, keeps the one it came from open, and writes the hash", async () => {
-    window.history.replaceState(null, "", "/amoeba-guide");
+    window.history.replaceState(null, "", "/docs/contributing");
     const container = folds();
     const from = container.querySelector("#how-a-workload-gets-its-policy") as HTMLDetailsElement;
     from.open = true;
@@ -202,7 +165,7 @@ describe("the rows that open in place", () => {
   });
 
   it("opens the fold an address names on arrival, and nothing else", () => {
-    window.history.replaceState(null, "", "/amoeba-guide#per-workload-settings");
+    window.history.replaceState(null, "", "/docs/contributing#per-workload-settings");
     const container = folds();
     const open = [...container.querySelectorAll("details[open]")].map((d) => d.id);
     expect(open).toEqual(["per-workload-settings"]);
@@ -210,7 +173,7 @@ describe("the rows that open in place", () => {
 
   it("opens the fold a hash change names", () => {
     const container = folds();
-    window.history.replaceState(null, "", "/amoeba-guide#how-a-workload-gets-its-policy");
+    window.history.replaceState(null, "", "/docs/contributing#how-a-workload-gets-its-policy");
     act(() => void window.dispatchEvent(new HashChangeEvent("hashchange")));
     expect(
       (container.querySelector("#how-a-workload-gets-its-policy") as HTMLDetailsElement).open,
@@ -418,9 +381,9 @@ describe("a command well", () => {
 
 describe("a document page's chrome", () => {
   it("marks Docs current and opens the assessment on its product, in the nav and the closing row", () => {
-    pathname.current = "/amoeba-guide";
+    pathname.current = "/docs/contributing";
     const { container } = render(
-      <DocumentPage hero={{ title: "Product guide", deck: "Deck." }} product="amoeba">
+      <DocumentPage hero={{ title: "Product guide", deck: "Deck." }} product="coral">
         <p>Body</p>
       </DocumentPage>,
     );
@@ -431,7 +394,7 @@ describe("a document page's chrome", () => {
     /* Nothing on a document page rises: the row's cards are drawn still. */
     expect(container.querySelectorAll("#assess .rise, #assess [data-i]")).toHaveLength(0);
     expect(text(container.querySelector("#contact p"))).toBe(
-      "Thirty minutes with the people who build Amoeba.",
+      "Thirty minutes with the people who build Coral.",
     );
   });
 

@@ -29,7 +29,6 @@ export default function EbsAndAzureDiskPricing(): React.JSX.Element {
       <JsonLd data={pageStructuredData(routes.ebsAndAzureDiskPricing)} />
       <CalculatorPage
         copy={diskCalculator}
-        product="amoeba"
         tablesLabel={diskCalculatorUi.tables}
         tables={diskReferenceTables()}
       >

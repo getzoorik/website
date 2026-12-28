@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "df vs du: check disk space in Linux",
   card: "df and du are the two Linux commands for checking disk space.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -122,13 +121,6 @@ export const term: GlossaryTerm = {
             " can mislead: see ",
             { a: "btrfs unallocated vs free space", href: "/learn/btrfs-unallocated-space" },
             ".",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data. It then rightsizes the pool autonomously, so you pay for close to what you use.",
           ],
         },
       ],

@@ -15,24 +15,12 @@ import {
 } from "@/config/entity";
 import { openSourceLinks } from "@/config/open-source";
 import { liveListings, storeProfiles } from "@/config/marketplaces";
-import {
-  amoebaDocs,
-  calendarUrl,
-  contactEmail,
-  homeUrl,
-  pageTitle,
-  routes,
-  site,
-} from "@/config/site";
+import { calendarUrl, contactEmail, homeUrl, pageTitle, routes, site } from "@/config/site";
 import { cardFor } from "@/config/social";
 import { cin, registeredOffice } from "@/content/about";
-import { amoebaFaqPage } from "@/content/amoeba-faq";
-import { amoebaGuide } from "@/content/amoeba-guide";
-import { amoebaPageContent } from "@/content/amoeba-page";
 import { authors, type Author } from "@/content/authors";
 import { diskCalculator } from "@/content/calculators";
-import { amoebaStudy, amoebaStudyLastUpdated, caseStudiesHub } from "@/content/case-studies";
-import { cloudPages } from "@/content/cloud-pages";
+import { caseStudiesHub } from "@/content/case-studies";
 import { footerColumns, socialProfiles, type FooterSocialPlatform } from "@/content/footer";
 import { alternativesPages, versusPages, versusRoute } from "@/content/learn-compare";
 import type { Article } from "@/content/learn/article";
@@ -41,12 +29,10 @@ import type { GlossaryTerm } from "@/content/learn/glossary-term";
 import { articleAuthor, articleCard, articleRoute, learnArticles } from "@/content/learn/published";
 import { memberships } from "@/content/memberships";
 import { openSourceGuides, type OpenSourceGuide } from "@/content/open-source";
-import { platformLabel, products, type ProductId } from "@/content/products";
+import type { ProductId } from "@/content/products";
 import { statusPage } from "@/content/status";
 import { topicPages } from "@/content/topic-pages";
-import { troubleshootingGuides } from "@/content/troubleshooting";
 import { changed, designPage, designPages, type DesignPath } from "@/design/pages";
-import { isoDay } from "@/lib/content-date";
 
 /**
  * The structured data search engines read: one JSON-LD graph per indexed page.
@@ -81,12 +67,6 @@ export const brandLogo = {
   width: 1024,
   height: 1024,
 } as const;
-
-/** The operating systems among a product's platforms; AKS and EKS are not ones. */
-const amoebaOperatingSystems = amoebaPageContent.what.runsOn.platforms
-  .filter((platform) => platform === "windows" || platform === "linux")
-  .map((platform) => platformLabel[platform])
-  .join(", ");
 
 /** The footer's profiles `sameAs` leaves out: a profile confirms who Zoorik is only once it carries something. */
 const EMPTY_PROFILES: readonly FooterSocialPlatform[] = ["bluesky", "substack"];
@@ -197,24 +177,7 @@ const zoorikApp = {
   sameAs: [...liveListings("coral"), g2Coral],
 } as const;
 
-/** Amoeba as an app, from its own page: its guide only while `amoebaDocs` publishes it. */
-const amoebaApp = {
-  "@type": "SoftwareApplication",
-  "@id": appId("amoeba"),
-  name: products.amoeba.name,
-  alternateName: `${site.name} ${products.amoeba.name}`,
-  url: pageUrl(routes.amoeba),
-  description: amoebaPageContent.meta.appDescription,
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: products.amoeba.category,
-  operatingSystem: amoebaOperatingSystems,
-  featureList: amoebaPageContent.offerings.map((offering) => offering.label),
-  ...(amoebaDocs ? { softwareHelp: helpAt(routes.amoebaGuide) } : {}),
-  publisher: ref(organizationId),
-  sameAs: liveListings("amoeba"),
-} as const;
-
-const apps = { coral: zoorikApp, amoeba: amoebaApp } as const;
+const apps = { coral: zoorikApp } as const;
 
 /** A step of a breadcrumb trail. */
 interface Crumb {
@@ -279,7 +242,7 @@ const titled = pageTitle;
 
 const isDesignPath = (path: string): path is DesignPath => path in designPages;
 
-/** A step by its page's name: the heading of a page of the design, else the footer's name for it ("Amoeba guide"). */
+/** A step by its page's name: the heading of a page of the design, else the footer's name for it ("Coral guide"). */
 function step(path: string): Crumb {
   if (isDesignPath(path)) return { name: designPage(path).heading, path };
   const link = footerColumns.flatMap((column) => column.links).find((l) => l.href === path);
@@ -288,8 +251,8 @@ function step(path: string): Crumb {
 }
 
 /**
- * A guide in the docs frame, an install or contributing guide or a troubleshooting page: the Docs step, then the
- * guide by its h1; about its product (Coral, unless it names another), or about neither (`about: null`, Contributing).
+ * A guide in the docs frame, an install or contributing guide: the Docs step, then the guide by its h1; about its
+ * product (Coral, unless it names another), or about none (`about: null`, Contributing).
  */
 function osGuideEntry(
   guide: OpenSourceGuide,
@@ -333,7 +296,7 @@ function personOf(author: Author): NonNullable<NonNullable<PageEntry["article"]>
 /**
  * A Learn article: its h1 as the headline, its published and updated days, its
  * own topic (its h1 before the colon) with the product it mentions (none for an
- * article about both), the card its page shows, and its author where it is
+ * article that names none), the card its page shows, and its author where it is
  * published under a person.
  */
 function articleEntry(article: Article): PageEntry {
@@ -343,7 +306,7 @@ function articleEntry(article: Article): PageEntry {
     name: titled(article.title),
     description: article.meta,
     trail: [step(routes.learn), { name: article.h1, path: articleRoute(article) }],
-    ...(article.product === "both" ? {} : { about: article.product }),
+    ...(article.product ? { about: article.product } : {}),
     subject: article.h1.split(":")[0]!.trim(),
     article: {
       headline: article.h1,
@@ -397,7 +360,7 @@ const valueLabStep: Crumb = { name: caseStudiesHub.meta.title, path: routes.valu
 const glossaryStep: Crumb = { name: glossaryPage.crumb, path: routes.learnGlossary };
 
 /**
- * A glossary term: Learn, the glossary, then the term by its h1; the product it names (none for a term about both);
+ * A glossary term: Learn, the glossary, then the term by its h1; the product it names (none for a term that names none);
  * and the term itself, by its name and its definition's first sentence.
  */
 function termEntry(term: GlossaryTerm): PageEntry {
@@ -406,7 +369,7 @@ function termEntry(term: GlossaryTerm): PageEntry {
     name: titled(term.title),
     description: term.meta,
     trail: [step(routes.learn), glossaryStep, { name: term.h1, path: termRoute(term) }],
-    ...(term.product === "both" ? {} : { about: term.product }),
+    ...(term.product ? { about: term.product } : {}),
     term: {
       name: termName(term),
       description: term.card,
@@ -425,10 +388,6 @@ const termSetRef = {
   url: pageUrl(routes.learnGlossary),
 } as const;
 
-const amoebaStudyHeadline = `${amoebaStudy.hero.title} ${amoebaStudy.hero.titleGreen}`;
-const amoebaStudyDate = isoDay(amoebaStudy.band.date);
-const amoebaStudyModified = isoDay(amoebaStudyLastUpdated);
-
 /** Every indexed page, by its route: the sitemap's list. */
 const pages: Readonly<Record<string, PageEntry>> = {
   "/": {
@@ -442,28 +401,7 @@ const pages: Readonly<Record<string, PageEntry>> = {
   ...Object.fromEntries(
     Object.keys(designPages).map((path) => [path, designEntry(path as DesignPath)]),
   ),
-  [routes.amoeba]: {
-    kind: "WebPage",
-    name: titled(amoebaPageContent.meta.title),
-    description: amoebaPageContent.meta.description,
-    trail: [step(routes.amoeba)],
-    about: "amoeba",
-    app: "amoeba",
-  },
-  /* Amoeba on each cloud, under its product's page. */
-  ...Object.fromEntries(
-    cloudPages.map((page) => [
-      page.path,
-      {
-        kind: "WebPage",
-        name: titled(page.meta.title),
-        description: page.meta.description,
-        trail: [step(routes[page.product]), { name: page.hero.title, path: page.path }],
-        about: page.product,
-      } satisfies PageEntry,
-    ]),
-  ),
-  /* The two Topic pages: a cloud as a whole, about neither product alone. */
+  /* The two Topic pages: a cloud as a whole, about no product alone. */
   ...Object.fromEntries(
     topicPages.map((page) => [
       page.path,
@@ -475,24 +413,6 @@ const pages: Readonly<Record<string, PageEntry>> = {
       } satisfies PageEntry,
     ]),
   ),
-  /* Held with the pages while `amoebaDocs` is off: the footer names them only then. */
-  ...(amoebaDocs
-    ? Object.fromEntries(
-        [
-          { path: routes.amoebaGuide, meta: amoebaGuide.meta },
-          { path: routes.amoebaFaq, meta: amoebaFaqPage.meta },
-        ].map(({ path, meta }) => [
-          path,
-          {
-            kind: "WebPage",
-            name: titled(meta.title),
-            description: meta.description,
-            trail: [step(routes.docs), step(path)],
-            about: "amoeba",
-          } satisfies PageEntry,
-        ]),
-      )
-    : {}),
   /* Every article with a file in the Learn index. */
   ...Object.fromEntries(
     learnArticles.map((article) => [articleRoute(article), articleEntry(article)]),
@@ -525,34 +445,16 @@ const pages: Readonly<Record<string, PageEntry>> = {
       } satisfies PageEntry,
     ]),
   ),
-  /* The guides under Docs, and Amoeba's troubleshooting, held with its guide and FAQ. */
+  /* The guides under Docs. */
   [routes.docsInstallHelm]: osGuideEntry(openSourceGuides.helm),
   [routes.docsInstallTerraform]: osGuideEntry(openSourceGuides.terraform),
   [routes.docsContributing]: osGuideEntry(openSourceGuides.contributing, null),
-  ...(amoebaDocs
-    ? { [routes.amoebaTroubleshooting]: osGuideEntry(troubleshootingGuides.amoeba) }
-    : {}),
   /* Value Lab, the case studies' hub. */
   [routes.valueLab]: {
     kind: "CollectionPage",
     name: titled(caseStudiesHub.meta.title),
     description: caseStudiesHub.meta.description,
     trail: [valueLabStep],
-  },
-  /* The Amoeba study prints one date, "19 October 2026 · Published by Zoorik": published. Its content last changed on
-     the sitemap's day (`amoebaStudyLastUpdated`), which a change moves and the printed day does not. */
-  [routes.caseStudyAmoebaLabVms]: {
-    kind: "WebPage",
-    name: titled(amoebaStudy.meta.title),
-    description: amoebaStudy.meta.description,
-    trail: [valueLabStep, { name: amoebaStudyHeadline, path: amoebaStudy.route }],
-    about: "amoeba",
-    article: {
-      headline: amoebaStudyHeadline,
-      published: amoebaStudyDate,
-      modified: amoebaStudyModified,
-      image: cardFor(routes.caseStudyAmoebaLabVms),
-    },
   },
   [routes.status]: {
     kind: "WebPage",

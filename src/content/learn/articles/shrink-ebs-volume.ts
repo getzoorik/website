@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "AWS can’t shrink an EBS volume in place. How to copy the data to a smaller gp3 volume with rsync, the downtime it takes and what it costs.",
   h1: "How to shrink an EBS volume",
   deck: "Deleting files doesn’t reduce the cost: AWS charges a volume for its provisioned size, not its data.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-shrink-ebs-volume-1200x630.webp",
   coverAlt:
@@ -388,73 +387,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-rightsizes-ebs-data-volumes",
-      title: "How Amoeba rightsizes data volumes",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " makes this copy for you, once, on the data volumes of running Windows and Linux instances. Then it rightsizes them without any downtime. It never touches the root volume.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves the instance’s data volumes onto one ",
-              { a: "btrfs pool", href: "/learn/combine-ebs-volumes" },
-              " sized to your data, with room to grow. On AWS the pool uses ",
-              { a: "gp3", href: "/learn/glossary/ebs-gp3" },
-              " volumes in the instance’s Availability Zone.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The old volumes." },
-              " Once the switch is checked, Amoeba snapshots each old volume and deletes the volume. It keeps the snapshot for 7\u00a0days, then deletes it too.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one volume at a time. So you pay for close to what you use.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: "You pay for both sets of volumes only while the move runs, then for the snapshots while they’re kept.",
-        },
-        { kind: "h3", id: "what-the-instance-needs", title: "What the instance needs" },
-        {
-          kind: "p",
-          text: "The instance must be managed by AWS Systems Manager, with the SSM agent connected. It must be a Nitro type that exposes EBS as NVMe, with a few free attachment slots for the pool. On Linux, it needs a recent kernel with btrfs, and every service that keeps a data mount open must run under systemd.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "What Amoeba needs on AWS", href: "/amoeba-faq#what-does-amoeba-need-on-aws" },
-            " covers the AWS role it uses. ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " shows Amoeba on AWS end to end. On Azure, see ",
-            { a: "shrinking an Azure managed disk", href: "/learn/shrink-azure-managed-disk" },
-            ".",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "AWS",

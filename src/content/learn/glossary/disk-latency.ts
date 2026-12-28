@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is disk latency?",
   card: "Disk latency is how long one read or write takes to finish.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -93,17 +92,6 @@ export const term: GlossaryTerm = {
               " show when your app tries to drive a volume past its limit.",
             ],
           ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. Then it rightsizes the pool, so you pay for close to what you use.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Amoeba copies your data while your services run. If disk latency rises too high during the copy, Amoeba slows the copy.",
         },
       ],
     },

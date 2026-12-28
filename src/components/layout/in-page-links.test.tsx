@@ -7,7 +7,7 @@ import { learnArticles } from "@/content/learn/published";
 
 import { InPageLinks } from "./in-page-links";
 
-const pathname = vi.hoisted(() => ({ current: "/amoeba" }));
+const pathname = vi.hoisted(() => ({ current: "/status" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
 /**
@@ -22,8 +22,8 @@ const scrollSpy = vi.fn();
 beforeEach(() => {
   /* jsdom implements neither, and the component would throw on the first. */
   Element.prototype.scrollIntoView = scrollSpy;
-  window.history.replaceState(null, "", "/amoeba");
-  pathname.current = "/amoeba";
+  window.history.replaceState(null, "", "/status");
+  pathname.current = "/status";
 });
 
 afterEach(() => {
@@ -82,7 +82,7 @@ describe("in-page links", () => {
     const { getByText } = page();
     /* The mount pass cleans a hash that was there on load. This is the OTHER
        way one arrives: anything that writes a fragment without a reload. */
-    window.history.replaceState(null, "", "/amoeba#assess");
+    window.history.replaceState(null, "", "/status#assess");
     expect(window.location.hash).toBe("#assess");
 
     await userEvent.click(getByText("Film"));
@@ -113,7 +113,7 @@ describe("in-page links", () => {
   });
 
   it("drops an inbound hash without scrolling a page the browser already positioned", () => {
-    window.history.replaceState(null, "", "/amoeba#film");
+    window.history.replaceState(null, "", "/status#film");
     render(
       <>
         <InPageLinks />
@@ -134,8 +134,8 @@ describe("in-page links", () => {
     pathname.current = "/value-lab";
     const { rerender } = render(<InPageLinks />);
 
-    pathname.current = "/amoeba";
-    window.history.replaceState(null, "", "/amoeba#film");
+    pathname.current = "/status";
+    window.history.replaceState(null, "", "/status#film");
     rerender(<InPageLinks />);
 
     expect(window.location.hash).toBe("");
@@ -193,7 +193,7 @@ describe("in-page links on the long documents", () => {
   /* The long documents are exempt: a reader shares the section they are on, so
      the address carries it. */
   function guide() {
-    pathname.current = "/amoeba-guide";
+    pathname.current = "/docs/contributing";
     return render(
       <>
         <InPageLinks />
@@ -206,33 +206,31 @@ describe("in-page links on the long documents", () => {
   }
 
   it("scroll to the section and keep its hash in the address", async () => {
-    window.history.replaceState(null, "", "/amoeba-guide");
+    window.history.replaceState(null, "", "/docs/contributing");
     const { getByRole, container } = guide();
     await userEvent.click(getByRole("link", { name: "Stay in control" }));
 
     expect(scrollSpy).toHaveBeenCalledOnce();
-    expect(window.location.pathname).toBe("/amoeba-guide");
+    expect(window.location.pathname).toBe("/docs/contributing");
     expect(window.location.hash).toBe("#stay-in-control");
     expect(document.activeElement).toBe(container.querySelector("#stay-in-control"));
   });
 
   it("leave a deep link's hash in place, without scrolling again", () => {
-    window.history.replaceState(null, "", "/amoeba-guide#stay-in-control");
+    window.history.replaceState(null, "", "/docs/contributing#stay-in-control");
     guide();
 
     expect(window.location.hash).toBe("#stay-in-control");
     expect(scrollSpy).not.toHaveBeenCalled();
   });
 
-  it("apply to the guide, the FAQ, the study and every Learn article, and not to the other pages", () => {
+  it("apply to the install and contributing guides, the Topic pages and every Learn article, and not to the other pages", () => {
     for (const [path, kept] of [
       ...learnArticles.map((article) => [learnPath(article.slug), true] as const),
-      ["/amoeba-guide", true],
-      ["/amoeba-faq", true],
-      ["/amoeba-faq/", true],
-      ["/amoeba-value-lab", true],
+      ["/docs/install-coral-with-helm", true],
+      ["/docs/install-coral-with-helm/", true],
       ["/docs/contributing", true],
-      ["/amoeba", false],
+      ["/azure-cost-optimization", true],
       ["/value-lab", false],
       ["/learn/glossary", false],
       ["/status", false],

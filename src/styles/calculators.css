@@ -42,7 +42,6 @@
 .calc-rows > .is-note{display:block}
 .calc-stop{margin-top:12px;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.78)}
 .calc-src{margin-top:20px;max-width:none}
-.calc-close{max-width:62ch;margin:0 0 28px;font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
 #calculator ~ .doc-body #sources .gd-row{margin-top:24px;border-top:1px solid var(--line)}
 #calculator ~ .doc-body #sources .fq > summary{grid-template-columns:minmax(0,1fr) 16px;align-items:center}
 #calculator ~ .doc-body #sources .fq > summary h3{margin:0}

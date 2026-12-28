@@ -49,8 +49,8 @@ export interface GlossaryTerm {
   readonly card: string;
   /** The hub group it is filed under. */
   readonly group: GlossaryGroupId;
-  /** The product its page names, or both. */
-  readonly product: ProductId | "both";
+  /** The product its page names; none for a term that names no product. */
+  readonly product?: ProductId;
   /** The day it was published, as an ISO day. */
   readonly published: string;
   /** The day it last changed, as an ISO day: the page's Updated line, the sitemap. */

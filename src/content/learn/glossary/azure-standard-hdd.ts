@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is Azure Standard HDD?",
   card: "Azure Standard HDD is the hard disk drive (HDD) type of Azure managed disk.",
   group: "block-storage",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

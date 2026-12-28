@@ -1,5 +1,4 @@
-/* Zoorik marketing — the products by name: the marks beside them in the bar, and the
- * four-disk bank in Amoeba's steps.
+/* Zoorik marketing — the product by name: the mark beside it in the bar.
  *
  * Ported VERBATIM from the mock's inline stylesheet. It is a contiguous
  * slice of the original, split only where the mock's own section markers
@@ -17,10 +16,8 @@
 
 
 /* ══ PRODUCTS BY NAME ═══════════════════════════════════════════════════════
-   Amoeba and Coral are named with their own marks wherever the page points at
-   them: the nav, the hero, both sections, How it works and the footer. */
+   Coral is named with its own mark wherever the page points at it: the nav and
+   the footer. */
 .nav-prod{display:inline-flex;align-items:center;gap:7px}
 .nav-prod svg{width:17px;height:17px;flex:none;display:block}
 .nav-drop .nav-prod{display:flex;gap:10px}
-.hw-bank.b4{grid-template-columns:repeat(4,1fr);max-width:96px}
-.hw-bank.b4 .hw-col > b{height:48.83%}

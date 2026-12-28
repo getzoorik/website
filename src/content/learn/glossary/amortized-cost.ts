@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is amortized cost?",
   card: "In cloud cost reports, amortized cost spreads a reservation or savings plan fee over the days it covers.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

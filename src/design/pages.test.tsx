@@ -182,13 +182,12 @@ describe("every page of the design", () => {
 
   it("names the product Zoorik: no older product name but in code and in links to the pages that keep it", () => {
     expect(
-      faults((page, route) => {
-        if (route === routes.privacy || route === routes.terms) return [];
+      faults((page) => {
         const body = page.body.cloneNode(true) as HTMLElement;
         for (const node of body.querySelectorAll("script, style, code")) node.remove();
         for (const link of body.querySelectorAll("a[href]"))
           if (classicRoutes.has(link.getAttribute("href")!.replace(/[?#].*$/, ""))) link.remove();
-        return words(body).match(/.{0,40}\b(Coral|Amoeba)\b.{0,40}/g) ?? [];
+        return words(body).match(/.{0,40}\bCoral\b.{0,40}/g) ?? [];
       }),
     ).toEqual([]);
   });

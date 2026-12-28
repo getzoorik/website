@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Remove a disk from LVM in Linux without losing data: pvmove, vgreduce and pvremove while mounted, then delete the cloud disk on Azure or AWS.",
   h1: "Remove a disk from LVM in Linux",
   deck: "Azure and AWS can’t shrink a disk in place, so you reduce block storage cost one whole disk at a time.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sujal",
   cover: "/learn-covers/zoorik-learn-remove-disk-from-lvm-1200x630.webp",
   coverAlt:
@@ -382,74 +381,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-does-the-same-job-with",
-      title: "How Amoeba removes a disk",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on the data disks of running VMs: Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs. It never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. The pool is ",
-            {
-              a: "one btrfs filesystem across several data disks",
-              href: "/learn/btrfs-multiple-disks",
-            },
-            ", so the volume manager and the filesystem are one layer.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Each data mount becomes a subvolume at its old path. A mount on LVM can move too, as long as every disk under it is a cloud data disk.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-        },
-        {
-          kind: "p",
-          text: "When your data goes down and stays down, Amoeba shrinks the pool one disk at a time, with no filesystem shrink first:",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "Drain." },
-              " It moves the leaving disk’s data onto the other disks with ",
-              { a: { code: "btrfs device remove" }, href: "/learn/btrfs-device-remove" },
-              ".",
-            ],
-            [
-              { b: "Delete." },
-              " It detaches the empty disk and deletes it, with no snapshot, so you stop paying for it.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "It never removes a disk while the pool is nearly full or growing. The pool stays mounted, so a shrink runs without any downtime. The FAQ answers ",
-            { a: "whether a shrink can lose data", href: "/amoeba-faq#can-a-shrink-lose-data" },
-            ".",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Red Hat",

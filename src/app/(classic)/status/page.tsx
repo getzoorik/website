@@ -8,7 +8,7 @@ import { documentMetadata } from "@/features/documents/document-page";
 import { StatusPage } from "@/features/status/status-page";
 import "@/styles/status.css";
 
-/** `/status`: whether Coral and Amoeba are working, feature by feature. Indexed and in the sitemap. */
+/** `/status`: whether Zoorik is working, feature by feature. Indexed and in the sitemap. */
 export const metadata: Metadata = documentMetadata(routes.status, statusPage.meta);
 
 export default function Status(): React.JSX.Element {

@@ -3,9 +3,8 @@ import { DocumentPage } from "@/features/documents/document-page";
 import { richText } from "@/features/documents/rich-text";
 
 /**
- * `/status`: the dark hero, then the overall line on its green band with the day it was last updated, then Coral and
- * Amoeba side by side (stacked on a phone), each listing its console and features with their state, and the line on
- * reporting a problem. The state is written as well as coloured. No closing assessment row: a reader here has come to
+ * `/status`: the dark hero, then the overall line on its green band with the day it was last updated, then the
+ * product's console and features with their state, and the line on reporting a problem. The state is written as well as coloured. No closing assessment row: a reader here has come to
  * check something, not to buy. A server component: every word is fixed at build, and the page ships no script of its
  * own.
  */

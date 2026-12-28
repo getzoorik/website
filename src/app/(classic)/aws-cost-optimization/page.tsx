@@ -10,7 +10,7 @@ import "@/styles/open-source.css";
 import "@/styles/topic-page.css";
 
 /**
- * `/aws-cost-optimization`: how to reduce AWS costs, one cost line at a time, and where Coral and Amoeba fit. The
+ * `/aws-cost-optimization`: how to reduce AWS costs, one cost line at a time, and where Zoorik fits. The
  * Topic template (`TopicPage`) with this page's content from `topic-pages.ts`. Indexed, and prerendered at build like
  * every page here: it reads no request data.
  */

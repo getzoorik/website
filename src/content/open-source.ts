@@ -30,8 +30,7 @@ export type GuideBlock =
     };
 
 /**
- * A guide in the docs guide frame (`OsGuidePage`): the three guides here, and Amoeba's troubleshooting
- * (`troubleshooting.ts`), which adds its own product and date.
+ * A guide in the docs guide frame (`OsGuidePage`): the three guides here.
  */
 export interface OpenSourceGuide {
   readonly route: string;

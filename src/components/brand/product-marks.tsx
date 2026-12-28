@@ -4,29 +4,15 @@ import { KubernetesMark } from "@/components/brand/cloud-marks";
 import type { ProductId } from "@/content/products";
 
 /**
- * The two product marks, drawn wherever a page names a product: the nav,
- * the product hero, the guides' and FAQs' product switch and the Topic pages' cards.
+ * The product mark, drawn wherever a page names the product: the nav, the Docs
+ * menu and the Topic pages' card.
  *
- * Like the cloud marks, each takes the class its surface gives it. Both are
- * `aria-hidden`: the name is always set in text beside them.
+ * Like the cloud marks, it takes the class its surface gives it. It is
+ * `aria-hidden`: the name is always set in text beside it.
  */
 
 interface ProductMarkProps {
   readonly className?: string;
-}
-
-/** Amoeba: the blue blob, with a white hub and a dark spindle. */
-function AmoebaMark({ className }: ProductMarkProps): JSX.Element {
-  return (
-    <svg className={className} viewBox="8 7 87 87" aria-hidden="true">
-      <path
-        fill="#3B5BF5"
-        d="M50.00 9.00C58.13 8.88 67.58 18.42 74.75 25.25C81.92 32.08 93.24 41.99 93.00 50.00C92.76 58.01 80.50 66.33 73.33 73.33C66.17 80.33 58.25 91.53 50.00 92.00C41.75 92.47 30.50 83.16 23.84 76.16C17.17 69.16 9.65 58.37 10.00 50.00C10.35 41.63 19.29 32.79 25.96 25.96C32.63 19.13 41.87 9.12 50.00 9.00Z"
-      />
-      <circle cx="50" cy="50" r="15" fill="#FFFFFF" />
-      <circle cx="50" cy="50" r="6" fill="#0F1222" />
-    </svg>
-  );
 }
 
 /**
@@ -46,7 +32,6 @@ function CoralMark({ className }: ProductMarkProps): JSX.Element {
  * `ProductId` is a compile error here instead of a name set beside no mark.
  */
 const marks: Record<ProductId, (props: ProductMarkProps) => JSX.Element> = {
-  amoeba: AmoebaMark,
   coral: CoralMark,
 };
 

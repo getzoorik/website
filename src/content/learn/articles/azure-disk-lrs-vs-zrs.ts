@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "Azure LRS keeps a managed disk’s three copies in one datacenter; ZRS spreads them over three zones. What each costs, what an outage does, which to pick.",
   h1: "Azure LRS vs ZRS for managed disks",
   deck: "ZRS keeps a disk’s data available through a zone outage, at 1.5 times the LRS list price in most regions.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "harsh",
   cover: "/learn-covers/zoorik-learn-azure-disk-lrs-vs-zrs-1200x630.webp",
   coverAlt:
@@ -410,49 +409,13 @@ export const article: Article = {
           kind: "p",
           text: [
             "Provisioned size is the other lever on a disk’s price: see ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
+            { a: "how to shrink an Azure managed disk", href: "/learn/shrink-azure-managed-disk" },
             ".",
           ],
         },
       ],
     },
-    {
-      id: "amoeba-pools-are-locally-redundant",
-      title: "Amoeba pools are locally redundant",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS, and every pool it builds is locally redundant. Data on ZRS disks moves to an LRS pool. It keeps the drive and rack protection of LRS and loses zone redundancy.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "On Azure, the pool uses Premium SSD v2 where the VM’s region and zone offer it, and Premium SSD otherwise.",
-        },
-        {
-          kind: "p",
-          text: "A move only goes forward. Once the switch is checked, Amoeba snapshots each old disk, deletes the disk, and keeps the snapshot for 7 days before deleting it too.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba acts only on the VMs you onboard. Onboard those whose data can live in one zone, such as data the application replicates across zones, or data you can rebuild. Leave a VM off if its ZRS disks are what carries it through a zone outage.",
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

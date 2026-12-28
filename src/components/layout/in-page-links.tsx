@@ -48,7 +48,7 @@ export function InPageLinks(): null {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* `/amoeba-guide/` and `/amoeba-guide` are one page. */
+    /* `/docs/contributing/` and `/docs/contributing` are one page. */
     const here = (pathname ?? window.location.pathname).replace(/(.)\/$/, "$1");
     const keepHash = keepsHash(here);
 

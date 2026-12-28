@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "AWS snapshot pricing for EBS: standard and archive tier rates, why deleting a snapshot may not reduce cost, and Amazon Data Lifecycle Manager policies.",
   h1: "AWS snapshot pricing",
   deck: "What EBS snapshots cost, why deleting one can save less than you expect, and when archiving pays off.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "pulkit",
   cover: "/learn-covers/zoorik-learn-ebs-snapshot-cost-1200x630.webp",
   coverAlt: "The first snapshot stores all the volume’s data, and later ones store only changes",
@@ -336,56 +335,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-uses-ebs-snapshots",
-      title: "How Amoeba uses snapshots",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. On AWS, it moves an EC2 instance’s data volumes onto one btrfs pool of gp3\u00a0volumes, sized to your data.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Once the switch onto the pool is checked, Amoeba snapshots each old volume. It deletes a volume only after its snapshot is complete, and keeps the snapshot for 7\u00a0days before deleting it too.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba deletes only the snapshots it took, never the ones your own policies take. If one of your lifecycle policies targeted an old volume, the deleted-volume rules above apply to its snapshots.",
-        },
-        {
-          kind: "p",
-          text: "You pay for both sets of volumes only while the move runs, then for the snapshots while they’re kept. AWS charges them like any snapshot, by the blocks each one stores.",
-        },
-        {
-          kind: "p",
-          text: "A volume that a later shrink releases gets no snapshot. Amoeba moves its data onto the pool’s other volumes, then deletes the empty volume.",
-        },
-        {
-          kind: "p",
-          text: [
-            "The ",
-            { a: "Amoeba guide", href: "/amoeba-guide#in-your-aws-account" },
-            " lists what Amoeba creates in your AWS account. ",
-            { a: "How to shrink an EBS volume", href: "/learn/shrink-ebs-volume" },
-            " explains why the old volumes are replaced, and ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " shows Amoeba on AWS end to end.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     { publisher: "AWS", title: "“Amazon EBS pricing”", url: "https://aws.amazon.com/ebs/pricing/" },
     {

@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Find unattached disks in Azure across every subscription with one Resource Graph query, price them, then snapshot and delete the ones nobody needs.",
   h1: "How to find unattached disks in Azure",
   deck: "One query covers every subscription you can access, from the portal, the Azure CLI or PowerShell.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sonu",
   cover: "/learn-covers/zoorik-learn-find-unattached-disks-azure-1200x630.webp",
   coverAlt:
@@ -521,65 +520,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-handles-the-disks-it-frees",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "A disk-state query can’t see the other space you pay for and don’t use: attached data disks provisioned past the data they hold. ",
-            { a: "Amoeba", href: "/amoeba" },
-            " works on that part.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Amoeba moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes the pool without any downtime. It grows the pool before it fills. When your data goes down and stays down, it shrinks the pool one disk at a time.",
-        },
-        { kind: "p", text: "Amoeba doesn’t leave the disks it frees behind as unattached disks:" },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "A disk a shrink empties." },
-              " Amoeba moves its data onto the other pool disks, then detaches and deletes the empty disk, with no snapshot.",
-            ],
-            [
-              { b: "The original disks." },
-              " Once the switch to the pool is checked, Amoeba detaches each original disk, snapshots it and deletes the disk. It keeps each snapshot for 7\u00a0days, then deletes it too, and only ever deletes its own.",
-            ],
-            [
-              { b: "Every other disk." },
-              " Amoeba works only on the data disks of running VMs, never the OS disk. Apart from its own original disks during cleanup, the disks your query found stay yours to review.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: "Run the query while a move finishes, and an original disk can show as Unattached between its detach and its deletion. You pay for both sets of disks only while the move runs, then for the snapshots while they’re kept.",
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers the move and what a VM needs.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

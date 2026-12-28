@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "To expand a PVC in Kubernetes, allow expansion in its StorageClass and raise its request. Steps for AKS, EKS and StatefulSets, and why it can’t shrink.",
   h1: "Expand a PVC in Kubernetes",
   deck: "Steps for AKS, EKS and StatefulSets, and what to do when a claim is too big.",
-  product: "both",
   topic: "Kubernetes storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "shashank",
   cover: "/learn-covers/zoorik-learn-resize-pvc-kubernetes-1200x630.webp",
   coverAlt: "Resize a PVC: you can grow it, but not shrink it",
@@ -454,49 +453,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "the-same-grow-only-rule-on-vm",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "Outside Kubernetes, a virtual machine’s (VM’s) data disks follow the same grow-only rule. ",
-            { a: "Amoeba", href: "/amoeba" },
-            ", Zoorik’s block storage optimization product, works on those: Azure managed disks and Amazon EBS volumes on Windows and Linux VMs. It doesn’t work on PVCs, and it never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Amoeba moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes the pool without any downtime. It grows the pool before it fills, and sooner when data arrives fast.",
-        },
-        {
-          kind: "p",
-          text: "When your data goes down and stays down, it shrinks the pool one disk at a time. So you pay for close to what you use.",
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " and ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " cover Amoeba on each cloud.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Kubernetes",

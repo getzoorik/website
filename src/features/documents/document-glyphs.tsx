@@ -1,9 +1,8 @@
 import type { JSX } from "react";
 
 /**
- * The documents section's glyphs: the document, the download, the chevron and the forward arrow. Each is
- * `aria-hidden`: a name is always set in text beside it. Size and colour come from the surface's rule (`.dl-r svg`,
- * `.fq-chev`, `.dt-ic`).
+ * The documents section's glyphs: the document, the chevron and the forward arrow. Each is `aria-hidden`: a name is
+ * always set in text beside it. Size and colour come from the surface's rule (`.fq-chev`, `.dt-ic`).
  */
 
 export interface GlyphProps {
@@ -23,15 +22,6 @@ export function DocGlyph({ className }: GlyphProps): JSX.Element {
     <svg className={className} viewBox="0 0 24 24" {...line} strokeWidth={1.6} aria-hidden="true">
       <path d="M6 2.8h8l4.2 4.2V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z" />
       <path d="M14 2.8V7h4.2" />
-    </svg>
-  );
-}
-
-/** An arrow into a tray: download. */
-export function DownloadGlyph({ className }: GlyphProps): JSX.Element {
-  return (
-    <svg className={className} viewBox="0 0 24 24" {...line} strokeWidth={2} aria-hidden="true">
-      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
     </svg>
   );
 }

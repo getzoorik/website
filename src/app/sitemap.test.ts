@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { amoebaDocs, comparePath, glossaryPath, learnPath, routes, site } from "@/config/site";
+import { comparePath, glossaryPath, learnPath, routes, site } from "@/config/site";
 import { glossaryPage, glossaryTerms } from "@/content/learn/glossary";
 import { articleRoute, learnArticles } from "@/content/learn/published";
 import { versusPages, versusRoute } from "@/content/learn-compare";
@@ -55,22 +55,9 @@ describe("sitemap.xml", () => {
       `${site.url}/docs/install-coral-with-terraform`,
       `${site.url}/docs/contributing`,
       `${site.url}/cloud-cost-optimization-library/coral-alternatives`,
-      `${site.url}/cloud-cost-optimization-library/amoeba-alternatives`,
       /* The live versus pages, read from their data: no test spells a competitor's name. */
       ...versusPages.map((page) => `${site.url}${versusRoute(page)}`),
       `${site.url}/value-lab`,
-      `${site.url}/amoeba`,
-      `${site.url}/azure-managed-disk-cost-optimization`,
-      `${site.url}/ebs-cost-optimization`,
-      /* Amoeba's troubleshooting is held with its guide and FAQ. */
-      ...(amoebaDocs
-        ? [
-            `${site.url}/amoeba-guide`,
-            `${site.url}/amoeba-faq`,
-            `${site.url}/amoeba-troubleshooting`,
-          ]
-        : []),
-      `${site.url}/amoeba-value-lab`,
       `${site.url}/ebs-and-azure-disk-pricing`,
       `${site.url}/status`,
     ]);
@@ -84,22 +71,11 @@ describe("sitemap.xml", () => {
       /* The home page and the pages of the design changed together; the two legal pages keep the day of their words. */
       "/": "2026-12-25",
       ...Object.fromEntries(Object.keys(designPages).map((path) => [path, "2026-12-25"])),
-      "/privacy": "2026-11-06",
-      "/terms": "2026-11-02",
+      "/privacy": "2026-12-28",
+      "/terms": "2026-12-28",
       /* A page that prints no day: the day its content last changed. */
-      "/amoeba": "2026-12-26",
-      "/azure-cost-optimization": "2026-11-03",
-      "/aws-cost-optimization": "2026-11-03",
-      "/azure-managed-disk-cost-optimization": "2026-11-03",
-      "/ebs-cost-optimization": "2026-11-03",
-      /* The Amoeba guide prints "Updated 3 November 2026", its FAQ "Updated 8 November 2026". */
-      ...(amoebaDocs
-        ? {
-            "/amoeba-guide": "2026-11-03",
-            "/amoeba-faq": "2026-11-08",
-            "/amoeba-troubleshooting": "2026-11-03",
-          }
-        : {}),
+      "/azure-cost-optimization": "2026-12-28",
+      "/aws-cost-optimization": "2026-12-28",
       /* The install guides and Contributing print "Updated 3 November 2026". */
       "/docs/install-coral-with-helm": "2026-11-03",
       "/docs/install-coral-with-terraform": "2026-11-03",
@@ -117,13 +93,16 @@ describe("sitemap.xml", () => {
       ...Object.fromEntries(glossaryTerms.map((term) => [glossaryPath(term.slug), term.updated])),
       /* The comparison pages: the day their content last changed. */
       "/cloud-cost-optimization-library/coral-alternatives": "2026-11-03",
-      "/cloud-cost-optimization-library/amoeba-alternatives": "2026-11-03",
-      ...Object.fromEntries(versusPages.map((page) => [versusRoute(page), "2026-11-03"])),
-      "/ebs-and-azure-disk-pricing": "2026-11-03",
-      "/value-lab": "2026-11-03",
-      "/amoeba-value-lab": "2026-11-03",
-      /* /status prints "Updated 6 November 2026". */
-      "/status": "2026-11-06",
+      ...Object.fromEntries(
+        versusPages.map((page) => [
+          versusRoute(page),
+          page.lastUpdated ? isoDay(page.lastUpdated) : "2026-11-03",
+        ]),
+      ),
+      "/ebs-and-azure-disk-pricing": "2026-12-28",
+      "/value-lab": "2026-12-28",
+      /* /status prints "Updated 28 December 2026". */
+      "/status": "2026-12-28",
     });
     for (const entry of sitemap()) {
       expect(Object.keys(entry).filter((key) => key !== "lastModified")).toEqual(["url"]);
@@ -134,7 +113,7 @@ describe("sitemap.xml", () => {
     /* The page's own printed date, or its content file's `lastUpdated`: a page
        without one is never told to recrawl. */
     const entries = sitemap();
-    expect(entries.length).toBeGreaterThan(200);
+    expect(entries.length).toBeGreaterThan(190);
     /* The latest calendar day anywhere on Earth (UTC+14), so a date set to today in any time zone is not "the
        future". */
     const latestToday = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
@@ -159,12 +138,8 @@ describe("sitemap.xml", () => {
     expect(readFileSync("src/app/sitemap.ts", "utf8")).not.toMatch(/new Date|Date\.now/);
   });
 
-  it("covers every page that is not noindex, and none that is held", () => {
+  it("covers every page that is not noindex", () => {
     const listed = sitemap().map((entry) => new URL(entry.url).pathname);
-    /* A held page answers 404 (`amoebaDocs`). */
-    const held: string[] = amoebaDocs
-      ? []
-      : [routes.amoebaGuide, routes.amoebaFaq, routes.amoebaTroubleshooting];
     /* A dynamic route stands for the pages it prerenders: /cloud-cost-optimization-library/[slug] for the live versus
        pages, /learn/[slug] for every article in the Learn index but the one at the root (a page of its own),
        /learn/glossary/[slug] for every term in the glossary index. */
@@ -180,16 +155,9 @@ describe("sitemap.xml", () => {
             : [route];
     for (const [folder, file] of pageRoutes()) {
       const noindex = /robots:\s*\{\s*index:\s*false/.test(readFileSync(file, "utf8"));
-      for (const route of pages(folder)) {
-        if (held.includes(route)) expect(listed, route).not.toContain(route);
-        else expect(listed.includes(route) || noindex, route).toBe(true);
-      }
+      for (const route of pages(folder))
+        expect(listed.includes(route) || noindex, route).toBe(true);
     }
-  });
-
-  it("lists no held page", () => {
-    const listed = sitemap().map((entry) => new URL(entry.url).pathname);
-    expect(listed.includes(routes.amoebaFaq)).toBe(amoebaDocs);
   });
 
   it("reads no file when it runs: the Worker answers /sitemap.xml itself, and has no files", () => {

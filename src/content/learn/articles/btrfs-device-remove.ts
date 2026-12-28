@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "How to remove a disk from a mounted btrfs pool: check room and the raid1 limit, run btrfs device remove, watch progress, then delete the cloud disk.",
   h1: "btrfs device remove",
   deck: "Take a disk out of a mounted btrfs pool, then delete the cloud disk so its charges stop.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sourabh",
   cover: "/learn-covers/zoorik-learn-btrfs-device-remove-1200x630.webp",
   coverAlt: "btrfs device remove: data moves off the leaving disk onto the disks that stay",
@@ -406,49 +405,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-removes-a-disk-from-its",
-      title: "How Amoeba does it",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "When your data goes down and stays down, ",
-            { a: "Amoeba", href: "/amoeba" },
-            " shrinks a VM’s btrfs pool one disk at a time, without any downtime. Each shrink is this procedure, automated.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "Amoeba moves the leaving disk’s data onto the other disks with ",
-            { code: "btrfs device remove" },
-            ". Then it detaches the empty disk and deletes it, with no snapshot, so its charges stop.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Before a shrink, Amoeba checks that the disks that stay have room for the data and can carry the VM’s disk load. It never takes a disk out while the pool is nearly full, or while it’s growing the pool.",
-        },
-        {
-          kind: "p",
-          text: [
-            "Shrinks start on their own with the shrink setting on Auto, and wait for you on Manual. The FAQ answers ",
-            { a: "whether a shrink can lose data", href: "/amoeba-faq#can-a-shrink-lose-data" },
-            ".",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher:

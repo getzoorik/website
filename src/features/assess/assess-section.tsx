@@ -1,17 +1,17 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { Arrow } from "@/components/primitives/arrow";
 import { ExternalArrow } from "@/components/primitives/external-arrow";
 import { NewTabHint } from "@/components/primitives/new-tab-hint";
 import { Reveal } from "@/components/primitives/reveal";
-import { routes } from "@/config/site";
+import { routes, site } from "@/config/site";
 import { assessContent } from "@/content/assess";
 import { products, type ProductId } from "@/content/products";
 import { offSiteProps } from "@/lib/links";
 
 /**
- * The closing row: "Find your own number" beside "Talk to the builders", on /amoeba, the cloud pages and the generated
- * pages.
+ * The closing row: "Find your own number" beside "Talk to the builders", on the documents, the Topic pages and the
+ * generated pages.
  *
  * A server component. Two cards of equal width on one subgrid, so the two
  * labels, paragraphs and buttons line up across the cards; stacked below
@@ -27,16 +27,11 @@ import { offSiteProps } from "@/lib/links";
  */
 
 export interface AssessSectionProps {
-  /** On a page that belongs to one product: the dark card names only that
-   *  product. */
+  /** On a page that belongs to the product: the dark card names it, and Zoorik
+   *  on every other page. */
   readonly product?: ProductId;
   /** The cards rise as they arrive (`<Reveal>`): on by default. The generated pages draw nothing that rises. */
   readonly reveal?: boolean;
-  /**
-   * One line over the cards, in the row's own width (`p.calc-close`, the calculators' sheet): what the page was and
-   * where the reader's own figure is. None on every other page.
-   */
-  readonly lead?: ReactNode;
 }
 
 /** One card: a `<Reveal>` where the page reveals, a plain div where it does not. */
@@ -67,15 +62,13 @@ function Card({
 export function AssessSection({
   product,
   reveal = true,
-  lead,
 }: AssessSectionProps = {}): React.JSX.Element {
   const { assessment, contact } = assessContent;
-  const builders: readonly ProductId[] = product ? [product] : contact.both;
+  const builder = product ? products[product].name : site.name;
 
   return (
     <section className="sec" id="assess">
       <div className="wrap">
-        {lead ? <p className="calc-close">{lead}</p> : null}
         <div className="as-grid">
           <Card reveal={reveal} order={0} className="as-card as-mini">
             <div className="as-h">{assessment.title}</div>
@@ -88,12 +81,7 @@ export function AssessSection({
             <div className="as-h">{contact.title}</div>
             <p>
               {contact.body.before}
-              {builders.map((id, index) => (
-                <Fragment key={id}>
-                  {index > 0 ? " and " : null}
-                  <span translate="no">{products[id].name}</span>
-                </Fragment>
-              ))}
+              <span translate="no">{builder}</span>
               {contact.body.after}
             </p>
             {/* One form on every page: the label and the hidden hint in

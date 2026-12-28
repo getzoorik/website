@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Cloud tagging strategy",
   card: "A cloud tagging strategy is your set of rules for the tags on cloud resources.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

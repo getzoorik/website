@@ -9,14 +9,14 @@ import { OsCommandWell } from "@/features/open-source/os-command-well";
 import { OsText } from "@/features/open-source/os-text";
 
 /**
- * The guides in the article frame: the three install and contributing guides under /docs and Amoeba's
- * troubleshooting. Each section's name beside its text, nothing folded.
+ * The guides in the article frame: the three install and contributing guides under /docs. Each section's name beside
+ * its text, nothing folded.
  * The top line is "Updated 1 November 2026 · Published by Zoorik" (the guide's own date where it has one), then the
  * short answer where there is one. Command
  * wells have "$ " on a command's first line only, and a Copy button; values, YAML and HCL blocks scroll sideways with
  * no prompt and no copy; tables stack on phones as the docs tables do. The foot is the related links, then the
- * closing row on the guide's product (Coral unless it names another), or on both (`about={null}`: Contributing, whose
- * repositories serve both products).
+ * closing row on the guide's product (Coral unless it names another), or on Zoorik (`about={null}`: Contributing, whose
+ * repositories serve all of Zoorik).
  */
 
 /**
@@ -116,7 +116,7 @@ export function OsGuidePage({
   about = guide.product ?? "coral",
 }: {
   readonly guide: OpenSourceGuide;
-  /** The closing row's product, as the structured data's `osGuideEntry` takes it: `null` names both. */
+  /** The closing row's product, as the structured data's `osGuideEntry` takes it: `null` names Zoorik. */
   readonly about?: ProductId | null;
 }): React.JSX.Element {
   return (

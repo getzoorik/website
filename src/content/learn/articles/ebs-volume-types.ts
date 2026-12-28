@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "AWS EBS volume types compared: gp3, gp2, io2, io1, st1 and sc1 by size, IOPS, throughput and price, and three checks that pick one.",
   h1: "Amazon EBS volume types",
   deck: "Limits and list prices for all six types, and three checks that pick one.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "rupeshankar",
   cover: "/learn-covers/zoorik-learn-ebs-volume-types-1200x630.webp",
   coverAlt:
@@ -375,74 +374,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "where-amoeba-fits",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: "The type sets what each GiB costs. The size sets how many GiB you pay for, and on EBS it only grows.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " optimizes block storage on Azure and AWS. On AWS, it works on that second number: the size.",
-          ],
-        },
-        { kind: "h3", id: "what-amoeba-does-on-aws", title: "What it does on AWS" },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "What it works on." },
-              " The data volumes of running EC2 instances, on Windows and Linux. It never touches the root volume, and it leaves Multi-Attach volumes out.",
-            ],
-            [
-              { b: "The pool." },
-              " Amoeba moves an instance’s data volumes onto one btrfs pool of gp3 volumes, sized to your data, with room to grow. Each pool volume gets at least gp3’s included performance, and more when the instance’s load needs it.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba rightsizes the pool without any downtime. It grows the pool before it fills. When your data goes down and stays down, it shrinks the pool one volume at a time. So you pay for close to what you use.",
-            ],
-            [
-              { b: "The old volumes." },
-              " Once the switch is checked, Amoeba snapshots each old volume and deletes it. It keeps each snapshot for 7 days, then deletes that too. You pay for both sets of volumes only while the move runs, then for the snapshots while they’re kept.",
-            ],
-          ],
-        },
-        { kind: "h3", id: "which-volumes-suit-a-gp3-pool", title: "Which volumes fit" },
-        {
-          kind: "p",
-          text: "Amoeba acts only on the instances you onboard. Its pool is gp3, so it stops at gp3’s limits. Leave out an instance whose volumes need io2 under the first check.",
-        },
-        {
-          kind: "p",
-          text: "gp3 also costs more per GB than either HDD type: $0.08, against $0.045 for st1 and $0.015 for sc1. So with st1 or sc1 volumes, run the numbers before you onboard. A pool reduces cost there only when it needs far fewer GiB than the volumes have.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " lists what each instance needs.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "AWS",

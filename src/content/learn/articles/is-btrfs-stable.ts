@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Is btrfs stable? What the official status table rates OK, which btrfs RAID profiles are safe, why RAID5 and RAID6 aren’t, and how to check a pool.",
   h1: "Is btrfs stable?",
   deck: "The official status table, feature by feature, and which btrfs RAID profiles are safe.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sourabh",
   cover: "/learn-covers/zoorik-learn-is-btrfs-stable-1200x630.webp",
   coverAlt: "Is btrfs stable? Snapshots and RAID1 yes, quotas mostly, RAID5/6 no",
@@ -363,86 +362,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-handles-btrfs-in-its-pool",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. It works on the data disks of running Windows and Linux VMs: Azure managed disks and Amazon EBS volumes. It never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Amoeba moves a VM’s data disks onto one btrfs pool, sized to your data with room to grow. Each data mount becomes a subvolume at the same path as before.",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The check." },
-              " After the switch, Amoeba reads the pool’s btrfs error counters. Any device error pauses the move.",
-            ],
-            [
-              { b: "The old disks." },
-              " Once the switch is checked, Amoeba snapshots each old disk and deletes it. It keeps each snapshot for 7 days, then deletes that too.",
-            ],
-            [
-              { b: "Growing." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast.",
-            ],
-            [
-              { b: "Shrinking." },
-              " When your data goes down and stays down, Amoeba shrinks the pool one disk at a time. It moves that disk’s data onto the others with ",
-              { code: "btrfs device remove" },
-              ", then deletes the empty disk. It never takes a disk out while the pool is nearly full, or while an urgent grow runs.",
-            ],
-            [
-              { b: "What the VM needs." },
-              " A few free disk slots for the pool. On Linux, a recent kernel with btrfs, and systemd running every service that keeps a data mount open.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "So you pay for close to what you use. Space goes back a whole disk at a time, because a cloud disk ",
-            { a: "can’t shrink in place", href: "/learn/shrink-azure-managed-disk" },
-            ".",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "The FAQ answers ",
-            { a: "whether a shrink can lose data", href: "/amoeba-faq#can-a-shrink-lose-data" },
-            ". ",
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " and ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " cover each cloud.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "BTRFS documentation",

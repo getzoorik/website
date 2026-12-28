@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Azure VM sizes and series",
   card: "An Azure VM series is a group of Azure virtual machine (VM) sizes with similar hardware and features.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

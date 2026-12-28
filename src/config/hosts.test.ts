@@ -61,11 +61,10 @@ describe("the Docs hub's old address", () => {
     }
   });
 
-  it("308s the old one-pagers in one step: the Coral one's addresses to Zoorik's, the Amoeba one's to its page", async () => {
+  it("308s the old Coral one-pager's addresses to Zoorik's one-pager in one step", async () => {
     for (const [from, to] of [
       ["/resources/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
       ["/docs/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
-      ["/docs/amoeba-one-pager.pdf", "/amoeba"],
     ]) {
       const old = await respond(`https://zoorik.com${from}`);
       expect(old.status, from).toBe(308);
@@ -113,7 +112,6 @@ describe("the case studies' old addresses", () => {
       ["/case-studies", "/value-lab"],
       ["/case-studies/coral-dev-cluster", "/coral-value-lab"],
       ["/value-lab/coral-dev-cluster", "/coral-value-lab"],
-      ["/value-lab/amoeba-lab-vms", "/amoeba-value-lab"],
     ]);
   });
 
@@ -124,26 +122,67 @@ describe("the case studies' old addresses", () => {
 });
 
 describe("the troubleshooting pages' old addresses under /docs", () => {
-  it("301s each of the four old pages to its product's troubleshooting page", async () => {
+  it("301s each of the two old pages to the troubleshooting page", async () => {
     await expectMoved([
       ["/docs/coral-not-connecting-to-cluster", "/coral-troubleshooting"],
       ["/docs/coral-not-removing-nodes", "/coral-troubleshooting"],
-      ["/docs/amoeba-not-showing-my-vm", "/amoeba-troubleshooting"],
-      ["/docs/amoeba-not-rightsizing-disks", "/amoeba-troubleshooting"],
     ]);
   });
 });
 
-describe("the guides' and FAQs' old addresses under each product", () => {
-  it("301s each product's guide and FAQ to its own address at the root, keeping the product page where it is", async () => {
+describe("the guide's and FAQ's old addresses under the product", () => {
+  it("301s the guide and the FAQ to their own addresses at the root, keeping the product page where it is", async () => {
     await expectMoved([
       ["/coral/guide", "/coral-guide"],
       ["/coral/faq", "/coral-faq"],
-      ["/amoeba/guide", "/amoeba-guide"],
-      ["/amoeba/faq", "/amoeba-faq"],
     ]);
     expect((await respond("https://zoorik.com/coral")).status).toBe(200);
-    expect((await respond("https://zoorik.com/amoeba")).status).toBe(200);
+  });
+});
+
+describe("the pages the site no longer serves", () => {
+  /* Each page and its older addresses, but the block storage comparison's, which the rules name: no test spells a
+     competitor's name. */
+  const named = [
+    "/amoeba",
+    "/amoeba/guide",
+    "/amoeba/faq",
+    "/amoeba-guide",
+    "/amoeba-faq",
+    "/amoeba-troubleshooting",
+    "/docs/amoeba-not-showing-my-vm",
+    "/docs/amoeba-not-rightsizing-disks",
+    "/docs/amoeba-product-guide.pdf",
+    "/docs/amoeba-one-pager.pdf",
+    "/amoeba-value-lab",
+    "/value-lab/amoeba-lab-vms",
+    "/ebs-cost-optimization",
+    "/amoeba-for-aws",
+    "/azure-managed-disk-cost-optimization",
+    "/amoeba-for-azure",
+    "/cloud-cost-optimization-library/amoeba-alternatives",
+    "/cloud-cost-optimization-tools/amoeba-alternatives",
+    "/compare/amoeba-alternatives",
+    "/learn/compare/amoeba-alternatives",
+    "/learn/amoeba-alternatives",
+  ];
+  const gone = async () =>
+    ((await nextConfig.redirects?.()) ?? []).filter((rule) => rule.destination === "/");
+
+  it("301s each one, and each of its older addresses, straight to the home page", async () => {
+    const rules = await gone();
+    expect(rules.map((rule) => rule.source)).toEqual(expect.arrayContaining(named));
+    /* The comparison's five addresses beside the named ones. */
+    expect(rules).toHaveLength(named.length + 5);
+    for (const rule of rules) {
+      expect(rule, rule.source).toEqual({ source: rule.source, destination: "/", statusCode: 301 });
+    }
+    await expectMoved(rules.map((rule) => [rule.source, "/"] as const));
+  });
+
+  it("lists none of them among the comparison pages", async () => {
+    const pages = [...versusPages.map(versusRoute), ...alternativesPages.map((page) => page.route)];
+    for (const rule of await gone()) expect(pages, rule.source).not.toContain(rule.source);
   });
 });
 
@@ -155,7 +194,7 @@ describe("the research papers' first address", () => {
   });
 });
 
-describe("the eight pages that moved to the address of their search", () => {
+describe("the six pages that moved to the address of their search", () => {
   const moves = [
     ["/learn/how-to-reduce-cloud-costs", routes.cloudCostOptimization],
     ["/learn/reduce-kubernetes-cost", routes.kubernetesCostOptimization],
@@ -163,8 +202,6 @@ describe("the eight pages that moved to the address of their search", () => {
     ["/node-cost-calculator", routes.eksAndAksPricingCalculator],
     ["/coral-for-aks", routes.aksCostOptimization],
     ["/coral-for-eks", routes.eksCostOptimization],
-    ["/amoeba-for-aws", routes.ebsCostOptimization],
-    ["/amoeba-for-azure", routes.azureManagedDiskCostOptimization],
   ] as const;
 
   it("301s each old address to its new one in a single hop", async () => {
@@ -235,7 +272,7 @@ describe("the comparison pages' old addresses under /compare", () => {
     expect(hub.status).toBe(301);
     expect(getRedirectUrl(hub)).toBe("https://zoorik.com/cloud-cost-optimization-library");
     const pages = [...versusPages.map(versusRoute), ...alternativesPages.map((page) => page.route)];
-    expect(pages).toHaveLength(6);
+    expect(pages).toHaveLength(4);
     for (const path of pages) {
       expect(path.startsWith("/cloud-cost-optimization-library/"), path).toBe(true);
       const old = await respond(
@@ -250,7 +287,7 @@ describe("the comparison pages' old addresses under /compare", () => {
 });
 
 describe("the comparison pages' older addresses under /learn", () => {
-  it("301 each live versus page and both alternatives pages straight to their pages under the hub", async () => {
+  it("301 each live versus page and the alternatives page straight to their pages under the hub", async () => {
     const moved = [
       ...versusPages.map((page) => [`/learn/compare/${page.slug}`, versusRoute(page)] as const),
       ...alternativesPages.map(
@@ -258,7 +295,7 @@ describe("the comparison pages' older addresses under /learn", () => {
           [page.route.replace("/cloud-cost-optimization-library/", "/learn/"), page.route] as const,
       ),
     ];
-    expect(moved).toHaveLength(6);
+    expect(moved).toHaveLength(4);
     for (const [from, to] of moved) {
       const response = await respond(`https://zoorik.com${from}`);
       expect(response.status, from).toBe(301);

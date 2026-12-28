@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is btrfs?",
   card: "btrfs is a copy-on-write (COW) filesystem in the Linux kernel.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -136,17 +135,6 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: "So a smaller filesystem alone doesn’t give you a smaller disk. With btrfs across several disks, you can empty one while it stays mounted, then detach and delete it. Its charge stops.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves the data disks of a virtual machine (VM) onto one btrfs pool sized to your data. It grows the pool before it fills. When your data goes down and stays down, it shrinks the pool one disk at a time.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It works on Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs. It never touches the OS disk or root volume. On Linux, the VM needs a recent kernel with btrfs.",
         },
       ],
     },

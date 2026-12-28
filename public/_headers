@@ -20,10 +20,6 @@
 /brand/*
   Cache-Control: public, max-age=2592000
 
-# The film poster on /amoeba: a month. A new poster gets a new file name.
-/films/*
-  Cache-Control: public, max-age=2592000
-
 # The programs' member badges on /about, each the program's own file, unchanged: a month, like the share cards.
 # A new badge gets a new file name, so a cached one is never stale.
 /badges/*
@@ -50,9 +46,6 @@
 
 /docs/coral-faq.pdf
   Link: <https://zoorik.com/coral-faq>; rel="canonical"
-
-/docs/amoeba-product-guide.pdf
-  Link: <https://zoorik.com/amoeba-guide>; rel="canonical"
 
 /docs/coral-case-study-dev-cluster.pdf
   Link: <https://zoorik.com/coral-value-lab>; rel="canonical"

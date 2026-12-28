@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { DocRelated, DocRow, DocRows, DocUpdated } from "@/features/doc-rows/doc-rows";
-import { DocPlaceholder } from "@/features/documents/doc-placeholder";
 
 /**
  * The rows in groups, the one frame the FAQ, the guide and the Learn articles share: the frames' classes, a row's
@@ -122,13 +121,6 @@ describe("a row", () => {
 });
 
 describe("the pieces the rows share with the documents kit", () => {
-  it("prints a placeholder's “To come: ” as its own text, kept out of search snippets", () => {
-    const { container } = render(<DocPlaceholder>the console address</DocPlaceholder>);
-    const ph = container.querySelector("span.ph")!;
-    expect(ph).toHaveAttribute("data-nosnippet");
-    expect(ph.innerHTML).toBe('<span class="ph-k">To come: </span>the console address');
-  });
-
   it("loads its sheet after the documents' own", () => {
     const globals = readFileSync("src/app/(classic)/globals.css", "utf8");
     expect(globals.indexOf('"../../styles/doc-rows.css"')).toBeGreaterThan(

@@ -59,8 +59,8 @@ function LearnHero({ kicker, title, deck }: LearnHeroProps): React.JSX.Element {
 
 /**
  * A Learn page: the skip link, the nav, one `<main>` holding the hero, the page's sections and
- * the site's closing assessment row, then the footer. The row names both products and opens the assessment for either,
- * and nothing in it rises (`reveal={false}`).
+ * the site's closing assessment row, then the footer. The row names Zoorik and opens the assessment, and nothing in it
+ * rises (`reveal={false}`).
  */
 export function LearnFrame({
   hero,

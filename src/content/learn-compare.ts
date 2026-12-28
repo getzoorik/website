@@ -10,7 +10,7 @@ import {
 } from "@/content/prose-blocks";
 
 /**
- * The comparison pages under /cloud-cost-optimization-library: the versus pages at /<slug> and each product's
+ * The comparison pages under /cloud-cost-optimization-library: the versus pages at /<slug> and the product's
  * alternatives page. Competitors are named on these pages and the library's own only (every other page is name-free):
  * names only, no logos, every claim with its source and the day it was checked. Code identifiers stay name-free, so a
  * versus page is a `slug`, never a key or a file named after a company.
@@ -22,7 +22,7 @@ import {
  */
 export const learnCompareLastUpdated = "3 November 2026";
 
-/** The day the two alternatives pages' content last changed, for the sitemap's `lastmod` only, as above. */
+/** The day the alternatives page's content last changed, for the sitemap's `lastmod` only, as above. */
 export const alternativesLastUpdated = "3 November 2026";
 
 /** A source of a versus page's prose: who publishes it, its title as the page prints it (in its quotes), its page. */
@@ -86,8 +86,8 @@ export const versusFrameCopy = {
 
 /** The day the two 1 Nov 2026 versus pages were checked and written. */
 const NOV_1 = "1 November 2026";
-/** The plan sheet's pass of 2 Nov 2026, the day those two last changed. */
-const NOV_3 = "3 November 2026";
+/** The day those two last changed. */
+const LAST_CHANGED = "28 December 2026";
 
 /** The library's tile, last but one on both new pages' Read more. */
 const libraryTile = {
@@ -103,7 +103,7 @@ const kubernetesTile = {
 } as const;
 
 /**
- * The versus pages that are live, each against a tool that is not a direct competitor: one per product (19 Oct 2026),
+ * The versus pages that are live, each against a tool that is not a direct competitor: the first (19 Oct 2026),
  * then, since 1 Nov 2026, two more for Coral against the clouds' own tools (Azure Advisor, AWS Compute Optimizer),
  * every claim from its checked sources and drawn as their mocks (ux-design/website/compare-<slug>.html). No other is
  * built, shown or linked.
@@ -140,18 +140,6 @@ export const versusPages: readonly VersusPage[] = [
     },
   },
   {
-    slug: "amoeba-vs-zesty-disk",
-    product: "amoeba",
-    meta: {
-      title: "Amoeba vs Zesty Disk",
-      description:
-        "Amoeba vs Zesty Disk: clouds, downtime, install, marketplaces and published pricing, side by side, from each company’s own pages.",
-    },
-    deck: "Both grow and shrink block storage on running VMs, but only Amoeba works on Azure managed disks.",
-    line: "Block storage that grows and shrinks, on Azure and AWS.",
-  },
-
-  {
     slug: "coral-vs-azure-advisor",
     product: "coral",
     meta: {
@@ -163,7 +151,7 @@ export const versusPages: readonly VersusPage[] = [
     titles: { readMore: "Read more" },
     line: "Recommendations across Azure, or changes made inside AKS.",
     checked: NOV_1,
-    lastUpdated: NOV_3,
+    lastUpdated: LAST_CHANGED,
     card: true,
     short:
       "Use both. Advisor recommends savings across Azure, and you apply each one. Inside AKS, Coral removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
@@ -178,7 +166,6 @@ export const versusPages: readonly VersusPage[] = [
           ul(
             "Advisor: idle VMs, unattached disks, reservations and savings plans, across Azure.",
             "Coral: cost inside AKS or EKS clusters. It rebalances CPU and memory requests and works beside your Horizontal Pod Autoscaler (HPA).",
-            `Amoeba: VM data disks bigger than the data on them, on Azure or AWS. None of Advisor's cost recommendations makes a disk in use smaller. See [Azure managed disk cost optimization](${routes.azureManagedDiskCostOptimization}).`,
           ),
           p(
             `For EKS, see [EKS cost optimization](${routes.eksCostOptimization}). For the rest of your Azure cost, see [Azure cost optimization](${routes.azureCostOptimization}).`,
@@ -305,7 +292,7 @@ export const versusPages: readonly VersusPage[] = [
     titles: { readMore: "Read more" },
     line: "Recommendations across AWS, or changes made inside EKS.",
     checked: NOV_1,
-    lastUpdated: NOV_3,
+    lastUpdated: LAST_CHANGED,
     card: true,
     short:
       "Use both. Compute Optimizer covers the AWS resources outside your clusters. Inside EKS, Coral removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
@@ -340,7 +327,7 @@ export const versusPages: readonly VersusPage[] = [
             "Outside your clusters: Compute Optimizer, for standalone EC2 instances and your other AWS resources.",
             `Inside EKS: Coral. [EKS cost optimization](${routes.eksCostOptimization}) shows what connect sets up in your AWS account.`,
             `To move a node group to a cheaper type yourself, create a new group, then drain the old nodes. [How to change an EKS node group instance type](${learnPath("change-eks-node-group-instance-type")}) has the steps, and the [EKS pricing calculator](${routes.eksAndAksPricingCalculator}) shows what a node costs a month.`,
-            `EBS data volumes: Compute Optimizer recommends volume configurations. Amoeba moves a VM's data volumes onto one btrfs pool sized to your data, then rightsizes it without any downtime. See [EBS cost optimization](${routes.ebsCostOptimization}) and [what Compute Optimizer recommends for EBS volumes](${learnPath("compute-optimizer-ebs")}).`,
+            `EBS data volumes: Compute Optimizer recommends volume configurations. See [what Compute Optimizer recommends for EBS volumes](${learnPath("compute-optimizer-ebs")}).`,
           ),
           p(
             `For the rest of your AWS cost, see [AWS cost optimization](${routes.awsCostOptimization}).`,
@@ -460,7 +447,7 @@ export interface AlternativesPage {
   readonly questions?: { readonly title: string; readonly rows: readonly ProseQuestion[] };
 }
 
-/** Each product's alternatives page. */
+/** The alternatives page. */
 export const alternativesPages: readonly AlternativesPage[] = [
   {
     route: routes.compareCoralAlternatives,
@@ -482,29 +469,6 @@ export const alternativesPages: readonly AlternativesPage[] = [
         },
       ],
     },
-  },
-  {
-    route: routes.compareAmoebaAlternatives,
-    product: "amoeba",
-    h1: "Azure disk and EBS cost tools",
-    meta: {
-      title: "Azure disk and EBS cost tools",
-      description:
-        "Disk autoscalers, cloud features and storage layers for Azure managed disks and Amazon EBS: what each one does, which ones shrink, and where each runs.",
-    },
-    deck: "Autoscalers, cloud features and storage layers, and which of them can shrink a disk.",
-    sections: [
-      {
-        id: "elastic-san",
-        title: "Azure Elastic SAN",
-        blocks: [
-          p(
-            /* learn.microsoft.com, "Introduction to Azure Elastic SAN", read 3 Nov 2026. */
-            "Azure Elastic SAN is a storage area network that serves volumes to many VMs and clusters at once. [Microsoft says](https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction) this can cost less than separate storage for each VM when you run many IO-intensive workloads and top-tier databases. You can also add capacity without adding performance.",
-          ),
-        ],
-      },
-    ],
   },
 ];
 

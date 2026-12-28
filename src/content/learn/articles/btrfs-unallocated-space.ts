@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "What btrfs unallocated space is, why writes fail with “No space left on device” while df shows room, and how btrfs balance gives it back.",
   h1: "btrfs unallocated vs free space",
   deck: "Why writes fail while df shows room, and how a filtered balance gives the space back.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-10-28",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sourabh",
   cover: "/learn-covers/zoorik-learn-btrfs-unallocated-space-1200x630.webp",
   coverAlt: "Free space covers the unallocated end and the unused room just before it",
@@ -383,55 +382,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-the-amoeba-pool-keeps-room-free",
-      title: "How Amoeba keeps room free",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "Microsoft says ",
-            { a: "shrinking a managed disk", href: "/learn/shrink-azure-managed-disk" },
-            " “isn’t supported and might result in data loss.” With several disks, you give space back by emptying one disk, taking it out of the filesystem and deleting it.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " does this for you, without any downtime. It works on the data disks of running VMs: Azure managed disks and Amazon EBS volumes, on Windows and Linux VMs. It never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. Each data mount becomes a subvolume at its old path.",
-            ],
-            [
-              { b: "Growing." },
-              " It grows the pool while it stays mounted, before it fills, and sooner when data arrives fast. It also adds room when too little unallocated space is left for new metadata.",
-            ],
-            [
-              { b: "Shrinking." },
-              " When your data goes down and stays down, it shrinks the pool one disk at a time. ",
-              { code: "btrfs device remove" },
-              " moves that disk’s data onto the others, then Amoeba detaches the empty disk and deletes it. It never takes a disk out while the pool is nearly full or must grow fast.",
-            ],
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "BTRFS documentation",

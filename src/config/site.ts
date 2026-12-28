@@ -1,4 +1,4 @@
-import { products, type ProductId } from "@/content/products";
+import type { ProductId } from "@/content/products";
 
 /**
  * Site-wide constants: the things that appear in more than one place, or that
@@ -44,17 +44,14 @@ export const homeUrl = `${site.url}/` as const;
 export const routes = {
   /* One page per product, keyed by `ProductId`, which the structured data relies on. */
   coral: "/coral",
-  amoeba: "/amoeba",
   /* 🔴 NEVER UNDER `/assess/`. Cloudflare redirects every `/assess/<name>` to
      `<name>.py` in the public assessment repo, which is how the one-line
      commands the page prints are served. A page there could never be reached. */
   assessment: "/assessment",
-  /* The documents: the hub, then each product's guide and FAQ. The Amoeba two are held while `amoebaDocs` is off. */
+  /* The documents: the hub, then the guide and the FAQ. */
   docs: "/docs",
   coralGuide: "/coral-guide",
   coralFaq: "/coral-faq",
-  amoebaGuide: "/amoeba-guide",
-  amoebaFaq: "/amoeba-faq",
   login: "/login",
   /* The same page in the words of a new customer: every "Sign up for free" leads here. */
   signup: "/signup",
@@ -76,15 +73,13 @@ export const routes = {
   kubernetesCostOptimization: "/kubernetes-cost-optimization",
   /* The cloud cost glossary: one page per term at /learn/glossary/<slug> (`glossaryPath`). */
   learnGlossary: "/learn/glossary",
-  /* Cloud cost optimization tools, and the comparison pages under it: each product's alternatives, and the versus
-     pages (`comparePath`; their slugs are data, `versusPages` in @/content/learn-compare). */
+  /* Cloud cost optimization tools, and the comparison pages under it: the alternatives, and the versus pages
+     (`comparePath`; their slugs are data, `versusPages` in @/content/learn-compare). */
   cloudCostTools: "/cloud-cost-optimization-library",
   compareCoralAlternatives: "/cloud-cost-optimization-library/coral-alternatives",
-  compareAmoebaAlternatives: "/cloud-cost-optimization-library/amoeba-alternatives",
-  /* Value Lab: the case studies' hub, then each study at the site's root. */
+  /* Value Lab: the case studies' hub, then the study at the site's root. */
   valueLab: "/value-lab",
   caseStudyCoralDevCluster: "/coral-value-lab",
-  caseStudyAmoebaLabVms: "/amoeba-value-lab",
   events: "/events",
   news: "/news",
   community: "/community",
@@ -98,20 +93,17 @@ export const routes = {
   docsInstallTerraform: "/docs/install-coral-with-terraform",
   docsContributing: "/docs/contributing",
   coralTroubleshooting: "/coral-troubleshooting",
-  amoebaTroubleshooting: "/amoeba-troubleshooting",
   research: "/cloud-cost-optimization-research-papers",
   trust: "/trust",
   contact: "/contact",
   pricing: "/pricing",
-  /* One page for both products, in no menu. */
+  /* In no menu. */
   status: "/status",
   eksAndAksPricingCalculator: "/eks-and-aks-pricing-calculator",
   ebsAndAzureDiskPricing: "/ebs-and-azure-disk-pricing",
-  /* Each product on each cloud, then what Coral works with. */
+  /* The product on each cloud, then what Coral works with. */
   aksCostOptimization: "/aks-cost-optimization",
   eksCostOptimization: "/eks-cost-optimization",
-  azureManagedDiskCostOptimization: "/azure-managed-disk-cost-optimization",
-  ebsCostOptimization: "/ebs-cost-optimization",
   coralWorksWithClusterAutoscaler: "/coral-works-with-cluster-autoscaler",
   coralWorksWithKarpenter: "/coral-works-with-karpenter",
   coralWorksWithNodeAutoProvisioning: "/coral-works-with-aks-node-auto-provisioning",
@@ -150,36 +142,19 @@ const isGlossaryTermPath = (pathname: string): boolean =>
   /^\/learn\/glossary\/[^/]+$/.test(pathname);
 
 /**
- * Whether the Amoeba guide and FAQ are published.
- *
- * When this is false nothing on the site may lead to them, and every surface that
- * could reads this one value: their rows are left out of the guide and FAQ rows
- * (here), and the two routes and Amoeba's troubleshooting answer 404 and stay
- * out of the sitemap.
- *
- * Typed `boolean` rather than inferred as `false`, so the code that reads it is
- * checked for both values.
- */
-export const amoebaDocs: boolean = true;
-
-/**
  * Pages of the first design whose in-page links KEEP the hash, the mocks that
- * carry `data-keep-hash`: the guides, the FAQ, the study, the install and
- * troubleshooting pages and the two Topic pages. On a long document a reader
+ * carry `data-keep-hash`: the install and contributing guides and the two Topic
+ * pages. On a long document a reader
  * shares a link to the section they are reading, so a click there writes `#id`
  * and a deep link is left in place. Everywhere else the address bar stays clean
  * (`InPageLinks`).
  */
 const hashKeepingRoutes: readonly string[] = [
-  routes.caseStudyAmoebaLabVms,
   routes.docsInstallHelm,
   routes.docsInstallTerraform,
   routes.docsContributing,
-  routes.amoebaTroubleshooting,
   routes.azureCostOptimization,
   routes.awsCostOptimization,
-  routes.amoebaGuide,
-  routes.amoebaFaq,
 ];
 
 /** Whether a page keeps its hash: one of `hashKeepingRoutes`, or any Learn article or glossary term. */
@@ -216,21 +191,20 @@ export const primaryCta = { label: "Book a demo", href: calendarUrl } as const;
 /* ═══════════════════════════════════════════════════════════════════════════
    THE HEADER OF THE FIRST DESIGN
 
-   The bar, left to right: Coral · Amoeba · Assessment · Docs ▾ · Login · Book
-   a demo. Docs is the one menu: a word and a chevron, the word a link to the
-   hub and the chevron opening the two product rows, a foot row to
-   the whole hub, then the Learn and Open source rows. The drawer (1000px and
-   down) is the same list: the two product links, Assessment, the Docs group
-   with its products as small chips ("All", "Zoorik Learn" and "Open source"
-   after them), then Login. Book a demo stays in the bar.
+   The bar, left to right: Coral · Assessment · Docs ▾ · Login · Book a demo.
+   Docs is the one menu: a word and a chevron, the word a link to the hub and
+   the chevron opening the product row, a foot row to the whole hub, then the
+   Learn and Open source rows. The drawer (1000px and down) is the same list:
+   the product link, Assessment, the Docs group with its product as a small
+   chip ("All", "Zoorik Learn" and "Open source" after it), then Login. Book a
+   demo stays in the bar.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /** What a page can be in the header: one of the links, the Docs menu, or Login. */
-type NavCurrent = "coral" | "amoeba" | "assessment" | "docs" | "login";
+type NavCurrent = "coral" | "assessment" | "docs" | "login";
 
-/** The rows by kind, by the key their ids are made of (`nvm-docs`): Docs, the
- *  header's one menu, and the guide and FAQ rows the documents' switch reads. */
-export type NavMenuKey = "guide" | "faq" | "docs";
+/** The menu by the key its ids are made of (`nvm-docs`): Docs, the header's one menu. */
+export type NavMenuKey = "docs";
 
 interface NavLink {
   readonly key: NavCurrent;
@@ -254,10 +228,8 @@ export interface NavMenu {
   readonly key: NavMenuKey;
   readonly label: string;
   /**
-   * Whether the header draws it, as a menu. True for Docs alone: its word goes
-   * to the first row, Coral's (`menuLabelHref`), and the chevron beside it
-   * opens the menu. Absent for the guide and the FAQ, which are not in the
-   * header; their rows feed the [Coral | Amoeba] switch on Amoeba's guide and FAQ.
+   * Whether the header draws it, as a menu: its word goes to the first row,
+   * Coral's (`menuLabelHref`), and the chevron beside it opens the menu.
    */
   readonly dropdown?: boolean;
   readonly rows: readonly NavMenuRow[];
@@ -272,15 +244,14 @@ export interface NavMenu {
   readonly open?: { readonly label: string; readonly href: string; readonly line: string };
 }
 
-/** The two product links ahead of the menus, in the bar and at the top of the
+/** The product link ahead of the menu, in the bar and at the top of the
  *  drawer. */
 export const navLinks: readonly NavProductLink[] = [
   { key: "coral", label: "Coral", href: routes.coral, product: "coral" },
-  { key: "amoeba", label: "Amoeba", href: routes.amoeba, product: "amoeba" },
 ];
 
-/** The plain link after the product links, in the bar and the drawer: the
- *  assessment, one page for both products. */
+/** The plain link after the product link, in the bar and the drawer: the
+ *  assessment. */
 export const navAssessment: NavLink = {
   key: "assessment",
   label: "Assessment",
@@ -290,49 +261,13 @@ export const navAssessment: NavLink = {
 /** The link after the menu: last in the drawer, and in the bar down to 1001px. */
 export const navLogin: NavLink = { key: "login", label: "Login", href: routes.login };
 
-/* The Docs rows' line. The guide and FAQ rows carry each product's own line,
-   from `products.ts`. */
-const DOCS_LINE = "Guide and FAQ";
-
-/* Coral first in every row set, as everywhere on the site: the menu's word
-   lands on its first row (`menuLabelHref`). */
+/* The menu's word lands on its first row (`menuLabelHref`). */
 export const navMenus: readonly NavMenu[] = [
-  {
-    key: "guide",
-    label: "Product guide",
-    rows: [
-      { product: "coral", href: routes.coralGuide, line: products.coral.descriptor },
-      ...(amoebaDocs
-        ? [
-            {
-              product: "amoeba",
-              href: routes.amoebaGuide,
-              line: products.amoeba.descriptor,
-            } as const,
-          ]
-        : []),
-    ],
-  },
-  {
-    key: "faq",
-    label: "FAQ",
-    rows: [
-      { product: "coral", href: routes.coralFaq, line: products.coral.descriptor },
-      ...(amoebaDocs
-        ? [{ product: "amoeba", href: routes.amoebaFaq, line: products.amoeba.descriptor } as const]
-        : []),
-    ],
-  },
   {
     key: "docs",
     label: "Docs",
     dropdown: true,
-    rows: [
-      { product: "coral", href: routes.docs, line: DOCS_LINE },
-      ...(amoebaDocs
-        ? [{ product: "amoeba", href: routes.amoebaGuide, line: DOCS_LINE } as const]
-        : []),
-    ],
+    rows: [{ product: "coral", href: routes.docs, line: "Guide and FAQ" }],
     all: { label: "All docs", chip: "All", href: routes.docs },
     learn: {
       label: "Zoorik Learn",
@@ -354,21 +289,17 @@ interface NavState {
 
 /**
  * The place in the header of the pages that draw it. A page not listed marks
- * nothing; the guide, the FAQ, the install guides and the glossary, which no row
- * of the menu is, mark Docs alone, and so do an article and a term (`navState`).
+ * nothing; the install guides and the glossary, which no row of the menu is,
+ * mark Docs alone, and so do an article and a term (`navState`).
  *
  * A table keyed by pathname, not a lookup the component works out: the
  * pathname is known at build, so every page prerenders with its own state.
  */
 const NAV_STATES: ReadonlyMap<string, NavState> = new Map<string, NavState>([
-  [routes.amoeba, { current: "amoeba" }],
-  [routes.amoebaGuide, { current: "docs" }],
-  [routes.amoebaFaq, { current: "docs" }],
   [routes.learnGlossary, { current: "docs" }],
   [routes.docsInstallHelm, { current: "docs" }],
   [routes.docsInstallTerraform, { current: "docs" }],
   [routes.docsContributing, { current: "docs" }],
-  [routes.amoebaTroubleshooting, { current: "docs" }],
 ]);
 
 /** A Learn article, wherever it lives, or a glossary term marks the Docs menu alone. */
@@ -376,7 +307,7 @@ const LEARN_ARTICLE_STATE: NavState = { current: "docs" };
 
 /** A page's place in the header, from its pathname alone, so it is known when the page is prerendered. */
 export function navState(pathname: string): NavState {
-  /* `/amoeba/` and `/amoeba` are one page. */
+  /* `/learn/glossary/` and `/learn/glossary` are one page. */
   const path = pathname.replace(/(.)\/$/, "$1");
   return (
     NAV_STATES.get(path) ??

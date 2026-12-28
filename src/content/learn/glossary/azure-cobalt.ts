@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Azure Cobalt: Microsoft’s Arm chip",
   card: "Azure Cobalt is the Arm-based CPU chip that Microsoft designs for Azure virtual machines (VMs).",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

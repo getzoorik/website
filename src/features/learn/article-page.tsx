@@ -46,8 +46,8 @@ import { isOffSite, offSiteProps } from "@/lib/links";
  * names as chips on a phone, and no "On this page" list. Over the sections, the
  * byline ("Published 9 October 2026 · Published by Zoorik", with the author
  * between the two where the article has one), the short answer and the strip
- * where there is one; under them, "How Coral helps" (or Amoeba) and the
- * sources, each a new tab.
+ * where there is one; under them, "How Coral helps" and the sources, each a
+ * new tab.
  *
  * An essay has no short answer, help box or sources: its opening stands under
  * the byline (`lead`), and it carries pictures, a quote and lines in italics.
@@ -544,14 +544,11 @@ export function ArticlePage({ article }: { readonly article: Article }): React.J
   const sources = article.sources ?? [];
   const author = articleAuthor(article);
   const set: Setting = { slug: article.slug, breaks: article.breakCode === true };
-  /* The closing row leads to the help box's product, else the article's own; an article about both offers both. */
-  const product =
-    article.help?.product ?? (article.product === "both" ? undefined : article.product);
+  /* The closing row leads to the help box's product, else the article's own; an article that names none, to Zoorik. */
+  const product = article.help?.product ?? article.product;
   /* An article that ends on its own product's section ("How Coral drains nodes") takes the help box's links at the
      end of that section and draws no box, which would repeat the section's pitch. */
-  const helpNames = article.help?.product
-    ? [products[article.help.product].name]
-    : [products.coral.name, products.amoeba.name];
+  const helpNames = [products[article.help?.product ?? "coral"].name];
   const last = article.sections.at(-1);
   const helpInLast = Boolean(
     article.help && last && helpNames.some((name) => last.title.includes(name)),
@@ -627,7 +624,7 @@ export function ArticlePage({ article }: { readonly article: Article }): React.J
                     {named(
                       helpBox.product
                         ? `How ${products[helpBox.product].name} helps`
-                        : "How Coral and Amoeba help",
+                        : "How Zoorik helps",
                     )}
                   </p>
                   <p>

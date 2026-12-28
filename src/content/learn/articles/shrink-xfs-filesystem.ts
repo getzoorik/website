@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "XFS can’t shrink in any useful way. To make an XFS filesystem smaller, copy the data to a new, smaller one, with or without LVM.",
   h1: "Can you shrink an XFS filesystem?",
   deck: "An in-place shrink frees little, and never shrinks the cloud disk you pay for.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-10-27",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "ravi",
   cover: "/learn-covers/zoorik-learn-shrink-xfs-filesystem-1200x630.webp",
   coverAlt: "XFS allocation groups, where only the free tail of the last group can go",
@@ -340,75 +339,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-handles-an-xfs-data-mount",
-      title: "How Amoeba handles XFS",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure managed disks and Amazon EBS without any downtime. It makes this copy for you, once, on the data disks of running Windows and Linux VMs. It never touches the OS disk or root volume.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "An XFS data mount moves like any other, including one on LVM, when every disk under it is a cloud data disk.",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "The pool." },
-              " Amoeba moves a VM’s data disks onto one ",
-              { a: "btrfs pool", href: "/learn/btrfs-multiple-disks" },
-              ", sized to your data, with room to grow. On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. On AWS it uses gp3.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "The old disks." },
-              " Once the switch is checked, Amoeba snapshots each old disk, deletes the disk, and keeps the snapshot for 7\u00a0days before deleting it too.",
-            ],
-            [
-              { b: "Cost during the move." },
-              " You pay for both sets of disks only while the move runs, then for the snapshots while they’re kept.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time, with ",
-              { a: { code: "btrfs device remove" }, href: "/learn/btrfs-device-remove" },
-              ". So you pay for close to what you use.",
-            ],
-          ],
-        },
-        { kind: "h3", id: "what-the-vm-needs", title: "What the VM needs" },
-        { kind: "p", text: "On Linux, the VM needs:" },
-        {
-          kind: "ul",
-          items: [
-            "a recent kernel with btrfs, judged on the running kernel, not the OS name",
-            "systemd running every service that keeps a data mount open",
-            "a few free disk slots for the pool",
-          ],
-        },
-        {
-          kind: "p",
-          text: "If the kernel has no btrfs, the move pauses and the XFS mount stays where it is. The manual copy above is then the route.",
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "man7.org",

@@ -38,17 +38,14 @@ describe("robots.txt", () => {
   it("never blocks a page, /login included: its noindex only works if it can be fetched", () => {
     for (const path of [
       "/",
-      "/amoeba",
       "/coral",
       "/assessment",
-      "/assessment?p=amoeba",
       "/login",
       "/docs",
       "/coral-guide",
       "/coral-faq",
       "/privacy",
       "/docs/coral-product-guide.pdf",
-      "/docs/amoeba-product-guide.pdf",
     ]) {
       expect(blocked(path), path).toBe(false);
     }

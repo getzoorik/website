@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * The rows that open in place (`details.fq`) are closed on load, and this opens the one a reader
  * is sent to. A script with no markup of its own: the page renders it once.
  *
- *  - An address that names one (`/amoeba-faq#is-there-downtime`) opens it on load and,
+ *  - An address that names one (`…#its-id`) opens it on load and,
  *    two frames later, lands it under the bar. Nothing else opens.
  *  - An in-page link into one opens it
  *    (the others stay as they are), scrolls to it (smooth; at once under

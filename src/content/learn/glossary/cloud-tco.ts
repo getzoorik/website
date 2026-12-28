@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is TCO (total cost of ownership)?",
   card: "TCO, short for total cost of ownership, is the full cost of an IT system over its whole life, not just its price.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -126,9 +125,7 @@ export const term: GlossaryTerm = {
           kind: "p",
           text: [
             { a: "Coral", href: "/coral" },
-            " rebalances AKS and EKS clusters onto fewer nodes, and ",
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS.",
+            " rebalances AKS and EKS clusters onto fewer nodes.",
           ],
         },
       ],

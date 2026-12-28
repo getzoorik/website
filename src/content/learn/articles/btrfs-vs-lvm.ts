@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "btrfs vs ext4 vs XFS on LVM: which can shrink or take a cloud disk out while mounted, how snapshots differ and where ZFS fits.",
   h1: "btrfs vs ext4 vs XFS: which can shrink?",
   deck: "Compared on a cloud VM with ext4 and XFS on LVM, where you reduce cost only by removing a whole disk.",
-  product: "amoeba",
   topic: "Linux filesystems",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sourabh",
   cover: "/learn-covers/zoorik-learn-btrfs-vs-lvm-1200x630.webp",
   coverAlt: "btrfs vs LVM: btrfs frees a disk directly, while LVM must shrink the filesystem first",
@@ -492,77 +491,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-uses-a-btrfs-pool",
-      title: "How Amoeba uses btrfs",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " is block storage optimization for Azure and AWS, on the btrfs side of this comparison. It works on the data disks of running Windows and Linux VMs, never the OS disk.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. Each data mount becomes a subvolume on the pool, mounted at its old path.",
-        },
-        {
-          kind: "p",
-          text: "The mounts can be ext4, XFS or another block-backed filesystem, on LVM or not. Every disk under them must be a cloud data disk.",
-        },
-        {
-          kind: "p",
-          text: "Amoeba copies the data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it.",
-        },
-        {
-          kind: "h3",
-          id: "growing-and-shrinking-the-pool",
-          title: "Growing and shrinking the pool",
-        },
-        {
-          kind: "p",
-          text: "Amoeba rightsizes the pool without any downtime, while it stays mounted:",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "Data grows." },
-              " Amoeba grows the pool before it fills, and sooner when data arrives fast.",
-            ],
-            [
-              { b: "Data shrinks." },
-              " When your data goes down and stays down, Amoeba shrinks the pool one disk at a time. It moves that disk’s data onto the others with ",
-              { code: "btrfs device remove" },
-              ", then detaches the empty disk and deletes it.",
-            ],
-            [{ b: "The limit." }, " Amoeba never detaches a disk while the pool is nearly full."],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " and ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            " cover each cloud.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "BTRFS documentation",

@@ -1,23 +1,22 @@
 import { contactEmail } from "@/config/site";
 
 /**
- * `/status`: every string it prints. One page for both products: the overall line, then each product's console and
- * features with their state.
+ * `/status`: every string it prints: the overall line, then the product's console and features with their state.
  *
  * A static page: every word is fixed at build and nothing here is measured, so it prints no uptime, response time or
  * incident count. Whoever changes a state moves `statusUpdated` in the same PR; never the build's date.
  */
-export const statusUpdated = "Updated 6 November 2026";
+export const statusUpdated = "Updated 28 December 2026";
 
 export const statusPage = {
   meta: {
     title: "Status",
     description:
-      "Zoorik status: whether Coral and Amoeba are working, with the console and every feature of both products listed.",
+      "Zoorik status: whether Zoorik is working, with the console and every feature listed.",
   },
   hero: {
     title: "Zoorik status",
-    deck: "Whether Coral and Amoeba are working, feature by feature.",
+    deck: "Whether Zoorik is working, feature by feature.",
   },
   overall: "All systems operational",
   state: "Operational",
@@ -35,12 +34,6 @@ export const statusPage = {
         "Rebalancing",
         "Live migration",
       ],
-    },
-    {
-      id: "amoeba",
-      name: "Amoeba",
-      kind: "Block storage optimization",
-      rows: ["Console", "Monitoring", "Savings insights", "Rightsizing"],
     },
   ],
   help: `Something not working? Email ${contactEmail}.`,

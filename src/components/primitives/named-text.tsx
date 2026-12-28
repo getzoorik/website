@@ -7,10 +7,10 @@ const literal = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**
  * Running text with a product name in it, the name kept out of translation.
  *
- * A page translator would otherwise turn "Amoeba" into its dictionary word and
- * "Coral" into a colour. The mocks mark the names `translate="no"`; this does it
- * for every sentence a content file hands the template, so a name added to the
- * copy later is covered without anyone remembering to wrap it.
+ * A page translator would otherwise turn "Coral" into a colour. The mocks mark the
+ * names `translate="no"`; this does it for every sentence a content file hands the
+ * template, so a name added to the copy later is covered without anyone
+ * remembering to wrap it.
  */
 export function NamedText({ text, name }: { text: string; name: string }): React.JSX.Element {
   /* Split on a capturing group, so every odd part is the name and every even part

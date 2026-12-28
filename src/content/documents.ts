@@ -14,7 +14,6 @@ export type DocumentId =
   | "one-pager"
   | "coral-guide"
   | "coral-faq"
-  | "amoeba-guide"
   | "coral-case-study"
   | "assessment-example"
   | "coral-dpa";
@@ -55,12 +54,6 @@ export const documents: Readonly<Record<DocumentId, PublishedDocument>> = {
     canonical: routes.coralFaq,
     released: true,
     spokenName: "the Coral FAQ",
-  },
-  "amoeba-guide": {
-    pdf: "/docs/amoeba-product-guide.pdf",
-    canonical: routes.amoebaGuide,
-    released: true,
-    spokenName: "the Amoeba product guide",
   },
   "coral-case-study": {
     pdf: "/docs/coral-case-study-dev-cluster.pdf",

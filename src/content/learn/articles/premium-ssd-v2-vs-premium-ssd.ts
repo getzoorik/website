@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "Azure Premium SSD v2 vs Premium SSD: how each one charges, four cases at East US list prices, and when Premium SSD or Ultra Disk fits better.",
   h1: "Premium SSD v2 vs Premium SSD",
   deck: "How each one charges, four priced cases, and when Premium SSD or Ultra Disk is the better disk.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sheldon",
   cover: "/learn-covers/zoorik-learn-premium-ssd-v2-vs-premium-ssd-1200x630.webp",
   coverAlt:
@@ -338,66 +337,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "which-disk-type-amoeba-uses-for-a",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "Disk type sets the rate, and the provisioned size sets how many GiB you pay it on. Azure lets a managed disk grow but never shrink, as ",
-            {
-              a: "Can you shrink an Azure managed disk?",
-              href: "/learn/shrink-azure-managed-disk",
-            },
-            " explains.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "Amoeba, Zoorik’s block storage optimization, works on the size. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow.",
-        },
-        {
-          kind: "p",
-          text: "Then it rightsizes the pool without any downtime. It grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time. So you pay for close to what you use.",
-        },
-        {
-          kind: "p",
-          text: "On Azure, the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. Data on Standard SSD, Standard HDD or Ultra Disk moves to one of those two types.",
-        },
-        {
-          kind: "p",
-          text: "Pool disks are always locally redundant. Data on ZRS disks loses its zone redundancy in the move.",
-        },
-        {
-          kind: "p",
-          text: [
-            "The worked example on the ",
-            { a: "Amoeba page", href: "/amoeba" },
-            " has four 512 GiB Premium SSD data disks, 2,048 GiB in all. They hold 1,000 GiB of data. More than half the space paid for is empty.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full. Amoeba is in early access.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

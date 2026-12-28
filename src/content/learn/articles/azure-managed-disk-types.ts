@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "The five Azure disk types compared: their limits, how each charges, one disk priced on all five, and which to pick.",
   h1: "Azure disk types",
   deck: "Three types charge a size tier, and two charge for the capacity and performance you set.",
-  product: "amoeba",
   topic: "Azure block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "sheldon",
   cover: "/learn-covers/zoorik-learn-azure-managed-disk-types-1200x630.webp",
   coverAlt:
@@ -387,63 +386,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "where-amoeba-fits",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            "The disk type sets the price per GiB, and the provisioned size sets how many GiB you pay for. Azure lets a managed disk ",
-            { a: "grow but not shrink", href: "/learn/shrink-azure-managed-disk" },
-            ".",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. It moves a VM’s data disks onto one btrfs pool sized to your data, with room to grow. It works on running Windows and Linux VMs and never touches the OS disk.",
-          ],
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "Disk type." },
-              " On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. Pool disks are locally redundant, so data on ZRS disks loses its zone redundancy.",
-            ],
-            [
-              { b: "Rightsizing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. When your data goes down and stays down, it shrinks the pool one disk at a time.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If the switch fails, it puts the original mounts back and tries again.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            {
-              a: "Azure managed disk cost optimization",
-              href: "/azure-managed-disk-cost-optimization",
-            },
-            " covers Amoeba on Azure in full. Amoeba is in early access.",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves a VM’s data disks onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one disk at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "Microsoft Learn",

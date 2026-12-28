@@ -182,7 +182,7 @@ describe("the Learn index", () => {
             () => GlossaryTermPage({ params: Promise.resolve({ slug: term.slug }) }),
           ] as [string, () => Promise<React.JSX.Element>],
       ),
-      ...["/learn/glossary", "/amoeba-guide", "/amoeba-faq", "/amoeba"].map(
+      ...["/learn/glossary"].map(
         (route) => [route, () => pageAt(route)] as [string, () => Promise<React.JSX.Element>],
       ),
     ];

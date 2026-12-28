@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/amoeba" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/value-lab" }));
 
 import { footerColumns } from "@/content/footer";
 import { FooterSection } from "@/features/footer/footer-section";
@@ -27,25 +27,25 @@ function pageRoutes(dir = "src/app", base = ""): string[] {
 const text = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 
 describe("the footer's per-cloud and Works with pages", () => {
-  it("lead every line to a page that is built, and put each of the ten at the site's root", () => {
+  it("lead every line to a page that is built, and put each of the eight at the site's root", () => {
     const built = new Set(pageRoutes());
     const own = footerColumns
       .flatMap((list) => list.links.map((link) => link.href))
       .filter((href) => href.startsWith("/"));
     for (const href of own) expect(built, href).toContain(href);
-    /* Each product on each cloud, and every Works with line. */
-    const ten = [
+    /* The product on each cloud, and every Works with line. */
+    const eight = [
       ...footerColumns[0]!.links.filter((link) => link.named),
       ...footerColumns.find((list) => list.heading === "Works with")!.links,
     ].map((link) => link.href);
-    expect(ten).toHaveLength(10);
-    for (const href of ten) {
+    expect(eight).toHaveLength(8);
+    for (const href of eight) {
       expect(built, href).toContain(href);
       expect(href, href).toMatch(/^\/[a-z0-9-]+$/);
     }
   });
 
-  it("put each product on each cloud after its product, and Works with under Products, in the first column", () => {
+  it("put the product on each cloud after the product, and Works with under Products, in the first column", () => {
     const footer = render(<FooterSection />).container;
     const columns = [...footer.querySelectorAll(".foot-col")];
     expect(columns.map((col) => [...col.querySelectorAll(":scope > .foot-h")].map(text))).toEqual([
@@ -65,9 +65,6 @@ describe("the footer's per-cloud and Works with pages", () => {
       ["Coral", "/coral"],
       ["Coral for AKS", "/aks-cost-optimization"],
       ["Coral for EKS", "/eks-cost-optimization"],
-      ["Amoeba", "/amoeba"],
-      ["Amoeba for Azure", "/azure-managed-disk-cost-optimization"],
-      ["Amoeba for AWS", "/ebs-cost-optimization"],
       ["Assessment", "/assessment"],
       ["Pricing", "/pricing"],
       ["Marketplaces", "/marketplaces"],
@@ -83,6 +80,6 @@ describe("the footer's per-cloud and Works with pages", () => {
       [...columns[0]!.querySelectorAll("a > span > span[translate='no']")].map(
         (el) => el.textContent,
       ),
-    ).toEqual(["Coral", "Coral", "Amoeba", "Amoeba"]);
+    ).toEqual(["Coral", "Coral"]);
   });
 });

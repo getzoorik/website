@@ -79,7 +79,6 @@ describe("the published documents", () => {
     expect(documents["one-pager"].canonical).toBe("/");
     expect(documents["coral-guide"].canonical).toBe("/coral-guide");
     expect(documents["coral-faq"].canonical).toBe("/coral-faq");
-    expect(documents["amoeba-guide"].canonical).toBe("/amoeba-guide");
     expect(documents["coral-dpa"].canonical).toBe("/trust");
   });
 });

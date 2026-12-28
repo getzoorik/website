@@ -1,15 +1,14 @@
 # Terms of Use
 
-**Effective date:** 2 November 2026 · **Version:** 1.1
+**Effective date:** 28 December 2026 · **Version:** 1.2
 
 These terms are the agreement between Zoorik and the organisation that uses our products. Read them with our Privacy Policy (zoorik.com/privacy), which explains how we handle personal data.
 
 ## The short version
 
-- These terms cover zoorik.com, Coral, Amoeba, zoorikctl, our agents and the free assessment scripts.
+- These terms cover zoorik.com, the Zoorik service, zoorikctl, our agents and the free assessment scripts.
 - Our products are for businesses. You accept these terms for your organisation.
-- Coral and Amoeba make real changes in your clusters and cloud accounts. Some Coral settings are on as soon as a cluster connects. Check these settings, and keep your own backups.
-- Once the switch to the new disks is checked, Amoeba deletes your original disks, and their snapshots 7 days after that.
+- The Zoorik service makes real changes in your clusters and cloud accounts. Some of its settings are on as soon as a cluster connects. Check these settings, and keep your own backups.
 - Your data stays yours. We use it only to run our products for you.
 - Savings figures are estimates. We promise no level of savings or uptime unless a signed agreement does.
 - You can stop at any time. Indian law applies, and the courts in Bengaluru decide disputes.
@@ -23,8 +22,7 @@ These terms are the agreement between Zoorik and the organisation that uses our 
 ## 2. What these terms cover
 
 - **zoorik.com** and our other websites.
-- **Coral**, which rebalances Kubernetes clusters on Azure and AWS: its console, its agent and its node daemon.
-- **Amoeba**, which rightsizes block storage on Azure: its console, its agent and its set-up script.
+- **The Zoorik service**, which rebalances Kubernetes clusters on Azure and AWS: its console, its agent and its node daemon.
 - **zoorikctl**, our command-line tool.
 - **The free assessment scripts** at zoorik.com/assess/k8s and zoorik.com/assess/disks.
 
@@ -32,45 +30,35 @@ Together we call these "our products".
 
 ## 3. Accepting these terms
 
-- You accept these terms for your organisation when you accept them in Coral or Amoeba, or when you first sign in to Coral, connect a cluster or connect Amoeba, whichever comes first. By doing so you confirm that you are allowed to accept them for your organisation. If you are not, do not use our products.
+- You accept these terms for your organisation when you accept them in the Zoorik service, or when you first sign in to it or connect a cluster, whichever comes first. By doing so you confirm that you are allowed to accept them for your organisation. If you are not, do not use our products.
 - Our products are for businesses, not for personal use. You must be at least 18 to use them.
 - If your organisation has signed a separate agreement with us, that agreement wins where it differs from these terms. If you buy through a cloud marketplace, the contract you accept there governs that purchase and wins where it differs from these terms.
 
 ## 4. Your organisation's account
 
-- You sign in to Coral with Microsoft or Google. The first person to connect a cluster becomes the Owner of the organisation. Anyone who later connects a cluster from an Azure subscription or AWS account your organisation already holds joins it as a Viewer, who can see everything but change nothing. To change someone's role or remove them, email founders@zoorik.com.
-- Amoeba has one organisation for each Azure directory you connect.
-- Your organisation is responsible for everything done in its account. Keep your Coral sign-in secure, and tell us at once if you think someone has misused your account.
+- You sign in to the Zoorik service with Microsoft or Google. The first person to connect a cluster becomes the Owner of the organisation. Anyone who later connects a cluster from an Azure subscription or AWS account your organisation already holds joins it as a Viewer, who can see everything but change nothing. To change someone's role or remove them, email founders@zoorik.com.
+- Your organisation is responsible for everything done in its account. Keep your sign-in secure, and tell us at once if you think someone has misused your account.
 
 ## 5. What our products change, and your instructions
 
-Coral and Amoeba act in your clusters and cloud accounts. The settings you turn on or leave on, and the choices you make in our products, are your instructions to us. We act on them, and we use the access you give us only to carry them out and to run our products for you.
+The Zoorik service acts in your clusters and cloud accounts. The settings you turn on or leave on, and the choices you make in our products, are your instructions to us. We act on them, and we use the access you give us only to carry them out and to run our products for you.
 
-**Coral.** Depending on its settings, Coral:
+Depending on its settings, the Zoorik service:
 - changes the CPU, memory and number of replicas of your workloads, and creates or takes over their HorizontalPodAutoscalers, which can restart or replace their pods;
 - moves pods between nodes;
 - drains and removes nodes, and changes node pools;
 - if your cluster has no node provisioner or cluster autoscaler when you connect it, turns on your cloud's own (Node Auto Provisioning on AKS, Karpenter on EKS), after you confirm.
 
-**What is on when a cluster connects.** Workload optimization, Node optimization and the Evictor are all on, unless you switch Workload optimization or Node optimization off in the Connect dialog. You can switch the Evictor off only in Settings. With Node optimization on, Coral drains and removes the nodes it finds surplus without asking first. Switching Node optimization off does not stop the Evictor, which empties nodes in any pool your cluster autoscaler or Karpenter manages. No workload's CPU, memory or replicas change until you turn on Automatically optimize, which is off at first. Rebalancing runs only when someone in your organisation starts it or saves a schedule.
+**What is on when a cluster connects.** Workload optimization, Node optimization and the Evictor are all on, unless you switch Workload optimization or Node optimization off in the Connect dialog. You can switch the Evictor off only in Settings. With Node optimization on, the Zoorik service drains and removes the nodes it finds surplus without asking first. Switching Node optimization off does not stop the Evictor, which empties nodes in any pool your cluster autoscaler or Karpenter manages. No workload's CPU, memory or replicas change until you turn on Automatically optimize, which is off at first. Rebalancing runs only when someone in your organisation starts it or saves a schedule.
 
-**Rebalancing and PodDisruptionBudgets.** A rebalancing run moves pods only in ways that respect your PodDisruptionBudgets. If pods are still on a node 45 minutes later, Coral leaves that node in place and goes on with the rest of the run.
-
-**Amoeba.** Choosing a VM in Amoeba is your instruction to us to:
-- install the Amoeba agent on it;
-- copy its data disks onto a pool of new disks, inside the VM, then switch each disk over, which briefly stops and restarts the services that use it;
-- once the switch is checked and each original disk's snapshot has succeeded, delete the original disks;
-- delete those snapshots 7 days after that;
-- grow and shrink the pool, deleting pool disks it no longer needs.
-
-A move only goes forward: Amoeba cannot move a VM back to its original disks. Once a snapshot is deleted, the data on that original disk cannot be recovered.
+**Rebalancing and PodDisruptionBudgets.** A rebalancing run moves pods only in ways that respect your PodDisruptionBudgets. If pods are still on a node 45 minutes later, the Zoorik service leaves that node in place and goes on with the rest of the run.
 
 **Your part.**
 - Check each setting before you rely on it, and try our products on systems you can afford to disturb first.
 - Keep your own backups of any data you cannot afford to lose.
 - Do not use our products on systems where an automatic change could put anyone's life or safety at risk.
 
-**Your cloud bill.** Your cloud provider bills you for your resources, including the nodes your cluster's provisioner adds and the disks and snapshots Amoeba creates or keeps. The savings our products show are estimates.
+**Your cloud bill.** Your cloud provider bills you for your resources, including the nodes your cluster's provisioner adds. The savings our products show are estimates.
 
 ## 6. Using our products properly
 
@@ -84,12 +72,12 @@ You must not:
 ## 7. Your data
 
 - Your data stays yours. You let us process it only to provide, secure and support our products for you, as our Privacy Policy describes.
-- You are responsible for having the right to give us your data, including any personal data in your cluster or VM data.
+- You are responsible for having the right to give us your data, including any personal data in your cluster data.
 - If you send us feedback or ideas, we may use them freely, with no duty to you.
 
 ## 8. When we process personal data for you
 
-When your cluster or VM data contains personal data, we process it for you (Privacy Policy, section 3). For that data, we:
+When your cluster data contains personal data, we process it for you (Privacy Policy, section 3). For that data, we:
 - act only on your instructions: these terms, your settings and choices in our products, and what you ask us in writing;
 - make sure everyone at Zoorik who can access it keeps it confidential;
 - protect it as section 10 of the Privacy Policy describes;
@@ -106,7 +94,7 @@ If the GDPR or the UK GDPR applies to that data, we will sign a data processing 
 - We own our products. While you use them, we give your organisation a limited, non-exclusive, non-transferable right to use them, and to install zoorikctl and our agents, for its own business.
 - You may run the free assessment scripts to assess your own environments.
 - Open-source parts of our products come under their own licences.
-- Zoorik, Coral and Amoeba, and their logos, are our trademarks.
+- Zoorik and its logo are our trademarks.
 
 ## 10. Fees
 
@@ -121,8 +109,7 @@ If the GDPR or the UK GDPR applies to that data, we will sign a data processing 
 ## 12. Stopping, suspension and ending
 
 **You can stop at any time.**
-- **Coral:** `zoorikctl cluster disconnect` removes Coral from your cluster and offers to remove the cloud identity it created. Running pods keep their current resources, and a node provisioner that connecting turned on stays in your cluster.
-- **Amoeba:** wait until no VM shows "Creating pool" in the Amoeba console. Then remove the Zoorik Storage Operator role assignment, or remove Zoorik's app from your directory, and run `systemctl disable --now amoeba-agent` on each VM. Your data stays on the `zoorik-amoeba-pool-…` disks, and nothing grows them once Amoeba stops, so keep them and watch their free space. Snapshots Amoeba has not deleted yet stay in your subscription until you delete them.
+- `zoorikctl cluster disconnect` removes the Zoorik service from your cluster and offers to remove the cloud identity it created. Running pods keep their current resources, and a node provisioner that connecting turned on stays in your cluster.
 - Stopping does not delete the data we hold straight away. We delete it within 30 days after you stop, or after you ask us at founders@zoorik.com, as section 9 of the Privacy Policy describes.
 
 **We may suspend or end your access** if you break these terms, do not pay, or your use puts others or our products at risk. We will tell you first, unless the risk is urgent or the law stops us.
@@ -152,7 +139,7 @@ Each of us keeps the other's non-public information confidential and uses it onl
 
 ## 17. Changes to these terms
 
-When we change these terms, we post the new version here and update the date at the top. Before an important change takes effect, we will email Coral users at least 30 days ahead. Amoeba keeps no contact details, so for Amoeba we will show a notice in the Amoeba console at least 30 days ahead. A change the law requires may take effect sooner. If you keep using our products after a change takes effect, the new terms apply. If you do not agree, stop using them.
+When we change these terms, we post the new version here and update the date at the top. Before an important change takes effect, we will email the people who use the Zoorik service at least 30 days ahead. A change the law requires may take effect sooner. If you keep using our products after a change takes effect, the new terms apply. If you do not agree, stop using them.
 
 ## 18. Law and disputes
 
@@ -166,7 +153,7 @@ When we change these terms, we post the new version here and update the date at 
 - You may not transfer these terms without our written consent. We may transfer them as part of a merger, acquisition or sale of our business.
 - Neither of us is responsible for delays caused by events outside its reasonable control.
 - If a court finds part of these terms unenforceable, the rest still applies. Not enforcing a term is not a waiver of it.
-- We send notices to the email address of your Coral organisation's Owner. Amoeba keeps no contact details, so for Amoeba we show notices in the Amoeba console. Send notices to us at founders@zoorik.com.
+- We send notices to the email address of your organisation's Owner. Send notices to us at founders@zoorik.com.
 - You must follow the export control and sanctions laws that apply to you.
 - These terms are written in English, and the English version applies.
 

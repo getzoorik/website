@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is the XFS filesystem?",
   card: "XFS is a high-performance journaling filesystem for Linux.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -96,13 +95,6 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: "So an XFS data disk keeps costing its full size after its data shrinks. AWS’s answer is a new, smaller volume and a copy with a tool such as rsync.",
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " does that for you, without any downtime. It moves the data disks of a virtual machine (VM), XFS mounts included, onto one btrfs pool sized to your data.",
-          ],
         },
         {
           kind: "p",

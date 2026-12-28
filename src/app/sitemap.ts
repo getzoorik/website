@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { amoebaDocs, homeUrl, routes, site } from "@/config/site";
-import { amoebaFaqPage } from "@/content/amoeba-faq";
-import { amoebaGuide } from "@/content/amoeba-guide";
-import { amoebaPageLastUpdated } from "@/content/amoeba-page";
+import { homeUrl, routes, site } from "@/config/site";
 import { calculatorsLastUpdated } from "@/content/calculators";
-import { amoebaStudyLastUpdated, caseStudiesHubLastUpdated } from "@/content/case-studies";
-import { cloudPages } from "@/content/cloud-pages";
+import { caseStudiesHubLastUpdated } from "@/content/case-studies";
 import {
   alternativesLastUpdated,
   alternativesPages,
@@ -19,7 +15,6 @@ import { articleRoute, learnArticles } from "@/content/learn/published";
 import { openSourceGuides, openSourceUpdated } from "@/content/open-source";
 import { statusUpdated } from "@/content/status";
 import { topicPages } from "@/content/topic-pages";
-import { troubleshootingGuides, troubleshootingUpdated } from "@/content/troubleshooting";
 import { changed, designPage, designPages, type DesignPath } from "@/design/pages";
 import { isoDay } from "@/lib/content-date";
 
@@ -30,7 +25,7 @@ const latest = (own: string, days: readonly string[]): string =>
 /**
  * Every indexed page with the day its content last changed, never the build's: the home page, the pages of the design
  * in their list's order, then the pages that keep the first design. Each day comes from the page's own content, so
- * whoever changes a page moves its day in the same change. A held page answers 404 and is not listed.
+ * whoever changes a page moves its day in the same change.
  */
 const days: readonly (readonly [path: string, day: string])[] = [
   ...Object.keys(designPages).map(
@@ -54,19 +49,6 @@ const days: readonly (readonly [path: string, day: string])[] = [
     (page) => [versusRoute(page), isoDay(page.lastUpdated ?? learnCompareLastUpdated)] as const,
   ),
   [routes.valueLab, isoDay(caseStudiesHubLastUpdated)],
-  [routes.amoeba, isoDay(amoebaPageLastUpdated)],
-  ...cloudPages.map((page) => [page.path, isoDay(page.lastUpdated)] as const),
-  ...(amoebaDocs
-    ? ([
-        [routes.amoebaGuide, isoDay(amoebaGuide.updated)],
-        [routes.amoebaFaq, isoDay(amoebaFaqPage.updated)],
-        [
-          routes.amoebaTroubleshooting,
-          isoDay(troubleshootingGuides.amoeba.updated ?? troubleshootingUpdated),
-        ],
-      ] as const)
-    : []),
-  [routes.caseStudyAmoebaLabVms, isoDay(amoebaStudyLastUpdated)],
   [routes.ebsAndAzureDiskPricing, isoDay(calculatorsLastUpdated)],
   [routes.status, isoDay(statusUpdated)],
 ];

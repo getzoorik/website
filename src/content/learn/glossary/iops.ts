@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is IOPS? Full form and meaning",
   card: "IOPS stands for input/output operations per second.",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -98,13 +97,6 @@ export const term: GlossaryTerm = {
             ". The ",
             { a: "EBS and Azure disk pricing calculator", href: "/ebs-and-azure-disk-pricing" },
             " shows each disk’s IOPS and monthly list price.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one pool sized to your data, and sets the pool’s IOPS from the VM’s measured load. It then rightsizes the pool autonomously, without any downtime, on Azure and AWS, for Windows and Linux VMs.",
           ],
         },
       ],

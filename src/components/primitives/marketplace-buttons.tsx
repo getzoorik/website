@@ -12,7 +12,7 @@ import { isOffSite, offSiteProps } from "@/lib/links";
  *
  * The footer draws them under the badge with the lead-in "Available in"
  * (`foot-mb`). They name no product, so each opens Zoorik's own page in that
- * store, which lists both products (`marketplaces.ts`). `idSuffix` keeps the
+ * store, which lists every product it sells there (`marketplaces.ts`). `idSuffix` keeps the
  * Azure mark's gradient ids apart from the page's other copies.
  */
 export function MarketplaceButtons({

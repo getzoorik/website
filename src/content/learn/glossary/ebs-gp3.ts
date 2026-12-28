@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What is gp3 in AWS?",
   card: "gp3 is a General Purpose SSD (solid-state drive) volume type in Amazon Elastic Block Store (EBS).",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -105,13 +104,6 @@ export const term: GlossaryTerm = {
               { a: "check EBS volume usage", href: "/learn/check-ebs-volume-usage" },
               ".",
             ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. On AWS the pool uses gp3, with performance set from measured load.",
           ],
         },
       ],

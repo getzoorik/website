@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What are FinOps personas?",
   card: "FinOps personas are the roles that take part in FinOps, the shared work of managing cloud cost.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

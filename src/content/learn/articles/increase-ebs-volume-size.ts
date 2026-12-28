@@ -9,10 +9,9 @@ export const article: Article = {
   meta: "Increase EBS volume size without downtime on Linux: modify the volume, then grow its partition (growpart) and filesystem (xfs_growfs or resize2fs).",
   h1: "Increase EBS volume size without downtime",
   deck: "Steps for Linux. A volume can’t shrink back, so you keep paying for the larger size.",
-  product: "amoeba",
   topic: "AWS block storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "swapna",
   cover: "/learn-covers/zoorik-learn-increase-ebs-volume-size-1200x630.webp",
   coverAlt:
@@ -475,93 +474,7 @@ export const article: Article = {
         },
       ],
     },
-    {
-      id: "how-amoeba-expands-a-pool-as-it",
-      title: "Where Amoeba fits",
-      blocks: [
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS without any downtime. Growing a volume by hand fixes it at its largest size. Amoeba’s pool follows your data both ways.",
-          ],
-        },
-        {
-          kind: "h3",
-          id: "what-amoeba-does-with-your-volumes",
-          title: "What Amoeba does",
-        },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "What it works on." },
-              " The data volumes of running EC2 instances, and the managed data disks of Azure VMs. It never touches the root volume or OS disk.",
-            ],
-            [
-              { b: "The pool." },
-              " It moves an instance’s EBS data volumes onto one btrfs pool sized to your data, with room to grow. On AWS the pool uses gp3.",
-            ],
-            [
-              { b: "The move." },
-              " Amoeba copies your data while your services run. Then it switches each mount to the pool, with a short restart of the services that use it. If a switch fails, it puts the original mounts back and tries again.",
-            ],
-            [
-              { b: "Growing." },
-              " It grows the pool before it fills, and sooner when data arrives fast. It enlarges the pool’s volumes or adds new ones while the pool stays mounted, with no growpart or filesystem step on your side.",
-            ],
-            [
-              { b: "Shrinking." },
-              " When your data goes down and stays down, it shrinks the pool one volume at a time. So you pay for close to what you use.",
-            ],
-            [
-              { b: "The old volumes." },
-              " Once the switch is checked, Amoeba snapshots each old volume and deletes it. It keeps each snapshot for 7 days, then deletes that too.",
-            ],
-            [
-              { b: "Cost during the move." },
-              " You pay for both sets of volumes only while the move runs, then for the snapshots while they’re kept.",
-            ],
-          ],
-        },
-        {
-          kind: "h3",
-          id: "what-an-instance-needs",
-          title: "What an instance needs",
-        },
-        { kind: "p", text: "Amoeba works on Windows and Linux instances." },
-        {
-          kind: "ul",
-          items: [
-            [
-              { b: "On AWS:" },
-              " the instance must be running and managed by AWS Systems Manager, with its SSM agent connected. It must be a Nitro type that exposes EBS as NVMe. It needs at least one EBS data volume and a few free attachment slots for the pool.",
-            ],
-            [
-              { b: "On Linux:" },
-              " a recent kernel with btrfs. Every service that keeps a data mount open must run under systemd.",
-            ],
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            "For onboarding and the full AWS setup, see ",
-            { a: "EBS cost optimization", href: "/ebs-cost-optimization" },
-            ".",
-          ],
-        },
-      ],
-    },
   ],
-  help: {
-    product: "amoeba",
-    text: "Amoeba moves an EC2 instance’s EBS data volumes onto one pool sized to your data, then rightsizes it autonomously, without any downtime, one volume at a time. We estimate it takes 50–60% off block storage cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
-    links: [
-      { label: "Block storage optimization with Amoeba", href: "/amoeba" },
-      { label: "Estimate your saving", href: "/assessment" },
-    ],
-  },
   sources: [
     {
       publisher: "AWS",

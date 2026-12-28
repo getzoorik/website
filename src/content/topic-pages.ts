@@ -19,7 +19,7 @@ import {
  * SEO sheet: "azure cost" and "aws cost optimization" lead.
  *
  * 🔴 NO PRICE IN A CURRENCY, NO ZOORIK SAVING FIGURE, NO PRODUCT INTERNALS. Every number is the clouds' own, from
- * their docs. Coral and Amoeba are said at product level only.
+ * their docs. The product is said at product level only.
  *
  * Each cloud's own tool links its versus page in the library, once: "Azure Advisor" on the Azure page and "AWS Compute
  * Optimizer" on the AWS page. The free-assessment line under the product cards opens with its link on both.
@@ -27,7 +27,7 @@ import {
  * The text is the small markup of `prose-blocks.ts`, drawn by `richText`, a Read more tile's title and line too.
  */
 
-/** A product's card in "Where Coral and Amoeba fit": its mark and name, its paragraphs, then its link on this cloud. */
+/** The product's card in "Where Zoorik fits": its mark and name, its paragraphs, then its link on this cloud. */
 export interface TopicCard {
   readonly product: ProductId;
   readonly title: string;
@@ -53,16 +53,16 @@ export interface TopicPage {
     readonly title: string;
     /** The short answer, as the hero's line. */
     readonly line: string;
-    /** One button, same tab, to the assessment with no product preset: the page names both. */
+    /** One button, same tab, to the assessment. */
     readonly cta: { readonly label: string; readonly href: string };
   };
   /** The sections in the Learn frame, before the band. */
   readonly sections: readonly ProseSection[];
-  /** "Where Coral and Amoeba fit" (`#coral-and-amoeba`, the page's one band). */
+  /** "Where Zoorik fits" (`#zoorik`, the page's one band). */
   readonly products: {
     readonly title: string;
     readonly lead: string;
-    readonly cards: readonly [TopicCard, TopicCard];
+    readonly cards: readonly TopicCard[];
     /** The lines under the cards, the free assessment's last. */
     readonly notes: readonly string[];
   };
@@ -72,8 +72,8 @@ export interface TopicPage {
   readonly readMore: { readonly title: string; readonly tiles: readonly ProseTile[] };
 }
 
-/** Built 1 Nov 2026; rewritten 2 Nov 2026. */
-const UPDATED = "3 November 2026";
+/** Built 1 Nov 2026; rewritten 2 Nov 2026; last changed 28 Dec 2026. */
+const UPDATED = "28 December 2026";
 
 /** The hero's button: the closing row's own words, to the assessment. */
 const estimate = {
@@ -157,7 +157,7 @@ export const azureCostOptimizationPage: TopicPage = {
               "[Managed disks](#azure-disk-cost)",
               "The size you provision, whatever data it holds.",
               "Delete unattached disks, then fit the rest to their data.",
-              "Advisor flags unattached disks. Amoeba rightsizes data disks.",
+              "Advisor flags unattached disks.",
             ],
             [
               "[AKS](#aks-cost)",
@@ -319,8 +319,8 @@ export const azureCostOptimizationPage: TopicPage = {
     },
   ],
   products: {
-    title: "Where Coral and Amoeba fit",
-    lead: "Most fixes above are changes you make now and then. AKS requests and VM data disks drift as usage moves, so Coral and Amoeba keep fitting them to real use.",
+    title: "Where Zoorik fits",
+    lead: "Most fixes above are changes you make now and then. AKS requests drift as usage moves, so Zoorik keeps fitting them to real use.",
     cards: [
       {
         product: "coral",
@@ -331,20 +331,10 @@ export const azureCostOptimizationPage: TopicPage = {
         ],
         link: { label: "Coral on AKS", href: routes.aksCostOptimization },
       },
-      {
-        product: "amoeba",
-        title: "Amoeba, for managed disks",
-        paragraphs: [
-          `[Amoeba](${routes.amoeba}) rightsizes the data disks of Windows and Linux VMs, and never touches the OS disk. It moves a VM's data disks onto one btrfs pool sized to your data, with room to grow. On Azure, the pool uses Premium SSD v2 where your VM's region and zone offer it, and Premium SSD otherwise.`,
-          "Amoeba rightsizes the pool without any downtime. The services that use the data mounts restart briefly at the switch onto the pool.",
-          "It grows the pool before it fills, and shrinks it one disk at a time when your data goes down and stays down. So you pay for close to what you use.",
-        ],
-        link: { label: "Amoeba on Azure", href: routes.azureManagedDiskCostOptimization },
-      },
     ],
     notes: [
-      "Both products are in early access. Neither resizes VMs outside AKS, buys commitments or changes your network.",
-      "Both price savings at list price, without your discounts. Check their figures against your own rates before you size a commitment.",
+      "Zoorik is in early access. It doesn't resize VMs outside AKS, buy commitments or change your network.",
+      "Zoorik prices savings at list price, without your discounts. Check its figures against your own rates before you size a commitment.",
       `[The free assessment](${routes.assessment}) estimates your saving on Kubernetes (AKS and EKS) and block storage on Azure and AWS. It's read-only and sends nothing to Zoorik.`,
     ],
   },
@@ -359,7 +349,7 @@ export const azureCostOptimizationPage: TopicPage = {
       {
         question: "Does Zoorik replace Microsoft Cost Management or Azure Advisor?",
         answer:
-          "No. Cost Management and Advisor show your costs and recommend changes across Azure. Coral and Amoeba make the changes themselves on two lines: AKS requests and nodes, and VM data disks.",
+          "No. Cost Management and Advisor show your costs and recommend changes across Azure. Zoorik makes the changes itself on AKS requests and nodes.",
       },
     ],
   },
@@ -382,9 +372,9 @@ export const azureCostOptimizationPage: TopicPage = {
         line: "What Coral does on AKS",
       },
       {
-        title: "Azure managed disk cost optimization",
-        href: routes.azureManagedDiskCostOptimization,
-        line: "What Amoeba does on Azure",
+        title: "Shrink an Azure managed disk",
+        href: article("shrink-azure-managed-disk"),
+        line: "Copy the data to a smaller disk",
       },
       {
         title: "Azure disk reservations",
@@ -452,7 +442,7 @@ export const awsCostOptimizationPage: TopicPage = {
               "[EBS volumes](#ebs-cost)",
               "Size, type and performance, even while the instance is stopped.",
               "Move gp2 to gp3, then fit volumes to their data.",
-              "Compute Optimizer covers volumes. Amoeba rightsizes data volumes.",
+              "Compute Optimizer covers volumes.",
             ],
             [
               "[EKS](#eks-cost)",
@@ -649,8 +639,8 @@ export const awsCostOptimizationPage: TopicPage = {
     },
   ],
   products: {
-    title: "Where Coral and Amoeba fit",
-    lead: "Most fixes above are changes you make now and then. EKS requests and EBS data volumes drift as usage moves, so Coral and Amoeba keep fitting them to real use.",
+    title: "Where Zoorik fits",
+    lead: "Most fixes above are changes you make now and then. EKS requests drift as usage moves, so Zoorik keeps fitting them to real use.",
     cards: [
       {
         product: "coral",
@@ -662,20 +652,10 @@ export const awsCostOptimizationPage: TopicPage = {
         ],
         link: { label: "Coral on EKS", href: routes.eksCostOptimization },
       },
-      {
-        product: "amoeba",
-        title: "Amoeba, for EBS",
-        paragraphs: [
-          `[Amoeba](${routes.amoeba}) rightsizes the EBS data volumes of Windows and Linux EC2 instances, and never touches the root volume. It moves an instance's data volumes onto one btrfs pool sized to your data, with room to grow. On AWS, the pool uses gp3.`,
-          "Amoeba rightsizes the pool without any downtime. The services that use the data mounts restart briefly at the switch onto the pool.",
-          "It grows the pool before it fills, and shrinks it one volume at a time when your data goes down and stays down. So you pay for close to what you use.",
-        ],
-        link: { label: "Amoeba on AWS", href: routes.ebsCostOptimization },
-      },
     ],
     notes: [
-      "Both products are in early access. Neither changes instance types outside EKS, S3 storage classes, your network or your commitments.",
-      "Both price savings at list price, without your discounts or Savings Plans. Check their figures against your own rates before you size a commitment.",
+      "Zoorik is in early access. It doesn't change instance types outside EKS, S3 storage classes, your network or your commitments.",
+      "Zoorik prices savings at list price, without your discounts or Savings Plans. Check its figures against your own rates before you size a commitment.",
       `[The free assessment](${routes.assessment}) estimates your saving on Kubernetes (AKS and EKS) and block storage on Azure and AWS. It's read-only and sends nothing to Zoorik.`,
     ],
   },
@@ -694,8 +674,7 @@ export const awsCostOptimizationPage: TopicPage = {
       },
       {
         question: "Can an EBS volume shrink?",
-        answer:
-          "Not in place. You copy the data to a smaller volume, or let Amoeba move a data volume onto a pool sized to your data.",
+        answer: "Not in place. You copy the data to a smaller volume.",
       },
       {
         question: "Savings Plan or Spot?",
@@ -705,7 +684,7 @@ export const awsCostOptimizationPage: TopicPage = {
       {
         question: "Does Zoorik replace Cost Explorer or AWS Compute Optimizer?",
         answer:
-          "No. Cost Explorer shows your costs, and Compute Optimizer recommends sizes for you to apply. Coral and Amoeba make the changes themselves, on EKS requests and nodes and on EBS data volumes.",
+          "No. Cost Explorer shows your costs, and Compute Optimizer recommends sizes for you to apply. Zoorik makes the changes itself, on EKS requests and nodes.",
       },
     ],
   },
@@ -728,9 +707,9 @@ export const awsCostOptimizationPage: TopicPage = {
         line: "What Coral does on EKS",
       },
       {
-        title: "EBS cost optimization",
-        href: routes.ebsCostOptimization,
-        line: "What Amoeba does on AWS",
+        title: "Shrink an EBS volume",
+        href: article("shrink-ebs-volume"),
+        line: "Copy the data to a smaller volume",
       },
       {
         title: "AWS Compute Optimizer for EBS",

@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is AWS instance store?",
   card: "Instance store is temporary block storage for an Amazon EC2 instance, on disks attached to its host computer.",
   group: "block-storage",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

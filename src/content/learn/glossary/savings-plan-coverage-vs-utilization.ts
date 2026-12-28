@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "Savings plan coverage vs utilization",
   card: "Utilization is the share of a commitment discount you use, and coverage is the share of your eligible usage it covers.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is Azure Ultra Disk?",
   card: "Azure Ultra Disk is the highest-performing type of Azure managed disk.",
   group: "block-storage",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

@@ -35,13 +35,13 @@ import { offSiteProps } from "@/lib/links";
 /**
  * The top bar, its one menu and its mobile drawer.
  *
- * The bar: Coral · Amoeba · Assessment · Docs ▾ · Login · Book a demo.
+ * The bar: Coral · Assessment · Docs ▾ · Login · Book a demo.
  * Assessment and Login are plain links. Docs is a small white card under the
- * bar with one row per product, a row to the whole hub, then the Learn and Open
+ * bar with the product's row, a row to the whole hub, then the Learn and Open
  * source rows. From 1000px down the links and the menu give way to the toggle,
- * and the drawer lists the same things: the two product links, Assessment, the
- * Docs group with the products as chips ("All", "Zoorik Learn" and "Open
- * source" after them), then Login.
+ * and the drawer lists the same things: the product link, Assessment, the Docs
+ * group with the product as a chip ("All", "Zoorik Learn" and "Open source"
+ * after it), then Login.
  *
  * ─── WHY THIS IS A CLIENT COMPONENT AND THE REST OF THE PAGE IS NOT ─────────
  * Only the menus and the drawer hold state. Everything else on this site renders
@@ -126,7 +126,7 @@ function Chevron(): React.JSX.Element {
   );
 }
 
-/** One of the two product links ahead of the menus, in the bar or in the drawer. */
+/** The product link ahead of the menu, in the bar or in the drawer. */
 function NavEntry({
   link,
   current,

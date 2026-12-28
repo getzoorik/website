@@ -9,7 +9,6 @@ export const term: GlossaryTerm = {
   h1: "What is cloud cost governance?",
   card: "Cloud cost governance is the part of cloud governance that keeps your cloud cost inside agreed limits.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
   updated: "2026-11-03",
   definition: [

@@ -32,8 +32,6 @@ export interface CalculatorCopy {
   readonly intro: readonly string[];
   /** Worked example, How it works, Disk IOPS, Sources and Related reading. */
   readonly frame: readonly CalculatorSection[];
-  /** The line over the closing row. */
-  readonly close: string;
   /** The price sources and their day: the line under the calculator. */
   readonly sourceFirst: string;
   /** The input messages, in the order the calculator reads them. */
@@ -44,7 +42,7 @@ export interface CalculatorCopy {
  * The day the page's content last changed, for the sitemap's `lastmod`. Whoever changes the page, or refreshes its
  * prices, moves it.
  */
-export const calculatorsLastUpdated = "3 November 2026";
+export const calculatorsLastUpdated = "28 December 2026";
 
 export const diskCalculator = {
   meta: {
@@ -186,9 +184,6 @@ export const diskCalculator = {
       ],
     },
   ],
-  /* "without any downtime" is the products' positioning. */
-  close:
-    "Amoeba rightsizes block storage on Azure and AWS, for Windows and Linux VMs, without any downtime. You pay for close to the space your data uses.",
   sourceFirst:
     "Prices from the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices) and the [AWS Price List for Amazon EC2](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/region_index.json), which carries EBS, retrieved 30 October 2026.",
   help: {

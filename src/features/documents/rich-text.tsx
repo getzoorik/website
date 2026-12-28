@@ -17,7 +17,7 @@ const PIECE = /(`[^`]+`|\[[^\]]+\]\([^)\s]+\))/;
 const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
 const EMAIL = /\b([a-z]+@zoorik\.com)\b/;
 const BOLD = /\*\*(.+?)\*\*/;
-const NAMES = /(?<![\w/.@#-])(Zoorik|Coral|Amoeba|zoorikctl)(?![\w@.-]*\.(?:com|py))\b/;
+const NAMES = /(?<![\w/.@#-])(Zoorik|Coral|zoorikctl)(?![\w@.-]*\.(?:com|py))\b/;
 const UNIT = /(\d) (days|hours|minutes|seconds|MiB|GiB|AM|PM|CPUs|h)(?![\w-])/g;
 
 /** A quote that opens a run is “, every other ”; an apostrophe is ’. */

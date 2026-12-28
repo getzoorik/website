@@ -11,12 +11,12 @@ import { ValueLabMark } from "./value-lab-mark";
 /**
  * `/value-lab`, Value Lab: the case studies' hub.
  *
- *   hero          the page's name and its line, and beside them what the studies saved so far, as of the Coral
- *                 study's day, its dot pulsing and its figure counting up once (`SavedSoFar`)
- *   studies       on the band, the closing row's pair: each study on a white card (the mark, its figure before and
- *                 after as two bars on one scale, "Read the Coral Value Lab study"), the Coral study then the Amoeba
- *                 one; under the pair, on a row of its own, "Want to be next?" on the navy card (the design partner program)
- *   closing row   for both products, as the hub holds a study of each
+ *   hero          the page's name and its line, and beside them what the study saved so far, as of its day, its
+ *                 dot pulsing and its figure counting up once (`SavedSoFar`)
+ *   studies       on the band, the closing row's pair: the study on a white card (the mark, its figure before and
+ *                 after as two bars on one scale, "Read the Coral Value Lab study"), and beside it "Want to be next?"
+ *                 on the navy card (the design partner program)
+ *   closing row   the site's own
  *
  * No client study is listed until the first one exists. The pair rises as it arrives; the dot's pulse and the
  * count stop under reduced motion.
@@ -99,9 +99,7 @@ function Studies(): React.JSX.Element {
               </a>
             </Reveal>
           ))}
-        </div>
-        {/* "Want to be next?" on a row of its own under the pair, rising after it. */}
-        <div className="as-grid vl-next">
+          {/* "Want to be next?" beside the study, rising after it. */}
           <Reveal className="as-cal" order={cards.length}>
             <NextMark />
             <h2 className="as-h">{next.title}</h2>

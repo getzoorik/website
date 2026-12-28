@@ -8,10 +8,9 @@ export const article: Article = {
   meta: "Kubernetes storage classes on AKS: the Azure disk each built-in class creates, when it is LRS or ZRS, what it costs, and how to write your own.",
   h1: "Kubernetes storage classes on AKS",
   deck: "A PVC sets the size. Its storage class sets the Azure disk type, redundancy and price.",
-  product: "both",
   topic: "Kubernetes storage",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   author: "adil",
   cover: "/learn-covers/zoorik-learn-aks-storage-classes-1200x630.webp",
   coverAlt:
@@ -577,12 +576,12 @@ export const article: Article = {
       ],
     },
     {
-      id: "where-coral-and-amoeba-fit",
-      title: "Where Coral and Amoeba fit",
+      id: "where-zoorik-fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
-          text: "Neither product changes your storage classes.",
+          text: "Zoorik doesn’t change your storage classes.",
         },
         {
           kind: "h3",
@@ -609,22 +608,6 @@ export const article: Article = {
             { a: "Kubernetes cost optimization", href: "/kubernetes-cost-optimization" },
             ".",
           ],
-        },
-        { kind: "h3", id: "amoeba-works-on-vm-data-disks", title: "Amoeba and VM data disks" },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " rightsizes block storage on Azure and AWS: the data disks of running Windows and Linux VMs. It moves a VM’s data disks onto one btrfs pool sized to your data.",
-          ],
-        },
-        {
-          kind: "p",
-          text: "It grows the pool before it fills, and shrinks it one disk at a time when your data goes down and stays down.",
-        },
-        {
-          kind: "p",
-          text: "On Azure the pool uses Premium SSD v2 where your VM’s region and zone offer it, and Premium SSD otherwise. Its disks are always LRS, so data moved from ZRS disks loses zone redundancy.",
         },
       ],
     },

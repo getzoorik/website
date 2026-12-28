@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What are cost allocation tags?",
   card: "Cost allocation tags are labels on cloud resources that let cost reports split your cloud cost by team, app or environment.",
   group: "finops-pricing",
-  product: "both",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -92,10 +91,6 @@ export const term: GlossaryTerm = {
             [
               { a: "Coral", href: "/coral" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, and removes the nodes you don’t need.",
-            ],
-            [
-              { a: "Amoeba", href: "/amoeba" },
-              " moves a VM’s data disks onto one pool sized to your data, then rightsizes it.",
             ],
           ],
         },

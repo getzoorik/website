@@ -9,9 +9,8 @@ export const term: GlossaryTerm = {
   h1: "What are Amazon EBS-optimized instances?",
   card: "An EBS-optimized instance is an Amazon EC2 instance with dedicated bandwidth for Amazon Elastic Block Store (EBS).",
   group: "block-storage",
-  product: "amoeba",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-28",
   definition: [
     {
       kind: "p",
@@ -80,13 +79,6 @@ export const term: GlossaryTerm = {
               ". More costs extra.",
             ],
             "Buy IOPS above the instance’s baseline, and you pay for speed it can’t sustain.",
-          ],
-        },
-        {
-          kind: "p",
-          text: [
-            { a: "Amoeba", href: "/amoeba" },
-            " moves a VM’s data disks onto one btrfs pool sized to your data, then rightsizes it autonomously. Each pool volume gets at least gp3’s included performance, and more when the instance’s load needs it, within the instance’s own limits.",
           ],
         },
       ],
