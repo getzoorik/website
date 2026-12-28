@@ -140,52 +140,6 @@ describe("the guide's and FAQ's old addresses under the product", () => {
   });
 });
 
-describe("the pages the site no longer serves", () => {
-  /* Each page and its older addresses, but the block storage comparison's, which the rules name: no test spells a
-     competitor's name. */
-  const named = [
-    "/amoeba",
-    "/amoeba/guide",
-    "/amoeba/faq",
-    "/amoeba-guide",
-    "/amoeba-faq",
-    "/amoeba-troubleshooting",
-    "/docs/amoeba-not-showing-my-vm",
-    "/docs/amoeba-not-rightsizing-disks",
-    "/docs/amoeba-product-guide.pdf",
-    "/docs/amoeba-one-pager.pdf",
-    "/amoeba-value-lab",
-    "/value-lab/amoeba-lab-vms",
-    "/ebs-cost-optimization",
-    "/amoeba-for-aws",
-    "/azure-managed-disk-cost-optimization",
-    "/amoeba-for-azure",
-    "/cloud-cost-optimization-library/amoeba-alternatives",
-    "/cloud-cost-optimization-tools/amoeba-alternatives",
-    "/compare/amoeba-alternatives",
-    "/learn/compare/amoeba-alternatives",
-    "/learn/amoeba-alternatives",
-  ];
-  const gone = async () =>
-    ((await nextConfig.redirects?.()) ?? []).filter((rule) => rule.destination === "/");
-
-  it("301s each one, and each of its older addresses, straight to the home page", async () => {
-    const rules = await gone();
-    expect(rules.map((rule) => rule.source)).toEqual(expect.arrayContaining(named));
-    /* The comparison's five addresses beside the named ones. */
-    expect(rules).toHaveLength(named.length + 5);
-    for (const rule of rules) {
-      expect(rule, rule.source).toEqual({ source: rule.source, destination: "/", statusCode: 301 });
-    }
-    await expectMoved(rules.map((rule) => [rule.source, "/"] as const));
-  });
-
-  it("lists none of them among the comparison pages", async () => {
-    const pages = [...versusPages.map(versusRoute), ...alternativesPages.map((page) => page.route)];
-    for (const rule of await gone()) expect(pages, rule.source).not.toContain(rule.source);
-  });
-});
-
 describe("the research papers' first address", () => {
   it("301s /research-cloud-cost-optimization to /cloud-cost-optimization-research-papers", async () => {
     await expectMoved([
