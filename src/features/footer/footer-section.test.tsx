@@ -357,7 +357,7 @@ describe("the footer's columns", () => {
     expect(legalName!.textContent).toBe("Zoorik Private Limited · Bangalore, India");
     expect(legalName!.querySelector('[translate="no"]')).toHaveTextContent("Zoorik");
     expect(copyright!.tagName).toBe("SMALL");
-    expect(copyright!.textContent).toBe("© 2026 Zoorik");
+    expect(copyright!.textContent).toBe("© 2026 Zoorik™");
     expect(bar.querySelector("a")).toBeNull();
   });
 
