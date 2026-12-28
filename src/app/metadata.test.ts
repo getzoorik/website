@@ -58,6 +58,12 @@ describe("page metadata", () => {
     }
   });
 
+  it("tells a page opened from the two sign-in pages only the origin, and keeps the site's rule everywhere else", () => {
+    expect(layout).not.toHaveProperty("referrer");
+    expect(login.referrer).toBe("strict-origin");
+    expect(signup.referrer).toBe("strict-origin");
+  });
+
   it("lets every indexed page show a large image preview and an uncapped snippet (the layout's robots)", () => {
     expect(layout.robots).toEqual({
       index: true,

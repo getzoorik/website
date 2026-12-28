@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   description,
   robots: { index: false, follow: true },
   openGraph: pageOpenGraph(routes.signup, { title: pageTitle(title), description }),
+  /* 🔴 A page opened from here learns only that the reader came from zoorik.com: this address can carry the console
+     page they asked for, and Clarity and Google Analytics record the page a reader came from. */
+  referrer: "strict-origin",
 };
 
 export default function SignupPage(): React.JSX.Element {
