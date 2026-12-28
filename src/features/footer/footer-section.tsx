@@ -116,7 +116,7 @@ export function FooterSection(): JSX.Element {
             {footerCompany.rest}
           </p>
           <small>
-            {footerCopyright} <span translate="no">{site.name}</span>
+            {footerCopyright} <span translate="no">{site.name}</span>™
           </small>
         </div>
       </div>
