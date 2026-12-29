@@ -23,7 +23,7 @@ Zoorik makes one product, also called Zoorik, which rebalances Kubernetes cluste
 ## 2. What this policy covers
 
 - **zoorik.com**, including zoorik.com/login and zoorik.com/assessment. www.zoorik.com and our other domains only redirect to zoorik.com.
-- **Zoorik**: the service and its console, currently at dev.zoorik.com/coral.
+- **Zoorik**: the service and its console, currently at https://app.zoorik.com.
 - **The Zoorik agent** and its node daemon, which you install in your own clusters.
 - **zoorikctl**, our command-line tool, downloaded through get.zoorik.com, and **our Helm chart and Terraform modules**, which you can use instead of zoorikctl to install the Zoorik agent and create its cloud identity.
 - **The free assessment**: the `zoorik` package on npm and PyPI, which you run with `npx -y zoorik assess`, and the older script at zoorik.com/assess/k8s.
