@@ -17,7 +17,7 @@ export interface Link {
 export const stores = { microsoft: routes.marketplaces, aws: routes.marketplaces } as const;
 
 /** The console starts the sign-in with the reader's own account; a new company gets its workspace there. */
-const signIn = "https://app.zoorik.com/coral/api/v1/auth/login?provider=";
+const signIn = "https://app.zoorik.com/api/v1/auth/login?provider=";
 export const signInWith = { microsoft: `${signIn}microsoft`, google: `${signIn}google` } as const;
 
 /** The film is served from our media bucket, not from this repository. A new cut gets a new name. */
