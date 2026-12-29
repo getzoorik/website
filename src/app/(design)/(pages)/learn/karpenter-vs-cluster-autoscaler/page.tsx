@@ -625,9 +625,10 @@ export default function KarpenterVsClusterAutoscalerPage(): React.JSX.Element {
         </Section>
         <Section id="how-coral-works-with-either-autoscaler" title="Zoorik with either autoscaler">
           <p>
-            <a href="/coral">Zoorik</a> works with whichever node autoscaler you have. It rebalances
-            CPU and memory requests to real use, without downtime, so the same apps need fewer or
-            smaller nodes. What happens to the nodes is your choice when you connect the cluster.
+            <a href="/how-zoorik-works">Zoorik</a> works with whichever node autoscaler you have. It
+            rebalances CPU and memory requests to real use, without downtime, so the same apps need
+            fewer or smaller nodes. What happens to the nodes is your choice when you connect the
+            cluster.
           </p>
           <ul>
             <li>
@@ -647,9 +648,9 @@ export default function KarpenterVsClusterAutoscalerPage(): React.JSX.Element {
           </p>
           <p>
             Each pairing has its own page:{" "}
-            <a href="/coral-works-with-cluster-autoscaler">Cluster Autoscaler</a>,{" "}
-            <a href="/coral-works-with-karpenter">Karpenter</a> and{" "}
-            <a href="/coral-works-with-aks-node-auto-provisioning">NAP</a>.
+            <a href="/works-with-cluster-autoscaler">Cluster Autoscaler</a>,{" "}
+            <a href="/works-with-karpenter">Karpenter</a> and{" "}
+            <a href="/works-with-aks-node-auto-provisioning">NAP</a>.
           </p>
           <p>
             On <a href="/coral-value-lab">our own AKS development cluster</a>, Zoorik removed a

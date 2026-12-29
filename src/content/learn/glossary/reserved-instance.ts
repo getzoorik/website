@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "finops-pricing",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -109,7 +109,7 @@ export const term: GlossaryTerm = {
             "Reservations apply hour by hour, so Microsoft says to buy for your consistent base usage.",
             "Reserve more, and you pay for hours no VM uses.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, without any downtime, and removes the nodes you don’t need.",
             ],
             [

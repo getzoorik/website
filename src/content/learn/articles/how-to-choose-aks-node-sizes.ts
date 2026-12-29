@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-how-to-choose-aks-node-sizes-1200x630.webp",
   coverAlt:
@@ -359,12 +359,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-with-your-aks-node",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances requests and nodes on AKS and EKS without any downtime. It works on what decides whether a size fits: the requests, and the nodes they leave spare.",
           ],
         },
@@ -373,30 +373,30 @@ export const article: Article = {
           items: [
             [
               { b: "Requests." },
-              " Coral rebalances each container’s CPU and memory requests to real use. That changes the memory per vCPU this guide starts from.",
+              " Zoorik rebalances each container’s CPU and memory requests to real use. That changes the memory per vCPU this guide starts from.",
             ],
             [
               { b: "With NAP." },
-              " A rebalance replaces the nodes you choose with cheaper machines that still fit the work. NAP launches them: Coral never creates machines itself.",
+              " A rebalance replaces the nodes you choose with cheaper machines that still fit the work. NAP launches them: Zoorik never creates machines itself.",
             ],
             [
               { b: "Cluster Autoscaler only." },
-              " Coral removes spare nodes but never changes their size, so a new size still takes a new pool.",
+              " Zoorik removes spare nodes but never changes their size, so a new size still takes a new pool.",
             ],
           ],
         },
         {
           kind: "p",
-          text: "Coral moves each pod by warm handover or live migration where it can, and otherwise by eviction within its PodDisruptionBudget.",
+          text: "Zoorik moves each pod by warm handover or live migration where it can, and otherwise by eviction within its PodDisruptionBudget.",
         },
         {
           kind: "p",
           text: [
             "On our own AKS development cluster, a rebalance swapped a 4-CPU Intel worker for a cheaper 4-CPU AMD machine. The worker went from $147.46 a month to $81.03, at Azure list prices. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " has the full run, and ",
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
-            " covers Coral on AKS.",
+            " covers Zoorik on AKS.",
           ],
         },
       ],
@@ -406,7 +406,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

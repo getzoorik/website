@@ -21,9 +21,8 @@ export const assessContent = {
   },
   contact: {
     title: "Talk to the builders",
-    /** Split around the name, so a page that belongs to the product names it:
-     *  "…who build Coral." there, "…who build Zoorik." on every other page. The
-     *  name renders with `translate="no"`. */
+    /** Split around the name, "…who build Zoorik.", which renders with
+     *  `translate="no"`. */
     body: {
       before: "Thirty minutes with the people who build ",
       after: ".",

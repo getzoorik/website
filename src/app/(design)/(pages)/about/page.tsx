@@ -23,7 +23,7 @@ export default function AboutPage(): React.JSX.Element {
             title="Cloud cost"
             icon="coin"
             shade={1}
-            foot={<More href="/coral">How Zoorik works</More>}
+            foot={<More href="/how-zoorik-works">How Zoorik works</More>}
           >
             <Ticks
               items={[
@@ -94,8 +94,8 @@ export default function AboutPage(): React.JSX.Element {
               name: "16 October 2026",
               value: (
                 <>
-                  Zoorik installs with <a href="/coral-works-with-helm">Helm</a> and{" "}
-                  <a href="/coral-works-with-terraform">Terraform</a>.
+                  Zoorik installs with <a href="/works-with-helm">Helm</a> and{" "}
+                  <a href="/works-with-terraform">Terraform</a>.
                 </>
               ),
             },

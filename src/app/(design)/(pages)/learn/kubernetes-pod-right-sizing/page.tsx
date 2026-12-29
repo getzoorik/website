@@ -458,9 +458,9 @@ export default function KubernetesRequestsVsLimitsPage(): React.JSX.Element {
         </Section>
         <Section id="how-coral-rebalances-requests-from-observed-use" title="Where Zoorik fits">
           <p>
-            <a href="/coral">Zoorik</a> rebalances each container’s CPU and memory requests to real
-            use on AKS and Amazon Elastic Kubernetes Service (EKS), on a policy you choose,
-            autonomously and without downtime.
+            <a href="/how-zoorik-works">Zoorik</a> rebalances each container’s CPU and memory
+            requests to real use on AKS and Amazon Elastic Kubernetes Service (EKS), on a policy you
+            choose, autonomously and without downtime.
           </p>
           <ul>
             <li>
@@ -603,7 +603,7 @@ export default function KubernetesRequestsVsLimitsPage(): React.JSX.Element {
             {
               title: "How Zoorik sizes your apps",
               text: "In the product guide.",
-              href: "/coral-guide#how-sizes-are-worked-out",
+              href: "/guide#how-sizes-are-worked-out",
             },
           ]}
         />

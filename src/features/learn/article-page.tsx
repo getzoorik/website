@@ -46,7 +46,7 @@ import { isOffSite, offSiteProps } from "@/lib/links";
  * names as chips on a phone, and no "On this page" list. Over the sections, the
  * byline ("Published 9 October 2026 · Published by Zoorik", with the author
  * between the two where the article has one), the short answer and the strip
- * where there is one; under them, "How Coral helps" and the sources, each a
+ * where there is one; under them, "How Zoorik helps" and the sources, each a
  * new tab.
  *
  * An essay has no short answer, help box or sources: its opening stands under
@@ -546,12 +546,13 @@ export function ArticlePage({ article }: { readonly article: Article }): React.J
   const set: Setting = { slug: article.slug, breaks: article.breakCode === true };
   /* The closing row leads to the help box's product, else the article's own; an article that names none, to Zoorik. */
   const product = article.help?.product ?? article.product;
-  /* An article that ends on its own product's section ("How Coral drains nodes") takes the help box's links at the
-     end of that section and draws no box, which would repeat the section's pitch. */
-  const helpNames = [products[article.help?.product ?? "coral"].name];
+  /* An article that ends on its own product's section ("How Zoorik drains nodes") takes the help box's links at the
+     end of that section and draws no box, which would repeat the section's pitch. A box that names no product ("How
+     Zoorik helps") is always drawn. */
   const last = article.sections.at(-1);
+  const helpProduct = article.help?.product;
   const helpInLast = Boolean(
-    article.help && last && helpNames.some((name) => last.title.includes(name)),
+    helpProduct && last && last.title.includes(products[helpProduct].name),
   );
   const helpBox = article.help && !helpInLast ? article.help : undefined;
 

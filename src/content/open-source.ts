@@ -34,7 +34,7 @@ export type GuideBlock =
  */
 export interface OpenSourceGuide {
   readonly route: string;
-  /** The product the guide is about: the closing row's and the structured data's. Coral when none is given. */
+  /** The product the guide is about: the closing row's and the structured data's. Zoorik when none is given. */
   readonly product?: ProductId;
   /** The printed date ("Updated 29 October 2026"), which the sitemap gives it too; `openSourceUpdated` when none. */
   readonly updated?: string;
@@ -56,14 +56,15 @@ export type OpenSourceGuideId = "helm" | "terraform" | "contributing";
 
 export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuide>> = {
   helm: {
-    route: "/docs/install-coral-with-helm",
+    route: "/docs/install-with-helm",
+    updated: "30 December 2026",
     meta: {
-      title: "Install Coral with Helm",
+      title: "Install Zoorik with Helm",
       description:
-        "Install Coral with Helm: the coral-agent chart, what you need, the install command, values, cloud identity on AKS and EKS, Argo CD, upgrades and uninstall.",
+        "Install Zoorik with Helm: the coral-agent chart, what you need, the install command, values, cloud identity on AKS and EKS, Argo CD, upgrades and uninstall.",
     },
     hero: {
-      title: "Install Coral with Helm",
+      title: "Install Zoorik with Helm",
       deck: "The coral-agent chart installs the same agent as zoorikctl, for teams on Helm, Argo CD or Flux.",
     },
     sections: [
@@ -74,9 +75,9 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
             kind: "ul",
             items: [
               "Kubernetes 1.30 or later, with nodes on amd64 or arm64.",
-              "A connect token from the Connect dialog in the Coral console. It works once, within an hour of being issued. Coral is in early access: [book a demo](https://cal.com/zoorik/talk) for a console account.",
+              "A connect token from the Connect dialog in the Zoorik console. It works once, within an hour of being issued. Zoorik is in early access: [book a demo](https://cal.com/zoorik/talk) for a console account.",
               "The control plane origin the console gives you, with no path and no trailing slash.",
-              "A cloud identity, if Coral is to remove nodes. Create it with [our Terraform modules](/docs/install-coral-with-terraform) or `zoorikctl cluster grant-node-deletion`.",
+              "A cloud identity, if Zoorik is to remove nodes. Create it with [our Terraform modules](/docs/install-with-terraform) or `zoorikctl cluster grant-node-deletion`.",
             ],
           },
         ],
@@ -273,28 +274,29 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
           },
           {
             kind: "p",
-            text: "`zoorikctl cluster disconnect` undoes those changes: Coral’s cordons and taints, HPA and VPA holds, rollout markers and deletion-cost settings. It works whether or not the agent still runs.",
+            text: "`zoorikctl cluster disconnect` undoes those changes: Zoorik’s cordons and taints, HPA and VPA holds, rollout markers and deletion-cost settings. It works whether or not the agent still runs.",
           },
         ],
       },
     ],
     related: [
-      { text: "Install Coral with Terraform + Helm", href: "/docs/install-coral-with-terraform" },
-      { text: "Coral works with Helm", href: routes.coralWorksWithHelm },
-      { text: "Coral troubleshooting", href: routes.coralTroubleshooting },
+      { text: "Install Zoorik with Terraform + Helm", href: "/docs/install-with-terraform" },
+      { text: "Zoorik works with Helm", href: routes.coralWorksWithHelm },
+      { text: "Zoorik troubleshooting", href: routes.coralTroubleshooting },
       { text: "Open source", href: "/open-source" },
     ],
   },
   terraform: {
-    route: "/docs/install-coral-with-terraform",
+    route: "/docs/install-with-terraform",
+    updated: "30 December 2026",
     meta: {
-      title: "Install Coral with Terraform + Helm",
+      title: "Install Zoorik with Terraform + Helm",
       description:
-        "Install Coral with Terraform and Helm: the AKS and EKS modules, what each creates, the chart values to pass, and the ignore_changes your node pools need.",
+        "Install Zoorik with Terraform and Helm: the AKS and EKS modules, what each creates, the chart values to pass, and the ignore_changes your node pools need.",
     },
     hero: {
-      title: "Install Coral with Terraform + Helm",
-      deck: "Terraform creates Coral’s cloud permissions. Helm installs the agent.",
+      title: "Install Zoorik with Terraform + Helm",
+      deck: "Terraform creates Zoorik’s cloud permissions. Helm installs the agent.",
     },
     short:
       "Each module creates the same identity, role and permissions as `zoorikctl connect`, with the same names, so zoorikctl treats them as done. Both modules are Apache-2.0, on the Terraform Registry.",
@@ -324,7 +326,7 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
           { kind: "h3", text: "Install the agent" },
           {
             kind: "p",
-            text: "Install the chart as [Install Coral with Helm](/docs/install-coral-with-helm) says, with these values:",
+            text: "Install the chart as [Install Zoorik with Helm](/docs/install-with-helm) says, with these values:",
           },
           {
             kind: "code",
@@ -361,7 +363,7 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
           { kind: "h3", text: "Install the agent" },
           {
             kind: "p",
-            text: "Install the chart as [Install Coral with Helm](/docs/install-coral-with-helm) says. With Pod Identity, set only:",
+            text: "Install the chart as [Install Zoorik with Helm](/docs/install-with-helm) says. With Pod Identity, set only:",
           },
           { kind: "code", text: "clusterResourceId: <cluster ARN>" },
           { kind: "p", text: "With IRSA:" },
@@ -416,9 +418,9 @@ export const openSourceGuides: Readonly<Record<OpenSourceGuideId, OpenSourceGuid
       },
     ],
     related: [
-      { text: "Install Coral with Helm", href: "/docs/install-coral-with-helm" },
-      { text: "Coral works with Terraform", href: routes.coralWorksWithTerraform },
-      { text: "Coral troubleshooting", href: routes.coralTroubleshooting },
+      { text: "Install Zoorik with Helm", href: "/docs/install-with-helm" },
+      { text: "Zoorik works with Terraform", href: routes.coralWorksWithTerraform },
+      { text: "Zoorik troubleshooting", href: routes.coralTroubleshooting },
       { text: "Open source", href: "/open-source" },
     ],
   },

@@ -221,8 +221,8 @@ const closingProduct = (article: Article) => article.help?.product ?? article.pr
 
 /** Where each page a Related tile links to keeps its anchors. */
 const ANCHOR_SOURCES: Record<string, string> = {
-  "/coral-faq": "src/app/(design)/(pages)/coral-faq/page.tsx",
-  "/coral-guide": "src/app/(design)/(pages)/coral-guide/page.tsx",
+  "/faq": "src/app/(design)/(pages)/faq/page.tsx",
+  "/guide": "src/app/(design)/(pages)/guide/page.tsx",
 };
 
 describe("/learn/[slug]", () => {
@@ -446,10 +446,11 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const container = await main(slug);
       const foot = container.querySelector(".ar-frame > .fq-upd.ar-foot");
       const sources = article.sources ?? [];
-      /* An article that ends on its own product's section carries the help box's links there, and no box. */
-      const helpNames = [products[article.help?.product ?? "coral"].name];
+      /* An article that ends on its own product's section carries the help box's links there, and no box. A box that
+         names no product is always drawn. */
+      const helpProduct = article.help?.product;
       const lastTitle = article.sections.at(-1)!.title;
-      const inLast = Boolean(article.help && helpNames.some((name) => lastTitle.includes(name)));
+      const inLast = Boolean(helpProduct && lastTitle.includes(products[helpProduct].name));
       const lastSection = container.querySelector(`#${article.sections.at(-1)!.id}`)!;
       const moved = lastSection.querySelector("p.ar-help-a");
       if (inLast) {
@@ -638,14 +639,14 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const container = await main(slug);
       expect(container.innerHTML).not.toMatch(/\[OWNER|ph-chip|To come/);
       const prose = container.querySelector(".ar-frame")!;
-      /* Every Coral and Zoorik in running text sits in a translate="no" span; the help box's title is plain text. */
+      /* Every Zoorik in running text sits in a translate="no" span; the help box's title is plain text. */
       const loose = [...prose.querySelectorAll("p, li, td, th, h2, h3")].filter((el) => {
         if (el.matches(".doc-call-t")) return false;
         const own = [...el.childNodes]
           .filter((node) => node.nodeType === Node.TEXT_NODE)
           .map((node) => node.textContent)
           .join("");
-        return /\b(Coral|Zoorik)\b/.test(own);
+        return /\bZoorik\b/.test(own);
       });
       expect(loose.map(text)).toEqual([]);
     });
@@ -668,7 +669,7 @@ describe("/learn/poor-architecture-cloud-bill, against its draft", () => {
       "How to review an architecture",
       "From 16 VMs to 4 nodes",
       "Four questions per workload",
-      "Where Coral fits",
+      "Where Zoorik fits",
     ]);
     expect([...frame.querySelectorAll("section.fq-sec")].map((s) => s.id).slice(0, 6)).toEqual([
       "vms-versus-containers-understanding-the-architectural-trade-off",
@@ -702,7 +703,7 @@ describe("/learn/poor-architecture-cloud-bill, against its draft", () => {
   });
 
   it("links only words already in the text", async () => {
-    /* Not the help box's links, which close its own product section, Where Coral fits (1 Nov 2026): every article's
+    /* Not the help box's links, which close its own product section, Where Zoorik fits (1 Nov 2026): every article's
        help is checked with the frame's close. */
     const links = [...(await main(slug)).querySelectorAll(".ar-frame .fq-sec-b a")]
       .filter((a) => !a.closest("p.ar-help-a"))
@@ -717,7 +718,7 @@ describe("/learn/poor-architecture-cloud-bill, against its draft", () => {
       ["Tagging", "/learn/glossary/cloud-tagging-strategy"],
       ["on-demand", "/learn/glossary/on-demand-instance"],
       ["FinOps", "/learn/glossary/finops"],
-      ["Coral", "/coral"],
+      ["Zoorik", "/how-zoorik-works"],
       ["the cluster’s machines cost", "/coral-value-lab"],
     ]);
   });

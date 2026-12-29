@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "finops-pricing",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -100,7 +100,7 @@ export const term: GlossaryTerm = {
             ],
             "A spare node costs you until it’s removed.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests to match real use, so the same pods fit on fewer nodes. It removes the nodes you don’t need, without any downtime.",
             ],
           ],

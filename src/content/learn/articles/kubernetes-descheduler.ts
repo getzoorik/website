@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "iqbal",
   cover: "/learn-covers/zoorik-learn-kubernetes-descheduler-1200x630.webp",
   coverAlt:
@@ -505,12 +505,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-empties-lightly-used-nodes",
-      title: "How Coral empties nodes",
+      title: "How Zoorik empties nodes",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " moves pods off lightly used nodes on AKS and EKS, without any downtime. In “Dry run”, it lists the nodes it would empty in the Event log and moves no pod.",
           ],
         },
@@ -519,34 +519,34 @@ export const article: Article = {
           items: [
             [
               { b: "Checks first." },
-              " Before it drains a node, Coral checks on the live cluster that every pod fits on another Ready node. The check covers affinity, taints, spread, ports and zones.",
+              " Before it drains a node, Zoorik checks on the live cluster that every pod fits on another Ready node. The check covers affinity, taints, spread, ports and zones.",
             ],
             [
               { b: "One node at a time." },
-              " A warm handover comes first: a replacement starts on another node and is Ready before the old pod goes. Otherwise Coral uses live migration where both nodes support it, or eviction within the pod’s PDB.",
+              " A warm handover comes first: a replacement starts on another node and is Ready before the old pod goes. Otherwise Zoorik uses live migration where both nodes support it, or eviction within the pod’s PDB.",
             ],
             [
               { b: "Your autoscaler deletes." },
-              " Coral hands each empty node to your autoscaler, and deletes a machine itself only in fixed-size pools that nothing else manages. Pools that Karpenter or NAP already consolidate are left to them.",
+              " Zoorik hands each empty node to your autoscaler, and deletes a machine itself only in fixed-size pools that nothing else manages. Pools that Karpenter or NAP already consolidate are left to them.",
             ],
           ],
         },
         {
           kind: "p",
-          text: "With “Automatically optimize” on, Coral also rebalances CPU and memory requests to real use, so nodes stop looking fuller than they are.",
+          text: "With “Automatically optimize” on, Zoorik also rebalances CPU and memory requests to real use, so nodes stop looking fuller than they are.",
         },
         {
           kind: "p",
           text: [
-            { a: "The Coral guide", href: "/coral-guide#the-evictor" },
+            { a: "The Zoorik guide", href: "/guide#the-evictor" },
             " lists its switches and their defaults.",
           ],
         },
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster, Coral moved the apps off one 4-CPU worker and removed it in under 10 minutes. That reduced the cluster’s machine cost by $147.46 a month. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            "On our own AKS development cluster, Zoorik moved the apps off one 4-CPU worker and removed it in under 10 minutes. That reduced the cluster’s machine cost by $147.46 a month. ",
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " has the full run.",
           ],
         },
@@ -557,7 +557,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

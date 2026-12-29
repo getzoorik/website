@@ -12,7 +12,7 @@ export const article: Article = {
   deck: "How to reduce cloud costs on Azure and AWS, from tags to commitments.",
   topic: "Cloud cost",
   published: "2026-10-21",
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   author: "udit",
   cover: "/learn-covers/zoorik-learn-how-to-reduce-cloud-costs-1200x630.webp",
   coverAlt: "Reduce cloud costs in order: use less first, commit last",
@@ -330,11 +330,11 @@ export const article: Article = {
           kind: "p",
           text: "One of these steps, requests, never finishes, because usage keeps moving.",
         },
-        { kind: "h3", id: "coral-for-kubernetes", title: "Coral for Kubernetes" },
+        { kind: "h3", id: "coral-for-kubernetes", title: "Zoorik for Kubernetes" },
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances Kubernetes on AKS and EKS, without any downtime:",
           ],
         },
@@ -351,7 +351,7 @@ export const article: Article = {
             ],
             [
               { b: "Moves:" },
-              " pods resize in place on Kubernetes 1.33 or later, or are replaced one at a time within their PodDisruptionBudgets. When Coral drains a node, eligible Deployments and Argo Rollouts get a warm handover, even with one replica. A new copy is Ready on another node before the old pod goes. Other pods move by live migration where both nodes support it.",
+              " pods resize in place on Kubernetes 1.33 or later, or are replaced one at a time within their PodDisruptionBudgets. When Zoorik drains a node, eligible Deployments and Argo Rollouts get a warm handover, even with one replica. A new copy is Ready on another node before the old pod goes. Other pods move by live migration where both nodes support it.",
             ],
           ],
         },
@@ -360,16 +360,16 @@ export const article: Article = {
           text: [
             "On ",
             { a: "our own AKS development cluster", href: "/coral-value-lab" },
-            ", Coral removed a spare 4-CPU node and rebalanced the requests of 14 apps. Then it swapped the last worker for a cheaper machine of the same size. Eight days after we connected it, the machines cost $154.76 a month instead of $368.65 at Azure list prices, 58% less.",
+            ", Zoorik removed a spare 4-CPU node and rebalanced the requests of 14 apps. Then it swapped the last worker for a cheaper machine of the same size. Eight days after we connected it, the machines cost $154.76 a month instead of $368.65 at Azure list prices, 58% less.",
           ],
         },
         {
           kind: "p",
           text: [
-            "Coral prices its cloud cost savings at list price and ",
+            "Zoorik prices its cloud cost savings at list price and ",
             {
               a: "leaves discounts, reservations and savings plans out",
-              href: "/coral-faq#how-is-the-saving-worked-out",
+              href: "/faq#how-is-the-saving-worked-out",
             },
             ". Check its figures against your own rates before you size a commitment.",
           ],
@@ -380,7 +380,7 @@ export const article: Article = {
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
             " and ",
             { a: "EKS cost optimization", href: "/eks-cost-optimization" },
-            " show what Coral does on each cloud.",
+            " show what Zoorik does on each cloud.",
           ],
         },
         {
@@ -397,7 +397,7 @@ export const article: Article = {
   help: {
     text: "Zoorik rebalances Kubernetes on AKS and EKS. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -456,7 +456,7 @@ export const article: Article = {
     },
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
-      where: "Coral Value Lab",
+      where: "Zoorik Value Lab",
       href: "/coral-value-lab",
     },
     {
@@ -471,8 +471,8 @@ export const article: Article = {
     },
     {
       title: "How is the saving worked out?",
-      where: "Coral FAQ",
-      href: "/coral-faq#how-is-the-saving-worked-out",
+      where: "Zoorik FAQ",
+      href: "/faq#how-is-the-saving-worked-out",
     },
   ],
 };

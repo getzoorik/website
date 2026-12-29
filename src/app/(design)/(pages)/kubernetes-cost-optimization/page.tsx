@@ -696,8 +696,8 @@ export default function KubernetesCostOptimizationPage(): React.JSX.Element {
         </Section>
         <Section id="how-coral-does-both-steps" title="How Zoorik does both steps">
           <p>
-            <a href="/coral">Zoorik</a> takes the same two steps on AKS and EKS clusters running
-            Kubernetes 1.30 or later, autonomously and without downtime.{" "}
+            <a href="/how-zoorik-works">Zoorik</a> takes the same two steps on AKS and EKS clusters
+            running Kubernetes 1.30 or later, autonomously and without downtime.{" "}
             <a href="/aks-cost-optimization">Zoorik for AKS</a> and{" "}
             <a href="/eks-cost-optimization">Zoorik for EKS</a> show what it does on each cloud.
           </p>

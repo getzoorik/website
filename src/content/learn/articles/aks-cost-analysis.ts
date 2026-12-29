@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "anuragee",
   cover: "/learn-covers/zoorik-learn-aks-cost-analysis-1200x630.webp",
   coverAlt:
@@ -386,13 +386,13 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-from-the-same-cluster",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
             "AKS cost analysis shows where the cost sits. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " works from the other end, on AKS and EKS. It shows what each cluster would cost on the capacity its workloads need, then rebalances the cluster toward it.",
           ],
         },
@@ -401,29 +401,29 @@ export const article: Article = {
           items: [
             [
               { b: "Figures:" },
-              " each cluster’s monthly cost today and at the optimum, and the nodes Coral can’t empty, with the reason for each.",
+              " each cluster’s monthly cost today and at the optimum, and the nodes Zoorik can’t empty, with the reason for each.",
             ],
             [
               { b: "Prices:" },
-              " your cloud’s list price for the region, with spot nodes at the spot rate and a 730-hour month. Discounts, reservations and savings plans are left out, so Coral’s figures differ from the add-on’s, which are reconciled with your invoice. The ",
-              { a: "Coral FAQ", href: "/coral-faq#how-is-the-saving-worked-out" },
+              " your cloud’s list price for the region, with spot nodes at the spot rate and a 730-hour month. Discounts, reservations and savings plans are left out, so Zoorik’s figures differ from the add-on’s, which are reconciled with your invoice. The ",
+              { a: "Zoorik FAQ", href: "/faq#how-is-the-saving-worked-out" },
               " shows how the saving is worked out.",
             ],
             [
               { b: "Requests:" },
-              " Coral rebalances each container’s CPU and memory requests to real use. Where a CPU-based HPA scales the workload, Coral picks the CPU request by replaying past load through that HPA’s own settings.",
+              " Zoorik rebalances each container’s CPU and memory requests to real use. Where a CPU-based HPA scales the workload, Zoorik picks the CPU request by replaying past load through that HPA’s own settings.",
             ],
             [
               { b: "Nodes:" },
-              " node optimization is on from install. Coral drains and removes the nodes you don’t need, one at a time.",
+              " node optimization is on from install. Zoorik drains and removes the nodes you don’t need, one at a time.",
             ],
           ],
         },
         {
           kind: "p",
           text: [
-            "Eight days after we connected Coral to our own AKS development cluster, its machines cost $154.76 a month instead of $368.65, 58% less. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            "Eight days after we connected Zoorik to our own AKS development cluster, its machines cost $154.76 a month instead of $368.65, 58% less. ",
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " walks through each step.",
           ],
         },
@@ -431,7 +431,7 @@ export const article: Article = {
           kind: "p",
           text: [
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
-            " covers what Coral does on AKS and what connecting a cluster sets up. The ",
+            " covers what Zoorik does on AKS and what connecting a cluster sets up. The ",
             { a: "free assessment", href: "/assessment" },
             " takes one command and writes one PDF with your estimated saving at list price.",
           ],
@@ -443,7 +443,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "swapna",
   cover: "/learn-covers/zoorik-learn-how-to-choose-eks-instance-types-1200x630.webp",
   coverAlt:
@@ -369,7 +369,7 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-with-your-eks-instance",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
@@ -378,11 +378,11 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests to real use on AKS and EKS, without any downtime. That changes the ratio from step 1, so the family that fits can change too.",
           ],
         },
-        { kind: "p", text: "What Coral then does with your nodes depends on your autoscaler:" },
+        { kind: "p", text: "What Zoorik then does with your nodes depends on your autoscaler:" },
         {
           kind: "ul",
           items: [
@@ -392,7 +392,7 @@ export const article: Article = {
             ],
             [
               { b: "Cluster Autoscaler only." },
-              " Coral empties spare nodes for it to remove, but never changes their instance type. A new type still means a new node group.",
+              " Zoorik empties spare nodes for it to remove, but never changes their instance type. A new type still means a new node group.",
             ],
             [
               { b: "No autoscaler." },
@@ -402,13 +402,13 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "Coral never adds machines to a managed node group, and a rebalance never goes past a PodDisruptionBudget (PDB). Each pod moves by warm handover or live migration where it can, and otherwise by eviction within its PDB.",
+          text: "Zoorik never adds machines to a managed node group, and a rebalance never goes past a PodDisruptionBudget (PDB). Each pod moves by warm handover or live migration where it can, and otherwise by eviction within its PDB.",
         },
         {
           kind: "p",
           text: [
             { a: "EKS cost optimization", href: "/eks-cost-optimization" },
-            " covers what Coral does on EKS. The ",
+            " covers what Zoorik does on EKS. The ",
             { a: "Kubernetes cost optimization guide", href: "/kubernetes-cost-optimization" },
             " covers requests first, then nodes.",
           ],
@@ -420,7 +420,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

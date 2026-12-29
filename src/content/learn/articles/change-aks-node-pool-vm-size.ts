@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "iqbal",
   cover: "/learn-covers/zoorik-learn-change-aks-node-pool-vm-size-1200x630.webp",
   coverAlt:
@@ -492,14 +492,14 @@ export const article: Article = {
     },
     {
       id: "how-coral-moves-aks-nodes-onto-cheaper",
-      title: "How Coral rebalances AKS nodes",
+      title: "How Zoorik rebalances AKS nodes",
       blocks: [
         {
           kind: "p",
           text: [
             "Neither NAP nor the Cluster Autoscaler changes pod requests. ",
-            { a: "Coral", href: "/coral" },
-            " rebalances CPU and memory requests to real use on AKS and EKS, without any downtime. The same autoscaler can then run fewer or smaller nodes. What Coral does with your nodes depends on your autoscaler:",
+            { a: "Zoorik", href: "/how-zoorik-works" },
+            " rebalances CPU and memory requests to real use on AKS and EKS, without any downtime. The same autoscaler can then run fewer or smaller nodes. What Zoorik does with your nodes depends on your autoscaler:",
           ],
         },
         {
@@ -507,31 +507,31 @@ export const article: Article = {
           items: [
             [
               { b: "With NAP:" },
-              " you compare current and rebalanced cost in a plan before you start. Coral creates fixed-size NodePools, NAP launches the new machines, and the old nodes are drained and removed one by one. The new pools stay after the run.",
+              " you compare current and rebalanced cost in a plan before you start. Zoorik creates fixed-size NodePools, NAP launches the new machines, and the old nodes are drained and removed one by one. The new pools stay after the run.",
             ],
             [
               { b: "With only the Cluster Autoscaler:" },
-              " Coral empties spare nodes one at a time without changing their size, and the autoscaler deletes them. To change a pool’s VM size, use the steps above.",
+              " Zoorik empties spare nodes one at a time without changing their size, and the autoscaler deletes them. To change a pool’s VM size, use the steps above.",
             ],
             [
               { b: "With no node autoscaler:" },
-              " connecting Coral sets up NAP, with your approval. NAP needs Azure CNI, not kubenet.",
+              " connecting Zoorik sets up NAP, with your approval. NAP needs Azure CNI, not kubenet.",
             ],
           ],
         },
         {
           kind: "p",
-          text: "A rebalance needs Node optimization on and the permission to remove nodes, which connecting Coral asks to set up. It never goes past a PDB, and a node that can’t be emptied in time is kept.",
+          text: "A rebalance needs Node optimization on and the permission to remove nodes, which connecting Zoorik asks to set up. It never goes past a PDB, and a node that can’t be emptied in time is kept.",
         },
         {
           kind: "p",
-          text: "Coral moves each pod by warm handover, by live migration where both nodes support it, or by eviction within its PDB. In a warm handover, a new copy of a Deployment or Argo Rollout pod starts on another node first. The old pod goes only once the copy is Ready and serving, with no restarts.",
+          text: "Zoorik moves each pod by warm handover, by live migration where both nodes support it, or by eviction within its PDB. In a warm handover, a new copy of a Deployment or Argo Rollout pod starts on another node first. The old pod goes only once the copy is Ready and serving, with no restarts.",
         },
         {
           kind: "p",
           text: [
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
-            " covers the rest of Coral on AKS. ",
+            " covers the rest of Zoorik on AKS. ",
             { a: "Kubernetes autoscaling", href: "/learn/kubernetes-autoscaling" },
             " shows where request sizing sits beside the autoscalers.",
           ],
@@ -556,7 +556,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

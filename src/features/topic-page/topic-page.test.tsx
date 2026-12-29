@@ -100,7 +100,7 @@ const cases: readonly (readonly [string, Case])[] = [
         "does-zoorik-replace-microsoft-cost-management-or",
       ],
       cardLinks: [routes.aksCostOptimization],
-      versus: `${comparePath}/coral-vs-azure-advisor`,
+      versus: `${comparePath}/zoorik-vs-azure-advisor`,
     },
   ],
   [
@@ -124,7 +124,7 @@ const cases: readonly (readonly [string, Case])[] = [
         "does-zoorik-replace-cost-explorer-or-aws",
       ],
       cardLinks: [routes.eksCostOptimization],
-      versus: `${comparePath}/coral-vs-aws-compute-optimizer`,
+      versus: `${comparePath}/zoorik-vs-aws-compute-optimizer`,
     },
   ],
 ];
@@ -140,7 +140,7 @@ describe("the two Topic pages", () => {
       routes.azureCostOptimization,
       routes.awsCostOptimization,
     ]);
-    expect(topicPages.map((page) => page.lastUpdated)).toEqual(Array(2).fill("28 December 2026"));
+    expect(topicPages.map((page) => page.lastUpdated)).toEqual(Array(2).fill("30 December 2026"));
     /* Built in the article frame: the header marks nothing, and an in-page link keeps its address, as the mocks'
        `data-keep-hash` asks. */
     for (const page of topicPages) {
@@ -351,7 +351,7 @@ describe.each(cases)("%s", (path, c) => {
         data.paragraphs.map(plain),
       );
       /* The product's name opens its page; the card ends on its page on this cloud. */
-      expect(card.querySelector(":scope > p a")).toHaveAttribute("href", `/${data.product}`);
+      expect(card.querySelector(":scope > p a")).toHaveAttribute("href", routes[data.product]);
       const link = card.querySelector(":scope > a.alink")!;
       expect(link).toHaveAttribute("href", c.cardLinks[index]);
       expect(text(link)).toBe(plain(data.link.label));
@@ -461,7 +461,7 @@ describe.each(cases)("%s", (path, c) => {
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (node.parentElement!.closest("nav.fq-chips")) continue;
-      if (/\b(Coral|Zoorik)\b/.test(node.textContent ?? ""))
+      if (/\bZoorik\b/.test(node.textContent ?? ""))
         expect(node.parentElement!.closest('[translate="no"]'), node.textContent!).not.toBeNull();
     }
     /* The market's competitors: every tool but the clouds' own and the open-source ones, by its name before any

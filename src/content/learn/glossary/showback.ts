@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "Showback is a report that splits your cloud cost by team, application or cost center.",
   group: "finops-pricing",
   published: "2026-10-25",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -88,7 +88,7 @@ export const term: GlossaryTerm = {
           items: [
             "Showback makes each team aware of its cost. The report alone doesn’t reduce it.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, so the same pods fit on fewer nodes.",
             ],
             [

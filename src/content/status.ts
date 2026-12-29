@@ -6,7 +6,7 @@ import { contactEmail } from "@/config/site";
  * A static page: every word is fixed at build and nothing here is measured, so it prints no uptime, response time or
  * incident count. Whoever changes a state moves `statusUpdated` in the same PR; never the build's date.
  */
-export const statusUpdated = "Updated 28 December 2026";
+export const statusUpdated = "Updated 30 December 2026";
 
 export const statusPage = {
   meta: {
@@ -23,7 +23,7 @@ export const statusPage = {
   products: [
     {
       id: "coral",
-      name: "Coral",
+      name: "Zoorik",
       kind: "Kubernetes optimization",
       rows: [
         "Console",

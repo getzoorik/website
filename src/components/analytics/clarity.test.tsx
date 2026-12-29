@@ -121,7 +121,7 @@ describe("Clarity", () => {
     document.body.append(document.createElement("script"));
     const demo = link("https://cal.com/zoorik/talk");
     const mail = link("mailto:founders@zoorik.com", true);
-    const other = link("/coral");
+    const other = link("/how-zoorik-works");
     const win = runOn("zoorik.com");
 
     demo.click();

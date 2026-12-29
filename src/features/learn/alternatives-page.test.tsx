@@ -17,14 +17,14 @@ import { products } from "@/content/products";
 
 /* The nav and the footer read the pathname. */
 const pathname = vi.hoisted(() => ({
-  current: "/cloud-cost-optimization-library/coral-alternatives",
+  current: "/cloud-cost-optimization-library/zoorik-alternatives",
 }));
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
   usePathname: () => pathname.current,
 }));
 
-import * as coralRoute from "@/app/(classic)/cloud-cost-optimization-library/coral-alternatives/page";
+import * as coralRoute from "@/app/(classic)/cloud-cost-optimization-library/zoorik-alternatives/page";
 
 import { marketTool } from "./market-rows";
 
@@ -44,9 +44,9 @@ const modules: Readonly<
 };
 
 describe("the alternatives pages", () => {
-  it("are one, Coral's", () => {
+  it("are one, Zoorik's", () => {
     expect(alternativesPages.map((entry) => [entry.route, entry.product])).toEqual([
-      ["/cloud-cost-optimization-library/coral-alternatives", "coral"],
+      ["/cloud-cost-optimization-library/zoorik-alternatives", "coral"],
     ]);
     expect(alternativesFacts.map((facts) => facts.product)).toEqual(["coral"]);
   });
@@ -123,7 +123,7 @@ describe.each(alternativesPages.map((entry) => [entry.route, entry] as const))(
       const [mine, ...theirs] = rows;
       const group = marketGroups.find((g) => g.ours?.product === entry.product)!;
       expect(mine).toHaveClass("mk-ours");
-      expect(mine!.querySelector("a.mk-l")).toHaveAttribute("href", `/${entry.product}`);
+      expect(mine!.querySelector("a.mk-l")).toHaveAttribute("href", routes[entry.product]);
       expect(mine!.querySelector("a.mk-l")).not.toHaveAttribute("target");
       expect(text(mine!.querySelector("a.mk-l"))).toBe(group.ours!.name);
       expect(text(mine!.querySelector(".mk-w"))).toBe(group.ours!.line);

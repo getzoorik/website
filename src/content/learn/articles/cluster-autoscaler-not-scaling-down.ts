@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "saurav",
   cover: "/learn-covers/zoorik-learn-cluster-autoscaler-not-scaling-down-1200x630.webp",
   coverAlt:
@@ -482,12 +482,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-helps-the-cluster-autoscaler-remove",
-      title: "How Coral helps",
+      title: "How Zoorik helps",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests to real use on AKS and EKS, without any downtime. Its node optimization, on from install, empties spare nodes for your Cluster Autoscaler to remove:",
           ],
         },
@@ -496,31 +496,31 @@ export const article: Article = {
           items: [
             [
               { b: "Checks first." },
-              " Before draining, Coral simulates the scheduler on the live cluster. Every pod must fit elsewhere with its affinity, taints, spread, ports and zones. Coral respects PDBs, do-not-disrupt and safe-to-evict “false”.",
+              " Before draining, Zoorik simulates the scheduler on the live cluster. Every pod must fit elsewhere with its affinity, taints, spread, ports and zones. Zoorik respects PDBs, do-not-disrupt and safe-to-evict “false”.",
             ],
             [
               { b: "One node at a time." },
-              " Coral moves each pod by warm handover, by live migration where both nodes support it, or by eviction. If a drain can’t finish in time, the node goes back into service.",
+              " Zoorik moves each pod by warm handover, by live migration where both nodes support it, or by eviction. If a drain can’t finish in time, the node goes back into service.",
             ],
             [
               { b: "Your autoscaler deletes." },
-              " After “Wait before removing empty nodes”, Coral hands the empty node to your autoscaler, whose own timers decide when it goes.",
+              " After “Wait before removing empty nodes”, Zoorik hands the empty node to your autoscaler, whose own timers decide when it goes.",
             ],
           ],
         },
         {
           kind: "p",
-          text: "Coral never adds nodes for demand and never raises a pool’s minimum. By default it may reduce a minimum that alone keeps an emptied node, and disconnecting puts the old minimum back. With only the Cluster Autoscaler, Coral empties nodes but doesn’t change their size.",
+          text: "Zoorik never adds nodes for demand and never raises a pool’s minimum. By default it may reduce a minimum that alone keeps an emptied node, and disconnecting puts the old minimum back. With only the Cluster Autoscaler, Zoorik empties nodes but doesn’t change their size.",
         },
         {
           kind: "p",
           text: [
-            "In Coral, Node list → “What’s holding them” names each ",
-            { a: "held node", href: "/coral-guide#nodes-held" },
+            "In Zoorik, Node list → “What’s holding them” names each ",
+            { a: "held node", href: "/guide#nodes-held" },
             " with its reason and fix. ",
             {
-              a: "Coral works with the Cluster Autoscaler",
-              href: "/coral-works-with-cluster-autoscaler",
+              a: "Zoorik works with the Cluster Autoscaler",
+              href: "/works-with-cluster-autoscaler",
             },
             " covers the setup.",
           ],
@@ -540,7 +540,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -613,14 +613,14 @@ export const article: Article = {
       href: "/learn/pod-disruption-budget-best-practices",
     },
     {
-      title: "Why Coral holds a node",
-      where: "Coral product guide",
-      href: "/coral-guide#nodes-held",
+      title: "Why Zoorik holds a node",
+      where: "Zoorik product guide",
+      href: "/guide#nodes-held",
     },
     {
-      title: "How does Coral work with Karpenter or the Cluster Autoscaler?",
-      where: "Coral FAQ",
-      href: "/coral-faq#how-does-coral-interact-with-cluster",
+      title: "How does Zoorik work with Karpenter or the Cluster Autoscaler?",
+      where: "Zoorik FAQ",
+      href: "/faq#how-does-coral-interact-with-cluster",
     },
   ],
   relatedTitle: "More on node scale-down",

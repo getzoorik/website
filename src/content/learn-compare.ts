@@ -20,10 +20,10 @@ import {
  * The day the versus pages' content last changed, for the sitemap's `lastmod` only. Whoever changes them moves this to
  * that day in the same PR; never the build's date. 2 Nov 2026: the zero-noise rewrite.
  */
-export const learnCompareLastUpdated = "3 November 2026";
+export const learnCompareLastUpdated = "30 December 2026";
 
 /** The day the alternatives page's content last changed, for the sitemap's `lastmod` only, as above. */
-export const alternativesLastUpdated = "3 November 2026";
+export const alternativesLastUpdated = "30 December 2026";
 
 /** A source of a versus page's prose: who publishes it, its title as the page prints it (in its quotes), its page. */
 export interface VersusSource {
@@ -80,14 +80,14 @@ export interface VersusPage {
 /** What the 1 Nov 2026 versus pages print around their optional parts. */
 export const versusFrameCopy = {
   sources: { id: "sources", title: "Sources" },
-  /** Named for the product the page compares: "Coral docs and guides". */
+  /** Named for the product the page compares: "Zoorik docs and guides". */
   readMore: (product: string) => `${product} docs and guides`,
 } as const;
 
 /** The day the two 1 Nov 2026 versus pages were checked and written. */
 const NOV_1 = "1 November 2026";
 /** The day those two last changed. */
-const LAST_CHANGED = "28 December 2026";
+const LAST_CHANGED = "30 December 2026";
 
 /** The library's tile, last but one on both new pages' Read more. */
 const libraryTile = {
@@ -104,20 +104,20 @@ const kubernetesTile = {
 
 /**
  * The versus pages that are live, each against a tool that is not a direct competitor: the first (19 Oct 2026),
- * then, since 1 Nov 2026, two more for Coral against the clouds' own tools (Azure Advisor, AWS Compute Optimizer),
+ * then, since 1 Nov 2026, two more for Zoorik against the clouds' own tools (Azure Advisor, AWS Compute Optimizer),
  * every claim from its checked sources and drawn as their mocks (ux-design/website/compare-<slug>.html). No other is
  * built, shown or linked.
  */
 export const versusPages: readonly VersusPage[] = [
   {
-    slug: "coral-vs-stormforge",
+    slug: "zoorik-vs-stormforge",
     product: "coral",
     meta: {
-      title: "StormForge vs Coral",
+      title: "StormForge vs Zoorik",
       description:
-        "StormForge vs Coral for Kubernetes cost on AKS and EKS: pod requests, HPAs, nodes and pricing, side by side, from each company’s own pages.",
+        "StormForge vs Zoorik for Kubernetes cost on AKS and EKS: pod requests, HPAs, nodes and pricing, side by side, from each company’s own pages.",
     },
-    deck: "Both set pod requests on AKS and EKS, but only Coral removes the nodes you don’t need.",
+    deck: "Both set pod requests on AKS and EKS, but only Zoorik removes the nodes you don’t need.",
     line: "Pod requests, replicas and nodes on AKS and EKS.",
     questions: {
       title: "Questions",
@@ -140,21 +140,21 @@ export const versusPages: readonly VersusPage[] = [
     },
   },
   {
-    slug: "coral-vs-azure-advisor",
+    slug: "zoorik-vs-azure-advisor",
     product: "coral",
     meta: {
-      title: "Azure Advisor vs Coral",
+      title: "Azure Advisor vs Zoorik",
       description:
-        "Azure Advisor is Microsoft’s free tool for cost recommendations across Azure, and you apply each one. Coral acts on its own inside AKS and EKS clusters.",
+        "Azure Advisor is Microsoft’s free tool for cost recommendations across Azure, and you apply each one. Zoorik acts on its own inside AKS and EKS clusters.",
     },
-    deck: "Microsoft’s free tool covers many Azure services, while Coral works only inside AKS and EKS clusters.",
+    deck: "Microsoft’s free tool covers many Azure services, while Zoorik works only inside AKS and EKS clusters.",
     titles: { readMore: "Read more" },
     line: "Recommendations across Azure, or changes made inside AKS.",
     checked: NOV_1,
     lastUpdated: LAST_CHANGED,
     card: true,
     short:
-      "Use both. Advisor recommends savings across Azure, and you apply each one. Inside AKS, Coral removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
+      "Use both. Advisor recommends savings across Azure, and you apply each one. Inside AKS, Zoorik removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
     sections: [
       {
         id: "which-to-use",
@@ -165,7 +165,7 @@ export const versusPages: readonly VersusPage[] = [
           ),
           ul(
             "Advisor: idle VMs, unattached disks, reservations and savings plans, across Azure.",
-            "Coral: cost inside AKS or EKS clusters. It rebalances CPU and memory requests and works beside your Horizontal Pod Autoscaler (HPA).",
+            "Zoorik: cost inside AKS or EKS clusters. It rebalances CPU and memory requests and works beside your Horizontal Pod Autoscaler (HPA).",
           ),
           p(
             `For EKS, see [EKS cost optimization](${routes.eksCostOptimization}). For the rest of your Azure cost, see [Azure cost optimization](${routes.azureCostOptimization}).`,
@@ -198,7 +198,7 @@ export const versusPages: readonly VersusPage[] = [
             "The Cluster Autoscaler on AKS counts requests too, when it works out how busy a node is. So reduce requests first. Then the autoscaler has spare nodes to remove.",
           ),
           p(
-            `Our [Kubernetes cost optimization guide](${routes.kubernetesCostOptimization}) walks through both steps by hand, and [AKS cost optimization](${routes.aksCostOptimization}) shows what Coral sets up on AKS.`,
+            `Our [Kubernetes cost optimization guide](${routes.kubernetesCostOptimization}) walks through both steps by hand, and [AKS cost optimization](${routes.aksCostOptimization}) shows what Zoorik sets up on AKS.`,
           ),
         ],
       },
@@ -218,10 +218,12 @@ export const versusPages: readonly VersusPage[] = [
         },
         {
           question: "Are Advisor's saving figures exact?",
-          answer: `Not always. Advisor prices VM and scale set savings at retail rates, before your discounts, so Microsoft says they might be higher than you can get. Coral's figures also use list prices, and our [EKS and AKS pricing calculator](${routes.eksAndAksPricingCalculator}) shows a node's list price.`,
+          answer: `Not always. Advisor prices VM and scale set savings at retail rates, before your discounts, so Microsoft says they might be higher than you can get. Zoorik's figures also use list prices, and our [EKS and AKS pricing calculator](${routes.eksAndAksPricingCalculator}) shows a node's list price.`,
         },
         {
-          question: "How much would Coral save on AKS?",
+          question: "How much would Zoorik save on AKS?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "how-much-would-coral-save-on-aks",
           answer: `Run the [free assessment](${routes.assessment}) to find out. It's read-only, runs in Azure Cloud Shell or your terminal, and writes one PDF with your estimated saving at list price. Nothing is sent to Zoorik.`,
         },
       ],
@@ -268,7 +270,7 @@ export const versusPages: readonly VersusPage[] = [
       {
         title: "AKS cost optimization",
         href: routes.aksCostOptimization,
-        line: "What Coral does on AKS, and what connect sets up",
+        line: "What Zoorik does on AKS, and what connect sets up",
       },
       kubernetesTile,
       {
@@ -277,25 +279,25 @@ export const versusPages: readonly VersusPage[] = [
         line: "What the add-on shows, and what it leaves out",
       },
       libraryTile,
-      { versus: "coral-vs-aws-compute-optimizer" },
+      { versus: "zoorik-vs-aws-compute-optimizer" },
     ],
   },
   {
-    slug: "coral-vs-aws-compute-optimizer",
+    slug: "zoorik-vs-aws-compute-optimizer",
     product: "coral",
     meta: {
-      title: "AWS Compute Optimizer vs Coral for EKS",
+      title: "AWS Compute Optimizer vs Zoorik for EKS",
       description:
-        "AWS Compute Optimizer is free, but gives EKS node groups only idle recommendations, not rightsizing. Coral rebalances pod requests and removes spare nodes.",
+        "AWS Compute Optimizer is free, but gives EKS node groups only idle recommendations, not rightsizing. Zoorik rebalances pod requests and removes spare nodes.",
     },
-    deck: "Compute Optimizer reads instance metrics, while Coral works from the pod requests that decide your EKS node count.",
+    deck: "Compute Optimizer reads instance metrics, while Zoorik works from the pod requests that decide your EKS node count.",
     titles: { readMore: "Read more" },
     line: "Recommendations across AWS, or changes made inside EKS.",
     checked: NOV_1,
     lastUpdated: LAST_CHANGED,
     card: true,
     short:
-      "Use both. Compute Optimizer covers the AWS resources outside your clusters. Inside EKS, Coral removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
+      "Use both. Compute Optimizer covers the AWS resources outside your clusters. Inside EKS, Zoorik removes the nodes you don’t need and, once switched on, rebalances pod requests to real use.",
     sections: [
       {
         id: "compute-optimizer-eks",
@@ -325,7 +327,7 @@ export const versusPages: readonly VersusPage[] = [
         blocks: [
           ul(
             "Outside your clusters: Compute Optimizer, for standalone EC2 instances and your other AWS resources.",
-            `Inside EKS: Coral. [EKS cost optimization](${routes.eksCostOptimization}) shows what connect sets up in your AWS account.`,
+            `Inside EKS: Zoorik. [EKS cost optimization](${routes.eksCostOptimization}) shows what connect sets up in your AWS account.`,
             `To move a node group to a cheaper type yourself, create a new group, then drain the old nodes. [How to change an EKS node group instance type](${learnPath("change-eks-node-group-instance-type")}) has the steps, and the [EKS pricing calculator](${routes.eksAndAksPricingCalculator}) shows what a node costs a month.`,
             `EBS data volumes: Compute Optimizer recommends volume configurations. See [what Compute Optimizer recommends for EBS volumes](${learnPath("compute-optimizer-ebs")}).`,
           ),
@@ -349,17 +351,23 @@ export const versusPages: readonly VersusPage[] = [
             "Yes. AWS makes no additional charge for it: you pay for your AWS resources and CloudWatch monitoring. Only enhanced infrastructure metrics, with up to three months of history, cost extra: about $0.25 per resource for a full 31-day month.",
         },
         {
-          question: "Does Coral change EKS managed node groups?",
+          question: "Does Zoorik change EKS managed node groups?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "does-coral-change-eks-managed-node-groups",
           answer:
-            "It removes nodes from them, but never adds machines to them. Coral empties spare nodes. The Cluster Autoscaler then terminates them, or Coral does where nothing else scales the group and you allow node removal. If only a group's minimum size keeps an empty node, Coral can reduce that minimum.",
+            "It removes nodes from them, but never adds machines to them. Zoorik empties spare nodes. The Cluster Autoscaler then terminates them, or Zoorik does where nothing else scales the group and you allow node removal. If only a group's minimum size keeps an empty node, Zoorik can reduce that minimum.",
         },
         {
-          question: "Can Coral move EKS nodes to cheaper instance types?",
+          question: "Can Zoorik move EKS nodes to cheaper instance types?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "can-coral-move-eks-nodes-to-cheaper",
           answer:
-            "Yes, with Karpenter. A rebalance moves work from the nodes you choose onto cheaper EC2 instances that Karpenter launches. With only the Cluster Autoscaler, Coral removes nodes and keeps each group's instance types.",
+            "Yes, with Karpenter. A rebalance moves work from the nodes you choose onto cheaper EC2 instances that Karpenter launches. With only the Cluster Autoscaler, Zoorik removes nodes and keeps each group's instance types.",
         },
         {
-          question: "How much would Coral save on EKS?",
+          question: "How much would Zoorik save on EKS?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "how-much-would-coral-save-on-eks",
           answer: `Run the [free assessment](${routes.assessment}) to find out. It's read-only, runs in AWS CloudShell or your terminal, and writes one PDF with your estimated saving at list price. Nothing is sent to Zoorik.`,
         },
       ],
@@ -410,7 +418,7 @@ export const versusPages: readonly VersusPage[] = [
       {
         title: "EKS cost optimization",
         href: routes.eksCostOptimization,
-        line: "What Coral does on EKS, and what connect sets up",
+        line: "What Zoorik does on EKS, and what connect sets up",
       },
       kubernetesTile,
       {
@@ -424,7 +432,7 @@ export const versusPages: readonly VersusPage[] = [
         line: "Match the instance family to your pods' requests first",
       },
       libraryTile,
-      { versus: "coral-vs-azure-advisor" },
+      { versus: "zoorik-vs-azure-advisor" },
     ],
   },
 ];
@@ -456,7 +464,7 @@ export const alternativesPages: readonly AlternativesPage[] = [
     meta: {
       title: "Cast AI and other Kubernetes cost tools",
       description:
-        "Cast AI, Karpenter, Goldilocks, Coral and other Kubernetes cost tools for AKS and EKS: what each one does, and whether it acts or only recommends.",
+        "Cast AI, Karpenter, Goldilocks, Zoorik and other Kubernetes cost tools for AKS and EKS: what each one does, and whether it acts or only recommends.",
     },
     deck: "Open-source autoscalers and commercial platforms for AKS and EKS, and whether each acts or only recommends.",
     questions: {

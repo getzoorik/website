@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "swapnil",
   cover: "/learn-covers/zoorik-learn-kubernetes-overprovisioning-1200x630.webp",
   coverAlt:
@@ -341,12 +341,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-rebalances-requests-to-real-use",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances requests to real use and removes the nodes you don’t need, without any downtime. It works on AKS and EKS, at Kubernetes 1.30 or later.",
           ],
         },
@@ -355,7 +355,7 @@ export const article: Article = {
           items: [
             [
               { b: "Requests." },
-              " Coral sets each request from the container’s measured use, plus headroom. For a workload with a CPU-based HPA, it picks the CPU request by replaying past load through that HPA’s own settings.",
+              " Zoorik sets each request from the container’s measured use, plus headroom. For a workload with a CPU-based HPA, it picks the CPU request by replaying past load through that HPA’s own settings.",
             ],
             [
               { b: "Opt-in." },
@@ -367,7 +367,7 @@ export const article: Article = {
             ],
             [
               { b: "Limits and OOM kills." },
-              " On the built-in policies, Coral never reduces a regular pod’s CPU or memory limit. After an OOM kill, it raises that container’s memory straight away.",
+              " On the built-in policies, Zoorik never reduces a regular pod’s CPU or memory limit. After an OOM kill, it raises that container’s memory straight away.",
             ],
             [
               { b: "Nodes." },
@@ -375,10 +375,10 @@ export const article: Article = {
             ],
             [
               { b: "Headroom." },
-              " Coral keeps no idle spare nodes: the headroom sits inside each pod’s request. For warm spare capacity, run a low-priority placeholder deployment on the Read-only policy, as the FAQ on ",
+              " Zoorik keeps no idle spare nodes: the headroom sits inside each pod’s request. For warm spare capacity, run a low-priority placeholder deployment on the Read-only policy, as the FAQ on ",
               {
                 a: "how much spare capacity is kept",
-                href: "/coral-faq#how-much-spare-capacity-is-kept",
+                href: "/faq#how-much-spare-capacity-is-kept",
               },
               " explains.",
             ],
@@ -391,11 +391,11 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "We ran Coral on our own AKS development cluster first. On 6 October 2026, it removed a spare 4-CPU worker: $147.46 a month less.",
+          text: "We ran Zoorik on our own AKS development cluster first. On 6 October 2026, it removed a spare 4-CPU worker: $147.46 a month less.",
         },
         {
           kind: "p",
-          text: "We switched workload optimization to automatic on 8 October. By 12 October, Coral had rebalanced the requests of 14 apps. Most reserved more than they used, and one needed more memory, which Coral gave it.",
+          text: "We switched workload optimization to automatic on 8 October. By 12 October, Zoorik had rebalanced the requests of 14 apps. Most reserved more than they used, and one needed more memory, which Zoorik gave it.",
         },
         {
           kind: "p",
@@ -404,8 +404,8 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "On 12 October, Coral swapped the remaining worker for a cheaper machine of the same size: $66.43 a month less. Machine cost went from $368.65 to $154.76 a month at Azure pay-as-you-go list prices, as ",
-            { a: "the Coral Value Lab study", href: "/coral-value-lab" },
+            "On 12 October, Zoorik swapped the remaining worker for a cheaper machine of the same size: $66.43 a month less. Machine cost went from $368.65 to $154.76 a month at Azure pay-as-you-go list prices, as ",
+            { a: "the Zoorik Value Lab study", href: "/coral-value-lab" },
             " shows. The whole $213.89 a month came from those two machine changes.",
           ],
         },
@@ -416,7 +416,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

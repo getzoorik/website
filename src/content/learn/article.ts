@@ -149,7 +149,7 @@ export interface ArticleSource {
 }
 
 /**
- * A Related tile: its words, where its page lives ("Learn", "Coral FAQ") and the address. A tile to another article
+ * A Related tile: its words, where its page lives ("Learn", "Zoorik FAQ") and the address. A tile to another article
  * shows that article's h1 once it is published, and its own words, unlinked, until then.
  */
 export interface ArticleRelated {
@@ -159,7 +159,7 @@ export interface ArticleRelated {
 }
 
 /**
- * "How Coral helps", or "How Zoorik helps" when it names no product: the product, one paragraph and its links.
+ * "How Zoorik helps", whether or not it names a product: the product, one paragraph and its links.
  */
 export interface ArticleHelp {
   readonly product?: ProductId;
@@ -228,7 +228,7 @@ export interface Article {
   /** An essay's opening before its first heading, under the byline in place of the short answer. */
   readonly lead?: readonly ArticleBlock[];
   readonly sections: readonly ArticleSection[];
-  /** "How Coral helps". An essay has none, and neither has an article that names no product. */
+  /** "How Zoorik helps". An essay has none, and neither has an article that names no product. */
   readonly help?: ArticleHelp;
   /**
    * Its inline code breaks only after a dot or a slash, and never inside a short hyphenated name, as the guides set

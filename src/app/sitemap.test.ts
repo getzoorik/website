@@ -51,10 +51,10 @@ describe("sitemap.xml", () => {
       ...glossaryTerms.map((term) => `${site.url}${glossaryPath(term.slug)}`),
       `${site.url}/azure-cost-optimization`,
       `${site.url}/aws-cost-optimization`,
-      `${site.url}/docs/install-coral-with-helm`,
-      `${site.url}/docs/install-coral-with-terraform`,
+      `${site.url}/docs/install-with-helm`,
+      `${site.url}/docs/install-with-terraform`,
       `${site.url}/docs/contributing`,
-      `${site.url}/cloud-cost-optimization-library/coral-alternatives`,
+      `${site.url}/cloud-cost-optimization-library/zoorik-alternatives`,
       /* The live versus pages, read from their data: no test spells a competitor's name. */
       ...versusPages.map((page) => `${site.url}${versusRoute(page)}`),
       `${site.url}/value-lab`,
@@ -74,11 +74,11 @@ describe("sitemap.xml", () => {
       "/privacy": "2026-12-29",
       "/terms": "2026-12-28",
       /* A page that prints no day: the day its content last changed. */
-      "/azure-cost-optimization": "2026-12-28",
-      "/aws-cost-optimization": "2026-12-28",
-      /* The install guides and Contributing print "Updated 3 November 2026". */
-      "/docs/install-coral-with-helm": "2026-11-03",
-      "/docs/install-coral-with-terraform": "2026-11-03",
+      "/azure-cost-optimization": "2026-12-30",
+      "/aws-cost-optimization": "2026-12-30",
+      /* The install guides print "Updated 30 December 2026", Contributing "Updated 3 November 2026". */
+      "/docs/install-with-helm": "2026-12-30",
+      "/docs/install-with-terraform": "2026-12-30",
       "/docs/contributing": "2026-11-03",
       /* Each article: the day it last changed. */
       ...Object.fromEntries(
@@ -92,17 +92,12 @@ describe("sitemap.xml", () => {
       ),
       ...Object.fromEntries(glossaryTerms.map((term) => [glossaryPath(term.slug), term.updated])),
       /* The comparison pages: the day their content last changed. */
-      "/cloud-cost-optimization-library/coral-alternatives": "2026-11-03",
-      ...Object.fromEntries(
-        versusPages.map((page) => [
-          versusRoute(page),
-          page.lastUpdated ? isoDay(page.lastUpdated) : "2026-11-03",
-        ]),
-      ),
+      "/cloud-cost-optimization-library/zoorik-alternatives": "2026-12-30",
+      ...Object.fromEntries(versusPages.map((page) => [versusRoute(page), "2026-12-30"])),
       "/ebs-and-azure-disk-pricing": "2026-12-28",
-      "/value-lab": "2026-12-28",
-      /* /status prints "Updated 28 December 2026". */
-      "/status": "2026-12-28",
+      "/value-lab": "2026-12-30",
+      /* /status prints "Updated 30 December 2026". */
+      "/status": "2026-12-30",
     });
     for (const entry of sitemap()) {
       expect(Object.keys(entry).filter((key) => key !== "lastModified")).toEqual(["url"]);

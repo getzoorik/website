@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "Cost allocation tags are labels on cloud resources that let cost reports split your cloud cost by team, app or environment.",
   group: "finops-pricing",
   published: "2026-10-26",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -89,7 +89,7 @@ export const term: GlossaryTerm = {
               " on their own.",
             ],
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, and removes the nodes you don’t need.",
             ],
           ],

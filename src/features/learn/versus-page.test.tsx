@@ -34,10 +34,10 @@ import { marketTool } from "./market-rows";
 
 /**
  * The versus pages, one dynamic route under /cloud-cost-optimization-library: only
- * the four live pages exist (one per product, then since 1 Nov 2026 two more for Coral, against the clouds' own
+ * the four live pages exist (one per product, then since 1 Nov 2026 two more for Zoorik, against the clouds' own
  * tools), each prints its rows from the market data with every claim about the other tool linked to its source,
  * the day it was checked, and no SOC 2 row; the two newer print the template's optional parts too (the short answer,
- * the Learn frame, the questions, the sources and Read more), the other two as before, but for coral-vs-stormforge's
+ * the Learn frame, the questions, the sources and Read more), the other two as before, but for zoorik-vs-stormforge's
  * questions (1 Nov 2026); any other slug, a held page among them, is a 404, and each live page's old address under
  * /learn redirects here. Competitors' names are read from the data, never typed here. The sitemap entries are in `src/app/sitemap.test.ts`, the page graphs in
  * `src/config/structured-data.test.ts`.
@@ -74,9 +74,9 @@ const checkedOf = (entry: VersusPage): string => entry.checked ?? "19 October 20
 
 /** Each page's rows with the pricing row: the two first pages' counts as they were, the newer pages' from their drafts. */
 const rowCounts: Readonly<Record<string, number>> = {
-  "coral-vs-stormforge": 13,
-  "coral-vs-azure-advisor": 10,
-  "coral-vs-aws-compute-optimizer": 11,
+  "zoorik-vs-stormforge": 13,
+  "zoorik-vs-azure-advisor": 10,
+  "zoorik-vs-aws-compute-optimizer": 11,
 };
 
 afterEach(() => {
@@ -84,7 +84,7 @@ afterEach(() => {
 });
 
 describe("the versus route", () => {
-  it("prerenders exactly the live pages, the first two then Coral's two newer, and nothing else", () => {
+  it("prerenders exactly the live pages, the first two then Zoorik's two newer, and nothing else", () => {
     expect(route.dynamicParams).toBe(false);
     expect(route.generateStaticParams()).toEqual(
       versusPages.map((entry) => ({ slug: entry.slug })),
@@ -107,8 +107,10 @@ describe("the versus route", () => {
   it("takes each page's old address under /learn to its own address, with a 301", async () => {
     const old = [
       ...versusPages.map((entry) => [`/learn/compare/${entry.slug}`, versusRoute(entry)] as const),
+      /* The alternatives page's address under /learn, when its slug opened on the product's old name. */
       ...alternativesPages.map(
-        (entry) => [entry.route.replace(comparePath, "/learn"), entry.route] as const,
+        (entry) =>
+          [entry.route.replace(`${comparePath}/zoorik-`, "/learn/coral-"), entry.route] as const,
       ),
     ];
     expect(old).toHaveLength(4);
@@ -142,7 +144,7 @@ describe("the versus route", () => {
           const head = tool.name.split(/ \(| by /)[0]!;
           return [tool.name, head, head.split(" ")[0]!].map(slug);
         })
-        .flatMap((tool) => [`coral-vs-${tool}`])
+        .flatMap((tool) => [`zoorik-vs-${tool}`])
         .filter((candidate) => !live.has(candidate)),
     );
     expect(candidates.size).toBeGreaterThan(50);
@@ -182,7 +184,7 @@ describe.each(versusPages.map((entry) => [entry.slug, entry] as const))("%s", (_
     if (entry.card) expect(pageCards[versusRoute(entry)]!.alt).toBe(`Zoorik. ${entry.meta.title}.`);
     expect(`${entry.meta.title} | Zoorik`.length).toBeLessThanOrEqual(60);
     expect(entry.meta.description.length).toBeLessThanOrEqual(158);
-    /* "AWS Compute Optimizer vs Coral for EKS": the title names both, either way round (theirs first where that is the
+    /* "AWS Compute Optimizer vs Zoorik for EKS": the title names both, either way round (theirs first where that is the
        search, 1 Nov 2026), and the cluster it is about where the draft's does. */
     expect(
       entry.meta.title.startsWith(`${ours} vs ${facts.name}`) ||
@@ -214,7 +216,7 @@ describe.each(versusPages.map((entry) => [entry.slug, entry] as const))("%s", (_
         : el.id,
     );
     /* The Learn frame holds the parts a page has, in this order: its sections, its questions and its sources
-       (coral-vs-stormforge's questions alone, 1 Nov 2026). */
+       (zoorik-vs-stormforge's questions alone, 1 Nov 2026). */
     const frame = [
       ...(entry.sections ?? []).map((section) => section.id),
       ...(entry.questions ? ["questions"] : []),
@@ -239,7 +241,7 @@ describe.each(versusPages.map((entry) => [entry.slug, entry] as const))("%s", (_
     const [mine, theirs] = [...root.querySelectorAll(".vp-glance > article")];
     expect(mine).toHaveClass("vp-side", "vp-ours");
     expect(text(mine!.querySelector("h3"))).toBe(ours);
-    expect(mine!.querySelector("a.fx-read")).toHaveAttribute("href", `/${entry.product}`);
+    expect(mine!.querySelector("a.fx-read")).toHaveAttribute("href", routes[entry.product]);
     expect(text(mine!.querySelector("a.fx-read"))).toBe(`See ${ours}`);
     expect(text(theirs!.querySelector(".vp-k"))).toBe(facts.company ?? tool.company);
     expect(text(theirs!.querySelector("h3"))).toBe(facts.name);
@@ -315,15 +317,16 @@ describe.each(versusPages.map((entry) => [entry.slug, entry] as const))("%s", (_
   });
 });
 
-/** Each newer page's question rows' ids (`sectionSlug`: the question's first seven words). */
+/** Each newer page's question rows' ids (`sectionSlug`: the question's first seven words), or the id a question kept
+ *  from when it read "Coral", which old links still use. */
 const questionIds: Readonly<Record<string, readonly string[]>> = {
-  "coral-vs-azure-advisor": [
+  "zoorik-vs-azure-advisor": [
     "what-is-azure-advisor",
     "is-azure-advisor-free",
     "are-advisors-saving-figures-exact",
     "how-much-would-coral-save-on-aks",
   ],
-  "coral-vs-aws-compute-optimizer": [
+  "zoorik-vs-aws-compute-optimizer": [
     "what-is-aws-compute-optimizer",
     "is-aws-compute-optimizer-free",
     "does-coral-change-eks-managed-node-groups",
@@ -336,12 +339,12 @@ const questionIds: Readonly<Record<string, readonly string[]>> = {
 const blockTag = { p: "P", ul: "UL", ol: "OL", h3: "H3", table: "TABLE", links: "ASIDE" } as const;
 
 describe("the template's optional parts", () => {
-  it("are printed by the two pages of 1 Nov 2026 only, each checked and carded that day, changed on 28 Dec", () => {
+  it("are printed by the two pages of 1 Nov 2026 only, each checked and carded that day, changed on 30 Dec", () => {
     const newer = versusPages.filter((entry) => entry.sections);
     expect(newer.map((entry) => entry.slug)).toEqual(Object.keys(questionIds));
     for (const entry of newer) {
       expect(entry.checked, entry.slug).toBe("1 November 2026");
-      expect(entry.lastUpdated, entry.slug).toBe("28 December 2026");
+      expect(entry.lastUpdated, entry.slug).toBe("30 December 2026");
       expect(entry.card, entry.slug).toBe(true);
       expect([entry.short, entry.questions, entry.sources, entry.readMore]).not.toContain(
         undefined,
@@ -368,9 +371,9 @@ describe("the template's optional parts", () => {
   });
 
   /* The keyword map's three questions about the other tool, each answered from a row the page already prints: the one
-     part coral-vs-stormforge gained on 1 Nov 2026. */
-  it("add only its questions to coral-vs-stormforge: closed, in the Learn frame, and nothing else", async () => {
-    const entry = versusPages.find((candidate) => candidate.slug === "coral-vs-stormforge")!;
+     part zoorik-vs-stormforge gained on 1 Nov 2026. */
+  it("add only its questions to zoorik-vs-stormforge: closed, in the Learn frame, and nothing else", async () => {
+    const entry = versusPages.find((candidate) => candidate.slug === "zoorik-vs-stormforge")!;
     const { name } = factsOf(entry);
     const root = await page(entry);
     expect(root.querySelector(".lv-intro, #sources, #read-more")).toBeNull();
@@ -428,7 +431,7 @@ describe.each(
     expect(short.nextElementSibling).toHaveClass("lv-head");
     expect(short.querySelector("b")).toBeNull();
     expect(text(short)).toBe(plain(entry.short!));
-    expect(short.querySelector('span[translate="no"]')).toHaveTextContent("Coral");
+    expect(short.querySelector('span[translate="no"]')).toHaveTextContent("Zoorik");
     expect(text(root.querySelector("h2#glance-h"))).toBe(entry.titles?.glance ?? "At a glance");
     expect(text(root.querySelector("h2#side-by-side-h"))).toBe(
       entry.titles?.table ?? "Side by side",
@@ -484,7 +487,7 @@ describe.each(
       expect(row.querySelector(".fq-n")).toBeNull();
       expect(row.querySelector("summary > svg.fq-chev")).toHaveAttribute("aria-hidden", "true");
     }
-    /* The last question opens Coral's own assessment. */
+    /* The last question opens Zoorik's own assessment. */
     expect(rows.at(-1)!.querySelector("a")).toHaveAttribute("href", "/assessment");
   });
 
@@ -508,7 +511,7 @@ describe.each(
     const read = (await page(entry)).querySelector("main > section.sec#read-more")!;
     expect(read).toHaveAttribute("aria-labelledby", "read-more-h");
     expect(text(read.querySelector(".sec-hrow > h2#read-more-h"))).toBe(
-      entry.titles?.readMore ?? "Coral docs and guides",
+      entry.titles?.readMore ?? "Zoorik docs and guides",
     );
     const tiles = [...read.querySelectorAll(".dt-grid > article.dt")];
     const expected = readMore.map((tile) => {
@@ -569,7 +572,7 @@ describe.each(
     for (const part of parts) {
       const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        if (/\b(Coral|Zoorik)\b/.test(node.textContent ?? ""))
+        if (/\bZoorik\b/.test(node.textContent ?? ""))
           expect(node.parentElement!.closest('[translate="no"]'), node.textContent!).not.toBeNull();
       }
     }

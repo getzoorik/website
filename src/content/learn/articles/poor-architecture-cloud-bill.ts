@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Cloud cost",
   published: "2026-10-14",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "vineet",
   cover: "/learn-covers/zoorik-learn-poor-architecture-cloud-bill-1200x630.webp",
   coverAlt:
@@ -248,20 +248,20 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
             "Once workloads share a cluster, the next cost is requests set far above use. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests to measured use on AKS and EKS, and removes the nodes you don’t need, without any downtime.",
           ],
         },
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster, Coral removed a spare worker and rebalanced the requests of 14 apps. It also swapped the last worker for a cheaper machine of the same size. Eight days after we connected it, ",
+            "On our own AKS development cluster, Zoorik removed a spare worker and rebalanced the requests of 14 apps. It also swapped the last worker for a cheaper machine of the same size. Eight days after we connected it, ",
             { a: "the cluster’s machines cost", href: "/coral-value-lab" },
             " $154.76 a month instead of $368.65.",
           ],
@@ -273,7 +273,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -327,7 +327,7 @@ export const article: Article = {
     },
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
-      where: "Coral Value Lab",
+      where: "Zoorik Value Lab",
       href: "/coral-value-lab",
     },
     {

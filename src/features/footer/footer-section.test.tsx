@@ -29,11 +29,11 @@ describe("the footer's brand column", () => {
   it("says what Zoorik and its product do, each name kept out of translation", () => {
     const line = footerOf().querySelector(".foot-brand > p:not(.az-badge)")!;
     expect(line.textContent).toBe(
-      "Zoorik reduces cloud cost, autonomously. Coral rebalances Kubernetes on AKS and EKS.",
+      "Zoorik reduces cloud cost, autonomously. Zoorik rebalances Kubernetes on AKS and EKS.",
     );
     expect([...line.querySelectorAll('[translate="no"]')].map((el) => el.textContent)).toEqual([
       "Zoorik",
-      "Coral",
+      "Zoorik",
     ]);
   });
 
@@ -237,19 +237,19 @@ describe("the footer's columns", () => {
       {
         heading: ["P", "Products"],
         links: [
-          ["Coral", "/coral"],
-          ["Coral for AKS", "/aks-cost-optimization"],
-          ["Coral for EKS", "/eks-cost-optimization"],
+          ["Zoorik", "/how-zoorik-works"],
+          ["Zoorik for AKS", "/aks-cost-optimization"],
+          ["Zoorik for EKS", "/eks-cost-optimization"],
           ["Assessment", "/assessment"],
           ["Pricing", "/pricing"],
           ["Marketplaces", "/marketplaces"],
           /* Works with, under Products in its column. */
-          ["Cluster Autoscaler", "/coral-works-with-cluster-autoscaler"],
-          ["Karpenter", "/coral-works-with-karpenter"],
-          ["AKS node auto provisioning", "/coral-works-with-aks-node-auto-provisioning"],
-          ["KEDA", "/coral-works-with-keda"],
-          ["Helm", "/coral-works-with-helm"],
-          ["Terraform", "/coral-works-with-terraform"],
+          ["Cluster Autoscaler", "/works-with-cluster-autoscaler"],
+          ["Karpenter", "/works-with-karpenter"],
+          ["AKS node auto provisioning", "/works-with-aks-node-auto-provisioning"],
+          ["KEDA", "/works-with-keda"],
+          ["Helm", "/works-with-helm"],
+          ["Terraform", "/works-with-terraform"],
         ],
       },
       {
@@ -257,7 +257,7 @@ describe("the footer's columns", () => {
         links: [
           ["Learn", "/learn"],
           ["Research papers", "/cloud-cost-optimization-research-papers"],
-          ["Coral Value Lab", "/coral-value-lab"],
+          ["Zoorik Value Lab", "/coral-value-lab"],
           ["Events", "/events"],
           ["News", "/news"],
           ["Cloud cost optimization tools", "/cloud-cost-optimization-library"],
@@ -266,9 +266,9 @@ describe("the footer's columns", () => {
           ["Community", "/community"],
           ["Docs", "/docs"],
           ["Open source", "/open-source"],
-          ["Coral guide", "/coral-guide"],
-          ["Coral FAQ", "/coral-faq"],
-          ["Coral troubleshooting", "/coral-troubleshooting"],
+          ["Zoorik guide", "/guide"],
+          ["Zoorik FAQ", "/faq"],
+          ["Zoorik troubleshooting", "/troubleshooting"],
         ],
       },
       {
@@ -364,17 +364,17 @@ describe("the footer's columns", () => {
   it("keep the product names and the wordmark out of translation", () => {
     const footer = footerOf();
     const products = [...footer.querySelectorAll<HTMLAnchorElement>(".foot-col a[translate='no']")];
-    expect(products.map((a) => a.textContent)).toEqual(["Coral"]);
-    /* "Coral guide": the label is one span, the name in it untranslated. */
+    expect(products.map((a) => a.textContent)).toEqual(["Zoorik"]);
+    /* "Zoorik guide": the label is one span, the name in it untranslated. */
     const named = [...footer.querySelectorAll(".foot-col a > span > span[translate='no']")];
     expect(named.map((el) => el.textContent)).toEqual([
       /* The product on each cloud, then the Value Lab study, then the guide, FAQ and troubleshooting. */
-      "Coral",
-      "Coral",
-      "Coral",
-      "Coral",
-      "Coral",
-      "Coral",
+      "Zoorik",
+      "Zoorik",
+      "Zoorik",
+      "Zoorik",
+      "Zoorik",
+      "Zoorik",
     ]);
     expect(footer.querySelector(".foot-bar [translate='no']")).toHaveTextContent("Zoorik");
     expect(footer.querySelector(".brand [translate='no']")).toHaveTextContent("Zoorik");

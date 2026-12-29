@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "Right sizing, or rightsizing, means matching a cloud resource’s size to its measured use.",
   group: "finops-pricing",
   published: "2026-10-25",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -79,10 +79,10 @@ export const term: GlossaryTerm = {
           kind: "ul",
           items: [
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to ",
               { a: "match real use", href: "/learn/kubernetes-pod-right-sizing" },
-              ". The same pods fit on fewer nodes, and Coral removes the spare ones.",
+              ". The same pods fit on fewer nodes, and Zoorik removes the spare ones.",
             ],
           ],
         },

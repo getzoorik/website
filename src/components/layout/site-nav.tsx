@@ -35,7 +35,7 @@ import { offSiteProps } from "@/lib/links";
 /**
  * The top bar, its one menu and its mobile drawer.
  *
- * The bar: Coral · Assessment · Docs ▾ · Login · Book a demo.
+ * The bar: Zoorik · Assessment · Docs ▾ · Login · Book a demo.
  * Assessment and Login are plain links. Docs is a small white card under the
  * bar with the product's row, a row to the whole hub, then the Learn and Open
  * source rows. From 1000px down the links and the menu give way to the toggle,
@@ -143,10 +143,11 @@ function NavEntry({
       href={link.href}
       onClick={onFollow}
       aria-current={current ? "page" : undefined}
-      translate="no"
     >
       <ProductMark product={link.product} />
-      {link.label}
+      <span>
+        <NamedText text={link.label} name={products[link.product].name} />
+      </span>
     </a>
   );
 }

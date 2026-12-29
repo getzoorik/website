@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-10-24",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "sonia",
   cover: "/learn-covers/zoorik-learn-kubernetes-allocatable-vs-capacity-1200x630.webp",
   coverAlt:
@@ -351,12 +351,12 @@ export const article: Article = {
     },
     {
       id: "coral-rebalancing",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances pod requests and removes spare nodes on AKS and EKS, without any downtime. It works on the second gap: the requests inside each node’s allocatable. It needs Kubernetes 1.30 or later.",
           ],
         },
@@ -365,18 +365,18 @@ export const article: Article = {
           items: [
             [
               { b: "Requests." },
-              " Coral sets each container’s CPU and memory requests from measured use, plus headroom. On 1.33+ nodes it resizes running pods in place where it can. Otherwise it restarts them one at a time, within their ",
+              " Zoorik sets each container’s CPU and memory requests from measured use, plus headroom. On 1.33+ nodes it resizes running pods in place where it can. Otherwise it restarts them one at a time, within their ",
               { a: "PodDisruptionBudgets", href: "/learn/glossary/pod-disruption-budget" },
               ".",
             ],
             [
               { b: "HPA-aware sizing." },
-              " For a workload with a CPU-utilization Horizontal Pod Autoscaler (HPA), Coral picks the CPU request by replaying past load through that HPA’s settings.",
+              " For a workload with a CPU-utilization Horizontal Pod Autoscaler (HPA), Zoorik picks the CPU request by replaying past load through that HPA’s settings.",
             ],
             [
               { b: "Unclaimed capacity." },
-              " The Node list shows each node’s monthly price and the capacity no pod has claimed. It also lists the nodes Coral can’t empty, each with its reason and fix (see ",
-              { a: "nodes held", href: "/coral-guide#nodes-held" },
+              " The Node list shows each node’s monthly price and the capacity no pod has claimed. It also lists the nodes Zoorik can’t empty, each with its reason and fix (see ",
+              { a: "nodes held", href: "/guide#nodes-held" },
               ").",
             ],
             [
@@ -392,7 +392,7 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster of 3 machines, Coral removed one 4-CPU worker on 6 October. That ",
+            "On our own AKS development cluster of 3 machines, Zoorik removed one 4-CPU worker on 6 October. That ",
             { a: "reduced the cluster’s machine cost", href: "/coral-value-lab" },
             " from $368.65 to $221.19 a month, at Azure list prices.",
           ],
@@ -404,7 +404,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -472,13 +472,13 @@ export const article: Article = {
       href: "/learn/kubernetes-node-size-best-practices",
     },
     {
-      title: "How Coral works out pod sizes",
-      where: "Coral product guide",
-      href: "/coral-guide#how-sizes-are-worked-out",
+      title: "How Zoorik works out pod sizes",
+      where: "Zoorik product guide",
+      href: "/guide#how-sizes-are-worked-out",
     },
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
-      where: "Coral Value Lab",
+      where: "Zoorik Value Lab",
       href: "/coral-value-lab",
     },
   ],

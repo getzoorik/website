@@ -10,7 +10,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "zoorik",
   cover: "/learn-covers/zoorik-learn-exit-code-143-1200x630.webp",
   coverAlt:
@@ -239,11 +239,11 @@ export const article: Article = {
     },
     {
       id: "exit-code-143-when-coral-drains-a",
-      title: "When Coral drains a node",
+      title: "When Zoorik drains a node",
       blocks: [
         {
           kind: "p",
-          text: "Coral, Zoorik’s Kubernetes cost optimization for AKS and EKS, drains spare nodes in two ways. Warm handover comes first, then eviction through the Eviction API, within each pod’s PDB. Either way, old pods get the usual SIGTERM and grace period, so 143 is normal.",
+          text: "Zoorik, Kubernetes cost optimization for AKS and EKS, drains spare nodes in two ways. Warm handover comes first, then eviction through the Eviction API, within each pod’s PDB. Either way, old pods get the usual SIGTERM and grace period, so 143 is normal.",
         },
         {
           kind: "p",
@@ -260,7 +260,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

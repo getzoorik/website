@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "kubernetes",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -111,7 +111,7 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests on AKS and EKS to ",
             { a: "match real use", href: "/learn/kubernetes-pod-right-sizing" },
             ", so the same pods fit on fewer nodes. Its built-in policies never reduce a regular pod’s CPU limit.",

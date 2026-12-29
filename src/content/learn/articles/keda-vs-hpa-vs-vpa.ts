@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "shreya",
   cover: "/learn-covers/zoorik-learn-keda-vs-hpa-vs-vpa-1200x630.webp",
   coverAlt:
@@ -433,13 +433,13 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
             "KEDA and the HPA take each pod’s request as given. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances those requests to real use on AKS and EKS, then the nodes: the two steps of ",
             { a: "Kubernetes cost optimization", href: "/kubernetes-cost-optimization" },
             ".",
@@ -447,11 +447,11 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "On a workload KEDA scales, KEDA keeps the pod count. Coral never takes over or converts the HPA that KEDA creates. Its request sizing never changes that HPA’s minimum or maximum.",
+          text: "On a workload KEDA scales, KEDA keeps the pod count. Zoorik never takes over or converts the HPA that KEDA creates. Its request sizing never changes that HPA’s minimum or maximum.",
         },
         {
           kind: "p",
-          text: "For a ScaledObject with a cpu trigger, Coral picks the CPU request by replaying past load through:",
+          text: "For a ScaledObject with a cpu trigger, Zoorik picks the CPU request by replaying past load through:",
         },
         {
           kind: "ul",
@@ -468,10 +468,10 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "With automation on, Coral switches an active VPA to Off, and restores it when you switch automation off. The guide’s ",
-            { a: "HPAs and VPAs", href: "/coral-guide#hpas-and-vpas" },
-            " section lists what Coral does with each. ",
-            { a: "Coral works with KEDA", href: "/coral-works-with-keda" },
+            "With automation on, Zoorik switches an active VPA to Off, and restores it when you switch automation off. The guide’s ",
+            { a: "HPAs and VPAs", href: "/guide#hpas-and-vpas" },
+            " section lists what Zoorik does with each. ",
+            { a: "Zoorik works with KEDA", href: "/works-with-keda" },
             " shows how the work splits.",
           ],
         },
@@ -487,7 +487,7 @@ export const article: Article = {
         {
           kind: "ol",
           items: [
-            "Coral raises the ScaledObject’s minimum, so KEDA’s HPA adds a copy.",
+            "Zoorik raises the ScaledObject’s minimum, so KEDA’s HPA adds a copy.",
             "It waits until the new pod is Ready and serving on another node, with no restarts.",
             "It evicts the old pod within its PodDisruptionBudget, then puts your minimum back.",
           ],
@@ -503,7 +503,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with KEDA and your HPA, and removes nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

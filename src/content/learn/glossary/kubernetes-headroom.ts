@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "kubernetes",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -78,7 +78,7 @@ export const term: GlossaryTerm = {
               " leave space empty that new pods can’t use. Since the scheduler places pods by requests, they add nodes you never planned.",
             ],
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, so the same pods fit on fewer nodes. It removes the nodes you no longer need.",
             ],
           ],

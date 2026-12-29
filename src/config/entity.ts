@@ -38,7 +38,7 @@ export const wellfoundCompany = "https://wellfound.com/company/zoorik";
 /**
  * Zoorik in the company and software directories: F6S, Tracxn (the company, and Zoorik Private
  * Limited as a legal entity; Google's first Tracxn result for "zoorik" is a namesake, Zoorik Industry LLP), G2's
- * seller page and SaaSBrowser. Coral's own G2 page names the product, so it sits on Coral's app (`g2Coral`).
+ * seller page and SaaSBrowser. Zoorik's own G2 page names the product, so it sits on Zoorik's app (`g2Coral`).
  */
 export const f6sCompany = "https://www.f6s.com/company/zoorik";
 export const tracxnCompany =
@@ -48,5 +48,5 @@ export const tracxnLegalEntity =
 export const g2Seller = "https://www.g2.com/sellers/zoorik";
 export const saasBrowserProfile = "https://saasbrowser.com/en/saas/1707340/zoorik";
 
-/** Coral's page on G2, on Coral's app beside its two marketplace listings. */
+/** Zoorik's page on G2, on Zoorik's app beside its two marketplace listings. */
 export const g2Coral = "https://www.g2.com/products/zoorik-coral/reviews";

@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "sonia",
   cover: "/learn-covers/zoorik-learn-pod-disruption-budget-best-practices-1200x630.webp",
   coverAlt: "Pod disruption budgets: one replica may go while the rest stay available",
@@ -454,12 +454,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-within-your-pod-disruption",
-      title: "Coral and your budgets",
+      title: "Zoorik and your budgets",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests and removes the nodes you don’t need on AKS and EKS. Every eviction it makes stays within your PDBs.",
           ],
         },
@@ -468,17 +468,17 @@ export const article: Article = {
           kind: "p",
           text: "Running pods are resized in place where the node allows it. Otherwise they are replaced one at a time, within your PDBs.",
         },
-        { kind: "p", text: "To drain a node, Coral moves each pod the first way that works:" },
+        { kind: "p", text: "To drain a node, Zoorik moves each pod the first way that works:" },
         {
           kind: "ul",
           items: [
             [
               { b: "Warm handover." },
-              " For a Deployment or an Argo Rollout that qualifies, Coral scales the owner up by one. Once the new pod is Ready on another node, Coral evicts the old one within its PDB.",
+              " For a Deployment or an Argo Rollout that qualifies, Zoorik scales the owner up by one. Once the new pod is Ready on another node, Zoorik evicts the old one within its PDB.",
             ],
             [
               { b: "Live migration." },
-              " Where both nodes support it, Coral checkpoints the pod and restores it on the other node.",
+              " Where both nodes support it, Zoorik checkpoints the pod and restores it on the other node.",
             ],
             [
               { b: "Eviction." },
@@ -490,8 +490,8 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "Before a drain, Coral ",
-            { a: "checks on the live cluster", href: "/coral-faq#how-do-you-make-sure-node" },
+            "Before a drain, Zoorik ",
+            { a: "checks on the live cluster", href: "/faq#how-do-you-make-sure-node" },
             " that every pod fits on another node. It respects PDBs and do-not-disrupt, and drains one node at a time. A node whose drain can’t finish goes back into service.",
           ],
         },
@@ -501,14 +501,14 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "When a PDB says “not now”, Coral keeps the new copy and retries. A node that can’t be emptied in time is kept.",
+          text: "When a PDB says “not now”, Zoorik keeps the new copy and retries. A node that can’t be emptied in time is kept.",
         },
         { kind: "h3", id: "seeing-what-a-budget-holds", title: "Held nodes" },
         {
           kind: "p",
           text: [
-            "A PDB at 0 keeps its pods’ node in place. Coral’s console names ",
-            { a: "each held node and its fix", href: "/coral-guide#nodes-held" },
+            "A PDB at 0 keeps its pods’ node in place. Zoorik’s console names ",
+            { a: "each held node and its fix", href: "/guide#nodes-held" },
             ". Add replicas or relax the budget, or give a kube-system pod a budget that allows at least one disruption. The console also lists workload setups that make optimization risky, PDBs among them, with the fix for each.",
           ],
         },
@@ -519,7 +519,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

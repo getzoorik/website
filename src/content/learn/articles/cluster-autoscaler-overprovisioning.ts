@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "somay",
   cover: "/learn-covers/zoorik-learn-cluster-autoscaler-overprovisioning-1200x630.webp",
   coverAlt:
@@ -281,13 +281,13 @@ export const article: Article = {
     },
     {
       id: "keep-warm-headroom-alongside-coral-with-the",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
-            ", Zoorik’s Kubernetes cost optimization for AKS and EKS, keeps no idle spare nodes. It rebalances CPU and memory requests to measured use, so the headroom sits inside each pod’s request.",
+            { a: "Zoorik", href: "/how-zoorik-works" },
+            ", Kubernetes cost optimization for AKS and EKS, keeps no idle spare nodes. It rebalances CPU and memory requests to measured use, so the headroom sits inside each pod’s request.",
           ],
         },
         {
@@ -302,12 +302,12 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "Run the placeholder Deployment on Coral’s Read-only policy (",
+            "Run the placeholder Deployment on Zoorik’s Read-only policy (",
             { code: "readonly" },
-            "), as the Coral FAQ answer on ",
+            "), as the Zoorik FAQ answer on ",
             {
-              a: "how much spare capacity Coral keeps",
-              href: "/coral-faq#how-much-spare-capacity-is-kept",
+              a: "how much spare capacity Zoorik keeps",
+              href: "/faq#how-much-spare-capacity-is-kept",
             },
             " advises. A pause container uses almost no CPU or memory, so a policy with automation on would shrink the requests that make up your headroom.",
           ],
@@ -318,15 +318,15 @@ export const article: Article = {
             [
               { b: "Read-only." },
               " It gives recommendations only and never changes a workload. It’s also the one ",
-              { a: "built-in policy", href: "/coral-guide#built-in-policies" },
-              " that doesn’t manage Horizontal Pod Autoscalers (HPAs), so Coral won’t create an HPA for the Deployment. Pick it on the workload’s page, or name it in the workload’s annotation, as ",
-              { a: "the Coral guide", href: "/coral-guide#per-workload-settings" },
+              { a: "built-in policy", href: "/guide#built-in-policies" },
+              " that doesn’t manage Horizontal Pod Autoscalers (HPAs), so Zoorik won’t create an HPA for the Deployment. Pick it on the workload’s page, or name it in the workload’s annotation, as ",
+              { a: "the Zoorik guide", href: "/guide#per-workload-settings" },
               " shows.",
             ],
             [
               { b: "Its own namespace." },
-              " A kube-system pod with no PDB is one of the common reasons Coral ",
-              { a: "won’t empty a node", href: "/coral-guide#nodes-held" },
+              " A kube-system pod with no PDB is one of the common reasons Zoorik ",
+              { a: "won’t empty a node", href: "/guide#nodes-held" },
               ". That’s one more reason to keep the placeholders out of kube-system.",
             ],
           ],
@@ -338,7 +338,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

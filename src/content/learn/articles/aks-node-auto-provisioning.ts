@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "saurav",
   cover: "/learn-covers/zoorik-learn-aks-node-auto-provisioning-1200x630.webp",
   coverAlt: "AKS node auto provisioning: pending pods go to the VM size that fits them",
@@ -561,27 +561,27 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-with-nap",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
             "NAP picks machines for the requests it’s given, but doesn’t change them. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests to what it uses, on AKS and EKS with Kubernetes 1.30 or later.",
           ],
         },
         {
           kind: "p",
-          text: "With smaller requests, NAP can run fewer or smaller nodes. Coral never adds nodes for demand, so scale-up stays with NAP.",
+          text: "With smaller requests, NAP can run fewer or smaller nodes. Zoorik never adds nodes for demand, so scale-up stays with NAP.",
         },
         {
           kind: "p",
-          text: "On our own AKS development cluster, Coral removed one of two 4-CPU workers. It then rebalanced the other onto a cheaper machine of the same size.",
+          text: "On our own AKS development cluster, Zoorik removed one of two 4-CPU workers. It then rebalanced the other onto a cheaper machine of the same size.",
         },
         {
           kind: "p",
-          text: "Eight days after we connected Coral, the cluster’s machines cost $154.76 a month instead of $368.65.",
+          text: "Eight days after we connected Zoorik, the cluster’s machines cost $154.76 a month instead of $368.65.",
         },
         {
           kind: "p",
@@ -589,8 +589,8 @@ export const article: Article = {
             { a: "The case study", href: "/coral-value-lab" },
             " has the details. ",
             {
-              a: "Coral with NAP",
-              href: "/coral-works-with-aks-node-auto-provisioning",
+              a: "Zoorik with NAP",
+              href: "/works-with-aks-node-auto-provisioning",
             },
             " sets out what each does.",
           ],
@@ -602,7 +602,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

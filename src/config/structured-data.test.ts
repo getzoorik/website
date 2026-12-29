@@ -117,7 +117,7 @@ describe("the home page's structured data", () => {
 
   it("points the app at its guide", () => {
     expect(zoorik).not.toHaveProperty("alternateName");
-    expect(zoorik.softwareHelp).toMatchObject({ url: "https://zoorik.com/coral-guide" });
+    expect(zoorik.softwareHelp).toMatchObject({ url: "https://zoorik.com/guide" });
   });
 
   it("links only the pages that exist about the app: Zoorik's listing and its G2 page", () => {
@@ -128,15 +128,16 @@ describe("the home page's structured data", () => {
   });
 
   it("points the product at its own page, published by the organisation", () => {
-    expect(zoorik.url).toBe("https://zoorik.com/coral");
-    expect(zoorik["@id"]).toBe("https://zoorik.com/coral#software");
+    expect(zoorik.url).toBe("https://zoorik.com/how-zoorik-works");
+    expect(zoorik["@id"]).toBe("https://zoorik.com/how-zoorik-works#software");
     expect(zoorik.publisher).toEqual(orgRef);
   });
 
   it("describes no other app: there is one product", () => {
     for (const { path } of listed) {
       const apps = ofType(graphOf(path), "SoftwareApplication");
-      for (const app of apps) expect(app["@id"], path).toBe("https://zoorik.com/coral#software");
+      for (const app of apps)
+        expect(app["@id"], path).toBe("https://zoorik.com/how-zoorik-works#software");
     }
   });
 
@@ -277,7 +278,7 @@ describe("the home page's structured data", () => {
     );
   });
 
-  it("gives /coral the organisation, its page and the home page's app", () => {
+  it("gives /how-zoorik-works the organisation, its page and the home page's app", () => {
     const data = graphOf(routes.coral);
     expect(data[0]).toBe(organization);
     expect(ofType(data, "SoftwareApplication")).toEqual([zoorik]);
@@ -433,7 +434,7 @@ describe("every indexed page's structured data", () => {
       routes.coralWorksWithHelm,
       routes.coralWorksWithTerraform,
     ]) {
-      expect(about(path), path).toEqual({ "@id": "https://zoorik.com/coral#software" });
+      expect(about(path), path).toEqual({ "@id": "https://zoorik.com/how-zoorik-works#software" });
     }
     /* An article is about its own topic, its h1 before the colon, and mentions the product it names (none when it
        names none). */
@@ -444,13 +445,15 @@ describe("every indexed page's structured data", () => {
         name: article.h1.split(":")[0]!.trim(),
       });
       expect(node.mentions, article.slug).toEqual(
-        article.product ? { "@id": `https://zoorik.com/${article.product}#software` } : undefined,
+        article.product
+          ? { "@id": `https://zoorik.com${routes[article.product]}#software` }
+          : undefined,
       );
     }
     /* A glossary term too, by the product its page names. */
     for (const term of glossaryTerms) {
       expect(about(termRoute(term)), term.slug).toEqual(
-        term.product ? { "@id": `https://zoorik.com/${term.product}#software` } : undefined,
+        term.product ? { "@id": `https://zoorik.com${routes[term.product]}#software` } : undefined,
       );
     }
     for (const path of [

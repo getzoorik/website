@@ -116,8 +116,8 @@ export default function SecurityPage(): React.JSX.Element {
               name: "To review each release first",
               value: (
                 <>
-                  Install the agent with our <a href="/coral-works-with-helm">Helm chart</a>. An
-                  agent that Helm, Argo CD or Flux manages doesn’t update itself.
+                  Install the agent with our <a href="/works-with-helm">Helm chart</a>. An agent
+                  that Helm, Argo CD or Flux manages doesn’t update itself.
                 </>
               ),
             },
@@ -238,9 +238,7 @@ export default function SecurityPage(): React.JSX.Element {
         id="connect"
         title="How access is granted"
         line="In your cloud, Zoorik acts only through a role you create and can remove."
-        more={
-          <More href="/coral-guide#what-connect-asks-to-change">What connect asks to change</More>
-        }
+        more={<More href="/guide#what-connect-asks-to-change">What connect asks to change</More>}
       >
         <Facts
           items={[

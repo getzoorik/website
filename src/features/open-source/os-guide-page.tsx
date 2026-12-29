@@ -15,7 +15,7 @@ import { OsText } from "@/features/open-source/os-text";
  * short answer where there is one. Command
  * wells have "$ " on a command's first line only, and a Copy button; values, YAML and HCL blocks scroll sideways with
  * no prompt and no copy; tables stack on phones as the docs tables do. The foot is the related links, then the
- * closing row on the guide's product (Coral unless it names another), or on Zoorik (`about={null}`: Contributing, whose
+ * closing row on the guide's product (Zoorik unless it names another), or on Zoorik (`about={null}`: Contributing, whose
  * repositories serve all of Zoorik).
  */
 

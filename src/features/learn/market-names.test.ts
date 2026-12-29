@@ -114,7 +114,7 @@ const words = (text: string) =>
 /**
  * Whether a line of code or a path spells the name as code does. A word matches when one of its parts is the name run
  * together ("sometool", "sometoolRows"), or when its parts hold the name's parts in a row ("someToolRows",
- * "coral-vs-some-tool"). A one-word name matches a word of one part only in a path (`inPath`).
+ * "zoorik-vs-some-tool"). A one-word name matches a word of one part only in a path (`inPath`).
  */
 function spelledIn(its: readonly (readonly string[])[], m: Matcher, inPath = false): boolean {
   return its.some((word) => {
@@ -181,8 +181,8 @@ describe("competitors' names", () => {
     const run = parts(name!);
     const camel = run.map((part, i) => (i === 0 ? part : part[0]!.toUpperCase() + part.slice(1)));
     for (const spelling of [
-      `/cloud-cost-optimization-library/coral-vs-${run.join("-")}`,
-      `src/app/cloud-cost-optimization-library/coral-vs-${run.join("-")}/page.tsx`,
+      `/cloud-cost-optimization-library/zoorik-vs-${run.join("-")}`,
+      `src/app/cloud-cost-optimization-library/zoorik-vs-${run.join("-")}/page.tsx`,
       `const ${camel.join("")}Rows = [];`,
       `const ${run.join("")}Rows = [];`,
       `${run.join("_").toUpperCase()}_URL`,
@@ -275,7 +275,7 @@ describe("competitors' names", () => {
     expect(offenders).toEqual([]);
     /* And the alternatives page names them: the check would see a name on a page. */
     let shown = "";
-    for (const page of ["coral-alternatives"]) {
+    for (const page of ["zoorik-alternatives"]) {
       pathname.current = `${library}/${page}`;
       shown += printed(createElement(await load(`src/app/(classic)${library}/${page}/page.tsx`)));
     }

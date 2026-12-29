@@ -38,12 +38,12 @@ describe("robots.txt", () => {
   it("never blocks a page, /login included: its noindex only works if it can be fetched", () => {
     for (const path of [
       "/",
-      "/coral",
+      "/how-zoorik-works",
       "/assessment",
       "/login",
       "/docs",
-      "/coral-guide",
-      "/coral-faq",
+      "/guide",
+      "/faq",
       "/privacy",
       "/docs/coral-product-guide.pdf",
     ]) {

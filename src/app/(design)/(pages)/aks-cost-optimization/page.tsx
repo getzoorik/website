@@ -101,7 +101,7 @@ export default function AksPage(): React.JSX.Element {
             icon="nodes"
             title="The right VM size, chosen for you"
             text="Zoorik moves your apps together while they run, and removes the nodes left empty. Where a cheaper VM size fits, Zoorik chooses it, and node auto provisioning launches it."
-            link={<More href="/coral">How Zoorik works</More>}
+            link={<More href="/how-zoorik-works">How Zoorik works</More>}
           />
         </Beside>
       </Part>
@@ -191,12 +191,12 @@ export default function AksPage(): React.JSX.Element {
             {
               title: "With Helm",
               text: "For teams on Helm, Argo CD or Flux.",
-              href: "/coral-works-with-helm",
+              href: "/works-with-helm",
             },
             {
               title: "With Terraform",
               text: "The Azure permissions as code.",
-              href: "/coral-works-with-terraform",
+              href: "/works-with-terraform",
             },
           ]}
         />

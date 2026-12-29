@@ -2,14 +2,14 @@ import { routes } from "@/config/site";
 import type { ProductId } from "@/content/products";
 
 /**
- * The market data: every fact the comparison pages print about the tools in the market, and about Coral beside them,
+ * The market data: every fact the comparison pages print about the tools in the market, and about Zoorik beside them,
  * on the versus pages and the alternatives page.
  *
  * ─── WHERE IT COMES FROM ─────────────────────────────────────────────────────────────────────────────────────────
  * Generated from the record of a check, made on the day `marketChecked` names: each tool's name, owner, line, how it
  * acts and clouds from its company's own pages, with the pages behind each. Carried here is what the pages print, and
  * the FinOps platforms, which no page prints: the tests read them as names no other page may print. The clouds are the
- * two a row names (Azure, then AWS), and Coral's own lines keep the site's verb.
+ * two a row names (Azure, then AWS), and Zoorik's own lines keep the site's verb.
  *
  * ─── THE ONLY PLACE COMPETITORS ARE NAMED ────────────────────────────────────────────────────────────────────────
  * Names only, no logos, as plain strings in arrays. The code that prints them never spells one, and
@@ -56,7 +56,7 @@ export interface MarketTool {
   readonly sources: readonly string[];
 }
 
-/** Coral, first in its group, on navy. */
+/** Zoorik, first in its group, on navy. */
 export interface MarketOurs {
   readonly product: ProductId;
   readonly name: string;
@@ -80,7 +80,7 @@ export const marketGroups: readonly MarketGroup[] = [
     id: "k8s",
     ours: {
       product: "coral",
-      name: "Coral by Zoorik",
+      name: "Zoorik",
       company: "Zoorik",
       line: "Rebalances workloads, removes spare nodes and moves work onto cheaper ones on AKS and EKS, without any downtime.",
       acts: "changes infrastructure",
@@ -734,7 +734,7 @@ export interface VersusFacts {
 
 export const versusFacts: readonly VersusFacts[] = [
   {
-    slug: "coral-vs-stormforge",
+    slug: "zoorik-vs-stormforge",
     tool: "StormForge by CloudBolt",
     name: "StormForge",
     line: "Machine-learning rightsizing of container requests and limits, recalculating HPA targets together; leaves nodes to node autoscalers.",
@@ -856,7 +856,7 @@ export const versusFacts: readonly VersusFacts[] = [
       },
       {
         label: "On AWS Marketplace",
-        ours: { mark: "yes", note: "Coral by Zoorik for Amazon EKS", sources: [] },
+        ours: { mark: "yes", note: "Zoorik for Amazon EKS", sources: [] },
         theirs: {
           mark: "yes",
           note: "“Optimize Live - Autonomous K8s Workload Rightsizing - Agent Only”, a free agent",
@@ -865,7 +865,7 @@ export const versusFacts: readonly VersusFacts[] = [
       },
       {
         label: "On Microsoft Marketplace",
-        ours: { mark: "yes", note: "Coral on Microsoft Marketplace", sources: [] },
+        ours: { mark: "yes", note: "Zoorik on Microsoft Marketplace", sources: [] },
         theirs: {
           mark: "yes",
           note: "“StormForge Optimize”, a SaaS listing",
@@ -900,11 +900,11 @@ export const versusFacts: readonly VersusFacts[] = [
   /*
    * The two clouds' own tools (1 Nov 2026), checked that day on their own pages: word for word from their drafts'
    * tables (docs/website-seo/new-pages-2026-11-01/<slug>/page.md, every cell in its ledger.md), with the quotes curled
-   * and a day kept with its figure as their mocks print them. Coral's pricing cell is the owner's line, the one
+   * and a day kept with its figure as their mocks print them. Zoorik's pricing cell is the owner's line, the one
    * /pricing prints, on both.
    */
   {
-    slug: "coral-vs-azure-advisor",
+    slug: "zoorik-vs-azure-advisor",
     tool: "Azure Advisor",
     name: "Azure Advisor",
     line: "Free Azure service that analyzes configuration and usage to recommend cost, reliability, security, performance and operational excellence improvements.",
@@ -971,7 +971,7 @@ export const versusFacts: readonly VersusFacts[] = [
         label: "Reservations and savings plans",
         ours: {
           mark: "no",
-          note: "left to you, and Coral’s savings are at list price, before discounts",
+          note: "left to you, and Zoorik’s savings are at list price, before discounts",
           sources: [],
         },
         theirs: {
@@ -1043,7 +1043,7 @@ export const versusFacts: readonly VersusFacts[] = [
     },
   },
   {
-    slug: "coral-vs-aws-compute-optimizer",
+    slug: "zoorik-vs-aws-compute-optimizer",
     tool: "AWS Compute Optimizer",
     name: "AWS Compute Optimizer",
     line: "Analyzes your AWS resources’ configuration and utilization metrics to provide rightsizing recommendations and identify idle resources.",
@@ -1163,7 +1163,7 @@ export const versusFacts: readonly VersusFacts[] = [
       },
       {
         label: "Standalone EC2 instances",
-        ours: { mark: "no", note: "Coral works on AKS and EKS nodes", sources: [] },
+        ours: { mark: "no", note: "Zoorik works on AKS and EKS nodes", sources: [] },
         theirs: {
           mark: "yes",
           note: "instance type and size for standalone instances, with up to three options each",
@@ -1230,11 +1230,11 @@ export const alternativesFacts: readonly AlternativesFacts[] = [
     questions: [
       {
         q: "Does it act, or only recommend?",
-        a: "Goldilocks only suggests requests. The Vertical Pod Autoscaler suggests them and can apply them. Coral, Cast AI and ScaleOps change requests and nodes on their own.",
+        a: "Goldilocks only suggests requests. The Vertical Pod Autoscaler suggests them and can apply them. Zoorik, Cast AI and ScaleOps change requests and nodes on their own.",
       },
       {
         q: "Does it work with your autoscaler?",
-        a: "Check whether it runs beside the Cluster Autoscaler, Karpenter or AKS node auto provisioning, or replaces it. Coral works with all three.",
+        a: "Check whether it runs beside the Cluster Autoscaler, Karpenter or AKS node auto provisioning, or replaces it. Zoorik works with all three.",
       },
       {
         q: "Does it run on AKS and EKS?",

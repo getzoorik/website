@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "adil",
   cover: "/learn-covers/zoorik-learn-karpenter-cost-optimization-1200x630.webp",
   coverAlt:
@@ -413,13 +413,13 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits-with-karpenter",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
             "Karpenter, and node auto provisioning (NAP) on AKS, choose and remove machines from requests they don’t change. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances those requests to real use on AKS and EKS, so the same autoscaler can run fewer or smaller nodes.",
           ],
         },
@@ -428,7 +428,7 @@ export const article: Article = {
           text: [
             "For a workload with a CPU-utilization ",
             { a: "Horizontal Pod Autoscaler", href: "/learn/glossary/horizontal-pod-autoscaler" },
-            " (HPA), Coral picks the CPU request by replaying past load through that HPA’s own settings. Your manifests are never changed.",
+            " (HPA), Zoorik picks the CPU request by replaying past load through that HPA’s own settings. Your manifests are never changed.",
           ],
         },
         {
@@ -442,24 +442,24 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "Coral never changes your Karpenter settings, and leaves the pools Karpenter consolidates to Karpenter. A pod or node marked ",
+            "Zoorik never changes your Karpenter settings, and leaves the pools Karpenter consolidates to Karpenter. A pod or node marked ",
             { code: 'karpenter.sh/do-not-disrupt: "true"' },
             " stays where it is.",
           ],
         },
         {
           kind: "p",
-          text: "Where Karpenter runs, Coral can also rebalance chosen nodes onto cheaper machines. It creates its own fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
+          text: "Where Karpenter runs, Zoorik can also rebalance chosen nodes onto cheaper machines. It creates its own fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
         },
         {
           kind: "p",
           text: [
-            "On an EKS cluster with no autoscaler, connecting Coral sets up Karpenter, with your approval. ",
-            { a: "Coral works with Karpenter", href: "/coral-works-with-karpenter" },
+            "On an EKS cluster with no autoscaler, connecting Zoorik sets up Karpenter, with your approval. ",
+            { a: "Zoorik works with Karpenter", href: "/works-with-karpenter" },
             " sets out who does what. The FAQ answers ",
             {
-              a: "whether you need Coral with Karpenter",
-              href: "/coral-faq#do-i-need-coral-with-karpenter",
+              a: "whether you need Zoorik with Karpenter",
+              href: "/faq#do-i-need-coral-with-karpenter",
             },
             ".",
           ],
@@ -471,7 +471,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

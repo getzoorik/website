@@ -28,7 +28,7 @@ export interface DesignPage {
 export const changed = "2026-12-25";
 
 export const designPages = {
-  "/coral": {
+  "/how-zoorik-works": {
     title: "How Zoorik works: Kubernetes optimization",
     description:
       "Connect an AKS or EKS cluster once. From then on Zoorik reduces its cost and keeps it secure, autonomously without downtime.",
@@ -42,7 +42,7 @@ export const designPages = {
       "AKS cost optimization and security in one platform: Zoorik reduces the cost of your cluster and keeps it secure, autonomously without downtime.",
     heading: "Zoorik for AKS",
     card: "aks",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
   "/eks-cost-optimization": {
@@ -51,61 +51,61 @@ export const designPages = {
       "EKS cost optimization and security in one platform: Zoorik reduces the cost of your cluster and keeps it secure, autonomously without downtime.",
     heading: "Zoorik for EKS",
     card: "eks",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-cluster-autoscaler": {
+  "/works-with-cluster-autoscaler": {
     title: "Cluster Autoscaler on EKS and AKS with Zoorik",
     description:
       "The Cluster Autoscaler adds machines when apps wait for room. Zoorik sets each app to its real use and removes the machines you do not need, on AKS and EKS.",
     heading: "Zoorik works with Cluster Autoscaler",
     card: "works-with-cluster-autoscaler",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-karpenter": {
+  "/works-with-karpenter": {
     title: "Zoorik works with Karpenter",
     description:
       "Karpenter launches the machines. Zoorik sets each app to what it really uses, so your EKS cluster runs on fewer and cheaper ones.",
     heading: "Zoorik works with Karpenter",
     card: "works-with-karpenter",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-aks-node-auto-provisioning": {
+  "/works-with-aks-node-auto-provisioning": {
     title: "Zoorik works with AKS node auto provisioning",
     description:
       "AKS node auto provisioning (NAP) launches the machines. Zoorik sets each app to what it really uses, so your cluster runs on fewer and cheaper ones.",
     heading: "Zoorik works with AKS node auto provisioning",
     card: "works-with-node-auto-provisioning",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-keda": {
+  "/works-with-keda": {
     title: "Zoorik works with KEDA",
     description:
       "KEDA decides how many copies of your app run. Zoorik gives each copy the CPU and memory it really uses, and never takes over the scaler KEDA creates.",
     heading: "Zoorik works with KEDA",
     card: "works-with-keda",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-helm": {
+  "/works-with-helm": {
     title: "Zoorik works with Helm",
     description:
       "Install the Zoorik agent with Helm, Argo CD or Flux. Zoorik sets your apps to their real use and never edits your charts, so GitOps sees no drift.",
     heading: "Zoorik works with Helm",
     card: "works-with-helm",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
-  "/coral-works-with-terraform": {
+  "/works-with-terraform": {
     title: "Zoorik works with Terraform",
     description:
       "Create Zoorik’s cloud permissions for AKS and EKS with our Terraform modules, and keep terraform apply from undoing what Zoorik changes on your node pools.",
     heading: "Zoorik works with Terraform",
     card: "works-with-terraform",
-    under: "/coral",
+    under: "/how-zoorik-works",
     about: "product",
   },
   "/pricing": {
@@ -139,7 +139,7 @@ export const designPages = {
     card: "docs",
     kind: "CollectionPage",
   },
-  "/coral-guide": {
+  "/guide": {
     title: "Zoorik product guide",
     description:
       "Connect AKS or EKS to Zoorik: what it installs, how it rebalances requests and nodes, how it secures your apps, and how you stay in control.",
@@ -148,7 +148,7 @@ export const designPages = {
     under: "/docs",
     about: "product",
   },
-  "/coral-faq": {
+  "/faq": {
     title: "Zoorik FAQ",
     description:
       "How Zoorik rebalances requests and nodes on AKS and EKS, keeps workloads safe, and works with HPA, KEDA, Karpenter and NAP.",
@@ -157,7 +157,7 @@ export const designPages = {
     under: "/docs",
     about: "product",
   },
-  "/coral-troubleshooting": {
+  "/troubleshooting": {
     title: "Zoorik troubleshooting",
     description:
       "What to check, in order, when an AKS or EKS cluster does not connect to Zoorik or a node is not removed, and the fix for each.",

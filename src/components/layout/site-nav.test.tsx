@@ -56,7 +56,7 @@ let fireMedia: ReturnType<typeof stubMatchMedia>;
 const stayOnPage = (e: Event) => e.preventDefault();
 
 beforeEach(() => {
-  pathname.current = "/coral";
+  pathname.current = "/how-zoorik-works";
   media = new Set();
   fireMedia = stubMatchMedia(media);
   document.addEventListener("click", stayOnPage);
@@ -93,13 +93,13 @@ function renderNav(path = "/value-lab") {
 }
 
 describe("the bar", () => {
-  it("runs Coral, Assessment, the Docs menu, Login, Book a demo, then the toggle", () => {
+  it("runs How Zoorik works, Assessment, the Docs menu, Login, Book a demo, then the toggle", () => {
     const { container } = renderNav();
     const items = [...container.querySelector(".nav-links")!.children].map((el) =>
       el.matches(".nv-dd") ? `${labelOf(el)} ▾` : text(el) || el.className,
     );
     expect(items).toEqual([
-      "Coral",
+      "How Zoorik works",
       "Assessment",
       "Docs ▾",
       "Login",
@@ -122,19 +122,24 @@ describe("the bar", () => {
       expect(names, path).not.toContain("FAQ menu");
       const hrefs = [...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"));
       /* The Docs menu leads to the hub, which leads to the guide and the FAQ. */
-      for (const page of ["/coral-guide", "/coral-faq"]) {
+      for (const page of ["/guide", "/faq"]) {
         expect(hrefs, path).not.toContain(page);
       }
       unmount();
     }
   });
 
-  it("draws the product with its mark and keeps the name out of translation", () => {
+  it("draws the product page's link with the product's mark, the name alone kept out of translation", () => {
     const { container } = renderNav();
     const products = [...container.querySelectorAll(".nav-links > a.nav-prod")];
-    expect(products.map((a) => [a.textContent, a.getAttribute("translate")])).toEqual([
-      ["Coral", "no"],
-    ]);
+    expect(
+      products.map((a) => [
+        a.textContent,
+        a.getAttribute("href"),
+        a.getAttribute("translate"),
+        [...a.querySelectorAll("[translate='no']")].map((el) => el.textContent),
+      ]),
+    ).toEqual([["How Zoorik works", "/how-zoorik-works", null, ["Zoorik"]]]);
     for (const a of products) expect(a.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
@@ -236,7 +241,7 @@ describe("the links and the menu's word", () => {
     expect(drawer).toHaveAttribute("href", "/assessment");
   });
 
-  it("lead to each row set's first row, Coral's, which no switch holds back", () => {
+  it("lead to each row set's first row, Zoorik's, which no switch holds back", () => {
     for (const menu of navMenus) {
       expect(menu.rows[0].product, menu.key).toBe("coral");
       expect(menuLabelHref(menu), menu.key).toBe(menu.rows[0].href);
@@ -270,7 +275,7 @@ describe("the menus' rows", () => {
     /* Docs is the only menu. */
     expect(container.querySelectorAll(".nv-menu")).toHaveLength(1);
     expect(rows(card("Docs"))).toEqual([
-      ["Coral", "Guide and FAQ", "/docs"],
+      ["Zoorik", "Guide and FAQ", "/docs"],
       ["All docs", "", "/docs"],
       ["Zoorik Learn", "Kubernetes, block storage and cloud cost guides", "/learn"],
       ["Open source", "What you can read, run and contribute to", "/open-source"],
@@ -325,8 +330,8 @@ describe("the current page", () => {
   it.each([
     ["/docs/contributing", "", "Docs"],
     ["/docs/contributing/", "", "Docs"],
-    ["/docs/install-coral-with-helm", "", "Docs"],
-    ["/docs/install-coral-with-terraform", "", "Docs"],
+    ["/docs/install-with-helm", "", "Docs"],
+    ["/docs/install-with-terraform", "", "Docs"],
     ["/learn/glossary", "", "Docs"],
     ...learnArticles.map((article): string[] => [learnPath(article.slug), "", "Docs"]),
     ["/status", "", ""],
@@ -645,10 +650,10 @@ describe("the drawer", () => {
         : text(el),
     );
     expect(items).toEqual([
-      "Coral",
+      "How Zoorik works",
       "Assessment",
       /* A group like the menu's. */
-      "Docs: Coral, All, Zoorik Learn, Open source",
+      "Docs: Zoorik, All, Zoorik Learn, Open source",
       "Login",
     ]);
     /* Group labels are labels, not headings. */

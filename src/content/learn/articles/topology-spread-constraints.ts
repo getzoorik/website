@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "harsh",
   cover: "/learn-covers/zoorik-learn-topology-spread-constraints-1200x630.webp",
   coverAlt:
@@ -534,12 +534,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-checks-spread-before-it-drains",
-      title: "How Coral handles spread",
+      title: "How Zoorik handles spread",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " optimizes Kubernetes on AKS and EKS. It rebalances CPU and memory requests, and it drains and removes the nodes you don’t need. Spread rules are part of each drain decision.",
           ],
         },
@@ -548,19 +548,19 @@ export const article: Article = {
           items: [
             [
               { b: "The check." },
-              " Before draining, Coral simulates the scheduler on the live cluster. Every pod it has to move must fit elsewhere, with its affinity, taints, spread, ports and zones. If one pod has nowhere to go, the node isn’t drained.",
+              " Before draining, Zoorik simulates the scheduler on the live cluster. Every pod it has to move must fit elsewhere, with its affinity, taints, spread, ports and zones. If one pod has nowhere to go, the node isn’t drained.",
             ],
             [
               { b: "The drain." },
-              " Coral respects PodDisruptionBudgets and do-not-disrupt, and drains one node at a time. A drain that can’t finish in time puts the node back into service.",
+              " Zoorik respects PodDisruptionBudgets and do-not-disrupt, and drains one node at a time. A drain that can’t finish in time puts the node back into service.",
             ],
             [
               { b: "The pool minimum." },
-              " By default, Coral may reduce a pool’s minimum when that minimum alone keeps a node it has emptied. Disconnect puts the old minimum back. Every pool keeps at least one node.",
+              " By default, Zoorik may reduce a pool’s minimum when that minimum alone keeps a node it has emptied. Disconnect puts the old minimum back. Every pool keeps at least one node.",
             ],
             [
               { b: "The warning." },
-              " Coral flags workloads whose spread rules make optimization risky, with the fix for each. The warning is advisory only.",
+              " Zoorik flags workloads whose spread rules make optimization risky, with the fix for each. The warning is advisory only.",
             ],
           ],
         },
@@ -574,9 +574,9 @@ export const article: Article = {
             "A floor set by ",
             { code: "minDomains" },
             " or required anti-affinity comes from the rule itself, so it stays until you change the rule. For the detail, see the ",
-            { a: "Coral FAQ", href: "/coral-faq#how-do-you-make-sure-node" },
+            { a: "Zoorik FAQ", href: "/faq#how-do-you-make-sure-node" },
             " and the guide’s ",
-            { a: "consolidation", href: "/coral-guide#consolidation" },
+            { a: "consolidation", href: "/guide#consolidation" },
             " section.",
           ],
         },
@@ -587,7 +587,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

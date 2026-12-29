@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "rupesh",
   cover: "/learn-covers/zoorik-learn-kubernetes-bin-packing-1200x630.webp",
   coverAlt:
@@ -394,12 +394,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-helps-empty-spare-nodes",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances requests and nodes on AKS and EKS, on Kubernetes 1.30 or later, without any downtime. It works on the two things a scoring strategy leaves alone: requests and part-full nodes.",
           ],
         },
@@ -408,22 +408,22 @@ export const article: Article = {
           items: [
             [
               { b: "Requests." },
-              " Coral rebalances each container’s CPU and memory requests to what it uses, with headroom on top. This starts when you switch on “Automatically optimize” for a policy or a workload.",
+              " Zoorik rebalances each container’s CPU and memory requests to what it uses, with headroom on top. This starts when you switch on “Automatically optimize” for a policy or a workload.",
             ],
             [
               { b: "Spare nodes." },
-              " Coral works out from pod requests how many nodes each pool needs. It checks that every pod fits elsewhere, then drains one node at a time.",
+              " Zoorik works out from pod requests how many nodes each pool needs. It checks that every pod fits elsewhere, then drains one node at a time.",
             ],
             [
               { b: "Removal." },
-              " Coral hands each empty node to your Cluster Autoscaler, AKS node auto provisioning (NAP) or Karpenter, whose own timers decide when it goes. It deletes machines itself only in fixed-size pools that nothing else manages. Pools that Karpenter or NAP already consolidates are left to them.",
+              " Zoorik hands each empty node to your Cluster Autoscaler, AKS node auto provisioning (NAP) or Karpenter, whose own timers decide when it goes. It deletes machines itself only in fixed-size pools that nothing else manages. Pools that Karpenter or NAP already consolidates are left to them.",
             ],
           ],
         },
         {
           kind: "p",
           text: [
-            "Coral moves each pod by ",
+            "Zoorik moves each pod by ",
             { a: "warm handover", href: "/learn/kubernetes-drain-node-without-downtime" },
             " or live migration where it can, and otherwise by eviction within its ",
             { a: "PodDisruptionBudget", href: "/learn/glossary/pod-disruption-budget" },
@@ -435,12 +435,12 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "The Coral guide’s section on ",
-            { a: "consolidation", href: "/coral-guide#consolidation" },
+            "The Zoorik guide’s section on ",
+            { a: "consolidation", href: "/guide#consolidation" },
             " lists the steps and the wait before removal. The FAQ explains ",
             {
               a: "how consolidation avoids scheduling failures later",
-              href: "/coral-faq#how-do-you-make-sure-node",
+              href: "/faq#how-do-you-make-sure-node",
             },
             ".",
           ],
@@ -453,8 +453,8 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster, on 6 October 2026, Coral worked out that the apps would fit on fewer machines. It moved them and removed one of the two 4-CPU workers on its own, in under 10 minutes. That is $147.46 a month less at Azure pay-as-you-go list prices. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            "On our own AKS development cluster, on 6 October 2026, Zoorik worked out that the apps would fit on fewer machines. It moved them and removed one of the two 4-CPU workers on its own, in under 10 minutes. That is $147.46 a month less at Azure pay-as-you-go list prices. ",
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " has the full run.",
           ],
         },
@@ -465,7 +465,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

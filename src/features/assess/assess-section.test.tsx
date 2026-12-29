@@ -38,7 +38,7 @@ describe("the closing row's copy", () => {
     expect(names).toEqual(["Zoorik"]);
   });
 
-  it.each([["coral", "Coral"]] as const)(
+  it.each([["coral", "Zoorik"]] as const)(
     "on a %s page opens the assessment and names only that product",
     (id, name) => {
       const row = rowOf({ product: id });

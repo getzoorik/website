@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "Cloud cost anomaly detection is an automated check that learns your normal cloud cost and flags sudden changes.",
   group: "finops-pricing",
   published: "2026-10-26",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -86,7 +86,7 @@ export const term: GlossaryTerm = {
             [
               { a: "Cloud cost optimization", href: "/cloud-cost-optimization" },
               " finds it by comparing what you run with what it uses. ",
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances Kubernetes requests to match real use.",
             ],
             [

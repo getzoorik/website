@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Cloud cost",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "zoorik",
   cover: "/learn-covers/zoorik-learn-aws-nat-gateway-pricing-1200x630.webp",
   coverAlt:

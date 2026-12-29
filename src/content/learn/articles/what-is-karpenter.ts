@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "swati",
   cover: "/learn-covers/zoorik-learn-what-is-karpenter-1200x630.webp",
   coverAlt: "Karpenter launches a node for pending pods and removes the node once it is empty",
@@ -397,12 +397,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-works-with-karpenter",
-      title: "Coral and Karpenter",
+      title: "Zoorik and Karpenter",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " works at the layer Karpenter leaves alone. It rebalances CPU and memory requests to real use on AKS and EKS, so the same NodePools can run fewer or smaller nodes.",
           ],
         },
@@ -411,26 +411,26 @@ export const article: Article = {
           items: [
             [
               { b: "Scale-up." },
-              " Coral never adds nodes for demand, so scaling up stays Karpenter’s job.",
+              " Zoorik never adds nodes for demand, so scaling up stays Karpenter’s job.",
             ],
             [
               { b: "Consolidation." },
-              " Coral ",
+              " Zoorik ",
               {
                 a: "leaves the pools Karpenter consolidates",
-                href: "/coral-faq#do-i-need-coral-with-karpenter",
+                href: "/faq#do-i-need-coral-with-karpenter",
               },
               " to Karpenter.",
             ],
             [
               { b: "Marked workloads." },
-              " Coral respects ",
+              " Zoorik respects ",
               { code: "karpenter.sh/do-not-disrupt" },
               " on pods and nodes. A marked pod is never moved and keeps its node, and a marked node is kept.",
             ],
             [
               { b: "Cheaper machines." },
-              " Coral can move work to smaller or cheaper machines. It creates fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
+              " Zoorik can move work to smaller or cheaper machines. It creates fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
             ],
           ],
         },
@@ -438,9 +438,9 @@ export const article: Article = {
           kind: "p",
           text: [
             "On an EKS cluster with no node autoscaler, ",
-            { a: "connecting Coral", href: "/coral-guide#what-connect-asks-to-change" },
+            { a: "connecting Zoorik", href: "/guide#what-connect-asks-to-change" },
             " can install Karpenter, with your approval. ",
-            { a: "Coral works with Karpenter", href: "/coral-works-with-karpenter" },
+            { a: "Zoorik works with Karpenter", href: "/works-with-karpenter" },
             " sets out who does what.",
           ],
         },
@@ -451,7 +451,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests to real use on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

@@ -76,14 +76,14 @@ const CARDS: readonly {
     paths: [routes.awsCostOptimization],
   },
   {
-    file: "docs-install-coral-with-helm",
-    words: "Install Coral with Helm",
-    paths: ["/docs/install-coral-with-helm"],
+    file: "docs-install-with-helm",
+    words: "Install Zoorik with Helm",
+    paths: ["/docs/install-with-helm"],
   },
   {
-    file: "docs-install-coral-with-terraform",
-    words: "Install Coral with Terraform + Helm",
-    paths: ["/docs/install-coral-with-terraform"],
+    file: "docs-install-with-terraform",
+    words: "Install Zoorik with Terraform + Helm",
+    paths: ["/docs/install-with-terraform"],
   },
   {
     file: "docs-contributing",
@@ -95,9 +95,9 @@ const CARDS: readonly {
     words: "Kubernetes cost tools compared",
     paths: comparisonsOf("coral"),
   },
-  /* Coral's two versus pages against the clouds' own tools, each with its own card. */
-  versusCard("coral-vs-azure-advisor"),
-  versusCard("coral-vs-aws-compute-optimizer"),
+  /* Zoorik's two versus pages against the clouds' own tools, each with its own card. */
+  versusCard("zoorik-vs-azure-advisor"),
+  versusCard("zoorik-vs-aws-compute-optimizer"),
   {
     file: "amazon-ebs-pricing-and-azure-disk-cost-calculator",
     words: "Amazon EBS pricing and Azure disk cost calculator",

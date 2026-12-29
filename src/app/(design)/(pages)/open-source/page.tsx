@@ -19,9 +19,9 @@ export default function OpenSourcePage(): React.JSX.Element {
           <Siblings
             on="Open source"
             items={[
-              { name: "Guide", href: "/coral-guide" },
-              { name: "FAQ", href: "/coral-faq" },
-              { name: "Troubleshooting", href: "/coral-troubleshooting" },
+              { name: "Guide", href: "/guide" },
+              { name: "FAQ", href: "/faq" },
+              { name: "Troubleshooting", href: "/troubleshooting" },
               { name: "Open source", href: "/open-source" },
             ]}
           />

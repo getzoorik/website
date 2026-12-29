@@ -66,11 +66,11 @@ describe("/value-lab", () => {
     expect(total!.querySelector(".vl-tk time")).toHaveAttribute("datetime", "2026-10-12");
     expect(text(total!.querySelector(".vl-tn"))).toBe("$213.89 a month");
     expect(text(total!.querySelector(".vl-tl"))).toBe(
-      "About $2,567 a year, from the Coral study at Azure list prices.",
+      "About $2,567 a year, from the Zoorik study at Azure list prices.",
     );
   });
 
-  it("prints the Coral card's bill before less its bill after as the total", () => {
+  it("prints the Zoorik card's bill before less its bill after as the total", () => {
     const [coral] = caseStudiesHub.cards;
     expect(caseStudiesHub.total.amount).toBeCloseTo(coral!.before.value - coral!.after.value, 6);
   });
@@ -89,7 +89,7 @@ describe("/value-lab", () => {
     expect(featured!.querySelectorAll("svg.vl-own rect")).toHaveLength(15);
     expect(text(featured!.querySelector("h2.as-h"))).toBe("Our own AKS cluster");
     expect(text(featured!.querySelector("p"))).toBe(
-      "Coral reduced its machine cost by 58% in eight days.",
+      "Zoorik reduced its machine cost by 58% in eight days.",
     );
     const bars = featured!.querySelector(".vl-bars")!;
     expect(bars).toHaveAttribute("aria-hidden", "true");
@@ -101,12 +101,12 @@ describe("/value-lab", () => {
       ]),
     ).toEqual([
       ["$368.65", "1", "Before"],
-      ["$154.76", "0.420", "With Coral"],
+      ["$154.76", "0.420", "With Zoorik"],
     ]);
     expect(text(bars.querySelector(".vl-per"))).toBe("a month");
     const read = featured!.querySelector("a.btn-ink")!;
     expect(read).toHaveAttribute("href", "/coral-value-lab");
-    expect(text(read)).toBe("Read the Coral Value Lab study");
+    expect(text(read)).toBe("Read the Zoorik Value Lab study");
     expect(text(next!.querySelector("h2.as-h"))).toBe("Want to be next?");
     expect(text(next!.querySelector("p"))).toBe(
       "Design partners run Zoorik free on non-production clusters. If you agree, your results become a case study.",
@@ -141,7 +141,7 @@ describe("the hub's place in the site", () => {
         ...container.querySelectorAll("a[href='/value-lab'], a[href='/coral-value-lab']"),
       ].filter((a) => !a.closest("main"));
       expect(outside.map((a) => [text(a), a.getAttribute("href")])).toEqual([
-        ["Coral Value Lab", "/coral-value-lab"],
+        ["Zoorik Value Lab", "/coral-value-lab"],
       ]);
       for (const link of outside) expect(link.closest("footer")).not.toBeNull();
       expect(text(outside[0]!.previousElementSibling)).toBe("Research papers");
