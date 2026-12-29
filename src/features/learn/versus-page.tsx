@@ -151,7 +151,7 @@ export function LearnProseFrame({
       unnumbered: true,
       rows: questions.rows.map((row) => (
         <UnnumberedRow
-          id={sectionSlug(row.question)}
+          id={row.id ?? sectionSlug(row.question)}
           title={richText(row.question)}
           key={row.question}
         >

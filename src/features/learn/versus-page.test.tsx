@@ -317,20 +317,21 @@ describe.each(versusPages.map((entry) => [entry.slug, entry] as const))("%s", (_
   });
 });
 
-/** Each newer page's question rows' ids (`sectionSlug`: the question's first seven words). */
+/** Each newer page's question rows' ids (`sectionSlug`: the question's first seven words), or the id a question kept
+ *  from when it read "Coral", which old links still use. */
 const questionIds: Readonly<Record<string, readonly string[]>> = {
   "zoorik-vs-azure-advisor": [
     "what-is-azure-advisor",
     "is-azure-advisor-free",
     "are-advisors-saving-figures-exact",
-    "how-much-would-zoorik-save-on-aks",
+    "how-much-would-coral-save-on-aks",
   ],
   "zoorik-vs-aws-compute-optimizer": [
     "what-is-aws-compute-optimizer",
     "is-aws-compute-optimizer-free",
-    "does-zoorik-change-eks-managed-node-groups",
-    "can-zoorik-move-eks-nodes-to-cheaper",
-    "how-much-would-zoorik-save-on-eks",
+    "does-coral-change-eks-managed-node-groups",
+    "can-coral-move-eks-nodes-to-cheaper",
+    "how-much-would-coral-save-on-eks",
   ],
 };
 

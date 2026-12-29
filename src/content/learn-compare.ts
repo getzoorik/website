@@ -222,6 +222,8 @@ export const versusPages: readonly VersusPage[] = [
         },
         {
           question: "How much would Zoorik save on AKS?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "how-much-would-coral-save-on-aks",
           answer: `Run the [free assessment](${routes.assessment}) to find out. It's read-only, runs in Azure Cloud Shell or your terminal, and writes one PDF with your estimated saving at list price. Nothing is sent to Zoorik.`,
         },
       ],
@@ -350,16 +352,22 @@ export const versusPages: readonly VersusPage[] = [
         },
         {
           question: "Does Zoorik change EKS managed node groups?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "does-coral-change-eks-managed-node-groups",
           answer:
             "It removes nodes from them, but never adds machines to them. Zoorik empties spare nodes. The Cluster Autoscaler then terminates them, or Zoorik does where nothing else scales the group and you allow node removal. If only a group's minimum size keeps an empty node, Zoorik can reduce that minimum.",
         },
         {
           question: "Can Zoorik move EKS nodes to cheaper instance types?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "can-coral-move-eks-nodes-to-cheaper",
           answer:
             "Yes, with Karpenter. A rebalance moves work from the nodes you choose onto cheaper EC2 instances that Karpenter launches. With only the Cluster Autoscaler, Zoorik removes nodes and keeps each group's instance types.",
         },
         {
           question: "How much would Zoorik save on EKS?",
+          /* The id it had when it read "Coral": old links still use it. */
+          id: "how-much-would-coral-save-on-eks",
           answer: `Run the [free assessment](${routes.assessment}) to find out. It's read-only, runs in AWS CloudShell or your terminal, and writes one PDF with your estimated saving at list price. Nothing is sent to Zoorik.`,
         },
       ],

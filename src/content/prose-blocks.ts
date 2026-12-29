@@ -39,6 +39,8 @@ export interface ProseSection {
 export interface ProseQuestion {
   readonly question: string;
   readonly answer: string;
+  /** Its address, where links still point at an older question's; `sectionSlug(question)` when none. */
+  readonly id?: string;
 }
 
 /** A Read more tile: its title, where it leads and its one line. */
