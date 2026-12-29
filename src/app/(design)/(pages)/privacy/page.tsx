@@ -82,7 +82,7 @@ export default function PrivacyPage(): React.JSX.Element {
               www.zoorik.com and our other domains only redirect to zoorik.com.
             </li>
             <li>
-              <b>Zoorik</b>: the service and its console, currently at dev.zoorik.com/coral.
+              <b>Zoorik</b>: the service and its console, currently at https://app.zoorik.com.
             </li>
             <li>
               <b>The Zoorik agent</b> and its node daemon, which you install in your own clusters.
