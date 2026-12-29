@@ -71,6 +71,7 @@ const MOVED_PAGES = [
   ["/coral-works-with-terraform", "/works-with-terraform"],
   ["/docs/install-coral-with-helm", "/docs/install-with-helm"],
   ["/docs/install-coral-with-terraform", "/docs/install-with-terraform"],
+  ["/coral-value-lab", "/value-lab"],
 ] as const;
 
 /** The comparison pages whose slug named the product, and their slug now, under /cloud-cost-optimization-library. */
@@ -165,16 +166,11 @@ const nextConfig: NextConfig = {
     ]);
     const moved = [
       { source: "/resources", destination: "/docs", permanent: true },
-      /* The case studies' hub is Value Lab, and each study is at the site's root: the old
-         addresses, the hub's and each study's, go straight there, never through a second redirect. The Coral study was
-         the only one ever under /case-studies. */
+      /* The study on our own cluster is Value Lab: the old addresses of the studies' hub and of the study go straight
+         there, never through a second redirect. It was the only study ever under /case-studies. */
       { source: "/case-studies", destination: "/value-lab", statusCode: 301 },
-      {
-        source: "/case-studies/coral-dev-cluster",
-        destination: "/coral-value-lab",
-        statusCode: 301,
-      },
-      { source: "/value-lab/coral-dev-cluster", destination: "/coral-value-lab", statusCode: 301 },
+      { source: "/case-studies/coral-dev-cluster", destination: "/value-lab", statusCode: 301 },
+      { source: "/value-lab/coral-dev-cluster", destination: "/value-lab", statusCode: 301 },
       /* The troubleshooting pages under /docs are one now, at the site's root. */
       {
         source: "/docs/coral-not-connecting-to-cluster",

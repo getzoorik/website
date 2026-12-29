@@ -8,10 +8,9 @@ import { TurningMark } from "@/components/brand/turning-mark";
  * white until it scrolls past it, as on every page. The turning Zoorik mark
  * (`TurningMark`) sits half past its right edge at the utility hero's size.
  *
- * Left: the h1, then the deck. Right, where the page has one: its aside (Value Lab's "Saved so far"), stacked under
- * the text below 981px.
- * No breadcrumb, date line or second line in the h1, except on a page with a kicker over its h1, and on a glossary
- * term, whose kicker is its trail back to Learn and the glossary, with no deck under its h1 (`.gl-hero`).
+ * The h1, then the deck. No breadcrumb, date line or second line in the h1, except on a page with a kicker over its
+ * h1, and on a glossary term, whose kicker is its trail back to Learn and the glossary, with no deck under its h1
+ * (`.gl-hero`).
  */
 
 export interface DocumentHeroProps {
@@ -23,8 +22,6 @@ export interface DocumentHeroProps {
   readonly kicker?: ReactNode;
   /** A page's own class on the hero, beside `hero doc-hero` (a glossary term's `gl-hero`). */
   readonly className?: string;
-  /** Anything beside the text (Value Lab's "Saved so far"), in the `.dl` box's place. */
-  readonly aside?: ReactNode;
 }
 
 export function DocumentHero({
@@ -32,28 +29,14 @@ export function DocumentHero({
   deck,
   kicker,
   className,
-  aside,
 }: DocumentHeroProps): React.JSX.Element {
-  const text = (
-    <>
-      {kicker ? <p className="cs-kick">{kicker}</p> : null}
-      <h1>{title}</h1>
-      {deck ? <p className="doc-deck">{deck}</p> : null}
-    </>
-  );
-
   return (
     <header className={className ? `hero doc-hero ${className}` : "hero doc-hero"} id="top">
       <TurningMark />
       <div className="wrap hero-in">
-        {aside ? (
-          <div className="doc-hero-grid">
-            <div>{text}</div>
-            {aside}
-          </div>
-        ) : (
-          text
-        )}
+        {kicker ? <p className="cs-kick">{kicker}</p> : null}
+        <h1>{title}</h1>
+        {deck ? <p className="doc-deck">{deck}</p> : null}
       </div>
     </header>
   );

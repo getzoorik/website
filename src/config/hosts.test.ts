@@ -110,11 +110,11 @@ async function expectMoved(moves: readonly (readonly [string, string])[]) {
 }
 
 describe("the case studies' old addresses", () => {
-  it("301s /case-studies to Value Lab, which stays where it is, and each study's old address straight to its own at the root", async () => {
+  it("301s the hub's and the study's old addresses straight to Value Lab, the study", async () => {
     await expectMoved([
       ["/case-studies", "/value-lab"],
-      ["/case-studies/coral-dev-cluster", "/coral-value-lab"],
-      ["/value-lab/coral-dev-cluster", "/coral-value-lab"],
+      ["/case-studies/coral-dev-cluster", "/value-lab"],
+      ["/value-lab/coral-dev-cluster", "/value-lab"],
     ]);
   });
 
@@ -156,6 +156,7 @@ describe("the pages whose address named the product", () => {
     ["/coral-works-with-terraform", routes.coralWorksWithTerraform],
     ["/docs/install-coral-with-helm", routes.docsInstallHelm],
     ["/docs/install-coral-with-terraform", routes.docsInstallTerraform],
+    ["/coral-value-lab", routes.valueLab],
   ] as const;
 
   it("serves each page at an address without the product's old name", () => {

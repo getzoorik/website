@@ -393,7 +393,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster of 3 machines, Zoorik removed one 4-CPU worker on 6 October. That ",
-            { a: "reduced the cluster’s machine cost", href: "/coral-value-lab" },
+            { a: "reduced the cluster’s machine cost", href: "/value-lab" },
             " from $368.65 to $221.19 a month, at Azure list prices.",
           ],
         },
@@ -479,7 +479,7 @@ export const article: Article = {
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
       where: "Zoorik Value Lab",
-      href: "/coral-value-lab",
+      href: "/value-lab",
     },
   ],
   relatedTitle: "More on allocatable and requests",

@@ -206,8 +206,7 @@ export const footerColumns: readonly FooterColumn[] = [
     links: [
       { label: "Learn", href: routes.learn },
       { label: "Research papers", href: routes.research },
-      /* The studies' hub, /value-lab, has no line of its own. */
-      { label: "Zoorik Value Lab", href: routes.caseStudyCoralDevCluster, named: "coral" },
+      { label: "Zoorik Value Lab", href: routes.valueLab, named: "coral" },
       { label: "Events", href: routes.events },
       { label: "News", href: routes.news },
       { label: "Cloud cost optimization tools", href: routes.cloudCostTools },

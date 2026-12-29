@@ -1,5 +1,5 @@
 /* Zoorik marketing: the documents section's reading layout, which the pages of the first design
- * share: the Learn articles, the glossary, the comparisons, the install guides and Value Lab.
+ * share: the Learn articles, the glossary, the comparisons and the install guides.
  *
  * Ported from the mocks' `doc-pages` block (identical in every document mock), rule for rule,
  * in its order. Imported from globals.css after the site system and the header's menus, where
@@ -37,28 +37,16 @@
 :root{--doc-col:720px;--doc-rail:228px;--doc-top:96px}
 .pp-prose{--doc-top:104px}
 
-/* ── the utility hero: no photo; h1, then a deck or a switch; the download block at the right ── */
+/* ── the utility hero: no photo; h1, then a deck or a switch ── */
 .doc-hero .hero-in{padding-top:calc(var(--nav-h) + clamp(40px,5vw,72px));padding-bottom:clamp(40px,4.5vw,64px)}
 /* reached through `.hero-in`, one class more than the hero sheet's `.hero h1`, so the 20ch
    measure holds whatever the import order */
 .doc-hero .hero-in h1{max-width:20ch;font-size:clamp(2.5rem,1.5rem + 2.8vw,3.5rem);font-weight:600;line-height:1.06;letter-spacing:-.035em}
 .doc-deck{margin-top:16px;max-width:44rem;font-size:1.125rem;line-height:1.6;color:rgba(255,255,255,.78);text-wrap:pretty}
-.doc-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,4vw,64px);align-items:end}
-@media (max-width:980px){
-  .doc-hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-  .doc-hero-grid > .dl{max-width:480px}
-}
-
-/* the box beside a hero's text (Value Lab's "Saved so far"; its frosted ground is the site
-   system's `.hero .dl`) */
-.dl{border:1px solid rgba(255,255,255,.16);border-radius:var(--r-card);overflow:hidden}
 
 /* ── the reading layout: a rail, then one column; one left edge with the hero ── */
 .doc-body{padding-bottom:clamp(56px,6vw,88px)}
 .doc-main{min-width:0;max-width:var(--doc-col)}
-
-/* on a phone the hero closes up a little, so the first section starts on the first screen */
-@media (max-width:640px){.doc-hero-grid{gap:20px}}
 
 /* links in running text (`.pp-short`: the privacy policy's short version, above its prose) */
 .doc-prose a,.fq-body a,.doc-call a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);

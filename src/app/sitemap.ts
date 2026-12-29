@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 
 import { homeUrl, routes, site } from "@/config/site";
 import { calculatorsLastUpdated } from "@/content/calculators";
-import { caseStudiesHubLastUpdated } from "@/content/case-studies";
 import {
   alternativesLastUpdated,
   alternativesPages,
@@ -48,7 +47,6 @@ const days: readonly (readonly [path: string, day: string])[] = [
   ...versusPages.map(
     (page) => [versusRoute(page), isoDay(page.lastUpdated ?? learnCompareLastUpdated)] as const,
   ),
-  [routes.valueLab, isoDay(caseStudiesHubLastUpdated)],
   [routes.ebsAndAzureDiskPricing, isoDay(calculatorsLastUpdated)],
   [routes.status, isoDay(statusUpdated)],
 ];

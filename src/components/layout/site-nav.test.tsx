@@ -2,7 +2,7 @@ import { act, fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const pathname = vi.hoisted(() => ({ current: "/value-lab" }));
+const pathname = vi.hoisted(() => ({ current: "/status" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
 
 import { learnPath, menuLabelHref, navMenus } from "@/config/site";
@@ -73,7 +73,7 @@ const text = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " "
 /** A menu's word: its link. */
 const labelOf = (dd: Element) => text(dd.querySelector(".nv-lbl"));
 
-function renderNav(path = "/value-lab") {
+function renderNav(path = "/status") {
   pathname.current = path;
   const view = render(<SiteNav />);
   const dd = (label: string) =>
@@ -109,7 +109,7 @@ describe("the bar", () => {
   });
 
   it("leaves Product guide and FAQ out, in the bar and the drawer: the Docs menu leads to them", () => {
-    for (const path of ["/value-lab", "/docs/contributing", "/learn/glossary"]) {
+    for (const path of ["/status", "/docs/contributing", "/learn/glossary"]) {
       const { container, unmount } = renderNav(path);
       const nav = container.querySelector("nav")!;
       /* No link, button or drawer label of their name: Docs' rows say "Guide and FAQ". */
@@ -219,7 +219,6 @@ describe("the links and the menu's word", () => {
   it.each([
     "/docs/contributing",
     "/status",
-    "/value-lab",
     "/learn/glossary",
     /* An article, whichever the index lists first. */
     learnPath(learnArticles[0]!.slug),
@@ -335,7 +334,6 @@ describe("the current page", () => {
     ["/learn/glossary", "", "Docs"],
     ...learnArticles.map((article): string[] => [learnPath(article.slug), "", "Docs"]),
     ["/status", "", ""],
-    ["/value-lab", "", ""],
   ])("on %s", (path, link, section) => {
     const { container, word, button } = renderNav(path);
     const marked = (selector: string) =>
@@ -348,7 +346,7 @@ describe("the current page", () => {
   });
 
   it("never marks a menu button with aria-current: it is not a page", () => {
-    for (const path of ["/value-lab", "/docs/contributing", "/learn/glossary"]) {
+    for (const path of ["/status", "/docs/contributing", "/learn/glossary"]) {
       const { container } = renderNav(path);
       expect(container.querySelector(".nv-btn[aria-current]"), path).toBeNull();
     }

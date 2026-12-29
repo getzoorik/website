@@ -432,7 +432,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "The cluster’s machines then cost $154.76 a month instead of $368.65, at Azure list prices. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has the full run.",
           ],
         },

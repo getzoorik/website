@@ -405,7 +405,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On 12 October, Zoorik swapped the remaining worker for a cheaper machine of the same size: $66.43 a month less. Machine cost went from $368.65 to $154.76 a month at Azure pay-as-you-go list prices, as ",
-            { a: "the Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "the Zoorik Value Lab study", href: "/value-lab" },
             " shows. The whole $213.89 a month came from those two machine changes.",
           ],
         },

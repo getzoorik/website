@@ -19,7 +19,7 @@ import { Shell } from "@/design/shell";
 
 import "@/styles/design/pages/value-lab.css";
 
-const path = "/coral-value-lab";
+const path = "/value-lab";
 
 export const metadata: Metadata = pageMetadata(path);
 
@@ -168,13 +168,7 @@ export default function ValueLabPage(): React.JSX.Element {
       <Side
         id="the-result"
         title="Before and after"
-        more={
-          <>
-            {" "}
-            <More href="/assessment">Estimate your own saving</More>{" "}
-            <More href="/value-lab">All studies</More>{" "}
-          </>
-        }
+        more={<More href="/assessment">Estimate your own saving</More>}
       >
         <Table
           head={["What", "4 October", "12 October", "Saved"]}

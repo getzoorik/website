@@ -49,7 +49,7 @@ export default function NewsPage(): React.JSX.Element {
             {
               title: "58% less machine cost on our own cluster",
               text: "Eight days after we connected it to Zoorik.",
-              href: "/coral-value-lab",
+              href: "/value-lab",
               left: "12 October 2026",
             },
           ]}

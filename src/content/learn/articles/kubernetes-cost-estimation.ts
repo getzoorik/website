@@ -438,7 +438,7 @@ export const article: Article = {
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
       where: "Zoorik Value Lab",
-      href: "/coral-value-lab",
+      href: "/value-lab",
     },
   ],
   relatedTitle: "More on Kubernetes cost",

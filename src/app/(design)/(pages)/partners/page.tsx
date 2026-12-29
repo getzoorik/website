@@ -143,8 +143,7 @@ export default function PartnersPage(): React.JSX.Element {
               answer: (
                 <>
                   58% less machine cost on our own AKS development cluster in eight days, from
-                  $368.65 to $154.76 a month.{" "}
-                  <a href="/coral-value-lab">Read&nbsp;the&nbsp;study</a>
+                  $368.65 to $154.76 a month. <a href="/value-lab">Read&nbsp;the&nbsp;study</a>
                 </>
               ),
             },

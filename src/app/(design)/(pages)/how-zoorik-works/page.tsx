@@ -92,7 +92,7 @@ export default function HowItWorksPage(): React.JSX.Element {
             icon="nodes"
             title="Measure, resize, rebalance"
             text="Zoorik sees what each app really uses and takes away the rest. The apps then move together onto fewer nodes, and the empty ones are removed. On our own development cluster, machine cost went down 58% in eight days."
-            link={<More href="/coral-value-lab">Read the study</More>}
+            link={<More href="/value-lab">Read the study</More>}
           />
         </Beside>
       </Part>

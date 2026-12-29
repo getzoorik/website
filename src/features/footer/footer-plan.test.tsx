@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/value-lab" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/status" }));
 
 import { footerColumns } from "@/content/footer";
 import { FooterSection } from "@/features/footer/footer-section";

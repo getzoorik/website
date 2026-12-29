@@ -359,7 +359,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On ",
-            { a: "our own AKS development cluster", href: "/coral-value-lab" },
+            { a: "our own AKS development cluster", href: "/value-lab" },
             ", Zoorik removed a spare 4-CPU node and rebalanced the requests of 14 apps. Then it swapped the last worker for a cheaper machine of the same size. Eight days after we connected it, the machines cost $154.76 a month instead of $368.65 at Azure list prices, 58% less.",
           ],
         },
@@ -457,7 +457,7 @@ export const article: Article = {
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
       where: "Zoorik Value Lab",
-      href: "/coral-value-lab",
+      href: "/value-lab",
     },
     {
       title: "Kubernetes cost optimization",

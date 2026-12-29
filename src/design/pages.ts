@@ -11,6 +11,8 @@ export interface DesignPage {
   readonly description: string;
   /** The heading on the page. */
   readonly heading: string;
+  /** Its name in a breadcrumb, where that is not its heading. */
+  readonly crumb?: string;
   /** Its share card, `public/og/pages/zoorik-<card>.jpg`. A redrawn card gets a new name. */
   readonly card: string;
   /** The day its content last changed, as an ISO day; `changed` where it is left out. */
@@ -232,13 +234,14 @@ export const designPages = {
     card: "calculator",
     under: "/cloud-cost-optimization-library",
   },
-  "/coral-value-lab": {
+  "/value-lab": {
     title: "How we reduced our AKS machine cost by 58%",
     description:
       "Eight days after we connected Zoorik, the machines of our own AKS development cluster cost $154.76 a month instead of $368.65. The full study.",
     heading: "58% less machine cost in eight days",
+    crumb: "Value Lab",
     card: "value-lab",
-    under: "/value-lab",
+    updated: "2026-12-30",
     about: "product",
     article: { published: "2026-10-12" },
   },

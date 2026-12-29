@@ -296,7 +296,7 @@ describe.each(learnArticles.map((article) => [articleRoute(article), article.slu
       const hero = (await main(slug)).querySelector("header.hero.doc-hero#top")!;
       expect(text(hero.querySelector("h1"))).toBe(words(article.h1));
       expect(text(hero.querySelector(".doc-deck"))).toBe(words(article.deck));
-      expect(hero.querySelector(".as-switch, .dl, img")).toBeNull();
+      expect(hero.querySelector(".as-switch, img")).toBeNull();
     });
 
     it("keeps its section and part ids, in order, each section's name beside its open text", async () => {
@@ -719,7 +719,7 @@ describe("/learn/poor-architecture-cloud-bill, against its draft", () => {
       ["on-demand", "/learn/glossary/on-demand-instance"],
       ["FinOps", "/learn/glossary/finops"],
       ["Zoorik", "/how-zoorik-works"],
-      ["the cluster’s machines cost", "/coral-value-lab"],
+      ["the cluster’s machines cost", "/value-lab"],
     ]);
   });
 

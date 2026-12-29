@@ -39,14 +39,7 @@ const documentsSheet = (): string =>
   readFileSync("src/styles/documents.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("the document hero", () => {
-  const hero = () =>
-    render(
-      <DocumentHero
-        title="Value Lab"
-        deck="Case studies from our own cluster."
-        aside={<div className="dl">Saved so far</div>}
-      />,
-    ).container;
+  const hero = () => render(<DocumentHero title="Docs" deck="Read online." />).container;
 
   it("is a dark .hero with no photograph, opening on the turning mark", () => {
     const header = hero().querySelector("header")!;
@@ -59,25 +52,15 @@ describe("the document hero", () => {
     expect(wrap).toHaveClass("wrap", "hero-in");
   });
 
-  it("reads h1, then the deck, with no breadcrumb, date or second line, and its aside beside them", () => {
+  it("reads h1, then the deck, with no breadcrumb, date or second line", () => {
     const container = hero();
-    const column = container.querySelector(".doc-hero-grid > div")!;
-    expect([...column.children].map((el) => el.tagName + "." + el.className)).toEqual([
-      "H1.",
-      "P.doc-deck",
-    ]);
-    expect(column.nextElementSibling).toHaveClass("dl");
-    expect(text(container.querySelector("h1"))).toBe("Value Lab");
+    expect(
+      [...container.querySelector(".hero-in")!.children].map(
+        (el) => el.tagName + "." + el.className,
+      ),
+    ).toEqual(["H1.", "P.doc-deck"]);
+    expect(text(container.querySelector("h1"))).toBe("Docs");
     expect(container.querySelector(".doc-crumb, .doc-date, .doc-q")).toBeNull();
-  });
-
-  it("draws the title and deck alone on a page with no aside", () => {
-    const { container } = render(<DocumentHero title="Docs" deck="Read online." />);
-    expect([...container.querySelector(".hero-in")!.children].map((el) => el.tagName)).toEqual([
-      "H1",
-      "P",
-    ]);
-    expect(container.querySelector(".dl, .doc-hero-grid")).toBeNull();
   });
 });
 

@@ -20,7 +20,6 @@ import { cardFor } from "@/config/social";
 import { cin, registeredOffice } from "@/content/about";
 import { authors, type Author } from "@/content/authors";
 import { diskCalculator } from "@/content/calculators";
-import { caseStudiesHub } from "@/content/case-studies";
 import { footerColumns, socialProfiles, type FooterSocialPlatform } from "@/content/footer";
 import { alternativesPages, versusPages, versusRoute } from "@/content/learn-compare";
 import type { Article } from "@/content/learn/article";
@@ -242,9 +241,9 @@ const titled = pageTitle;
 
 const isDesignPath = (path: string): path is DesignPath => path in designPages;
 
-/** A step by its page's name: the heading of a page of the design, else the footer's name for it ("Zoorik guide"). */
+/** A step by its page's name: a page of the design's crumb or heading, else the footer's name for it ("Zoorik guide"). */
 function step(path: string): Crumb {
-  if (isDesignPath(path)) return { name: designPage(path).heading, path };
+  if (isDesignPath(path)) return { name: designPage(path).crumb ?? designPage(path).heading, path };
   const link = footerColumns.flatMap((column) => column.links).find((l) => l.href === path);
   if (!link) throw new Error(`structured data: no footer link names ${path}`);
   return { name: link.label, path };
@@ -321,7 +320,7 @@ function articleEntry(article: Article): PageEntry {
 /** The pages between the home page and one of the design, then the page itself. */
 function trailTo(path: string): readonly Crumb[] {
   const above = isDesignPath(path) ? designPage(path).under : undefined;
-  return [...(above ? trailTo(above) : []), path === routes.valueLab ? valueLabStep : step(path)];
+  return [...(above ? trailTo(above) : []), step(path)];
 }
 
 /**
@@ -352,9 +351,6 @@ function designEntry(path: DesignPath): PageEntry {
       : {}),
   };
 }
-
-/** Value Lab's step in a study's trail: the hub, by its own name. The footer links each study, not the hub. */
-const valueLabStep: Crumb = { name: caseStudiesHub.meta.title, path: routes.valueLab };
 
 /** The glossary's step in a term's trail: the hub, by the name its terms' trail gives it. */
 const glossaryStep: Crumb = { name: glossaryPage.crumb, path: routes.learnGlossary };
@@ -449,13 +445,6 @@ const pages: Readonly<Record<string, PageEntry>> = {
   [routes.docsInstallHelm]: osGuideEntry(openSourceGuides.helm),
   [routes.docsInstallTerraform]: osGuideEntry(openSourceGuides.terraform),
   [routes.docsContributing]: osGuideEntry(openSourceGuides.contributing, null),
-  /* Value Lab, the case studies' hub. */
-  [routes.valueLab]: {
-    kind: "CollectionPage",
-    name: titled(caseStudiesHub.meta.title),
-    description: caseStudiesHub.meta.description,
-    trail: [valueLabStep],
-  },
   [routes.status]: {
     kind: "WebPage",
     name: titled(statusPage.meta.title),

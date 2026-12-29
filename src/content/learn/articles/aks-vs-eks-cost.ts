@@ -366,7 +366,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, the machines went from $368.65 to $154.76 a month in eight days, 58% less at Azure pay-as-you-go list prices. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has each step.",
           ],
         },

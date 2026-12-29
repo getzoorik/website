@@ -257,7 +257,7 @@ describe("the footer's columns", () => {
         links: [
           ["Learn", "/learn"],
           ["Research papers", "/cloud-cost-optimization-research-papers"],
-          ["Zoorik Value Lab", "/coral-value-lab"],
+          ["Zoorik Value Lab", "/value-lab"],
           ["Events", "/events"],
           ["News", "/news"],
           ["Cloud cost optimization tools", "/cloud-cost-optimization-library"],
@@ -310,7 +310,7 @@ describe("the footer's columns", () => {
 
   it("are the same on every page: the plain assessment, and the guide and FAQ", () => {
     /* No `?p=` from the product's pages. */
-    for (const path of ["/docs/contributing", "/value-lab", "/learn/glossary"]) {
+    for (const path of ["/docs/contributing", "/learn/glossary"]) {
       expect(columns(path), path).toEqual(columns("/status"));
     }
   });

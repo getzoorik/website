@@ -77,9 +77,8 @@ export const routes = {
      (`comparePath`; their slugs are data, `versusPages` in @/content/learn-compare). */
   cloudCostTools: "/cloud-cost-optimization-library",
   compareCoralAlternatives: "/cloud-cost-optimization-library/zoorik-alternatives",
-  /* Value Lab: the case studies' hub, then the study at the site's root. */
+  /* Value Lab: the study on our own cluster. */
   valueLab: "/value-lab",
-  caseStudyCoralDevCluster: "/coral-value-lab",
   events: "/events",
   news: "/news",
   community: "/community",

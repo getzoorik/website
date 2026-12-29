@@ -586,7 +586,7 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            { a: "The case study", href: "/coral-value-lab" },
+            { a: "The case study", href: "/value-lab" },
             " has the details. ",
             {
               a: "Zoorik with NAP",

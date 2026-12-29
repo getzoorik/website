@@ -463,7 +463,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On ",
-            { a: "our AKS development cluster", href: "/coral-value-lab" },
+            { a: "our AKS development cluster", href: "/value-lab" },
             ", Zoorik rebalanced 14 apps by 12 October. The CPU they reserve went from 0.78 to 0.43\u00a0cores, and memory from 6.4 to 5.4\u00a0GiB.",
           ],
         },

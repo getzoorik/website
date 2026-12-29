@@ -546,7 +546,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, Zoorik moved the apps off one 4-CPU worker and removed it in under 10 minutes. That reduced the cluster’s machine cost by $147.46 a month. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has the full run.",
           ],
         },
