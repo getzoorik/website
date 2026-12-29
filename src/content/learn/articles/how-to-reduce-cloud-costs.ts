@@ -12,7 +12,7 @@ export const article: Article = {
   deck: "How to reduce cloud costs on Azure and AWS, from tags to commitments.",
   topic: "Cloud cost",
   published: "2026-10-21",
-  updated: "2026-12-28",
+  updated: "2026-12-29",
   author: "udit",
   cover: "/learn-covers/zoorik-learn-how-to-reduce-cloud-costs-1200x630.webp",
   coverAlt: "Reduce cloud costs in order: use less first, commit last",
@@ -395,7 +395,7 @@ export const article: Article = {
     },
   ],
   help: {
-    text: "Zoorik rebalances Kubernetes on AKS and EKS. We estimate 40–50% off AKS and EKS cost. It is an estimated range, not a promise. The free assessment works out your own figure.",
+    text: "Zoorik rebalances Kubernetes on AKS and EKS. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
       { label: "Kubernetes optimization with Coral", href: "/coral" },
       { label: "Estimate your saving", href: "/assessment" },
