@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-10-21",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "rupesh",
   cover: "/learn-covers/zoorik-learn-change-eks-node-group-instance-type-1200x630.webp",
   coverAlt: "Change EKS instance types: create a new node group, drain the old one, then delete it",
@@ -405,13 +405,13 @@ export const article: Article = {
     },
     {
       id: "how-coral-moves-eks-nodes-onto-cheaper",
-      title: "How Coral rebalances EKS nodes",
+      title: "How Zoorik rebalances EKS nodes",
       blocks: [
         {
           kind: "p",
           text: [
             "A new instance type pays off only when the pods’ requests fit it well, and neither Karpenter nor the Cluster Autoscaler changes requests. ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests to real use on AKS and EKS, without any downtime. What it does with your nodes depends on your autoscaler:",
           ],
         },
@@ -420,15 +420,15 @@ export const article: Article = {
           items: [
             [
               { b: "With Karpenter:" },
-              " Coral rebalances the nodes you choose onto cheaper machines that still fit the work. You compare current and rebalanced cost before it starts. Coral creates fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
+              " Zoorik rebalances the nodes you choose onto cheaper machines that still fit the work. You compare current and rebalanced cost before it starts. Zoorik creates fixed-size NodePools, your Karpenter launches the new machines, and the old nodes are drained and removed one by one.",
             ],
             [
               { b: "With only the Cluster Autoscaler:" },
-              " Coral empties spare nodes one at a time without changing their size, and the Cluster Autoscaler removes them. To change a node group’s type, use the steps above.",
+              " Zoorik empties spare nodes one at a time without changing their size, and the Cluster Autoscaler removes them. To change a node group’s type, use the steps above.",
             ],
             [
               { b: "With no autoscaler:" },
-              " connecting Coral can set up Karpenter, with your approval. On a cluster that uses only ",
+              " connecting Zoorik can set up Karpenter, with your approval. On a cluster that uses only ",
               { code: "aws-auth" },
               ", that switches authentication to ",
               { code: "API_AND_CONFIG_MAP" },
@@ -438,21 +438,21 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "A rebalance can also take nodes from a managed node group. Coral drains each one and terminates it through the group’s Auto Scaling group, reducing the desired count by one. It never adds machines to the group, and leaves groups the Cluster Autoscaler manages to that autoscaler.",
+          text: "A rebalance can also take nodes from a managed node group. Zoorik drains each one and terminates it through the group’s Auto Scaling group, reducing the desired count by one. It never adds machines to the group, and leaves groups the Cluster Autoscaler manages to that autoscaler.",
         },
         {
           kind: "p",
-          text: "A rebalance needs Node optimization on and an IAM role that can terminate instances in the cluster’s Auto Scaling groups. Where only a group’s minimum size blocks a removal, Coral can reduce that minimum, given the permission, and puts it back later.",
+          text: "A rebalance needs Node optimization on and an IAM role that can terminate instances in the cluster’s Auto Scaling groups. Where only a group’s minimum size blocks a removal, Zoorik can reduce that minimum, given the permission, and puts it back later.",
         },
         {
           kind: "p",
-          text: "Coral moves each pod by warm handover, by live migration where both nodes support it, or by eviction. A rebalance never goes past a PDB, and a node that can’t be emptied in time is kept.",
+          text: "Zoorik moves each pod by warm handover, by live migration where both nodes support it, or by eviction. A rebalance never goes past a PDB, and a node that can’t be emptied in time is kept.",
         },
         {
           kind: "p",
           text: [
             { a: "EKS cost optimization", href: "/eks-cost-optimization" },
-            " covers what Coral does on EKS. The ",
+            " covers what Zoorik does on EKS. The ",
             { a: "Kubernetes cost optimization guide", href: "/kubernetes-cost-optimization" },
             " puts rebalancing and node removal in order.",
           ],
@@ -464,7 +464,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -539,8 +539,8 @@ export const article: Article = {
     },
     {
       title: "How do we get bigger machines back in a surge?",
-      where: "Coral FAQ",
-      href: "/coral-faq#after-node-and-workload-optimization-move",
+      where: "Zoorik FAQ",
+      href: "/faq#after-node-and-workload-optimization-move",
     },
   ],
   relatedTitle: "More on replacing nodes",

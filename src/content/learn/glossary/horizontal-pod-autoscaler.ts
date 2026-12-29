@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "kubernetes",
   product: "coral",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -118,7 +118,7 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " works with your HPA. For a CPU-utilization HPA, it picks the CPU request by replaying past load through that HPA’s own settings.",
           ],
         },

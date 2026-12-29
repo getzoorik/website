@@ -245,7 +245,7 @@ describe("the prose kit", () => {
           [
             "coral.zoorik.com/ignore",
             <>
-              Coral leaves the pod <code>as it is</code>.
+              Zoorik leaves the pod <code>as it is</code>.
             </>,
           ],
         ]}
@@ -394,7 +394,7 @@ describe("a document page's chrome", () => {
     /* Nothing on a document page rises: the row's cards are drawn still. */
     expect(container.querySelectorAll("#assess .rise, #assess [data-i]")).toHaveLength(0);
     expect(text(container.querySelector("#contact p"))).toBe(
-      "Thirty minutes with the people who build Coral.",
+      "Thirty minutes with the people who build Zoorik.",
     );
   });
 

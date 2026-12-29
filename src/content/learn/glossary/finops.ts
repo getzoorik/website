@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "FinOps, or cloud FinOps, is a practice where finance, engineering and business teams share ownership of cloud cost.",
   group: "finops-pricing",
   published: "2026-10-25",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -123,7 +123,7 @@ export const term: GlossaryTerm = {
               " that make or recommend those changes.",
             ],
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory ",
               { a: "requests", href: "/learn/glossary/kubernetes-resource-requests" },
               " on AKS and EKS to match real use, so the same pods fit on fewer nodes.",

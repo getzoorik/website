@@ -73,7 +73,7 @@ export interface TopicPage {
 }
 
 /** Built 1 Nov 2026; rewritten 2 Nov 2026; last changed 28 Dec 2026. */
-const UPDATED = "28 December 2026";
+const UPDATED = "30 December 2026";
 
 /** The hero's button: the closing row's own words, to the assessment. */
 const estimate = {
@@ -163,7 +163,7 @@ export const azureCostOptimizationPage: TopicPage = {
               "[AKS](#aks-cost)",
               "Node VMs, which grow with what pods request.",
               "Fit requests to real use, then let spare nodes go.",
-              "AKS cost analysis shows it. Coral rebalances the cluster.",
+              "AKS cost analysis shows it. Zoorik rebalances the cluster.",
             ],
             [
               "[Data transfer](#azure-data-transfer-cost)",
@@ -186,7 +186,7 @@ export const azureCostOptimizationPage: TopicPage = {
       title: "Virtual machines",
       blocks: [
         p(
-          `For VMs that run all day with little load, start with [Azure Advisor](${versus("coral-vs-azure-advisor")}). Its Cost tab flags low-usage VMs and scale sets, and recommends [rightsizing](${term("rightsizing")}) or shutting them down.`,
+          `For VMs that run all day with little load, start with [Azure Advisor](${versus("zoorik-vs-azure-advisor")}). Its Cost tab flags low-usage VMs and scale sets, and recommends [rightsizing](${term("rightsizing")}) or shutting them down.`,
         ),
         p("Then check how you pay for the VMs you keep:"),
         ul(
@@ -324,12 +324,12 @@ export const azureCostOptimizationPage: TopicPage = {
     cards: [
       {
         product: "coral",
-        title: "Coral, for AKS",
+        title: "Zoorik, for AKS",
         paragraphs: [
-          `[Coral](${routes.coral}) rebalances AKS clusters. It sizes each container's CPU and memory requests to real use, and removes the nodes you don't need, one at a time.`,
+          `[Zoorik](${routes.coral}) rebalances AKS clusters. It sizes each container's CPU and memory requests to real use, and removes the nodes you don't need, one at a time.`,
           `It works with the Horizontal Pod Autoscaler, KEDA, NAP and the Cluster Autoscaler, and needs no application code changes. Node optimization starts when you connect a cluster. Pod sizing waits until you switch on "Automatically optimize".`,
         ],
-        link: { label: "Coral on AKS", href: routes.aksCostOptimization },
+        link: { label: "Zoorik on AKS", href: routes.aksCostOptimization },
       },
     ],
     notes: [
@@ -369,7 +369,7 @@ export const azureCostOptimizationPage: TopicPage = {
       {
         title: "AKS cost optimization",
         href: routes.aksCostOptimization,
-        line: "What Coral does on AKS",
+        line: "What Zoorik does on AKS",
       },
       {
         title: "Shrink an Azure managed disk",
@@ -448,7 +448,7 @@ export const awsCostOptimizationPage: TopicPage = {
               "[EKS](#eks-cost)",
               "Mostly the EC2 instances your nodes run on.",
               "Fit pod requests to real use, then let spare nodes go.",
-              "Coral rebalances the cluster and removes the nodes you don't need.",
+              "Zoorik rebalances the cluster and removes the nodes you don't need.",
             ],
             [
               "[Amazon S3](#s3-cost)",
@@ -489,7 +489,7 @@ export const awsCostOptimizationPage: TopicPage = {
         ),
         h3("Rightsize with Compute Optimizer"),
         p(
-          `[Rightsizing](${term("rightsizing")}) matches each instance's type and size to what it really uses. [AWS Compute Optimizer](${versus("coral-vs-aws-compute-optimizer")}), AWS's own cost optimizer, does the analysis once you opt in.`,
+          `[Rightsizing](${term("rightsizing")}) matches each instance's type and size to what it really uses. [AWS Compute Optimizer](${versus("zoorik-vs-aws-compute-optimizer")}), AWS's own cost optimizer, does the analysis once you opt in.`,
         ),
         p(
           "For an EC2 instance, it reads the vCPUs, memory and storage, plus 14 days of Amazon CloudWatch metrics for CPU, network and disk use.",
@@ -644,13 +644,13 @@ export const awsCostOptimizationPage: TopicPage = {
     cards: [
       {
         product: "coral",
-        title: "Coral, for EKS",
+        title: "Zoorik, for EKS",
         paragraphs: [
-          `[Coral](${routes.coral}) rebalances Amazon EKS clusters. It sizes pod requests to real use, so fewer EC2 instances can carry the same work. It also empties spare instances one at a time.`,
-          "Karpenter or the Cluster Autoscaler still adds instances as demand grows, and removes the ones Coral empties. In a node group the Cluster Autoscaler doesn't manage, Coral removes them itself, and it never creates machines.",
+          `[Zoorik](${routes.coral}) rebalances Amazon EKS clusters. It sizes pod requests to real use, so fewer EC2 instances can carry the same work. It also empties spare instances one at a time.`,
+          "Karpenter or the Cluster Autoscaler still adds instances as demand grows, and removes the ones Zoorik empties. In a node group the Cluster Autoscaler doesn't manage, Zoorik removes them itself, and it never creates machines.",
           `With Karpenter, a rebalance can also move work onto cheaper EC2 instances. Node optimization starts when you connect a cluster. Pod sizing waits until you switch on "Automatically optimize".`,
         ],
-        link: { label: "Coral on EKS", href: routes.eksCostOptimization },
+        link: { label: "Zoorik on EKS", href: routes.eksCostOptimization },
       },
     ],
     notes: [
@@ -704,7 +704,7 @@ export const awsCostOptimizationPage: TopicPage = {
       {
         title: "EKS cost optimization",
         href: routes.eksCostOptimization,
-        line: "What Coral does on EKS",
+        line: "What Zoorik does on EKS",
       },
       {
         title: "Shrink an EBS volume",

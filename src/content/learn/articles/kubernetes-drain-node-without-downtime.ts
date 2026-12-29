@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "ajay",
   cover: "/learn-covers/zoorik-learn-kubernetes-drain-node-without-downtime-1200x630.webp",
   coverAlt:
@@ -466,12 +466,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-drains-nodes",
-      title: "How Coral drains nodes",
+      title: "How Zoorik drains nodes",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " removes the nodes you don’t need on AKS and EKS, without any downtime, as part of ",
             { a: "Kubernetes cost optimization", href: "/kubernetes-cost-optimization" },
             ". Its drains follow the rules above:",
@@ -482,30 +482,30 @@ export const article: Article = {
           items: [
             [
               { b: "Check first:" },
-              " before it removes a node you don’t need, Coral checks on the live cluster that every pod there fits on another Ready node.",
+              " before it removes a node you don’t need, Zoorik checks on the live cluster that every pod there fits on another Ready node.",
             ],
             [
               { b: "One node at a time:" },
-              " Coral cordons and drains nodes in turn, never together. A node whose drain can’t finish in time goes back into service.",
+              " Zoorik cordons and drains nodes in turn, never together. A node whose drain can’t finish in time goes back into service.",
             ],
             [
               { b: "Warm handover:" },
-              " for a Deployment or an Argo Rollout, even with one replica, Coral starts a new pod on another node. Once it is Ready, Coral evicts the old pod within its PDB.",
+              " for a Deployment or an Argo Rollout, even with one replica, Zoorik starts a new pod on another node. Once it is Ready, Zoorik evicts the old pod within its PDB.",
             ],
             [
               { b: "Live migration:" },
-              " where both nodes support it, Coral checkpoints a pod and restores it on the other node.",
+              " where both nodes support it, Zoorik checkpoints a pod and restores it on the other node.",
             ],
             [
               { b: "Eviction:" },
-              " otherwise, Coral evicts the pod through the Eviction API, within its PDB.",
+              " otherwise, Zoorik evicts the pod through the Eviction API, within its PDB.",
             ],
             [
               { b: "Held nodes:" },
               " a node stays when a pod on it can’t move safely. Examples are a PDB that allows no disruption, hostPath data, a pod with no controller, or a pod ",
               { a: "marked do-not-disrupt", href: "/learn/safe-to-evict-do-not-disrupt" },
-              ". Coral’s console names ",
-              { a: "each reason and its fix", href: "/coral-guide#nodes-held" },
+              ". Zoorik’s console names ",
+              { a: "each reason and its fix", href: "/guide#nodes-held" },
               ".",
             ],
           ],
@@ -513,7 +513,7 @@ export const article: Article = {
         { kind: "h3", id: "upgrades-and-rebalances", title: "Upgrades and rebalances" },
         {
           kind: "p",
-          text: "Coral skips cordoned, NotReady and deleting nodes, and never drains a node someone else cordoned. During an upgrade window, we recommend pausing node optimization and the Evictor, which moves pods off lightly used nodes.",
+          text: "Zoorik skips cordoned, NotReady and deleting nodes, and never drains a node someone else cordoned. During an upgrade window, we recommend pausing node optimization and the Evictor, which moves pods off lightly used nodes.",
         },
         {
           kind: "p",
@@ -526,7 +526,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

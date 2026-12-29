@@ -53,15 +53,18 @@ describe("the Docs hub's old address", () => {
     expect(getRedirectUrl(hub)).toBe("https://zoorik.com/docs");
   });
 
-  it("308s each PDF that moved to its new address, file for file", async () => {
-    for (const file of ["coral-product-guide.pdf", "coral-faq.pdf"]) {
+  it("308s each PDF that moved straight to its file's name now, file for file", async () => {
+    for (const [file, now] of [
+      ["coral-product-guide.pdf", "zoorik-product-guide.pdf"],
+      ["coral-faq.pdf", "zoorik-faq.pdf"],
+    ]) {
       const pdf = await respond(`https://zoorik.com/resources/${file}`);
       expect(pdf.status, file).toBe(308);
-      expect(getRedirectUrl(pdf)).toBe(`https://zoorik.com/docs/${file}`);
+      expect(getRedirectUrl(pdf)).toBe(`https://zoorik.com/docs/${now}`);
     }
   });
 
-  it("308s the old Coral one-pager's addresses to Zoorik's one-pager in one step", async () => {
+  it("308s the old Zoorik one-pager's addresses to Zoorik's one-pager in one step", async () => {
     for (const [from, to] of [
       ["/resources/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
       ["/docs/coral-one-pager.pdf", "/docs/zoorik-one-pager.pdf"],
@@ -124,19 +127,58 @@ describe("the case studies' old addresses", () => {
 describe("the troubleshooting pages' old addresses under /docs", () => {
   it("301s each of the two old pages to the troubleshooting page", async () => {
     await expectMoved([
-      ["/docs/coral-not-connecting-to-cluster", "/coral-troubleshooting"],
-      ["/docs/coral-not-removing-nodes", "/coral-troubleshooting"],
+      ["/docs/coral-not-connecting-to-cluster", "/troubleshooting"],
+      ["/docs/coral-not-removing-nodes", "/troubleshooting"],
     ]);
   });
 });
 
 describe("the guide's and FAQ's old addresses under the product", () => {
-  it("301s the guide and the FAQ to their own addresses at the root, keeping the product page where it is", async () => {
+  it("301s the guide and the FAQ straight to their own addresses at the root", async () => {
     await expectMoved([
-      ["/coral/guide", "/coral-guide"],
-      ["/coral/faq", "/coral-faq"],
+      ["/coral/guide", "/guide"],
+      ["/coral/faq", "/faq"],
     ]);
-    expect((await respond("https://zoorik.com/coral")).status).toBe(200);
+  });
+});
+
+describe("the pages whose address named the product", () => {
+  const moves = [
+    ["/coral", routes.coral],
+    ["/coral-guide", routes.coralGuide],
+    ["/coral-faq", routes.coralFaq],
+    ["/coral-troubleshooting", routes.coralTroubleshooting],
+    ["/coral-works-with-cluster-autoscaler", routes.coralWorksWithClusterAutoscaler],
+    ["/coral-works-with-karpenter", routes.coralWorksWithKarpenter],
+    ["/coral-works-with-aks-node-auto-provisioning", routes.coralWorksWithNodeAutoProvisioning],
+    ["/coral-works-with-keda", routes.coralWorksWithKeda],
+    ["/coral-works-with-helm", routes.coralWorksWithHelm],
+    ["/coral-works-with-terraform", routes.coralWorksWithTerraform],
+    ["/docs/install-coral-with-helm", routes.docsInstallHelm],
+    ["/docs/install-coral-with-terraform", routes.docsInstallTerraform],
+  ] as const;
+
+  it("serves each page at an address without the product's old name", () => {
+    for (const [, to] of moves) expect(to, to).not.toMatch(/coral/);
+  });
+
+  it("301s each old address to its new one in a single hop", async () => {
+    await expectMoved(moves);
+    const rules = (await nextConfig.redirects?.()) ?? [];
+    for (const [from, to] of moves) {
+      expect(
+        rules.filter((rule) => rule.source === from),
+        from,
+      ).toEqual([{ source: from, destination: to, statusCode: 301 }]);
+    }
+  });
+
+  it("301s each PDF whose file name named the product to its new name in a single hop", async () => {
+    await expectMoved([
+      ["/docs/coral-product-guide.pdf", "/docs/zoorik-product-guide.pdf"],
+      ["/docs/coral-faq.pdf", "/docs/zoorik-faq.pdf"],
+      ["/docs/coral-case-study-dev-cluster.pdf", "/docs/zoorik-case-study-dev-cluster.pdf"],
+    ]);
   });
 });
 
@@ -220,6 +262,48 @@ describe("every moved page", () => {
   });
 });
 
+/**
+ * The comparison pages' slugs before 30 Dec 2026, when each opened on the product's old name, and the page each one is
+ * now: read from the pages' data, so no test spells a competitor's name.
+ */
+const OLD_COMPARISON_SLUGS = [
+  ...alternativesPages.map((page) => page.route),
+  ...versusPages.map(versusRoute),
+].map(
+  (route) =>
+    [
+      route
+        .split("/")
+        .at(-1)!
+        .replace(/^zoorik-/, "coral-"),
+      route,
+    ] as const,
+);
+
+describe("the comparison pages' old slugs", () => {
+  it("are the four live comparison pages, each slug now opening on Zoorik", () => {
+    expect(OLD_COMPARISON_SLUGS).toHaveLength(4);
+    for (const [slug, to] of OLD_COMPARISON_SLUGS) {
+      expect(slug, to).toMatch(/^coral-/);
+      expect(to, to).toMatch(/^\/cloud-cost-optimization-library\/zoorik-/);
+    }
+  });
+
+  it("301 straight to the page's new slug from every address the page ever had", async () => {
+    for (const prefix of [
+      "/cloud-cost-optimization-library",
+      "/cloud-cost-optimization-tools",
+      "/compare",
+      "/learn/compare",
+    ]) {
+      await expectMoved(
+        OLD_COMPARISON_SLUGS.map(([slug, to]) => [`${prefix}/${slug}`, to] as const),
+      );
+    }
+    await expectMoved([["/learn/coral-alternatives", routes.compareCoralAlternatives]]);
+  });
+});
+
 describe("the comparison pages' old addresses under /compare", () => {
   it("301s /compare to Cloud cost optimization tools, and each page under it to the same page under the hub", async () => {
     const hub = await respond("https://zoorik.com/compare");
@@ -241,15 +325,11 @@ describe("the comparison pages' old addresses under /compare", () => {
 });
 
 describe("the comparison pages' older addresses under /learn", () => {
-  it("301 each live versus page and the alternatives page straight to their pages under the hub", async () => {
-    const moved = [
-      ...versusPages.map((page) => [`/learn/compare/${page.slug}`, versusRoute(page)] as const),
-      ...alternativesPages.map(
-        (page) =>
-          [page.route.replace("/cloud-cost-optimization-library/", "/learn/"), page.route] as const,
-      ),
-    ];
-    expect(moved).toHaveLength(4);
+  it("301 each live versus page straight to its page under the hub", async () => {
+    const moved = versusPages.map(
+      (page) => [`/learn/compare/${page.slug}`, versusRoute(page)] as const,
+    );
+    expect(moved).toHaveLength(3);
     for (const [from, to] of moved) {
       const response = await respond(`https://zoorik.com${from}`);
       expect(response.status, from).toBe(301);

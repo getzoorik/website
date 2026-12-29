@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "anuragee",
   cover: "/learn-covers/zoorik-learn-aks-vs-eks-cost-1200x630.webp",
   coverAlt:
@@ -343,30 +343,30 @@ export const article: Article = {
     },
     {
       id: "how-coral-prices-a-cluster-on-aks",
-      title: "How Coral prices a cluster",
+      title: "How Zoorik prices a cluster",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " works on AKS and EKS clusters running Kubernetes 1.30 or later. It prices each node at your cloud’s list price for the region, spot nodes at the spot rate, over a 730-hour month. Discounts, reservations and savings plans are left out.",
           ],
         },
         {
           kind: "p",
           text: [
-            "The saving is in the node line. Coral rebalances CPU and memory requests to real use and removes the nodes you don’t need, one at a time. A smaller request reduces your cost only when a node can go. ",
+            "The saving is in the node line. Zoorik rebalances CPU and memory requests to real use and removes the nodes you don’t need, one at a time. A smaller request reduces your cost only when a node can go. ",
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
             " and ",
             { a: "EKS cost optimization", href: "/eks-cost-optimization" },
-            " cover what Coral does on each cloud.",
+            " cover what Zoorik does on each cloud.",
           ],
         },
         {
           kind: "p",
           text: [
             "On our own AKS development cluster, the machines went from $368.65 to $154.76 a month in eight days, 58% less at Azure pay-as-you-go list prices. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " has each step.",
           ],
         },
@@ -384,7 +384,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

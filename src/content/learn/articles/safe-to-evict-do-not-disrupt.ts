@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "sonia",
   cover: "/learn-covers/zoorik-learn-safe-to-evict-do-not-disrupt-1200x630.webp",
   coverAlt:
@@ -477,12 +477,12 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests on AKS and EKS, and removes the nodes you don’t need. It honours the markers and holds below.",
           ],
         },
@@ -508,19 +508,19 @@ export const article: Article = {
               " A pod with no controller holds its node, unless it’s marked safe to evict.",
             ],
             [
-              { b: "Coral’s own marker." },
+              { b: "Zoorik’s own marker." },
               " ",
               { code: 'coral.zoorik.com/removal-disabled: "true"' },
-              ", as a label or annotation on a node or pod, keeps it out of every Coral move.",
+              ", as a label or annotation on a node or pod, keeps it out of every Zoorik move.",
             ],
             [
               { b: "Held nodes." },
-              " Coral shows each held node with its reason and fix, so a marker that outlived its reason turns up as a node you can release.",
+              " Zoorik shows each held node with its reason and fix, so a marker that outlived its reason turns up as a node you can release.",
             ],
             [
               { b: "Live migration." },
-              " When Coral removes a node, a pod whose replacement can’t start first moves by live migration where both nodes support it. Otherwise it’s evicted and gets a short restart. Marking it do-not-disrupt keeps it, and its node, in place. For databases, the ",
-              { a: "Coral FAQ", href: "/coral-faq#how-are-databases-kafka-elasticsearch-redis" },
+              " When Zoorik removes a node, a pod whose replacement can’t start first moves by live migration where both nodes support it. Otherwise it’s evicted and gets a short restart. Marking it do-not-disrupt keeps it, and its node, in place. For databases, the ",
+              { a: "Zoorik FAQ", href: "/faq#how-are-databases-kafka-elasticsearch-redis" },
               " suggests the Read-only policy and do-not-disrupt for a careful start.",
             ],
           ],
@@ -528,14 +528,14 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            { a: "Coral works with Karpenter", href: "/coral-works-with-karpenter" },
+            { a: "Zoorik works with Karpenter", href: "/works-with-karpenter" },
             " covers running the two together.",
           ],
         },
         {
           kind: "p",
           text: [
-            "On our AKS development cluster, Coral removed a spare 4-CPU worker, then swapped the other worker for a cheaper machine of the same size. Single-copy apps restarted once at each move. The two moves reduced ",
+            "On our AKS development cluster, Zoorik removed a spare 4-CPU worker, then swapped the other worker for a cheaper machine of the same size. Single-copy apps restarted once at each move. The two moves reduced ",
             { a: "the cluster’s machine cost", href: "/coral-value-lab" },
             " from $368.65 to $154.76 a month.",
           ],
@@ -547,7 +547,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -611,9 +611,9 @@ export const article: Article = {
       href: "/learn/change-eks-node-group-instance-type",
     },
     {
-      title: "Why Coral holds a node, and each fix",
-      where: "Coral product guide",
-      href: "/coral-guide#nodes-held",
+      title: "Why Zoorik holds a node, and each fix",
+      where: "Zoorik product guide",
+      href: "/guide#nodes-held",
     },
   ],
 };

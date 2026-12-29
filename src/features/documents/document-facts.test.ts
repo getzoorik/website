@@ -77,8 +77,8 @@ describe("the published documents", () => {
 
   it("send the one-pager to the home page, the guide's PDF to the guide and the FAQ's to the FAQ", () => {
     expect(documents["one-pager"].canonical).toBe("/");
-    expect(documents["coral-guide"].canonical).toBe("/coral-guide");
-    expect(documents["coral-faq"].canonical).toBe("/coral-faq");
+    expect(documents["coral-guide"].canonical).toBe("/guide");
+    expect(documents["coral-faq"].canonical).toBe("/faq");
     expect(documents["coral-dpa"].canonical).toBe("/trust");
   });
 });

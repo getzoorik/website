@@ -139,7 +139,7 @@ function inColumns(lists: readonly FooterColumn[]): readonly (readonly FooterCol
  * One column link. A page of this site or the `mailto:` is a bare anchor; the
  * calendar, the one link that leaves, opens a new tab and says so twice: the
  * hidden phrase inside the label's span, and the 12px arrow after it. A label
- * that opens on a product's name ("Coral guide") is one span, the name in it
+ * that opens on a product's name ("Zoorik guide") is one span, the name in it
  * kept out of translation.
  */
 function FooterColumnLink({ link }: { link: FooterLink }): JSX.Element {

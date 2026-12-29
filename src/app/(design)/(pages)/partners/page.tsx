@@ -68,8 +68,8 @@ export default function PartnersPage(): React.JSX.Element {
               title: "Connect the cluster",
               text: (
                 <>
-                  With one command, with <a href="/coral-works-with-helm">Helm</a> or with{" "}
-                  <a href="/coral-works-with-terraform">Terraform</a>.
+                  With one command, with <a href="/works-with-helm">Helm</a> or with{" "}
+                  <a href="/works-with-terraform">Terraform</a>.
                 </>
               ),
             },

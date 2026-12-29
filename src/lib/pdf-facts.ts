@@ -205,7 +205,7 @@ export interface DocumentFacts {
   readonly short: string;
   /**
    * The facts inside a download's accessible name:
-   * "PDF, 11 pages, 0.3 MB, A4", as in "Download the Coral FAQ, PDF, 5 pages,
+   * "PDF, 11 pages, 0.3 MB, A4", as in "Download the Zoorik FAQ, PDF, 5 pages,
    * 0.1 MB, A4". Ordinary spaces, commas between: a screen reader pauses there.
    */
   readonly spoken: string;

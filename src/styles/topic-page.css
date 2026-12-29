@@ -20,7 +20,7 @@
 .tp-hero ~ #zoorik .tp-ph h3{font-size:var(--fs-h3);font-weight:600;line-height:1.35;letter-spacing:-.012em}
 .tp-hero ~ #zoorik .tp-prods .pl p{margin-top:12px;font-size:1rem;line-height:1.65}
 .tp-hero ~ #zoorik .tp-prods .pl .alink{align-self:flex-start;margin-top:auto;padding-top:20px}
-/* the lines under the cards: "What is Coral?"'s text column (the product pages' .pp-prose) */
+/* the lines under the cards: "What is Zoorik?"'s text column (the product pages' .pp-prose) */
 .tp-hero ~ #zoorik .pp-prose{margin-top:24px}
 .tp-hero ~ #zoorik .pp-prose p{max-width:68ch;font-size:var(--fs-prose);line-height:1.7;color:var(--text);text-wrap:pretty}
 .tp-hero ~ #zoorik .pp-prose p + p{margin-top:16px}

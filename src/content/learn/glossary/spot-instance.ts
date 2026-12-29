@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "finops-pricing",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -159,7 +159,7 @@ export const term: GlossaryTerm = {
             "Spot gets no commitment discount. AWS Savings Plans don’t cover it, and Azure offers no reservations for spot VMs.",
             [
               "Mark a cluster as non-production and turn on its spot switch. ",
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " then plans spot nodes in pools that fall back to on-demand when spot runs out.",
             ],
           ],

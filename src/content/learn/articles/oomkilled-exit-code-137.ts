@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "prashant",
   cover: "/learn-covers/zoorik-learn-oomkilled-exit-code-137-1200x630.webp",
   coverAlt: "Memory climbs to the memory limit, then SIGKILL stops the container with exit 137",
@@ -466,33 +466,29 @@ export const article: Article = {
     },
     {
       id: "how-coral-sets-memory-and-responds-to",
-      title: "How Coral handles OOM kills",
+      title: "How Zoorik handles OOM kills",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests from observed use, on AKS and EKS. Until you switch on “Automatically optimize” for a policy or a workload, it only recommends.",
           ],
         },
         {
           kind: "p",
-          text: [
-            "Its ",
-            { a: "memory rules", href: "/coral-faq#what-happens-if-an-optimized-pod" },
-            ":",
-          ],
+          text: ["Its ", { a: "memory rules", href: "/faq#what-happens-if-an-optimized-pod" }, ":"],
         },
         {
           kind: "ul",
           items: [
             [
               { b: "Size." },
-              " Coral sets memory from the peak of recent use, plus a margin. It uses a peak, not a percentile, because running out of memory kills the container.",
+              " Zoorik sets memory from the peak of recent use, plus a margin. It uses a peak, not a percentile, because running out of memory kills the container.",
             ],
             [
               { b: "Limits." },
-              " On the built-in policies, Coral never reduces a memory limit on regular pods. When it changes a memory request, it keeps your limit or raises it, so the limit never sits below the request. A container with no memory limit keeps none.",
+              " On the built-in policies, Zoorik never reduces a memory limit on regular pods. When it changes a memory request, it keeps your limit or raises it, so the limit never sits below the request. A container with no memory limit keeps none.",
             ],
             [
               { b: "Custom policies." },
@@ -500,7 +496,7 @@ export const article: Article = {
             ],
             [
               { b: "After a kill." },
-              " With automation on, Coral raises that container’s memory request straight away. The limit rises with it, so the new size isn’t killed at the old limit. With automation off, Coral records the kill and changes nothing.",
+              " With automation on, Zoorik raises that container’s memory request straight away. The limit rises with it, so the new size isn’t killed at the old limit. With automation off, Zoorik records the kill and changes nothing.",
             ],
             [
               { b: "Rollout." },
@@ -508,11 +504,11 @@ export const article: Article = {
             ],
             [
               { b: "Cap and fade." },
-              " Raises stop at a cap. If repeated kills look like a memory leak, Coral stops raising and holds memory at the cap for a set time. The extra margin fades after the last kill, and a Job keeps it through its next clean runs.",
+              " Raises stop at a cap. If repeated kills look like a memory leak, Zoorik stops raising and holds memory at the cap for a set time. The extra margin fades after the last kill, and a Job keeps it through its next clean runs.",
             ],
             [
               { b: "Your app." },
-              " Coral changes only CPU and memory, never app settings such as JVM heap or Redis maxmemory. A leak stays a fix in the app.",
+              " Zoorik changes only CPU and memory, never app settings such as JVM heap or Redis maxmemory. A leak stays a fix in the app.",
             ],
           ],
         },
@@ -524,8 +520,8 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            "By 12 October 2026, Coral had rebalanced the requests of 14 apps on our own AKS development cluster, and given one of them more memory. The memory the apps reserve went from 6.4 to 5.4 GiB, 16% less. ",
-            { a: "The Coral Value Lab study", href: "/coral-value-lab" },
+            "By 12 October 2026, Zoorik had rebalanced the requests of 14 apps on our own AKS development cluster, and given one of them more memory. The memory the apps reserve went from 6.4 to 5.4 GiB, 16% less. ",
+            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
             " has the full run.",
           ],
         },
@@ -536,7 +532,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -621,8 +617,8 @@ export const article: Article = {
     },
     {
       title: "What if a pod gets OOM-killed?",
-      where: "Coral FAQ",
-      href: "/coral-faq#what-happens-if-an-optimized-pod",
+      where: "Zoorik FAQ",
+      href: "/faq#what-happens-if-an-optimized-pod",
     },
   ],
   relatedTitle: "More on memory limits and OOM kills",

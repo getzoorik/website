@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-10-21",
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   author: "shubankar",
   cover: "/learn-covers/zoorik-learn-kubernetes-cost-estimation-1200x630.webp",
   coverAlt: "Kubernetes cost estimation: nodes times hourly price times 730 hours",
@@ -356,7 +356,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "Three minutes of samples can miss a daily or weekly peak, so treat the result as a first look. A cluster connected to ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " sizes from days of data.",
           ],
         },
@@ -367,7 +367,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -432,12 +432,12 @@ export const article: Article = {
     },
     {
       title: "How is the saving worked out?",
-      where: "Coral FAQ",
-      href: "/coral-faq#how-is-the-saving-worked-out",
+      where: "Zoorik FAQ",
+      href: "/faq#how-is-the-saving-worked-out",
     },
     {
       title: "How we reduced our own AKS cluster’s machine cost by 58%",
-      where: "Coral Value Lab",
+      where: "Zoorik Value Lab",
       href: "/coral-value-lab",
     },
   ],

@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-10-24",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "aditya",
   cover: "/learn-covers/zoorik-learn-keda-vs-karpenter-1200x630.webp",
   coverAlt:
@@ -369,12 +369,12 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " is Kubernetes cost optimization for AKS and EKS, and it works on the third layer. It rebalances each container’s CPU and memory requests to real use, so the same Karpenter or NAP runs fewer or smaller nodes.",
           ],
         },
@@ -389,41 +389,41 @@ export const article: Article = {
               { b: "KEDA." },
               " For a ScaledObject with a ",
               { code: "cpu" },
-              " trigger, Coral picks the CPU request by replaying past load. The replay uses the trigger’s target, the ScaledObject’s replica bounds and the scaling behavior of KEDA’s HPA. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. Event triggers and paused ScaledObjects aren’t replayed.",
+              " trigger, Zoorik picks the CPU request by replaying past load. The replay uses the trigger’s target, the ScaledObject’s replica bounds and the scaling behavior of KEDA’s HPA. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. Event triggers and paused ScaledObjects aren’t replayed.",
             ],
             [
               { b: "KEDA’s HPA." },
-              " Coral never takes over or converts it, and creates an HPA only for a Deployment or Argo Rollout that has none. It changes the ScaledObject’s minimum only to move a pod in a rebalance. It raises the minimum so a new pod is Ready on another node before the old one is evicted, then puts it back.",
+              " Zoorik never takes over or converts it, and creates an HPA only for a Deployment or Argo Rollout that has none. It changes the ScaledObject’s minimum only to move a pod in a rebalance. It raises the minimum so a new pod is Ready on another node before the old one is evicted, then puts it back.",
             ],
             [
               { b: "Karpenter and NAP." },
-              " Coral never changes your existing Karpenter or NAP settings, and never adds nodes for demand. Pools they already consolidate are left to them. Coral also honors ",
+              " Zoorik never changes your existing Karpenter or NAP settings, and never adds nodes for demand. Pools they already consolidate are left to them. Zoorik also honors ",
               { code: "karpenter.sh/do-not-disrupt" },
               " on pods and nodes.",
             ],
             [
               { b: "Cheaper machines." },
-              " With Karpenter or NAP in place, a rebalance can move work to smaller or cheaper machines. Coral creates fixed-size NodePools, and your Karpenter or NAP launches the machines.",
+              " With Karpenter or NAP in place, a rebalance can move work to smaller or cheaper machines. Zoorik creates fixed-size NodePools, and your Karpenter or NAP launches the machines.",
             ],
             [
               { b: "No node autoscaler." },
-              " If the cluster has none, Coral sets up Karpenter on EKS, or NAP on AKS with Azure CNI (not kubenet), with your approval.",
+              " If the cluster has none, Zoorik sets up Karpenter on EKS, or NAP on AKS with Azure CNI (not kubenet), with your approval.",
             ],
           ],
         },
         {
           kind: "p",
           text: [
-            { a: "Coral works with KEDA", href: "/coral-works-with-keda" },
+            { a: "Zoorik works with KEDA", href: "/works-with-keda" },
             " and ",
-            { a: "Coral works with Karpenter", href: "/coral-works-with-karpenter" },
+            { a: "Zoorik works with Karpenter", href: "/works-with-karpenter" },
             " cover the setup.",
           ],
         },
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster, Coral removed a spare worker and swapped the remaining worker for a cheaper machine of the same size. The CPU the apps reserve went from 0.78 to 0.43\u00a0cores. Eight days after we connected Coral, ",
+            "On our own AKS development cluster, Zoorik removed a spare worker and swapped the remaining worker for a cheaper machine of the same size. The CPU the apps reserve went from 0.78 to 0.43\u00a0cores. Eight days after we connected Zoorik, ",
             { a: "the machine cost", href: "/coral-value-lab" },
             " was $154.76 a month instead of $368.65, 58% less.",
           ],
@@ -435,7 +435,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with KEDA and your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -494,14 +494,14 @@ export const article: Article = {
       href: "/learn/kubernetes-pod-right-sizing",
     },
     {
-      title: "Do I need Coral with Karpenter or NAP?",
-      where: "Coral FAQ",
-      href: "/coral-faq#do-i-need-coral-with-karpenter",
+      title: "Do I need Zoorik with Karpenter or NAP?",
+      where: "Zoorik FAQ",
+      href: "/faq#do-i-need-coral-with-karpenter",
     },
     {
-      title: "HPAs and VPAs: what Coral does with each",
-      where: "Coral product guide",
-      href: "/coral-guide#hpas-and-vpas",
+      title: "HPAs and VPAs: what Zoorik does with each",
+      where: "Zoorik product guide",
+      href: "/guide#hpas-and-vpas",
     },
   ],
 };

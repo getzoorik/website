@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "soumya",
   cover: "/learn-covers/zoorik-learn-limitrange-vs-resourcequota-1200x630.webp",
   coverAlt:
@@ -470,12 +470,12 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests from observed use, on AKS and EKS. A quota adds up requests, so smaller ones free room in ",
             { code: "requests.cpu" },
             " and ",
@@ -490,14 +490,14 @@ export const article: Article = {
               { b: "Within your rules." },
               " Every change stays within your minimums, LimitRanges and quotas, and small routine changes are skipped (",
               {
-                a: "how Coral decides a change is safe",
-                href: "/coral-faq#how-does-coral-decide-a-change",
+                a: "how Zoorik decides a change is safe",
+                href: "/faq#how-does-coral-decide-a-change",
               },
               ").",
             ],
             [
               { b: "Your manifest stays as it is." },
-              " Coral sizes pods as they start. It resizes running pods in place on 1.33+ nodes where possible, or else restarts them one at a time.",
+              " Zoorik sizes pods as they start. It resizes running pods in place on 1.33+ nodes where possible, or else restarts them one at a time.",
             ],
             [
               { b: "Limits kept." },
@@ -505,18 +505,18 @@ export const article: Article = {
               { code: "limits.cpu" },
               " or ",
               { code: "limits.memory" },
-              ", Coral keeps the limits as they are.",
+              ", Zoorik keeps the limits as they are.",
             ],
             [
               { b: "Warm handover." },
-              " When Coral drains a node, it starts one extra copy of an eligible Deployment or Argo Rollout pod. The old pod goes once that copy is Ready. With no quota room for the copy, Coral falls back to eviction within the ",
+              " When Zoorik drains a node, it starts one extra copy of an eligible Deployment or Argo Rollout pod. The old pod goes once that copy is Ready. With no quota room for the copy, Zoorik falls back to eviction within the ",
               { a: "PodDisruptionBudget", href: "/learn/glossary/pod-disruption-budget" },
               ", and a single-replica app restarts briefly.",
             ],
             [
               { b: "Refusals reported." },
-              " Coral reads your ResourceQuotas and LimitRanges. The only event text it sends is the message when a quota, a limit range or an admission policy refuses a pod (",
-              { a: "what never leaves", href: "/coral-guide#what-never-leaves" },
+              " Zoorik reads your ResourceQuotas and LimitRanges. The only event text it sends is the message when a quota, a limit range or an admission policy refuses a pod (",
+              { a: "what never leaves", href: "/guide#what-never-leaves" },
               ").",
             ],
             [{ b: "Opt-in." }, " Pod sizing waits until you switch on “Automatically optimize”."],
@@ -524,12 +524,12 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "Smaller requests reduce cloud cost only when a node goes. On our own AKS development cluster, Coral removed a spare worker and rebalanced the requests of 14 apps by 12 October 2026.",
+          text: "Smaller requests reduce cloud cost only when a node goes. On our own AKS development cluster, Zoorik removed a spare worker and rebalanced the requests of 14 apps by 12 October 2026.",
         },
         {
           kind: "p",
           text: [
-            "Reserved CPU went from 0.78 to 0.43 cores, and memory from 6.4 to 5.4 GiB. Coral then swapped the remaining worker for a cheaper machine of the same size. ",
+            "Reserved CPU went from 0.78 to 0.43 cores, and memory from 6.4 to 5.4 GiB. Zoorik then swapped the remaining worker for a cheaper machine of the same size. ",
             { a: "The machine cost", href: "/coral-value-lab" },
             " went from $368.65 a month to $154.76, 58% less.",
           ],
@@ -541,7 +541,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -605,14 +605,14 @@ export const article: Article = {
       href: "/learn/kubernetes-overprovisioning",
     },
     {
-      title: "How does Coral decide a change is safe?",
-      where: "Coral FAQ",
-      href: "/coral-faq#how-does-coral-decide-a-change",
+      title: "How does Zoorik decide a change is safe?",
+      where: "Zoorik FAQ",
+      href: "/faq#how-does-coral-decide-a-change",
     },
     {
-      title: "What Coral never sends out of your cluster",
-      where: "Coral product guide",
-      href: "/coral-guide#what-never-leaves",
+      title: "What Zoorik never sends out of your cluster",
+      where: "Zoorik product guide",
+      href: "/guide#what-never-leaves",
     },
   ],
   relatedTitle: "More on namespace limits and pod requests",

@@ -16,7 +16,7 @@ const { metadata: layout } = await import("./layout");
 const pages = {
   "/": (await import("./(design)/(home)/page")).metadata,
   "/login": (await import("./(design)/login/page")).metadata,
-  "/coral": (await import("./(design)/(pages)/coral/page")).metadata,
+  "/how-zoorik-works": (await import("./(design)/(pages)/how-zoorik-works/page")).metadata,
 };
 
 /** A picture's size, from a PNG's header or a JPEG's frame marker. */
@@ -54,13 +54,13 @@ describe("social cards", () => {
   });
 
   it("cards the product page with its full title and its description", () => {
-    const coral = pages["/coral"].openGraph as Record<string, unknown>;
+    const coral = pages["/how-zoorik-works"].openGraph as Record<string, unknown>;
     expect(coral.title).toBe("How Zoorik works: Kubernetes optimization | Zoorik");
     expect(coral.description).toBe(
       "Connect an AKS or EKS cluster once. From then on Zoorik reduces its cost and keeps it secure, autonomously without downtime.",
     );
     /* No page of its own: the X card is the layout's, filled from openGraph. */
-    expect(pages["/coral"]).not.toHaveProperty("twitter");
+    expect(pages["/how-zoorik-works"]).not.toHaveProperty("twitter");
   });
 
   it("ships every card at the size platforms ask for", () => {
@@ -101,7 +101,7 @@ describe("social cards", () => {
     const cardOf: Record<keyof typeof pages, unknown> = {
       "/": socialImage,
       "/login": socialImage,
-      "/coral": pageCards["/coral"],
+      "/how-zoorik-works": pageCards["/how-zoorik-works"],
     };
     expect((layout.openGraph as Record<string, unknown>).images).toEqual([socialImage]);
     for (const [path, page] of Object.entries(pages)) {

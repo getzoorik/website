@@ -101,7 +101,7 @@ export default function EksPage(): React.JSX.Element {
             icon="nodes"
             title="The right instance, chosen for you"
             text="Zoorik moves your apps together while they run, and removes the nodes left empty. Where a cheaper EC2 instance fits, Zoorik chooses it, and Karpenter launches it."
-            link={<More href="/coral">How Zoorik works</More>}
+            link={<More href="/how-zoorik-works">How Zoorik works</More>}
           />
         </Beside>
       </Part>
@@ -152,7 +152,7 @@ export default function EksPage(): React.JSX.Element {
               value: (
                 <>
                   Gives the agent temporary credentials for that role. Our{" "}
-                  <a href="/coral-works-with-terraform">Terraform module</a> can use IRSA instead.
+                  <a href="/works-with-terraform">Terraform module</a> can use IRSA instead.
                 </>
               ),
             },
@@ -195,12 +195,12 @@ export default function EksPage(): React.JSX.Element {
             {
               title: "With Helm",
               text: "For teams on Helm, Argo CD or Flux.",
-              href: "/coral-works-with-helm",
+              href: "/works-with-helm",
             },
             {
               title: "With Terraform",
               text: "The AWS permissions as code.",
-              href: "/coral-works-with-terraform",
+              href: "/works-with-terraform",
             },
           ]}
         />

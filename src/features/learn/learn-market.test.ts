@@ -28,7 +28,7 @@ describe("the market data", () => {
       ["finops", 20],
       ["native", 2],
     ]);
-    expect(marketOurs("coral")).toMatchObject({ name: "Coral by Zoorik", href: "/coral" });
+    expect(marketOurs("coral")).toMatchObject({ name: "Zoorik", href: "/how-zoorik-works" });
   });
 
   it("gives every tool its own page and the pages it was checked against, and prints no other cloud", () => {
@@ -83,7 +83,7 @@ describe("the market data", () => {
     }
   });
 
-  it("says Coral rebalances, never that it right-sizes", () => {
+  it("says Zoorik rebalances, never that it right-sizes", () => {
     expect(marketOurs("coral").line).not.toMatch(/right-?siz/i);
     expect(marketOurs("coral").line).toMatch(/^Rebalances workloads,/);
   });

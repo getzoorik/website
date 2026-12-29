@@ -27,7 +27,7 @@ export default function CloudCostOptimizationToolsPage(): React.JSX.Element {
             {
               title: "Zoorik",
               text: "Sets apps to real use and moves them onto fewer, cheaper machines.",
-              href: "/coral",
+              href: "/how-zoorik-works",
             },
             {
               title: "Cast AI",
@@ -158,22 +158,22 @@ export default function CloudCostOptimizationToolsPage(): React.JSX.Element {
             {
               title: "StormForge vs Zoorik",
               text: "Pod requests, replicas and nodes on AKS and EKS.",
-              href: "/cloud-cost-optimization-library/coral-vs-stormforge",
+              href: "/cloud-cost-optimization-library/zoorik-vs-stormforge",
             },
             {
               title: "Azure Advisor vs Zoorik",
               text: "Recommendations across Azure, or changes made inside AKS.",
-              href: "/cloud-cost-optimization-library/coral-vs-azure-advisor",
+              href: "/cloud-cost-optimization-library/zoorik-vs-azure-advisor",
             },
             {
               title: "AWS Compute Optimizer vs Zoorik",
               text: "Recommendations across AWS, or changes made inside EKS.",
-              href: "/cloud-cost-optimization-library/coral-vs-aws-compute-optimizer",
+              href: "/cloud-cost-optimization-library/zoorik-vs-aws-compute-optimizer",
             },
             {
               title: "Kubernetes cost optimization tools",
               text: "Autoscalers and platforms for AKS and EKS, and how each acts.",
-              href: "/cloud-cost-optimization-library/coral-alternatives",
+              href: "/cloud-cost-optimization-library/zoorik-alternatives",
             },
           ]}
         />

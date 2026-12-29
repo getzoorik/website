@@ -127,7 +127,7 @@ export interface DocTableProps {
  * 🔴 AND EVERY CELL'S CONTENT SITS IN ONE `<div>`. Stacked, a cell is a
  * two-column grid, the label then the content, and in a grid every child
  * element and every run of text between them is a grid item of its own. A cell
- * that reads "Hosts <span>Coral</span> in <span>Azure</span>…" would be
+ * that reads "Hosts <span>Zoorik</span> in <span>Azure</span>…" would be
  * dealt out across the label column and the content column, one fragment per
  * row. One wrapper is one item, so the content stays one block beside its label
  * at every width; it changes nothing in a table-cell.

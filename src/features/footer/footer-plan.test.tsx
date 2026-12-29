@@ -62,24 +62,24 @@ describe("the footer's per-cloud and Works with pages", () => {
         a.getAttribute("href"),
       ]),
     ).toEqual([
-      ["Coral", "/coral"],
-      ["Coral for AKS", "/aks-cost-optimization"],
-      ["Coral for EKS", "/eks-cost-optimization"],
+      ["Zoorik", "/how-zoorik-works"],
+      ["Zoorik for AKS", "/aks-cost-optimization"],
+      ["Zoorik for EKS", "/eks-cost-optimization"],
       ["Assessment", "/assessment"],
       ["Pricing", "/pricing"],
       ["Marketplaces", "/marketplaces"],
-      ["Cluster Autoscaler", "/coral-works-with-cluster-autoscaler"],
-      ["Karpenter", "/coral-works-with-karpenter"],
-      ["AKS node auto provisioning", "/coral-works-with-aks-node-auto-provisioning"],
-      ["KEDA", "/coral-works-with-keda"],
-      ["Helm", "/coral-works-with-helm"],
-      ["Terraform", "/coral-works-with-terraform"],
+      ["Cluster Autoscaler", "/works-with-cluster-autoscaler"],
+      ["Karpenter", "/works-with-karpenter"],
+      ["AKS node auto provisioning", "/works-with-aks-node-auto-provisioning"],
+      ["KEDA", "/works-with-keda"],
+      ["Helm", "/works-with-helm"],
+      ["Terraform", "/works-with-terraform"],
     ]);
-    /* The product name in each cloud page's line stays out of translation, as in "Coral guide". */
+    /* The product name in each cloud page's line stays out of translation, as in "Zoorik guide". */
     expect(
       [...columns[0]!.querySelectorAll("a > span > span[translate='no']")].map(
         (el) => el.textContent,
       ),
-    ).toEqual(["Coral", "Coral"]);
+    ).toEqual(["Zoorik", "Zoorik"]);
   });
 });

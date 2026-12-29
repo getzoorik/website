@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-10-22",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "saurav",
   cover: "/learn-covers/zoorik-learn-kubernetes-autoscaling-1200x630.webp",
   coverAlt: "The HPA adds pods, the VPA makes a pod bigger, the Cluster Autoscaler adds a node",
@@ -339,12 +339,12 @@ export const article: Article = {
     },
     {
       id: "what-coral-does-with-each",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests to real use, and removes the nodes you don’t need, one at a time. It runs on AKS and EKS clusters on Kubernetes 1.30 or later.",
           ],
         },
@@ -357,15 +357,15 @@ export const article: Article = {
           items: [
             [
               { b: "HPA:" },
-              " the HPA keeps the pod count, and Coral the pod size. For a CPU-based HPA, Coral picks the CPU request by replaying past load through the HPA’s own settings.",
+              " the HPA keeps the pod count, and Zoorik the pod size. For a CPU-based HPA, Zoorik picks the CPU request by replaying past load through the HPA’s own settings.",
             ],
             [
               { b: "While the HPA is scaling:" },
-              " below its max, Coral holds back its own CPU raises. It also waits for every pod to be Ready before it replaces any. Memory raises after an OOM kill still apply.",
+              " below its max, Zoorik holds back its own CPU raises. It also waits for every pod to be Ready before it replaces any. Memory raises after an OOM kill still apply.",
             ],
             [
               { b: "VPA:" },
-              " Coral doesn’t run the VPA. With automation on, it switches an active VPA to ",
+              " Zoorik doesn’t run the VPA. With automation on, it switches an active VPA to ",
               { code: "Off" },
               ", and restores it when you switch automation off or disconnect.",
             ],
@@ -373,15 +373,15 @@ export const article: Article = {
               { b: "KEDA:" },
               " for a ScaledObject with a ",
               { code: "cpu" },
-              " trigger, the replay uses the trigger’s target, the replica bounds and the scaling behavior of KEDA’s HPA. Coral never takes over that HPA or changes its maximum. It raises the ScaledObject’s minimum only for a warm handover in a rebalance, then scales back.",
+              " trigger, the replay uses the trigger’s target, the replica bounds and the scaling behavior of KEDA’s HPA. Zoorik never takes over that HPA or changes its maximum. It raises the ScaledObject’s minimum only for a warm handover in a rebalance, then scales back.",
             ],
             [
               { b: "Cluster Autoscaler:" },
-              " before draining, Coral simulates the scheduler on the live cluster, so every pod must fit elsewhere. The Cluster Autoscaler then removes the empty node on its own timers. With only the Cluster Autoscaler, Coral removes nodes but never changes their size.",
+              " before draining, Zoorik simulates the scheduler on the live cluster, so every pod must fit elsewhere. The Cluster Autoscaler then removes the empty node on its own timers. With only the Cluster Autoscaler, Zoorik removes nodes but never changes their size.",
             ],
             [
               { b: "Karpenter and NAP:" },
-              " pools they already consolidate are left to them. With either in place, Coral can also rebalance work onto smaller or cheaper machines.",
+              " pools they already consolidate are left to them. With either in place, Zoorik can also rebalance work onto smaller or cheaper machines.",
             ],
             [
               { b: "No node autoscaler:" },
@@ -391,19 +391,19 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "Coral never adds nodes for demand and keeps no idle spare nodes. The headroom sits inside each pod’s request, and sudden growth is your autoscaler’s job.",
+          text: "Zoorik never adds nodes for demand and keeps no idle spare nodes. The headroom sits inside each pod’s request, and sudden growth is your autoscaler’s job.",
         },
         {
           kind: "p",
           text: [
             "Running pods are ",
             { a: "resized in place", href: "/learn/in-place-pod-resize" },
-            " on 1.33+ nodes where possible. Otherwise they restart one at a time, within their PodDisruptionBudgets. Coral doesn’t forecast, so set minimums on critical workloads before a known event.",
+            " on 1.33+ nodes where possible. Otherwise they restart one at a time, within their PodDisruptionBudgets. Zoorik doesn’t forecast, so set minimums on critical workloads before a known event.",
           ],
         },
         {
           kind: "p",
-          text: "On our own AKS development cluster, Coral removed one of two 4-CPU workers, then rebalanced the other onto a cheaper machine of the same size. Eight days in, the cluster’s machines cost $154.76 a month instead of $368.65.",
+          text: "On our own AKS development cluster, Zoorik removed one of two 4-CPU workers, then rebalanced the other onto a cheaper machine of the same size. Eight days in, the cluster’s machines cost $154.76 a month instead of $368.65.",
         },
         {
           kind: "p",
@@ -411,7 +411,7 @@ export const article: Article = {
             "The ",
             { a: "case study", href: "/coral-value-lab" },
             " has the details, and ",
-            { a: "Coral’s FAQ", href: "/coral-faq#how-does-coral-interact-with-cluster" },
+            { a: "Zoorik’s FAQ", href: "/faq#how-does-coral-interact-with-cluster" },
             " covers each node autoscaler.",
           ],
         },
@@ -422,7 +422,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -490,9 +490,9 @@ export const article: Article = {
       href: "/learn/aks-node-auto-provisioning",
     },
     {
-      title: "Do I need Coral with Karpenter or NAP?",
-      where: "Coral FAQ",
-      href: "/coral-faq#do-i-need-coral-with-karpenter",
+      title: "Do I need Zoorik with Karpenter or NAP?",
+      where: "Zoorik FAQ",
+      href: "/faq#do-i-need-coral-with-karpenter",
     },
   ],
   relatedTitle: "More on pod and node autoscalers",

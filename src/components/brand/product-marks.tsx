@@ -16,11 +16,11 @@ interface ProductMarkProps {
 }
 
 /**
- * Coral.
+ * Zoorik.
  *
- * 🔴 A PLACEHOLDER, ON PURPOSE. Coral has no mark of its own yet, so the
+ * 🔴 A PLACEHOLDER, ON PURPOSE. Zoorik has no mark of its own yet, so the
  * Kubernetes helm stands in. It is a component of its own,
- * rather than `KubernetesMark` used directly, so that the day Coral gets its
+ * rather than `KubernetesMark` used directly, so that the day Zoorik gets its
  * mark there is one drawing to replace and every surface follows.
  */
 function CoralMark({ className }: ProductMarkProps): JSX.Element {

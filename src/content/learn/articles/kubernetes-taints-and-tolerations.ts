@@ -10,7 +10,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "zoorik",
   cover: "/learn-covers/zoorik-learn-kubernetes-taints-and-tolerations-1200x630.webp",
   coverAlt:
@@ -437,25 +437,25 @@ export const article: Article = {
     },
     {
       id: "how-coral-checks-taints-before-it-drains",
-      title: "How Coral checks taints",
+      title: "How Zoorik checks taints",
       blocks: [
         {
           kind: "p",
           text: [
             "Before ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " drains a spare node, it simulates the scheduler on the live cluster. Every pod there must fit on another node, with its affinity, taints, spread, ports and zones. A node holding a pod that fits nowhere else isn’t drained.",
           ],
         },
         {
           kind: "p",
           text: [
-            "Coral also respects ",
+            "Zoorik also respects ",
             { a: "PodDisruptionBudgets (PDBs)", href: "/learn/glossary/pod-disruption-budget" },
             " and ",
             { a: "do-not-disrupt", href: "/learn/safe-to-evict-do-not-disrupt" },
             ". ",
-            { a: "The Coral FAQ", href: "/coral-faq#how-do-you-make-sure-node" },
+            { a: "The Zoorik FAQ", href: "/faq#how-do-you-make-sure-node" },
             " explains how it avoids scheduling failures.",
           ],
         },
@@ -466,7 +466,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

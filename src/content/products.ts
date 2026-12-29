@@ -11,5 +11,5 @@ export interface Product {
 }
 
 export const products: Readonly<Record<ProductId, Product>> = {
-  coral: { id: "coral", name: "Coral" },
+  coral: { id: "coral", name: "Zoorik" },
 };

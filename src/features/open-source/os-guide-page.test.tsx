@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs" }));
 
 import Contributing from "@/app/(classic)/docs/contributing/page";
-import InstallCoralWithHelm from "@/app/(classic)/docs/install-coral-with-helm/page";
-import InstallCoralWithTerraform from "@/app/(classic)/docs/install-coral-with-terraform/page";
+import InstallCoralWithHelm from "@/app/(classic)/docs/install-with-helm/page";
+import InstallCoralWithTerraform from "@/app/(classic)/docs/install-with-terraform/page";
 
 /**
  * The three guides under /docs: the article frame, the top line, the command
@@ -18,11 +18,11 @@ const sections = (root: HTMLElement) =>
   [...root.querySelectorAll("article.ar-frame > section.fq-sec > h2")].map((h2) => text(h2));
 
 describe("the open-source guides", () => {
-  it("Install Coral with Helm: its sections in order, the top line and the related links", () => {
+  it("Install Zoorik with Helm: its sections in order, the top line and the related links", () => {
     const root = render(<InstallCoralWithHelm />).container;
-    expect(text(root.querySelector("h1"))).toBe("Install Coral with Helm");
+    expect(text(root.querySelector("h1"))).toBe("Install Zoorik with Helm");
     expect(text(root.querySelector(".doc-updated"))).toBe(
-      "Updated 3 November 2026 · Published by Zoorik",
+      "Updated 30 December 2026 · Published by Zoorik",
     );
     expect(sections(root)).toEqual([
       "Before you install",
@@ -37,9 +37,9 @@ describe("the open-source guides", () => {
     expect(
       [...root.querySelectorAll(".nw-links a")].map((a) => [text(a), a.getAttribute("href")]),
     ).toEqual([
-      ["Install Coral with Terraform + Helm", "/docs/install-coral-with-terraform"],
-      ["Coral works with Helm", "/coral-works-with-helm"],
-      ["Coral troubleshooting", "/coral-troubleshooting"],
+      ["Install Zoorik with Terraform + Helm", "/docs/install-with-terraform"],
+      ["Zoorik works with Helm", "/works-with-helm"],
+      ["Zoorik troubleshooting", "/troubleshooting"],
       ["Open source", "/open-source"],
     ]);
   });

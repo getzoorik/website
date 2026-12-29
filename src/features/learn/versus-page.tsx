@@ -208,7 +208,7 @@ export function VersusPage({ page }: { readonly page: VersusEntry }): React.JSX.
             <p className="vp-k">{named(ours.company)}</p>
             <h3>{named(product)}</h3>
             <p>{named(ours.line)}</p>
-            {/* One span around the label: `named()` splits it at "Coral", and in this flex link each part would be its
+            {/* One span around the label: `named()` splits it at "Zoorik", and in this flex link each part would be its
                 own item, with the gap between them. */}
             <a className="fx-read" href={ours.href}>
               <span>{named(glance.see(product))}</span> <Arrow />

@@ -10,7 +10,7 @@ export const article: Article = {
   deck: "A PVC sets the size. Its storage class sets the Azure disk type, redundancy and price.",
   topic: "Kubernetes storage",
   published: "2026-11-01",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   author: "adil",
   cover: "/learn-covers/zoorik-learn-aks-storage-classes-1200x630.webp",
   coverAlt:
@@ -586,23 +586,23 @@ export const article: Article = {
         {
           kind: "h3",
           id: "how-coral-handles-pods-with-azure-disks",
-          title: "Coral and Azure disks",
+          title: "Zoorik and Azure disks",
         },
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests on AKS and EKS, and removes the nodes you don’t need. It changes only CPU and memory, so each PVC keeps its class, size and disk.",
           ],
         },
         {
           kind: "p",
-          text: "Azure disks still shape how Coral applies a new size. On Kubernetes 1.33 and later, it resizes a running pod in place. Where it can’t, a single-replica pod with an Azure disk gets its new size at its next restart.",
+          text: "Azure disks still shape how Zoorik applies a new size. On Kubernetes 1.33 and later, it resizes a running pod in place. Where it can’t, a single-replica pod with an Azure disk gets its new size at its next restart.",
         },
         {
           kind: "p",
           text: [
-            "When Coral removes a node, it can’t start a new copy of a pod with an Azure disk first. The pod moves by live migration where both nodes support it. Otherwise it is evicted within its ",
+            "When Zoorik removes a node, it can’t start a new copy of a pod with an Azure disk first. The pod moves by live migration where both nodes support it. Otherwise it is evicted within its ",
             { a: "PodDisruptionBudget", href: "/learn/glossary/pod-disruption-budget" },
             " and gets a short restart. For what requests and nodes cost, see ",
             { a: "Kubernetes cost optimization", href: "/kubernetes-cost-optimization" },

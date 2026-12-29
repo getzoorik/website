@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "kubernetes",
   product: "coral",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -150,7 +150,7 @@ export const term: GlossaryTerm = {
           kind: "ul",
           items: [
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use. It removes the nodes you don’t need.",
             ],
             [

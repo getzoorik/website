@@ -10,7 +10,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes storage",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "zoorik",
   cover: "/learn-covers/zoorik-learn-kubernetes-ephemeral-storage-1200x630.webp",
   coverAlt:
@@ -397,12 +397,12 @@ export const article: Article = {
     },
     {
       id: "ephemeral-storage-when-coral-drains-a-node",
-      title: "When Coral drains a node",
+      title: "When Zoorik drains a node",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances pod requests on AKS and EKS and removes the nodes you don’t need. Where it can, it starts a replacement pod on another node and waits until it’s Ready. Then it evicts the old pod within its PDB.",
           ],
         },
@@ -419,8 +419,8 @@ export const article: Article = {
           text: [
             "Data on the node’s own disk through ",
             { code: "hostPath" },
-            " isn’t counted as ephemeral storage, and Coral ",
-            { a: "holds that node", href: "/coral-guide#nodes-held" },
+            " isn’t counted as ephemeral storage, and Zoorik ",
+            { a: "holds that node", href: "/guide#nodes-held" },
             " instead. Move the data to a persistent volume, or mark the pod ",
             { a: "safe to evict", href: "/learn/safe-to-evict-do-not-disrupt" },
             ".",
@@ -433,7 +433,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

@@ -14,7 +14,7 @@ import { ValueLabMark } from "./value-lab-mark";
  *   hero          the page's name and its line, and beside them what the study saved so far, as of its day, its
  *                 dot pulsing and its figure counting up once (`SavedSoFar`)
  *   studies       on the band, the closing row's pair: the study on a white card (the mark, its figure before and
- *                 after as two bars on one scale, "Read the Coral Value Lab study"), and beside it "Want to be next?"
+ *                 after as two bars on one scale, "Read the Zoorik Value Lab study"), and beside it "Want to be next?"
  *                 on the navy card (the design partner program)
  *   closing row   the site's own
  *

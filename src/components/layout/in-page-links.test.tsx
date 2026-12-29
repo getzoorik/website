@@ -227,8 +227,8 @@ describe("in-page links on the long documents", () => {
   it("apply to the install and contributing guides, the Topic pages and every Learn article, and not to the other pages", () => {
     for (const [path, kept] of [
       ...learnArticles.map((article) => [learnPath(article.slug), true] as const),
-      ["/docs/install-coral-with-helm", true],
-      ["/docs/install-coral-with-helm/", true],
+      ["/docs/install-with-helm", true],
+      ["/docs/install-with-helm/", true],
       ["/docs/contributing", true],
       ["/azure-cost-optimization", true],
       ["/value-lab", false],

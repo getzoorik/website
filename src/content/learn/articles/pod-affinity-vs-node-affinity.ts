@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "harsh",
   cover: "/learn-covers/zoorik-learn-pod-affinity-vs-node-affinity-1200x630.webp",
   coverAlt:
@@ -513,13 +513,13 @@ export const article: Article = {
     },
     {
       id: "how-coral-checks-affinity-before-it-drains",
-      title: "How Coral handles affinity",
+      title: "How Zoorik handles affinity",
       blocks: [
         {
           kind: "p",
           text: [
             "When ",
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " consolidates nodes, its drain follows the same scheduling rules:",
           ],
         },
@@ -528,11 +528,11 @@ export const article: Article = {
           items: [
             [
               { b: "The check." },
-              " Before it drains a node, Coral simulates the scheduler on the live cluster. Every pod must fit elsewhere, with its affinity, taints, spread, ports and zones. If one can’t, the node stays.",
+              " Before it drains a node, Zoorik simulates the scheduler on the live cluster. Every pod must fit elsewhere, with its affinity, taints, spread, ports and zones. If one can’t, the node stays.",
             ],
             [
               { b: "The limits." },
-              " It respects PodDisruptionBudgets and do-not-disrupt. Where only a pool’s minimum keeps an emptied node, Coral can reduce that minimum, with permission, and puts it back later. Every pool keeps at least one node.",
+              " It respects PodDisruptionBudgets and do-not-disrupt. Where only a pool’s minimum keeps an emptied node, Zoorik can reduce that minimum, with permission, and puts it back later. Every pool keeps at least one node.",
             ],
             [
               { b: "The drain." },
@@ -548,9 +548,9 @@ export const article: Article = {
           kind: "p",
           text: [
             "The ",
-            { a: "Coral FAQ", href: "/coral-faq#how-do-you-make-sure-node" },
+            { a: "Zoorik FAQ", href: "/faq#how-do-you-make-sure-node" },
             " and the guide’s ",
-            { a: "consolidation", href: "/coral-guide#consolidation" },
+            { a: "consolidation", href: "/guide#consolidation" },
             " section have the detail.",
           ],
         },
@@ -561,7 +561,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -625,9 +625,9 @@ export const article: Article = {
       href: "/learn/cluster-autoscaler-not-scaling-down",
     },
     {
-      title: "How does Coral avoid scheduling failures?",
-      where: "Coral FAQ",
-      href: "/coral-faq#how-do-you-make-sure-node",
+      title: "How does Zoorik avoid scheduling failures?",
+      where: "Zoorik FAQ",
+      href: "/faq#how-do-you-make-sure-node",
     },
   ],
 };

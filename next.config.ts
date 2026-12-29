@@ -44,7 +44,7 @@ const REDIRECT_HOSTS = [
  * addresses may already be in a search index, a bookmark or an e-mail, so each
  * one 308s to where its content lives now. The hash rides along on its own: a
  * browser keeps `#coral` across a redirect, so `/resources#coral` lands on the
- * hub's Coral group.
+ * hub's Zoorik group.
  *
  * 🔴 BY NAME, NEVER A PATTERN. A `/resources/:file` rule would also send the
  * internal FAQ's old address, which once answered 200, to a `/docs/` URL;
@@ -52,6 +52,41 @@ const REDIRECT_HOSTS = [
  * files the site still publishes move, and the one-pager has rules of its own.
  */
 const MOVED_DOCUMENTS = ["coral-product-guide.pdf", "coral-faq.pdf"] as const;
+
+/**
+ * The pages whose address named the product, and where each one lives now. The product is Zoorik on every page, so
+ * its addresses say what each page is. Each old address 301s to the new one in one hop; the pages and every link
+ * on the site use the new one (`routes`, src/config/site.ts).
+ */
+const MOVED_PAGES = [
+  ["/coral", "/how-zoorik-works"],
+  ["/coral-guide", "/guide"],
+  ["/coral-faq", "/faq"],
+  ["/coral-troubleshooting", "/troubleshooting"],
+  ["/coral-works-with-cluster-autoscaler", "/works-with-cluster-autoscaler"],
+  ["/coral-works-with-karpenter", "/works-with-karpenter"],
+  ["/coral-works-with-aks-node-auto-provisioning", "/works-with-aks-node-auto-provisioning"],
+  ["/coral-works-with-keda", "/works-with-keda"],
+  ["/coral-works-with-helm", "/works-with-helm"],
+  ["/coral-works-with-terraform", "/works-with-terraform"],
+  ["/docs/install-coral-with-helm", "/docs/install-with-helm"],
+  ["/docs/install-coral-with-terraform", "/docs/install-with-terraform"],
+] as const;
+
+/** The comparison pages whose slug named the product, and their slug now, under /cloud-cost-optimization-library. */
+const COMPARISON_SLUGS = [
+  ["coral-alternatives", "zoorik-alternatives"],
+  ["coral-vs-stormforge", "zoorik-vs-stormforge"],
+  ["coral-vs-azure-advisor", "zoorik-vs-azure-advisor"],
+  ["coral-vs-aws-compute-optimizer", "zoorik-vs-aws-compute-optimizer"],
+] as const;
+
+/** The PDFs whose file name named the product, and their name now, under /docs. */
+const MOVED_FILES = [
+  ["coral-product-guide.pdf", "zoorik-product-guide.pdf"],
+  ["coral-faq.pdf", "zoorik-faq.pdf"],
+  ["coral-case-study-dev-cluster.pdf", "zoorik-case-study-dev-cluster.pdf"],
+] as const;
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -135,23 +170,37 @@ const nextConfig: NextConfig = {
       /* The troubleshooting pages under /docs are one now, at the site's root. */
       {
         source: "/docs/coral-not-connecting-to-cluster",
-        destination: "/coral-troubleshooting",
+        destination: "/troubleshooting",
         statusCode: 301,
       },
       {
         source: "/docs/coral-not-removing-nodes",
-        destination: "/coral-troubleshooting",
+        destination: "/troubleshooting",
         statusCode: 301,
       },
       /* The guide and the FAQ, at the site's root since 29 Oct 2026. */
-      { source: "/coral/guide", destination: "/coral-guide", statusCode: 301 },
-      { source: "/coral/faq", destination: "/coral-faq", statusCode: 301 },
+      { source: "/coral/guide", destination: "/guide", statusCode: 301 },
+      { source: "/coral/faq", destination: "/faq", statusCode: 301 },
       /* The research papers' first address. */
       {
         source: "/research-cloud-cost-optimization",
         destination: "/cloud-cost-optimization-research-papers",
         statusCode: 301,
       },
+      /* The comparison pages that named the product in their address, under every address they ever had: straight to
+         their new address, ahead of the rules below, so none takes two hops. */
+      ...COMPARISON_SLUGS.flatMap(([slug, now]) =>
+        [
+          "/cloud-cost-optimization-library",
+          "/cloud-cost-optimization-tools",
+          "/compare",
+          "/learn/compare",
+        ].map((prefix) => ({
+          source: `${prefix}/${slug}`,
+          destination: `/cloud-cost-optimization-library/${now}`,
+          statusCode: 301 as const,
+        })),
+      ),
       /* Cloud cost optimization tools and the comparison pages under it live at /cloud-cost-optimization-library: its
          old address and each page under it move there. */
       {
@@ -179,7 +228,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/learn/coral-alternatives",
-        destination: "/cloud-cost-optimization-library/coral-alternatives",
+        destination: "/cloud-cost-optimization-library/zoorik-alternatives",
         statusCode: 301,
       },
       /* The comparison of Coral and the native autoscalers is replaced by Kubernetes autoscaling, at its own address
@@ -227,9 +276,16 @@ const nextConfig: NextConfig = {
       },
       { source: "/coral-for-aks", destination: "/aks-cost-optimization", statusCode: 301 },
       { source: "/coral-for-eks", destination: "/eks-cost-optimization", statusCode: 301 },
+      /* The pages whose address named the product, at an address of their own since 30 Dec 2026. */
+      ...MOVED_PAGES.map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301 as const,
+      })),
+      /* Each to the file's name now, never through its old name under /docs. */
       ...MOVED_DOCUMENTS.map((file) => ({
         source: `/resources/${file}`,
-        destination: `/docs/${file}`,
+        destination: `/docs/${new Map<string, string>(MOVED_FILES).get(file)}`,
         permanent: true,
       })),
       /* There is one one-pager, Zoorik's: the Coral one's two addresses lead to it, never through a second redirect. */
@@ -243,6 +299,11 @@ const nextConfig: NextConfig = {
         destination: "/docs/zoorik-one-pager.pdf",
         permanent: true,
       },
+      ...MOVED_FILES.map(([file, now]) => ({
+        source: `/docs/${file}`,
+        destination: `/docs/${now}`,
+        statusCode: 301 as const,
+      })),
     ];
     return [...hosts, ...moved];
   },

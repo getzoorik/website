@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "block-storage",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -106,7 +106,7 @@ export const term: GlossaryTerm = {
             "AKS gives larger nodes a larger default managed OS disk. It starts at a 128\u00a0GiB P10 up to 7 virtual CPUs (vCPUs) and reaches a 1,024\u00a0GiB P30 at 64 vCPUs or more.",
             "An ephemeral OS disk also keeps a base disk in managed disks. Choose Standard SSD or Premium SSD for it, and you pay for that disk.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances workloads onto fewer nodes, so you pay for fewer VMs and fewer OS disks.",
             ],
           ],

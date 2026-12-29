@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "sushant",
   cover: "/learn-covers/zoorik-learn-what-is-keda-1200x630.webp",
   coverAlt: "With work waiting, KEDA runs pods, and with the queue empty it scales to zero pods",
@@ -455,12 +455,12 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " works on the layer KEDA leaves alone, on AKS and EKS. It rebalances each pod’s CPU and memory requests and removes the nodes you don’t need, without any downtime.",
           ],
         },
@@ -469,17 +469,17 @@ export const article: Article = {
           text: [
             "With a ",
             { code: "cpu" },
-            " trigger, Coral picks the CPU request by replaying past load. The replay uses the trigger’s utilization target, the ScaledObject’s replica bounds and the HPA’s scaling behavior. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. Event triggers and paused ScaledObjects aren’t replayed.",
+            " trigger, Zoorik picks the CPU request by replaying past load. The replay uses the trigger’s utilization target, the ScaledObject’s replica bounds and the HPA’s scaling behavior. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. Event triggers and paused ScaledObjects aren’t replayed.",
           ],
         },
         {
           kind: "p",
-          text: "Coral never takes over or converts the HPA that KEDA creates. It changes the ScaledObject only in a rebalance, to move a KEDA-scaled Deployment or Argo Rollout:",
+          text: "Zoorik never takes over or converts the HPA that KEDA creates. It changes the ScaledObject only in a rebalance, to move a KEDA-scaled Deployment or Argo Rollout:",
         },
         {
           kind: "ol",
           items: [
-            "Coral raises the ScaledObject’s minimum.",
+            "Zoorik raises the ScaledObject’s minimum.",
             "It waits until the new pod is Ready and serving on another node.",
             "It evicts the old pod within its PodDisruptionBudget.",
             "It puts the minimum back.",
@@ -488,7 +488,7 @@ export const article: Article = {
         {
           kind: "p",
           text: [
-            { a: "Coral works with KEDA", href: "/coral-works-with-keda" },
+            { a: "Zoorik works with KEDA", href: "/works-with-keda" },
             " sets out who does what.",
           ],
         },
@@ -499,7 +499,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -559,9 +559,9 @@ export const article: Article = {
       href: "/learn/kubernetes-autoscaling",
     },
     {
-      title: "Does Coral change HPA minReplicas or maxReplicas?",
-      where: "Coral FAQ",
-      href: "/coral-faq#does-optimization-ever-modify-hpa-minreplicas",
+      title: "Does Zoorik change HPA minReplicas or maxReplicas?",
+      where: "Zoorik FAQ",
+      href: "/faq#does-optimization-ever-modify-hpa-minreplicas",
     },
   ],
   relatedTitle: "More on KEDA",

@@ -10,7 +10,7 @@ export const term: GlossaryTerm = {
   card: "Cloud unit economics means working out the cloud cost of one business unit, such as one sale or one user.",
   group: "finops-pricing",
   published: "2026-10-25",
-  updated: "2026-12-28",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -91,7 +91,7 @@ export const term: GlossaryTerm = {
           items: [
             "Cloud cost is the top of the ratio, so reducing it makes each unit cheaper while units hold steady.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, so the same pods fit on fewer nodes.",
             ],
           ],

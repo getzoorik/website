@@ -2,7 +2,7 @@
  *
  * Ported VERBATIM from the mocks' header block (`nav-kit`), byte-identical in every mock that
  * carries the site's header, plus the Learn row and the current row's darker line. Values are
- * copied, never reinterpreted. Every rule here is in the 23 Oct 2026 mocks of / and /coral, the
+ * copied, never reinterpreted. Every rule here is in the 23 Oct 2026 mocks of / and /how-zoorik-works, the
  * two blocks at the foot included, which the site wrote first and the mocks took back.
  *
  * That is the version with the two header fixes:
@@ -11,7 +11,7 @@
  *  - `.nv-menu` sets `--z-focus:var(--accent)`, so a focused row in the white menu takes the
  *    accent ring even while the bar is over the dark hero (#8095F9 on white is 2.8:1).
  *
- * The bar is Coral · Assessment · Docs ▾ · Login · Book a demo
+ * The bar is Zoorik · Assessment · Docs ▾ · Login · Book a demo
  * (owner: "Docs is the only menu"); Assessment is a plain link drawn as Login is (`.nav-opt`).
  * The port's own comments are the mock's, so its heading still names the four menus of 5 Oct,
  * "eight items plus three chevrons" the bar before that, and the rules the mock keeps for a
@@ -121,7 +121,7 @@
 
 /* ══ Docs is a word and a chevron (the site's first; the mocks carry it too) ══
    Written when Assessment, FAQ and Docs each were one; Docs alone is today.
-   The word is a link (`a.nv-lbl`, to Coral's group on the hub); the chevron is a button of its own
+   The word is a link (`a.nv-lbl`, to Zoorik's group on the hub); the chevron is a button of its own
    (`button.nv-btn.nv-tog`) that opens the menu. At rest the pair draws what the one `.nv-btn`
    above drew, to the pixel (measured against main at 1440, 1100 and 1001 when it was written):
    - the word takes the bar's link rules (`.nav-links a:not(.btn)`), which set the same type and

@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "finops-pricing",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -122,7 +122,7 @@ export const term: GlossaryTerm = {
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests on AKS and EKS to match real use, and removes the nodes you don’t need. The ",
             { a: "free assessment", href: "/assessment" },
             " estimates your own saving.",

@@ -145,11 +145,11 @@ const MOVED = new Map([
   ["/case-studies", "/value-lab"],
   ["/case-studies/coral-dev-cluster", "/coral-value-lab"],
   ["/value-lab/coral-dev-cluster", "/coral-value-lab"],
-  ["/docs/coral-not-connecting-to-cluster", "/coral-troubleshooting"],
-  ["/docs/coral-not-removing-nodes", "/coral-troubleshooting"],
+  ["/docs/coral-not-connecting-to-cluster", "/troubleshooting"],
+  ["/docs/coral-not-removing-nodes", "/troubleshooting"],
   ["/research-cloud-cost-optimization", "/cloud-cost-optimization-research-papers"],
-  ["/coral/guide", "/coral-guide"],
-  ["/coral/faq", "/coral-faq"],
+  ["/coral/guide", "/guide"],
+  ["/coral/faq", "/faq"],
   /* Six pages at the address of their search. */
   ["/learn/how-to-reduce-cloud-costs", "/cloud-cost-optimization"],
   ["/learn/reduce-kubernetes-cost", "/kubernetes-cost-optimization"],
@@ -157,6 +157,36 @@ const MOVED = new Map([
   ["/node-cost-calculator", "/eks-and-aks-pricing-calculator"],
   ["/coral-for-aks", "/aks-cost-optimization"],
   ["/coral-for-eks", "/eks-cost-optimization"],
+  /* The pages whose address named the product, at an address of their own (30 Dec 2026). */
+  ["/coral", "/how-zoorik-works"],
+  ["/coral-guide", "/guide"],
+  ["/coral-faq", "/faq"],
+  ["/coral-troubleshooting", "/troubleshooting"],
+  ["/coral-works-with-cluster-autoscaler", "/works-with-cluster-autoscaler"],
+  ["/coral-works-with-karpenter", "/works-with-karpenter"],
+  ["/coral-works-with-aks-node-auto-provisioning", "/works-with-aks-node-auto-provisioning"],
+  ["/coral-works-with-keda", "/works-with-keda"],
+  ["/coral-works-with-helm", "/works-with-helm"],
+  ["/coral-works-with-terraform", "/works-with-terraform"],
+  ["/docs/install-coral-with-helm", "/docs/install-with-helm"],
+  ["/docs/install-coral-with-terraform", "/docs/install-with-terraform"],
+  ["/learn/coral-alternatives", "/cloud-cost-optimization-library/zoorik-alternatives"],
+  [
+    "/cloud-cost-optimization-library/coral-alternatives",
+    "/cloud-cost-optimization-library/zoorik-alternatives",
+  ],
+  [
+    "/cloud-cost-optimization-library/coral-vs-stormforge",
+    "/cloud-cost-optimization-library/zoorik-vs-stormforge",
+  ],
+  [
+    "/cloud-cost-optimization-library/coral-vs-azure-advisor",
+    "/cloud-cost-optimization-library/zoorik-vs-azure-advisor",
+  ],
+  [
+    "/cloud-cost-optimization-library/coral-vs-aws-compute-optimizer",
+    "/cloud-cost-optimization-library/zoorik-vs-aws-compute-optimizer",
+  ],
 ]);
 
 /** A link's address as the site serves it (`MOVED`). */
@@ -495,16 +525,12 @@ function where(href) {
   const path = href.split("#")[0].split("?")[0];
   if (path.startsWith("/learn/") || ROUTED.has(path)) return "Learn";
   if (path === "/coral-value-lab") return "Case study";
-  if (path.startsWith("/docs/") || path === "/coral-troubleshooting") return "Docs";
-  const m = /^\/(coral)(-(guide|faq))?$/.exec(path);
-  if (m) {
-    const name = m[1][0].toUpperCase() + m[1].slice(1);
-    if (m[3] === "guide") return `${name} product guide`;
-    if (m[3] === "faq") return `${name} FAQ`;
-    return name;
-  }
+  if (path.startsWith("/docs/") || path === "/troubleshooting") return "Docs";
   return (
     {
+      "/how-zoorik-works": "Zoorik",
+      "/guide": "Zoorik product guide",
+      "/faq": "Zoorik FAQ",
       "/assessment": "Assessment",
       "/compare": "Cloud cost optimization tools",
       "/cloud-cost-optimization-library": "Cloud cost optimization tools",

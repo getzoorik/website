@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "finops-pricing",
   product: "coral",
   published: "2026-10-25",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -98,7 +98,7 @@ export const term: GlossaryTerm = {
             "A pod pays for its requests even when it uses less. That shows which teams hold spare capacity.",
             "Idle cost is node capacity no pod requests or uses. A large idle cost points to nodes you could remove.",
             [
-              { a: "Coral", href: "/coral" },
+              { a: "Zoorik", href: "/how-zoorik-works" },
               " rebalances CPU and memory requests on AKS and EKS to match real use, so the same pods fit on fewer nodes.",
             ],
           ],

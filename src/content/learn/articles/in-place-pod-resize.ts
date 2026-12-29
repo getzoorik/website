@@ -12,7 +12,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes cost basics",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "aditya",
   cover: "/learn-covers/zoorik-learn-in-place-pod-resize-1200x630.webp",
   coverAlt: "CPU and memory change inside a running pod, with no restart",
@@ -419,12 +419,12 @@ export const article: Article = {
     },
     {
       id: "how-coral-applies-a-new-size-to",
-      title: "How Coral applies new sizes",
+      title: "How Zoorik applies new sizes",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances each container’s CPU and memory requests from observed use, on AKS and EKS at Kubernetes 1.30 or later. It applies new sizes without any downtime, in place where the node allows:",
           ],
         },
@@ -439,7 +439,7 @@ export const article: Article = {
             ],
             [
               { b: "New pods." },
-              " Your manifest never changes. Coral sizes pods as they start, so a pod from your unchanged template still starts at the new size.",
+              " Your manifest never changes. Zoorik sizes pods as they start, so a pod from your unchanged template still starts at the new size.",
             ],
             [
               { b: "Single replicas." },
@@ -451,27 +451,27 @@ export const article: Article = {
             ],
             [
               { b: "Your switch." },
-              " Until you turn on “Automatically optimize” for a policy or a workload, Coral only recommends sizes.",
+              " Until you turn on “Automatically optimize” for a policy or a workload, Zoorik only recommends sizes.",
             ],
           ],
         },
         {
           kind: "p",
-          text: "Windows nodes are listed and costed, but Coral doesn’t rebalance their workloads. Coral also removes the nodes you don’t need, one at a time.",
+          text: "Windows nodes are listed and costed, but Zoorik doesn’t rebalance their workloads. Zoorik also removes the nodes you don’t need, one at a time.",
         },
         {
           kind: "p",
           text: [
             "On ",
             { a: "our AKS development cluster", href: "/coral-value-lab" },
-            ", Coral rebalanced 14 apps by 12 October. The CPU they reserve went from 0.78 to 0.43\u00a0cores, and memory from 6.4 to 5.4\u00a0GiB.",
+            ", Zoorik rebalanced 14 apps by 12 October. The CPU they reserve went from 0.78 to 0.43\u00a0cores, and memory from 6.4 to 5.4\u00a0GiB.",
           ],
         },
         {
           kind: "p",
           text: [
             "The ",
-            { a: "Coral guide", href: "/coral-guide#how-sizes-are-worked-out" },
+            { a: "Zoorik guide", href: "/guide#how-sizes-are-worked-out" },
             " shows how each size is worked out.",
           ],
         },
@@ -482,7 +482,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -556,8 +556,8 @@ export const article: Article = {
     },
     {
       title: "Can single-replica apps be optimized without downtime?",
-      where: "Coral FAQ",
-      href: "/coral-faq#can-optimization-happen-without-downtime-for",
+      where: "Zoorik FAQ",
+      href: "/faq#can-optimization-happen-without-downtime-for",
     },
   ],
   relatedTitle: "More on pod sizing",

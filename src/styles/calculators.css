@@ -1,6 +1,6 @@
 /* the two calculators (30 Oct 2026), as the mocks' \3c style id="calculators"> writes them: the form on the white card,
    the result on the dark one (Value Lab's Saved so far panel: its kicker, figure and line; the rows are the guides'
-   download rows). The cloud and disk type are the Coral guide's segmented switch; region, size and the number fields
+   download rows). The cloud and disk type are the Zoorik guide's segmented switch; region, size and the number fields
    are /events' select and search field.
    repo: the App Router keeps a visited page's sheet in the document, so the frame's rules start at the calculator's
    own section (`#calculator ~ .doc-body`): another page can have a section called Sources. Every other selector names

@@ -42,7 +42,7 @@ const days: readonly (readonly [path: string, day: string])[] = [
   ...glossaryTerms.map((term) => [termRoute(term), term.updated] as const),
   ...topicPages.map((page) => [page.path, isoDay(page.lastUpdated)] as const),
   [routes.docsInstallHelm, isoDay(openSourceGuides.helm.updated ?? openSourceUpdated)],
-  [routes.docsInstallTerraform, isoDay(openSourceUpdated)],
+  [routes.docsInstallTerraform, isoDay(openSourceGuides.terraform.updated ?? openSourceUpdated)],
   [routes.docsContributing, isoDay(openSourceUpdated)],
   ...alternativesPages.map((page) => [page.route, isoDay(alternativesLastUpdated)] as const),
   ...versusPages.map(

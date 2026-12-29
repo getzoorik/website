@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Node lifecycle and scheduling",
   published: "2026-11-01",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "prashant",
   cover: "/learn-covers/zoorik-learn-cordon-vs-drain-1200x630.webp",
   coverAlt:
@@ -436,14 +436,14 @@ export const article: Article = {
     },
     {
       id: "how-coral-cordons-and-drains-nodes",
-      title: "How Coral drains nodes",
+      title: "How Zoorik drains nodes",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests to what each container uses, on AKS and Amazon Elastic Kubernetes Service (EKS). Its ",
-            { a: "node optimization", href: "/coral-guide#consolidation" },
+            { a: "node optimization", href: "/guide#consolidation" },
             " then removes the nodes those smaller requests leave spare.",
           ],
         },
@@ -452,7 +452,7 @@ export const article: Article = {
           text: [
             "That is where ",
             { a: "Kubernetes cost optimization", href: "/kubernetes-cost-optimization" },
-            " reduces your cloud cost: fewer machines run. Coral cordons and drains these nodes itself, without any downtime:",
+            " reduces your cloud cost: fewer machines run. Zoorik cordons and drains these nodes itself, without any downtime:",
           ],
         },
         {
@@ -464,23 +464,23 @@ export const article: Article = {
             ],
             [
               { b: "One node at a time." },
-              " Coral never drains nodes in bulk. A drain that can’t finish in time puts the node back into service.",
+              " Zoorik never drains nodes in bulk. A drain that can’t finish in time puts the node back into service.",
             ],
             [
               { b: "Pods move the first way that works." },
-              " Warm handover starts a replacement on another node and evicts the old pod once the new one is Ready. Live migration checkpoints the pod and restores it on the other node, where both nodes support it. Otherwise Coral evicts the pod within its PDB.",
+              " Warm handover starts a replacement on another node and evicts the old pod once the new one is Ready. Live migration checkpoints the pod and restores it on the other node, where both nodes support it. Otherwise Zoorik evicts the pod within its PDB.",
             ],
             [
               { b: "Your cordons stay yours." },
-              " Coral skips cordoned, NotReady and deleting nodes, and never drains a node someone else cordoned.",
+              " Zoorik skips cordoned, NotReady and deleting nodes, and never drains a node someone else cordoned.",
             ],
             [
               { b: "The empty node." },
-              " After the “Wait before removing empty nodes” delay, Coral hands the node to your autoscaler, whose own timers decide when it goes. Coral deletes the machine itself only in fixed-size pools that nothing else manages.",
+              " After the “Wait before removing empty nodes” delay, Zoorik hands the node to your autoscaler, whose own timers decide when it goes. Zoorik deletes the machine itself only in fixed-size pools that nothing else manages.",
             ],
             [
               { b: "The pool minimum." },
-              " By default, Coral may reduce a pool’s minimum when that minimum alone keeps an emptied node. Disconnecting Coral puts the old minimum back.",
+              " By default, Zoorik may reduce a pool’s minimum when that minimum alone keeps an emptied node. Disconnecting Zoorik puts the old minimum back.",
             ],
           ],
         },
@@ -489,7 +489,7 @@ export const article: Article = {
           text: [
             "A pod marked ",
             { a: "do-not-disrupt", href: "/learn/safe-to-evict-do-not-disrupt" },
-            " is never moved, and Coral keeps its node.",
+            " is never moved, and Zoorik keeps its node.",
           ],
         },
         { kind: "h3", id: "rebalancing-and-upgrades", title: "Rebalancing and upgrades" },
@@ -502,10 +502,10 @@ export const article: Article = {
           text: [
             "Upgrades cordon and drain nodes of their own. During the upgrade window, we recommend pausing node optimization and the Evictor, which moves pods off lightly used nodes. ",
             {
-              a: "The Coral FAQ",
-              href: "/coral-faq#during-cluster-upgrades-is-optimization-paused",
+              a: "The Zoorik FAQ",
+              href: "/faq#during-cluster-upgrades-is-optimization-paused",
             },
-            " explains how Coral steps around an upgrade.",
+            " explains how Zoorik steps around an upgrade.",
           ],
         },
       ],
@@ -515,7 +515,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need, without any downtime. We estimate it reduces AKS and EKS cost by up to 60%. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

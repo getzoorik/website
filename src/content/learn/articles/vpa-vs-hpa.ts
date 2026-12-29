@@ -11,7 +11,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes autoscaling",
   published: "2026-10-22",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "sonia",
   cover: "/learn-covers/zoorik-learn-vpa-vs-hpa-1200x630.webp",
   coverAlt: "VPA vs HPA: the VPA sets pod size, the HPA sets pod count",
@@ -364,12 +364,12 @@ export const article: Article = {
     },
     {
       id: "where-coral-fits",
-      title: "Where Coral fits",
+      title: "Where Zoorik fits",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " is Kubernetes cost optimization for AKS and EKS. It does the VPA’s job without the VPA, and it works with your HPA.",
           ],
         },
@@ -378,23 +378,23 @@ export const article: Article = {
           items: [
             [
               { b: "Requests." },
-              " Coral rebalances CPU and memory requests to real use, with its own recommender and webhook. Your manifests stay as they are, and new pods start at the new size. Running pods are resized in place on Kubernetes 1.33 or later, or else restarted one at a time within their PodDisruptionBudgets.",
+              " Zoorik rebalances CPU and memory requests to real use, with its own recommender and webhook. Your manifests stay as they are, and new pods start at the new size. Running pods are resized in place on Kubernetes 1.33 or later, or else restarted one at a time within their PodDisruptionBudgets.",
             ],
             [
               { b: "Your VPAs." },
-              " With automation on, Coral switches an active VPA to Off. It restores the VPA when you switch automation off or disconnect.",
+              " With automation on, Zoorik switches an active VPA to Off. It restores the VPA when you switch automation off or disconnect.",
             ],
             [
               { b: "Your HPA." },
-              " The HPA decides how many pods run, and Coral decides how big each pod is. For a CPU-based HPA, Coral replays past load through that HPA’s own settings before it picks a request. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. While the HPA is scaling and below its max, Coral holds back its CPU raises and pauses pod replacements until every pod is Ready.",
+              " The HPA decides how many pods run, and Zoorik decides how big each pod is. For a CPU-based HPA, Zoorik replays past load through that HPA’s own settings before it picks a request. A smaller request wins only if its saving beats the cost of unserved load and extra scaling. While the HPA is scaling and below its max, Zoorik holds back its CPU raises and pauses pod replacements until every pod is Ready.",
             ],
             [
               { b: "HPAs it manages." },
-              " With automation on, Coral creates an HPA for an ",
-              { a: "eligible", href: "/coral-guide#hpas-and-vpas" },
+              " With automation on, Zoorik creates an HPA for an ",
+              { a: "eligible", href: "/guide#hpas-and-vpas" },
               " Deployment or Argo Rollout that has none, with ",
               { code: "minReplicas" },
-              " of 2 or more. Every built-in policy except read-only does this. On an HPA nothing else manages, Coral can take over: it keeps your ",
+              " of 2 or more. Every built-in policy except read-only does this. On an HPA nothing else manages, Zoorik can take over: it keeps your ",
               { code: "minReplicas" },
               " and only raises ",
               { code: "maxReplicas" },
@@ -402,18 +402,18 @@ export const article: Article = {
             ],
             [
               { b: "Nodes." },
-              " Coral drains and removes the nodes you don’t need, one at a time. Node optimization is on from install, and you can limit it to chosen node pools.",
+              " Zoorik drains and removes the nodes you don’t need, one at a time. Node optimization is on from install, and you can limit it to chosen node pools.",
             ],
             [
               { b: "Opt-in." },
-              " Pod sizing waits for you: Coral only recommends until you switch on automation for a policy or a workload.",
+              " Pod sizing waits for you: Zoorik only recommends until you switch on automation for a policy or a workload.",
             ],
           ],
         },
         {
           kind: "p",
           text: [
-            "On our own AKS development cluster, Coral removed a spare worker and rebalanced the requests of 14 apps. Then it swapped the remaining worker for a cheaper machine of the same size. Eight days after we connected it, ",
+            "On our own AKS development cluster, Zoorik removed a spare worker and rebalanced the requests of 14 apps. Then it swapped the remaining worker for a cheaper machine of the same size. Eight days after we connected it, ",
             { a: "the cluster’s machines cost", href: "/coral-value-lab" },
             " $154.76 a month instead of $368.65, 58% less.",
           ],
@@ -425,7 +425,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },
@@ -486,14 +486,14 @@ export const article: Article = {
       href: "/learn/keda-vs-karpenter",
     },
     {
-      title: "How Coral works with your HPA",
-      where: "Coral FAQ",
-      href: "/coral-faq#working-with-hpa",
+      title: "How Zoorik works with your HPA",
+      where: "Zoorik FAQ",
+      href: "/faq#working-with-hpa",
     },
     {
-      title: "How Coral handles HPAs and VPAs",
-      where: "Coral product guide",
-      href: "/coral-guide#hpas-and-vpas",
+      title: "How Zoorik handles HPAs and VPAs",
+      where: "Zoorik product guide",
+      href: "/guide#hpas-and-vpas",
     },
   ],
 };

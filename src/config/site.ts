@@ -43,15 +43,15 @@ export const homeUrl = `${site.url}/` as const;
  */
 export const routes = {
   /* One page per product, keyed by `ProductId`, which the structured data relies on. */
-  coral: "/coral",
+  coral: "/how-zoorik-works",
   /* 🔴 NEVER UNDER `/assess/`. Cloudflare redirects every `/assess/<name>` to
      `<name>.py` in the public assessment repo, which is how the one-line
      commands the page prints are served. A page there could never be reached. */
   assessment: "/assessment",
   /* The documents: the hub, then the guide and the FAQ. */
   docs: "/docs",
-  coralGuide: "/coral-guide",
-  coralFaq: "/coral-faq",
+  coralGuide: "/guide",
+  coralFaq: "/faq",
   login: "/login",
   /* The same page in the words of a new customer: every "Sign up for free" leads here. */
   signup: "/signup",
@@ -76,7 +76,7 @@ export const routes = {
   /* Cloud cost optimization tools, and the comparison pages under it: the alternatives, and the versus pages
      (`comparePath`; their slugs are data, `versusPages` in @/content/learn-compare). */
   cloudCostTools: "/cloud-cost-optimization-library",
-  compareCoralAlternatives: "/cloud-cost-optimization-library/coral-alternatives",
+  compareCoralAlternatives: "/cloud-cost-optimization-library/zoorik-alternatives",
   /* Value Lab: the case studies' hub, then the study at the site's root. */
   valueLab: "/value-lab",
   caseStudyCoralDevCluster: "/coral-value-lab",
@@ -89,10 +89,10 @@ export const routes = {
   referrals: "/referrals",
   designPartners: "/design-partners",
   openSource: "/open-source",
-  docsInstallHelm: "/docs/install-coral-with-helm",
-  docsInstallTerraform: "/docs/install-coral-with-terraform",
+  docsInstallHelm: "/docs/install-with-helm",
+  docsInstallTerraform: "/docs/install-with-terraform",
   docsContributing: "/docs/contributing",
-  coralTroubleshooting: "/coral-troubleshooting",
+  coralTroubleshooting: "/troubleshooting",
   research: "/cloud-cost-optimization-research-papers",
   trust: "/trust",
   contact: "/contact",
@@ -101,15 +101,15 @@ export const routes = {
   status: "/status",
   eksAndAksPricingCalculator: "/eks-and-aks-pricing-calculator",
   ebsAndAzureDiskPricing: "/ebs-and-azure-disk-pricing",
-  /* The product on each cloud, then what Coral works with. */
+  /* The product on each cloud, then what Zoorik works with. */
   aksCostOptimization: "/aks-cost-optimization",
   eksCostOptimization: "/eks-cost-optimization",
-  coralWorksWithClusterAutoscaler: "/coral-works-with-cluster-autoscaler",
-  coralWorksWithKarpenter: "/coral-works-with-karpenter",
-  coralWorksWithNodeAutoProvisioning: "/coral-works-with-aks-node-auto-provisioning",
-  coralWorksWithKeda: "/coral-works-with-keda",
-  coralWorksWithHelm: "/coral-works-with-helm",
-  coralWorksWithTerraform: "/coral-works-with-terraform",
+  coralWorksWithClusterAutoscaler: "/works-with-cluster-autoscaler",
+  coralWorksWithKarpenter: "/works-with-karpenter",
+  coralWorksWithNodeAutoProvisioning: "/works-with-aks-node-auto-provisioning",
+  coralWorksWithKeda: "/works-with-keda",
+  coralWorksWithHelm: "/works-with-helm",
+  coralWorksWithTerraform: "/works-with-terraform",
   /* The two Topic pages: each cloud's costs, line by line. */
   azureCostOptimization: "/azure-cost-optimization",
   awsCostOptimization: "/aws-cost-optimization",
@@ -191,7 +191,7 @@ export const primaryCta = { label: "Book a demo", href: calendarUrl } as const;
 /* ═══════════════════════════════════════════════════════════════════════════
    THE HEADER OF THE FIRST DESIGN
 
-   The bar, left to right: Coral · Assessment · Docs ▾ · Login · Book a demo.
+   The bar, left to right: Zoorik · Assessment · Docs ▾ · Login · Book a demo.
    Docs is the one menu: a word and a chevron, the word a link to the hub and
    the chevron opening the product row, a foot row to the whole hub, then the
    Learn and Open source rows. The drawer (1000px and down) is the same list:
@@ -229,7 +229,7 @@ export interface NavMenu {
   readonly label: string;
   /**
    * Whether the header draws it, as a menu: its word goes to the first row,
-   * Coral's (`menuLabelHref`), and the chevron beside it opens the menu.
+   * Zoorik's (`menuLabelHref`), and the chevron beside it opens the menu.
    */
   readonly dropdown?: boolean;
   readonly rows: readonly NavMenuRow[];
@@ -247,7 +247,7 @@ export interface NavMenu {
 /** The product link ahead of the menu, in the bar and at the top of the
  *  drawer. */
 export const navLinks: readonly NavProductLink[] = [
-  { key: "coral", label: "Coral", href: routes.coral, product: "coral" },
+  { key: "coral", label: "Zoorik", href: routes.coral, product: "coral" },
 ];
 
 /** The plain link after the product link, in the bar and the drawer: the

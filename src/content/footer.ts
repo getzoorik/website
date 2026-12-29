@@ -14,7 +14,7 @@ export interface FooterLink {
   readonly href: string;
   /** A product's name: kept out of a page translator's hands (`translate="no"`). */
   readonly product?: true;
-  /** A label that opens on a product's name ("Coral guide"): that name alone is
+  /** A label that opens on a product's name ("Zoorik guide"): that name alone is
    *  kept out of translation, inside the label's span. */
   readonly named?: ProductId;
 }
@@ -181,9 +181,9 @@ export const footerColumns: readonly FooterColumn[] = [
   {
     heading: "Products",
     links: [
-      { label: "Coral", href: routes.coral, product: true },
-      { label: "Coral for AKS", href: routes.aksCostOptimization, named: "coral" },
-      { label: "Coral for EKS", href: routes.eksCostOptimization, named: "coral" },
+      { label: "Zoorik", href: routes.coral, product: true },
+      { label: "Zoorik for AKS", href: routes.aksCostOptimization, named: "coral" },
+      { label: "Zoorik for EKS", href: routes.eksCostOptimization, named: "coral" },
       { label: "Assessment", href: routes.assessment },
       { label: "Pricing", href: routes.pricing },
       { label: "Marketplaces", href: routes.marketplaces },
@@ -207,7 +207,7 @@ export const footerColumns: readonly FooterColumn[] = [
       { label: "Learn", href: routes.learn },
       { label: "Research papers", href: routes.research },
       /* The studies' hub, /value-lab, has no line of its own. */
-      { label: "Coral Value Lab", href: routes.caseStudyCoralDevCluster, named: "coral" },
+      { label: "Zoorik Value Lab", href: routes.caseStudyCoralDevCluster, named: "coral" },
       { label: "Events", href: routes.events },
       { label: "News", href: routes.news },
       { label: "Cloud cost optimization tools", href: routes.cloudCostTools },
@@ -216,9 +216,9 @@ export const footerColumns: readonly FooterColumn[] = [
       { label: "Community", href: routes.community },
       { label: "Docs", href: routes.docs },
       { label: "Open source", href: routes.openSource },
-      { label: "Coral guide", href: routes.coralGuide, named: "coral" },
-      { label: "Coral FAQ", href: routes.coralFaq, named: "coral" },
-      { label: "Coral troubleshooting", href: routes.coralTroubleshooting, named: "coral" },
+      { label: "Zoorik guide", href: routes.coralGuide, named: "coral" },
+      { label: "Zoorik FAQ", href: routes.coralFaq, named: "coral" },
+      { label: "Zoorik troubleshooting", href: routes.coralTroubleshooting, named: "coral" },
     ],
   },
   {

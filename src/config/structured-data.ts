@@ -242,7 +242,7 @@ const titled = pageTitle;
 
 const isDesignPath = (path: string): path is DesignPath => path in designPages;
 
-/** A step by its page's name: the heading of a page of the design, else the footer's name for it ("Coral guide"). */
+/** A step by its page's name: the heading of a page of the design, else the footer's name for it ("Zoorik guide"). */
 function step(path: string): Crumb {
   if (isDesignPath(path)) return { name: designPage(path).heading, path };
   const link = footerColumns.flatMap((column) => column.links).find((l) => l.href === path);
@@ -252,7 +252,7 @@ function step(path: string): Crumb {
 
 /**
  * A guide in the docs frame, an install or contributing guide: the Docs step, then the guide by its h1; about its
- * product (Coral, unless it names another), or about none (`about: null`, Contributing).
+ * product (Zoorik, unless it names another), or about none (`about: null`, Contributing).
  */
 function osGuideEntry(
   guide: OpenSourceGuide,

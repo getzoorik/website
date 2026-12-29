@@ -10,7 +10,7 @@ export const article: Article = {
   product: "coral",
   topic: "Kubernetes storage",
   published: "2026-11-02",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   author: "zoorik",
   cover: "/learn-covers/zoorik-learn-statefulset-vs-deployment-1200x630.webp",
   coverAlt:
@@ -271,14 +271,14 @@ export const article: Article = {
     },
     {
       id: "how-coral-rebalances-statefulsets-and-deployments-differently",
-      title: "How Coral handles each",
+      title: "How Zoorik handles each",
       blocks: [
         {
           kind: "p",
           text: [
-            { a: "Coral", href: "/coral" },
+            { a: "Zoorik", href: "/how-zoorik-works" },
             " rebalances CPU and memory requests on AKS and EKS, under a policy. By default, StatefulSets get the ",
-            { a: "Resiliency policy", href: "/coral-faq#what-does-each-coral-policy-do" },
+            { a: "Resiliency policy", href: "/faq#what-does-each-coral-policy-do" },
             ", which sizes like Balanced and keeps Guaranteed pods Guaranteed. Your own Deployments get Balanced.",
           ],
         },
@@ -292,17 +292,17 @@ export const article: Article = {
         },
         {
           kind: "p",
-          text: "When Coral removes a node, an eligible Deployment pod gets a warm handover: a new copy turns Ready elsewhere before the old pod goes. A StatefulSet pod moves by live migration where both nodes support it, or else by eviction within its PDB.",
+          text: "When Zoorik removes a node, an eligible Deployment pod gets a warm handover: a new copy turns Ready elsewhere before the old pod goes. A StatefulSet pod moves by live migration where both nodes support it, or else by eviction within its PDB.",
         },
         {
           kind: "p",
           text: [
-            "Coral keeps nodes that hold local data or ",
+            "Zoorik keeps nodes that hold local data or ",
             { a: "do-not-disrupt", href: "/learn/safe-to-evict-do-not-disrupt" },
             " pods. For a careful start, ",
             {
-              a: "the Coral FAQ",
-              href: "/coral-faq#how-are-databases-kafka-elasticsearch-redis",
+              a: "the Zoorik FAQ",
+              href: "/faq#how-are-databases-kafka-elasticsearch-redis",
             },
             " suggests putting databases on the Read-only policy and marking them do-not-disrupt.",
           ],
@@ -314,7 +314,7 @@ export const article: Article = {
     product: "coral",
     text: "Zoorik rebalances CPU and memory requests on AKS and EKS, works with your HPA, and removes the nodes you don’t need. We estimate it takes up to 60% off AKS and EKS cost. It is an estimate, not a promise. The free assessment works out your own figure.",
     links: [
-      { label: "Kubernetes optimization with Coral", href: "/coral" },
+      { label: "Kubernetes optimization with Zoorik", href: "/how-zoorik-works" },
       { label: "Estimate your saving", href: "/assessment" },
     ],
   },

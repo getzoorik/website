@@ -12,7 +12,7 @@ import { products } from "@/content/products";
  * `lastmod` only: the page does not print it. Whoever changes the hub's content moves this to that day in the same PR;
  * never the build's date.
  */
-export const caseStudiesHubLastUpdated = "28 December 2026";
+export const caseStudiesHubLastUpdated = "30 December 2026";
 
 /** One bar of a study's card: the value it is drawn to, how that is printed, and its name. */
 interface ValueLabBar {
@@ -31,7 +31,7 @@ export interface ValueLabCard {
   /** Under the bars: what they measure ("a month"). */
   readonly per: string;
   readonly href: string;
-  /** Its way in, by the study's own name: "Read the Coral Value Lab study". */
+  /** Its way in, by the study's own name: "Read the Zoorik Value Lab study". */
   readonly read: string;
 }
 
@@ -50,7 +50,7 @@ export const caseStudiesHub = {
     title: "Value Lab",
     deck: "Zoorik case studies from our own AKS cluster, every figure at list prices.",
   },
-  /** Beside the hero's words: what the Coral study saved, its bill before less its bill after, at Azure list prices. */
+  /** Beside the hero's words: what the Zoorik study saved, its bill before less its bill after, at Azure list prices. */
   total: {
     label: "Saved so far",
     asOf: "12 October 2026",
@@ -62,16 +62,16 @@ export const caseStudiesHub = {
   /** The band, named for a screen reader: the study's card and "Want to be next?". */
   label: "Value Lab studies",
   /**
-   * The study's card on the band, flagged by what it optimizes: our own cluster, its machine cost before and with Coral
+   * The study's card on the band, flagged by what it optimizes: our own cluster, its machine cost before and with Zoorik
    * on one scale. "Want to be next?" stands beside it.
    */
   cards: [
     {
       flag: "Kubernetes",
       title: "Our own AKS cluster",
-      line: "Coral reduced its machine cost by 58% in eight days.",
+      line: "Zoorik reduced its machine cost by 58% in eight days.",
       before: { value: 368.65, label: "$368.65", name: "Before" },
-      after: { value: 154.76, label: "$154.76", name: "With Coral" },
+      after: { value: 154.76, label: "$154.76", name: "With Zoorik" },
       per: "a month",
       href: routes.caseStudyCoralDevCluster,
       read: `Read the ${products.coral.name} Value Lab study`,

@@ -11,7 +11,7 @@ export const term: GlossaryTerm = {
   group: "kubernetes",
   product: "coral",
   published: "2026-10-26",
-  updated: "2026-11-03",
+  updated: "2026-12-30",
   definition: [
     {
       kind: "p",
@@ -115,7 +115,7 @@ export const term: GlossaryTerm = {
               },
               " can also keep a node running.",
             ],
-            [{ a: "Coral", href: "/coral" }, " never evicts a pod past its PDB."],
+            [{ a: "Zoorik", href: "/how-zoorik-works" }, " never evicts a pod past its PDB."],
           ],
         },
       ],

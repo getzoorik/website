@@ -16,7 +16,7 @@
 
 
 /* ══ PRODUCTS BY NAME ═══════════════════════════════════════════════════════
-   Coral is named with its own mark wherever the page points at it: the nav and
+   Zoorik is named with its own mark wherever the page points at it: the nav and
    the footer. */
 .nav-prod{display:inline-flex;align-items:center;gap:7px}
 .nav-prod svg{width:17px;height:17px;flex:none;display:block}
