@@ -12,7 +12,7 @@
  * by the lockup (`BrandLogo`) and the tab icons.
  *
  * ─── THE 2.0 MARK ──────────────────────────────────────────────────────────
- * Drawn by the heroes' turning mark and the value labs. Fifteen squares round a solid core of
+ * Drawn by the heroes' turning mark. Fifteen squares round a solid core of
  * radius 104 on the 512 canvas: ten on the outer ring at radius 210, of side
  * 42, or 50 for the five whose spoke has no inner square ("lone squares"), and
  * five of side 34 on the inner ring at radius 144.46. One colour throughout.
