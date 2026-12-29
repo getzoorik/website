@@ -414,7 +414,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, Zoorik removed a spare worker and rebalanced the requests of 14 apps. Then it swapped the remaining worker for a cheaper machine of the same size. Eight days after we connected it, ",
-            { a: "the cluster’s machines cost", href: "/coral-value-lab" },
+            { a: "the cluster’s machines cost", href: "/value-lab" },
             " $154.76 a month instead of $368.65, 58% less.",
           ],
         },

@@ -529,7 +529,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, node optimization removed one 4-CPU worker. That was $147.46 a month of the $213.89 monthly saving in ",
-            { a: "How we reduced AKS cluster costs by 58%", href: "/coral-value-lab" },
+            { a: "How we reduced AKS cluster costs by 58%", href: "/value-lab" },
             ".",
           ],
         },

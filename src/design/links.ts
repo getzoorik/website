@@ -94,7 +94,7 @@ export const menus: readonly Menu[] = [
         links: [
           { name: "Articles", href: routes.learn },
           { name: "Research papers", href: routes.research },
-          { name: "Value Lab", href: routes.caseStudyCoralDevCluster },
+          { name: "Value Lab", href: routes.valueLab },
           { name: "EKS and AKS pricing calculator", href: routes.eksAndAksPricingCalculator },
           { name: "Cloud cost optimization tools", href: routes.cloudCostTools },
         ],
@@ -203,7 +203,7 @@ export const footerColumns: readonly (readonly {
       links: [
         { name: "Learn", href: routes.learn },
         { name: "Research papers", href: routes.research },
-        { name: "Value Lab", href: routes.caseStudyCoralDevCluster },
+        { name: "Value Lab", href: routes.valueLab },
         { name: "Events", href: routes.events },
         { name: "News", href: routes.news },
         { name: "Cloud cost optimization tools", href: routes.cloudCostTools },

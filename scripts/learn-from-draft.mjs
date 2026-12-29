@@ -50,8 +50,8 @@
 // another term must lead to one of the drafts.
 //
 // In both modes a link to an address that moved, in the text, the help box, a Related line or Read next, is written to
-// where its page lives now: a study's old /case-studies/<study> or /value-lab/<study> (which the article drafts still
-// write) to its own address at the site's root, a troubleshooting page under /docs to its product's troubleshooting
+// where its page lives now: a study's old /case-studies/<study>, /value-lab/<study> or /coral-value-lab (which the
+// article drafts still write) to Value Lab, a troubleshooting page under /docs to its product's troubleshooting
 // page, a product's guide or FAQ under the product to its own address at the root, and the eight pages that moved to
 // the address of their search to it (`MOVED`).
 //
@@ -143,8 +143,8 @@ const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
  */
 const MOVED = new Map([
   ["/case-studies", "/value-lab"],
-  ["/case-studies/coral-dev-cluster", "/coral-value-lab"],
-  ["/value-lab/coral-dev-cluster", "/coral-value-lab"],
+  ["/case-studies/coral-dev-cluster", "/value-lab"],
+  ["/value-lab/coral-dev-cluster", "/value-lab"],
   ["/docs/coral-not-connecting-to-cluster", "/troubleshooting"],
   ["/docs/coral-not-removing-nodes", "/troubleshooting"],
   ["/research-cloud-cost-optimization", "/cloud-cost-optimization-research-papers"],
@@ -170,6 +170,7 @@ const MOVED = new Map([
   ["/coral-works-with-terraform", "/works-with-terraform"],
   ["/docs/install-coral-with-helm", "/docs/install-with-helm"],
   ["/docs/install-coral-with-terraform", "/docs/install-with-terraform"],
+  ["/coral-value-lab", "/value-lab"],
   ["/learn/coral-alternatives", "/cloud-cost-optimization-library/zoorik-alternatives"],
   [
     "/cloud-cost-optimization-library/coral-alternatives",
@@ -524,7 +525,7 @@ function productOf(slug, name) {
 function where(href) {
   const path = href.split("#")[0].split("?")[0];
   if (path.startsWith("/learn/") || ROUTED.has(path)) return "Learn";
-  if (path === "/coral-value-lab") return "Case study";
+  if (path === "/value-lab") return "Case study";
   if (path.startsWith("/docs/") || path === "/troubleshooting") return "Docs";
   return (
     {

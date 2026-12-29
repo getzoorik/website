@@ -57,7 +57,6 @@ describe("sitemap.xml", () => {
       `${site.url}/cloud-cost-optimization-library/zoorik-alternatives`,
       /* The live versus pages, read from their data: no test spells a competitor's name. */
       ...versusPages.map((page) => `${site.url}${versusRoute(page)}`),
-      `${site.url}/value-lab`,
       `${site.url}/ebs-and-azure-disk-pricing`,
       `${site.url}/status`,
     ]);
@@ -68,11 +67,13 @@ describe("sitemap.xml", () => {
       sitemap().map((entry) => [new URL(entry.url).pathname, entry.lastModified]),
     );
     expect(dates).toEqual({
-      /* The home page and the pages of the design changed together; the two legal pages keep the day of their words. */
+      /* The home page and the pages of the design changed together; the two legal pages keep the day of their words,
+         and Value Lab the day the study came to its address. */
       "/": "2026-12-25",
       ...Object.fromEntries(Object.keys(designPages).map((path) => [path, "2026-12-25"])),
       "/privacy": "2026-12-29",
       "/terms": "2026-12-28",
+      "/value-lab": "2026-12-30",
       /* A page that prints no day: the day its content last changed. */
       "/azure-cost-optimization": "2026-12-30",
       "/aws-cost-optimization": "2026-12-30",
@@ -95,7 +96,6 @@ describe("sitemap.xml", () => {
       "/cloud-cost-optimization-library/zoorik-alternatives": "2026-12-30",
       ...Object.fromEntries(versusPages.map((page) => [versusRoute(page), "2026-12-30"])),
       "/ebs-and-azure-disk-pricing": "2026-12-28",
-      "/value-lab": "2026-12-30",
       /* /status prints "Updated 30 December 2026". */
       "/status": "2026-12-30",
     });

@@ -530,7 +530,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "Reserved CPU went from 0.78 to 0.43 cores, and memory from 6.4 to 5.4 GiB. Zoorik then swapped the remaining worker for a cheaper machine of the same size. ",
-            { a: "The machine cost", href: "/coral-value-lab" },
+            { a: "The machine cost", href: "/value-lab" },
             " went from $368.65 a month to $154.76, 58% less.",
           ],
         },

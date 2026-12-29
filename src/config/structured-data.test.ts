@@ -343,16 +343,17 @@ describe("every indexed page's structured data", () => {
     }
   });
 
-  it("trails a guide or FAQ through Docs, an article through Learn, a study through Value Lab", () => {
+  it("trails a guide or FAQ through Docs and an article through Learn", () => {
     const names = (path: string) =>
       (ofType(graphOf(path), "BreadcrumbList")[0]!.itemListElement as readonly Node[]).map(
         (step) => step.name,
       );
-    /* A page of the design under the pages its line names, each by its heading. */
+    /* A page of the design under the pages its line names, each by its crumb or its heading. */
     for (const path of Object.keys(designPages) as DesignPath[]) {
-      const { heading, under } = designPage(path);
-      expect(names(path), path).toEqual([...(under ? names(under) : ["Zoorik"]), heading]);
+      const { crumb, heading, under } = designPage(path);
+      expect(names(path), path).toEqual([...(under ? names(under) : ["Zoorik"]), crumb ?? heading]);
     }
+    expect(names(routes.valueLab)).toEqual(["Zoorik", "Value Lab"]);
     expect(names(routes.coralGuide)).toEqual(["Zoorik", "Docs", "Product guide"]);
     for (const article of learnArticles) {
       expect(names(articleRoute(article)), article.slug).toEqual(["Zoorik", "Learn", article.h1]);
@@ -385,7 +386,6 @@ describe("every indexed page's structured data", () => {
           "/docs",
           "/learn",
           "/learn/glossary",
-          "/value-lab",
           "/events",
           "/news",
           "/cloud-cost-optimization-library",
@@ -422,7 +422,7 @@ describe("every indexed page's structured data", () => {
       routes.coralGuide,
       routes.coralFaq,
       routes.pricing,
-      routes.caseStudyCoralDevCluster,
+      routes.valueLab,
       routes.docsInstallHelm,
       routes.coralTroubleshooting,
       routes.aksCostOptimization,

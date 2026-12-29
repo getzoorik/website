@@ -423,7 +423,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "Eight days after we connected Zoorik to our own AKS development cluster, its machines cost $154.76 a month instead of $368.65, 58% less. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " walks through each step.",
           ],
         },

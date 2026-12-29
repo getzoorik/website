@@ -732,8 +732,8 @@ export default function KubernetesCostOptimizationPage(): React.JSX.Element {
             between 4 and 12 October 2026, 58% less. On 6 October, once we let Zoorik remove
             machines, it removed one spare 4-CPU node on its own, and the cost went to $221.19. On
             12 October it swapped a worker for a cheaper one. The figures are Azure pay-as-you-go
-            list prices for a month of 730 hours. <a href="/coral-value-lab">The Value Lab study</a>{" "}
-            has the full timeline.
+            list prices for a month of 730 hours. <a href="/value-lab">The Value Lab study</a> has
+            the full timeline.
           </p>
         </Section>
         <Section id="sources" title="Sources">
@@ -838,7 +838,7 @@ export default function KubernetesCostOptimizationPage(): React.JSX.Element {
             {
               title: "58% less on our own cluster",
               text: "The full timeline of our AKS study.",
-              href: "/coral-value-lab",
+              href: "/value-lab",
             },
           ]}
         />

@@ -13,7 +13,6 @@ const { viewport: classicViewport } = await import("./(classic)/layout");
 const { metadata: home } = await import("./(design)/(home)/page");
 const { metadata: login } = await import("./(design)/login/page");
 const { metadata: signup } = await import("./(design)/signup/page");
-const { metadata: valueLab } = await import("./(classic)/value-lab/page");
 
 /* The pages of the design are checked against their list in src/design/pages.test.tsx. */
 describe("page metadata", () => {
@@ -27,22 +26,16 @@ describe("page metadata", () => {
     expect(home.title).toEqual({ absolute: title });
     expect(login.title).toBe("Sign in");
     expect(signup.title).toBe("Sign up for free");
-    expect(valueLab.title).toBe("Value Lab");
   });
 
-  it("keeps each full title within the 60 characters a search result shows", () => {
-    /* "<title> | Zoorik", at most 60. */
-    const { default: whole, template } = layout.title as { default: string; template: string };
-    expect(template.replace("%s", String(valueLab.title)).length).toBeLessThanOrEqual(60);
+  it("keeps the whole title within the 60 characters a search result shows", () => {
+    const { default: whole } = layout.title as { default: string };
     expect(whole).toHaveLength(55);
   });
 
-  it("describes the home page and Value Lab's in their own words", () => {
+  it("describes the home page in its own words", () => {
     expect(home.description).toBe(
       "Zoorik continuously secures and optimizes Kubernetes infrastructure on AKS and EKS, reducing costs and security risks autonomously without downtime.",
-    );
-    expect(valueLab.description).toBe(
-      "Zoorik case studies from our own AKS cluster: what it reduced, with every figure at list prices.",
     );
   });
 
@@ -50,8 +43,6 @@ describe("page metadata", () => {
     expect(layout).not.toHaveProperty("alternates");
     /* the home page draws its canonical itself, with the slash (src/design/pages.test.tsx) */
     expect(home).not.toHaveProperty("alternates");
-    expect(valueLab.alternates).toEqual({ canonical: "/value-lab" });
-    expect(valueLab).not.toHaveProperty("robots");
     for (const page of [login, signup]) {
       expect(page).not.toHaveProperty("alternates");
       expect(page.robots).toEqual({ index: false, follow: true });

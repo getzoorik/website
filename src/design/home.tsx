@@ -417,7 +417,7 @@ export function Saved(): JSX.Element {
             eight days after we connected Zoorik.
           </span>
         </h2>
-        <a className="btn btn-white" href={routes.caseStudyCoralDevCluster}>
+        <a className="btn btn-white" href={routes.valueLab}>
           Read the study
         </a>
       </div>

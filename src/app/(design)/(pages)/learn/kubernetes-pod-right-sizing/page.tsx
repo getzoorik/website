@@ -497,8 +497,7 @@ export default function KubernetesRequestsVsLimitsPage(): React.JSX.Element {
           <p>
             On our own AKS development cluster, Zoorik had rebalanced the requests of 14 apps by 12
             October 2026. The CPU they reserve fell 45%, from 0.78 to 0.43 cores, and memory 16%,
-            from 6.4 to 5.4 GiB. <a href="/coral-value-lab">The Value Lab study</a> has the full
-            run.
+            from 6.4 to 5.4 GiB. <a href="/value-lab">The Value Lab study</a> has the full run.
           </p>
         </Section>
         <Section id="sources" title="Sources">

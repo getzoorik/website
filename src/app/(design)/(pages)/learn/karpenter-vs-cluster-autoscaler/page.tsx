@@ -653,9 +653,9 @@ export default function KarpenterVsClusterAutoscalerPage(): React.JSX.Element {
             <a href="/works-with-aks-node-auto-provisioning">NAP</a>.
           </p>
           <p>
-            On <a href="/coral-value-lab">our own AKS development cluster</a>, Zoorik removed a
-            spare 4-CPU worker, $147.46 a month. Rebalancing then swapped the other worker for a
-            cheaper one of the same size, $66.43 a month less.
+            On <a href="/value-lab">our own AKS development cluster</a>, Zoorik removed a spare
+            4-CPU worker, $147.46 a month. Rebalancing then swapped the other worker for a cheaper
+            one of the same size, $66.43 a month less.
           </p>
         </Section>
         <Section id="sources" title="Sources">

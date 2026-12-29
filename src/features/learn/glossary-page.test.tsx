@@ -254,7 +254,7 @@ describe.each(glossaryTerms.map((term) => term.slug))("/learn/glossary/%s", (slu
     /* `gl-kl` names no rule but keeps each step out of the site's plain-link rules (white, underlined): they rest at
        the kicker's colour, as the "/" between them does. */
     for (const a of trail.querySelectorAll("a")) expect(a).toHaveAttribute("class", "gl-kl");
-    expect(hero.querySelector(".doc-deck, .as-switch, .dl, img")).toBeNull();
+    expect(hero.querySelector(".doc-deck, .as-switch, img")).toBeNull();
   });
 
   it("keeps its sections in order, each section's name beside its open text, named as chips on a phone", async () => {

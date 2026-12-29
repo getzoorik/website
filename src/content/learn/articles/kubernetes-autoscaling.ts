@@ -409,7 +409,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "The ",
-            { a: "case study", href: "/coral-value-lab" },
+            { a: "case study", href: "/value-lab" },
             " has the details, and ",
             { a: "Zoorik’s FAQ", href: "/faq#how-does-coral-interact-with-cluster" },
             " covers each node autoscaler.",

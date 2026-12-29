@@ -57,7 +57,7 @@ export const documents: Readonly<Record<DocumentId, PublishedDocument>> = {
   },
   "coral-case-study": {
     pdf: "/docs/zoorik-case-study-dev-cluster.pdf",
-    canonical: routes.caseStudyCoralDevCluster,
+    canonical: routes.valueLab,
     released: true,
     spokenName: "the case study",
   },

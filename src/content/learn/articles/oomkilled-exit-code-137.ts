@@ -521,7 +521,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "By 12 October 2026, Zoorik had rebalanced the requests of 14 apps on our own AKS development cluster, and given one of them more memory. The memory the apps reserve went from 6.4 to 5.4 GiB, 16% less. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has the full run.",
           ],
         },

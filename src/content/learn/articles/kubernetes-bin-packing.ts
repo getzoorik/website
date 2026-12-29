@@ -454,7 +454,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, on 6 October 2026, Zoorik worked out that the apps would fit on fewer machines. It moved them and removed one of the two 4-CPU workers on its own, in under 10 minutes. That is $147.46 a month less at Azure pay-as-you-go list prices. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has the full run.",
           ],
         },

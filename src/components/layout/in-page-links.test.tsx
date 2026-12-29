@@ -131,7 +131,7 @@ describe("in-page links", () => {
   it("cleans a hash that arrived by client-side navigation, not just by page load", () => {
     /* 🔴 THE LAYOUT SURVIVES A ROUTE CHANGE, so a mount-only effect runs once
        per full page load and never again. */
-    pathname.current = "/value-lab";
+    pathname.current = "/learn/glossary";
     const { rerender } = render(<InPageLinks />);
 
     pathname.current = "/status";
@@ -231,7 +231,6 @@ describe("in-page links on the long documents", () => {
       ["/docs/install-with-helm/", true],
       ["/docs/contributing", true],
       ["/azure-cost-optimization", true],
-      ["/value-lab", false],
       ["/learn/glossary", false],
       ["/status", false],
     ] as const) {

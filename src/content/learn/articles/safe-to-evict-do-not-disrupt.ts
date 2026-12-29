@@ -536,7 +536,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our AKS development cluster, Zoorik removed a spare 4-CPU worker, then swapped the other worker for a cheaper machine of the same size. Single-copy apps restarted once at each move. The two moves reduced ",
-            { a: "the cluster’s machine cost", href: "/coral-value-lab" },
+            { a: "the cluster’s machine cost", href: "/value-lab" },
             " from $368.65 to $154.76 a month.",
           ],
         },

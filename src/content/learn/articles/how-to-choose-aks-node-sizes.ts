@@ -393,7 +393,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "On our own AKS development cluster, a rebalance swapped a 4-CPU Intel worker for a cheaper 4-CPU AMD machine. The worker went from $147.46 a month to $81.03, at Azure list prices. ",
-            { a: "The Zoorik Value Lab study", href: "/coral-value-lab" },
+            { a: "The Zoorik Value Lab study", href: "/value-lab" },
             " has the full run, and ",
             { a: "AKS cost optimization", href: "/aks-cost-optimization" },
             " covers Zoorik on AKS.",

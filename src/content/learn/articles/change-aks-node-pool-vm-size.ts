@@ -545,7 +545,7 @@ export const article: Article = {
           kind: "p",
           text: [
             "The 6 apps that run two copies had 0 seconds of downtime. ",
-            { a: "The case study", href: "/coral-value-lab" },
+            { a: "The case study", href: "/value-lab" },
             " times every app in the run.",
           ],
         },

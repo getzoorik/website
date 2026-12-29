@@ -848,8 +848,6 @@ export const pageCards: Readonly<Record<string, ShareImage>> = Object.fromEntrie
     ),
   ),
   ...Object.entries(designPages).map(([path, page]) => [path, designCard(page)] as const),
-  /* Value Lab holds one study, the one on our own cluster, and shows its card. */
-  [routes.valueLab, designCard(designPages[routes.caseStudyCoralDevCluster])] as const,
 ]);
 
 /** A page's card: its own; else, for a glossary term, the glossary's; for a Learn article, the /learn card; else the
