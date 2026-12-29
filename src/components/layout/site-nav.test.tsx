@@ -93,13 +93,13 @@ function renderNav(path = "/value-lab") {
 }
 
 describe("the bar", () => {
-  it("runs Zoorik, Assessment, the Docs menu, Login, Book a demo, then the toggle", () => {
+  it("runs How Zoorik works, Assessment, the Docs menu, Login, Book a demo, then the toggle", () => {
     const { container } = renderNav();
     const items = [...container.querySelector(".nav-links")!.children].map((el) =>
       el.matches(".nv-dd") ? `${labelOf(el)} ▾` : text(el) || el.className,
     );
     expect(items).toEqual([
-      "Zoorik",
+      "How Zoorik works",
       "Assessment",
       "Docs ▾",
       "Login",
@@ -129,12 +129,17 @@ describe("the bar", () => {
     }
   });
 
-  it("draws the product with its mark and keeps the name out of translation", () => {
+  it("draws the product page's link with the product's mark, the name alone kept out of translation", () => {
     const { container } = renderNav();
     const products = [...container.querySelectorAll(".nav-links > a.nav-prod")];
-    expect(products.map((a) => [a.textContent, a.getAttribute("translate")])).toEqual([
-      ["Zoorik", "no"],
-    ]);
+    expect(
+      products.map((a) => [
+        a.textContent,
+        a.getAttribute("href"),
+        a.getAttribute("translate"),
+        [...a.querySelectorAll("[translate='no']")].map((el) => el.textContent),
+      ]),
+    ).toEqual([["How Zoorik works", "/how-zoorik-works", null, ["Zoorik"]]]);
     for (const a of products) expect(a.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
@@ -645,7 +650,7 @@ describe("the drawer", () => {
         : text(el),
     );
     expect(items).toEqual([
-      "Zoorik",
+      "How Zoorik works",
       "Assessment",
       /* A group like the menu's. */
       "Docs: Zoorik, All, Zoorik Learn, Open source",

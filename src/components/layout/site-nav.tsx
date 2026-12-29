@@ -143,10 +143,11 @@ function NavEntry({
       href={link.href}
       onClick={onFollow}
       aria-current={current ? "page" : undefined}
-      translate="no"
     >
       <ProductMark product={link.product} />
-      {link.label}
+      <span>
+        <NamedText text={link.label} name={products[link.product].name} />
+      </span>
     </a>
   );
 }

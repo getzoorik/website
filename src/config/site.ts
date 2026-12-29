@@ -191,7 +191,7 @@ export const primaryCta = { label: "Book a demo", href: calendarUrl } as const;
 /* ═══════════════════════════════════════════════════════════════════════════
    THE HEADER OF THE FIRST DESIGN
 
-   The bar, left to right: Zoorik · Assessment · Docs ▾ · Login · Book a demo.
+   The bar, left to right: How Zoorik works · Assessment · Docs ▾ · Login · Book a demo.
    Docs is the one menu: a word and a chevron, the word a link to the hub and
    the chevron opening the product row, a foot row to the whole hub, then the
    Learn and Open source rows. The drawer (1000px and down) is the same list:
@@ -245,9 +245,10 @@ export interface NavMenu {
 }
 
 /** The product link ahead of the menu, in the bar and at the top of the
- *  drawer. */
+ *  drawer: the product page's heading, so it never reads as a second home link
+ *  beside the logo. */
 export const navLinks: readonly NavProductLink[] = [
-  { key: "coral", label: "Zoorik", href: routes.coral, product: "coral" },
+  { key: "coral", label: "How Zoorik works", href: routes.coral, product: "coral" },
 ];
 
 /** The plain link after the product link, in the bar and the drawer: the
