@@ -180,6 +180,21 @@ describe("the pages whose address named the product", () => {
       ["/docs/coral-case-study-dev-cluster.pdf", "/docs/zoorik-case-study-dev-cluster.pdf"],
     ]);
   });
+
+  it("301s each share card whose file name named the product to its new name in a single hop", async () => {
+    await expectMoved([
+      ["/og/pages/coral-vs-azure-advisor.png", "/og/pages/zoorik-vs-azure-advisor.png"],
+      [
+        "/og/pages/coral-vs-aws-compute-optimizer.png",
+        "/og/pages/zoorik-vs-aws-compute-optimizer.png",
+      ],
+      ["/og/pages/docs-install-coral-with-helm.png", "/og/pages/docs-install-with-helm.png"],
+      [
+        "/og/pages/docs-install-coral-with-terraform.png",
+        "/og/pages/docs-install-with-terraform.png",
+      ],
+    ]);
+  });
 });
 
 describe("the research papers' first address", () => {

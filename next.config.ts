@@ -88,6 +88,14 @@ const MOVED_FILES = [
   ["coral-case-study-dev-cluster.pdf", "zoorik-case-study-dev-cluster.pdf"],
 ] as const;
 
+/** The share cards whose file name named the product, and their name now, under /og/pages. */
+const MOVED_CARDS = [
+  ["coral-vs-azure-advisor.png", "zoorik-vs-azure-advisor.png"],
+  ["coral-vs-aws-compute-optimizer.png", "zoorik-vs-aws-compute-optimizer.png"],
+  ["docs-install-coral-with-helm.png", "docs-install-with-helm.png"],
+  ["docs-install-coral-with-terraform.png", "docs-install-with-terraform.png"],
+] as const;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -302,6 +310,11 @@ const nextConfig: NextConfig = {
       ...MOVED_FILES.map(([file, now]) => ({
         source: `/docs/${file}`,
         destination: `/docs/${now}`,
+        statusCode: 301 as const,
+      })),
+      ...MOVED_CARDS.map(([file, now]) => ({
+        source: `/og/pages/${file}`,
+        destination: `/og/pages/${now}`,
         statusCode: 301 as const,
       })),
     ];
